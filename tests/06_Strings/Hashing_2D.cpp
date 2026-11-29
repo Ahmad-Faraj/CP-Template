@@ -1,6 +1,6 @@
 // Test for 06_Strings/Hashing_2D.cpp against a naive formula and explicit rectangle comparison.
 // Every public method is checked: constructor (vector<string> and vector<vector<int>>), get_hash()
-// and get_hash(x1, y1, x2, y2). Oracle: H = sum v[i][j] * PX^(h-1-i) * PY^(w-1-j) mod MOD with
+// and get_hash(x1, y1, x2, y2). Oracle: H = sum v[i][j] * PX^(h-1-i) * PY^(w-1-j) mod 2^61-1 with
 // powers by repeated multiplication; the hash of a rectangle must equal the hash of a fresh Hash_2D
 // built from the extracted rectangle; and hash equality must match content equality for every pair
 // of equal-size rectangles (collisions are counted and reported).
@@ -10,10 +10,11 @@ map<string, pair<long long, long long>> cov;
 mt19937_64 rng(77);
 void chk(const string &m, bool ok) { cov[m].first++, cov[m].second += !ok; }
 
-const ll MD = 998244353;
+const ll MD = (1LL << 61) - 1;
+ll mm(ll a, ll b) { return (ll)((__int128)a * b % MD); }
 ll pwr(ll b, int e) {
     ll r = 1;
-    while (e--) r = r * b % MD;
+    while (e--) r = mm(r, b);
     return r;
 }
 template <class G> ll naive(const G &g, int x1, int y1, int x2, int y2) { // 1-based inclusive
@@ -22,7 +23,7 @@ template <class G> ll naive(const G &g, int x1, int y1, int x2, int y2) { // 1-b
     for (int i = 0; i < h; i++)
         for (int j = 0; j < w; j++) {
             ll v = ((ll)g[x1 - 1 + i][y1 - 1 + j] % MD + MD) % MD;
-            r = (r + v * pwr(3731, h - 1 - i) % MD * pwr(2999, w - 1 - j)) % MD;
+            r = (r + mm(mm(v, pwr(Hash_2D::PX, h - 1 - i)), pwr(Hash_2D::PY, w - 1 - j))) % MD;
         }
     return r;
 }
@@ -43,7 +44,7 @@ template <class G> void run(const G &g, const string &tag) {
             for (int y1 = 1; y1 <= m; y1++)
                 for (int y2 = y1; y2 <= m; y2++) rects.push_back({x1, y1, x2, y2});
     for (auto [x1, y1, x2, y2] : rects) {
-        int h = H.get_hash(x1, y1, x2, y2);
+        ll h = H.get_hash(x1, y1, x2, y2);
         chk(tag + ":get_hash(rect)", h == naive(g, x1, y1, x2, y2) && h >= 0 && h < MD);
         chk(tag + ":rebuilt", h == Hash_2D(cut(g, x1, y1, x2, y2)).get_hash());
     }
@@ -102,7 +103,7 @@ int main() {
         ll s = 0;
         for (int i = 0; i < 1000000; i++) {
             int x1 = 1 + rng() % n, x2 = 1 + rng() % n, y1 = 1 + rng() % m, y2 = 1 + rng() % m;
-            s += H.get_hash(min(x1, x2), min(y1, y2), max(x1, x2), max(y1, y2));
+            s ^= H.get_hash(min(x1, x2), min(y1, y2), max(x1, x2), max(y1, y2));
         }
         printf("2000x2000 build + 1e6 queries: %.3fs (%lld)\n",
                double(clock() - t0) / CLOCKS_PER_SEC, s % 10);
