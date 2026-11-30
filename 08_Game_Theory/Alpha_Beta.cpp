@@ -1,22 +1,9 @@
-// Alpha Beta: generic minimax search (negamax form) with alpha-beta pruning and a memo table.
-// Use when: small two-player perfect-information games where you must search the tree: "both play
-//           optimally, what is the final score / difference", tic-tac-toe-like boards, picking
-//           ends of an array with a weird score, depth-limited search with a heuristic.
-// Usage: Alpha_Beta<State> ab;
-//        ab.moves = [&](const State &s) { return vector<State>{...}; }; // children, {} = game over
-//        ab.eval  = [&](const State &s) -> ll { ... };  // score FOR THE PLAYER TO MOVE at s
-//        ab.key   = [&](const State &s) -> unsigned long long { ... };  // optional: enables memo
-//        ab.gain  = [&](const State &s, const State &c) -> ll { ... };  // optional: points the
-//                   // mover earns by moving s -> c (value = gain - value of c for the opponent)
-//        ll v = ab.search(start);              // full depth: value for the player to move
-//        ll v = ab.search(start, depth);       // depth-limited, eval at the horizon
-// Handles: terminal states (eval called), draws (return 0), transpositions (memo with bounds),
-//          score-per-move games via gain ("take from either end, maximise your sum minus theirs").
-// Time: O(b^d) worst, about O(b^(d/2)) with good move order (put likely-best moves first)
-// Indexing: none
-// Note: zero-sum only: a child's value is negated for the parent. If your score is "first
-//       player's total", eval must flip the sign when it is the second player's turn.
-//       Recursion depth = game length. key must identify the state AND the player to move.
+// Use when: small two-player game, search the tree: value(s) = max_{s->c} gain(s, c) - value(c)
+// Usage: set lambdas ab.moves(s) -> children ({} = over), ab.eval(s) -> score for the MOVER,
+//        optional ab.key(s) (memo, must include whose turn), ab.gain(s, c)
+//        ll v = ab.search(start) or ab.search(start, depth) (eval at the horizon)
+// Time: O(b^d), ~O(b^(d/2)) with likely-best moves first
+// Note: zero-sum only. Recursion depth = game length.
 
 #include <bits/stdc++.h>
 using namespace std;

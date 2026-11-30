@@ -1,12 +1,7 @@
-// Persistent Segment Tree: point assign and range sum, keeping every old version.
-// Use when: "answer on the array as it was after the k-th update", k-th smallest in a range
-//           (build counts over values, query version r minus version l-1).
-// Usage: PST<ll> t(1, n); t.build(a);   (version 1; version 0 is all zeros)
-//        t.update(i, v) -> new version; t.query(l, r, ver); t.get(ver, i); t.copy(ver);
-// Time: build O(n) | update, query O(log(Rx - Lx)); each update adds O(log) nodes
-// Indexing: positions are coordinates in [Lx, Rx] (can be -1e9..1e9 without build);
-//           versions: 0 = empty, then one per build / update / copy, in order
-// Note: build(a) needs Lx = 1 and puts a[i - 1] at position i. Nodes are never freed.
+// Use when: "the array as it was after the k-th update", k-th smallest in a[l..r]
+//           (counts over values, version r minus version l - 1).
+// Usage: PST<ll> t(1, n); t.build(a);  // version 1 = a, version 0 = zeros
+//        t.update(i, v) -> new version; t.query(l, r, ver)
 
 #include <bits/stdc++.h>
 using namespace std;

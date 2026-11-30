@@ -1,15 +1,7 @@
-// Knight Moves: minimum number of knight moves, O(1) on an infinite board, BFS on a bounded one.
-// Use when: "minimum knight moves from (x1, y1) to (x2, y2)", coordinates up to 1e18 with no
-//           border (formula), or an n x m board with walls / borders (BFS from one source).
-// Usage: ll d = Knight_Moves::infinite(x1, y1, x2, y2);          // unbounded board, any signs
-//        auto dist = Knight_Moves::bfs(n, m, r, c);               // n x m board, -1 unreachable
-//        auto dist = Knight_Moves::bfs(n, m, r, c, grid);         // grid[i][j] == '#' is blocked
-// Handles: same square (0), the special cases (1,0) -> 3 and (2,2) -> 4, negative coordinates,
-//          tiny boards (1 x n, 2 x 2: unreachable = -1), blocked source (all -1).
-// Time: infinite O(1); bfs O(n m)
-// Indexing: bfs is 0-based (r in [0, n), c in [0, m)); infinite takes any integer coordinates
-// Note: infinite() is WRONG near a border (e.g. corner to the diagonal neighbour is 4 on a real
-//       board, 2 on the infinite one): use bfs when the board is small or walls matter.
+// Use when: minimum knight moves between two squares.
+// Usage: Knight_Moves::infinite(x1, y1, x2, y2) O(1), no border; Knight_Moves::bfs(n, m, r, c)
+//        or bfs(n, m, r, c, grid) with '#' blocked: 0-based, -1 unreachable
+// Note: infinite() is wrong near a border (corner to its diagonal neighbour: 4 real, 2 infinite).
 
 #include <bits/stdc++.h>
 using namespace std;

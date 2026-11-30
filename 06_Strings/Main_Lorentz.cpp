@@ -1,14 +1,6 @@
-// Main-Lorentz: all tandem repeats (squares uu) of a string, as O(n log n) groups
-// {lo, hi, half}: for every i in [lo, hi], s.substr(i, 2 * half) is u + u with |u| = half.
-// Use when: "find / count all squares (tandem repeats)", "substrings of the form xx", "does the
-// string contain a repetition", longest / shortest square, squares through a position.
-// Usage: vector<array<int, 3>> g = tandem_repeats(s);
-//        for (auto [lo, hi, half] : g) count += hi - lo + 1;    // total number of squares
-// Handles: n <= 1 (no squares), every square reported exactly once (groups are disjoint).
-// Time: O(n log n) plus output size (groups); the number of squares itself can be Theta(n^2)
-// Indexing: 0-based starts; a square occupies [i, i + 2 * half)
-// Note: recursion depth only log n. Uses z-function on strings with '\0' as separator, so s must
-//       not contain '\0'.
+// Use when: find / count all substrings uu (some string twice in a row).
+// Usage: for (auto [lo, hi, half] : tandem_repeats(s))   // s.substr(i, 2 half) = uu, i in [lo, hi]
+// Note: there can be ~n^2 such substrings: count them as sum of hi - lo + 1, do not list them.
 
 #include <bits/stdc++.h>
 using namespace std;

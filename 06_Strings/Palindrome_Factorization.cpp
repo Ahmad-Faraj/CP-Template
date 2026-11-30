@@ -1,14 +1,7 @@
-// Palindrome Factorization: for every prefix, the minimum number of palindromes it splits into,
-// the number of ways to split it into palindromes, and one optimal split.
-// Use when: "split s into the fewest palindromes", "count ways to cut s into palindromic pieces",
-//           "minimum cuts so every piece is a palindrome", n up to ~1e6 (O(n^2) DP too slow).
-// Usage: Palindrome_Factorization pf(s);        // builds everything
-//        pf.min_parts[i];  pf.ways[i];           // prefix of length i (i = 0..n), ways mod MOD
-//        vector<string> parts = pf.split(i);     // one optimal split of the prefix of length i
-// Handles: n = 0 (min_parts[0] = 0, ways[0] = 1), single letters, all-equal strings.
-// Time: O(n log n) (series-link chains have O(log n) nodes) | split O(answer)
-// Indexing: prefix lengths 0..n; min cuts = min_parts[n] - 1.
-// Note: alphabet 'a'..'z' (EDIT K / BASE). MOD = 1e9 + 7 (EDIT). Memory ~ n * (K + 10) ints.
+// Use when: split s into the fewest palindromes / count the ways, n up to ~1e6.
+// Usage: Palindrome_Factorization pf(s); pf.min_parts[i], pf.ways[i] for prefix length i;
+//        pf.split(i) = one optimal split · min cuts = min_parts[n] - 1
+// Note: 'a'..'z' (EDIT K / BASE), MOD = 1e9 + 7 (EDIT).
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,10 +1,5 @@
-// Inversions: counts pairs (i, j) with i < j and a[i] > a[j].
-// Use when: "number of inversions", "min adjacent swaps to sort", "count later smaller values".
+// Use when: pairs i < j with a[i] > a[j], min adjacent swaps to sort.
 // Usage: ll inv = count_inversions(a);
-// Handles: duplicates (equal values are not inversions), negatives, any type with operator<.
-// Time: O(n log n)
-// Indexing: 0-based vector
-// Note: the answer can reach n(n-1)/2, so it is long long.
 
 #include <bits/stdc++.h>
 #pragma push_macro("int") // pb_ds breaks under #define int long long

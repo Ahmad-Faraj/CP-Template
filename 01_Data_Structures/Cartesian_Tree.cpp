@@ -1,11 +1,8 @@
-// Cartesian Tree: the binary tree whose in-order walk is the array and which is a heap by value.
-// Use when: RMQ as LCA (lca(i, j) = position of the max of a[i..j]), divide and conquer on the
-//           max / min, "sum over subarrays of their max", subtree = range where a[i] is the max.
-// Usage: Cartesian_Tree<int> ct(a); ct.root, ct.l[i], ct.r[i], ct.parent[i]; min-heap: ct(a, false)
-// Handles: duplicates (the earlier equal element is the ancestor), n = 0.
-// Time: build O(n)
-// Indexing: a is 0-based; node i is a[i - 1], nodes 1..n; l, r, parent, root are 0 when absent
-// Note: max-heap by default (parent >= child).
+// Use when: lca(i, j) = position of max(a[i..j]), divide and conquer on the max / min,
+//           "sum over all subarrays of their max".
+// Usage: Cartesian_Tree<int> ct(a); ct.root, ct.l[i], ct.r[i]; min version: ct(a, false)
+// Indexing: node i is a[i - 1], nodes 1..n; l, r, parent, root are 0 when absent
+// Handles: duplicates (the earlier equal element is the ancestor).
 
 #include <bits/stdc++.h>
 using namespace std;

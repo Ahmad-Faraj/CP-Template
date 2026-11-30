@@ -1,13 +1,6 @@
-// Hash_LazySegmentTree: double-mod hash of any substring while letters are assigned over ranges.
-// Use when: "set s[l..r] to letter c" or "s[i] = c" mixed with "is s[a..b] equal to s[c..d]",
-// palindrome / periodicity checks on a string that changes.
-// Usage: Hash_LazySegmentTree<> st(n, s); st.update(l, r, 'c'); st.update(i, 'c');
-//        st.equal(a, b, c, d); st.query(l, r);
-// Handles: range assign, point assign, range hash, range equality.
-// Time: build O(n) | update O(log n) | query O(log n)
-// Indexing: 1-based inclusive ranges; s is 0-based (Base = 1: s is 1-based, s[0] is a dummy)
-// Note: lowercase 'a'..'z' only (value c - 'a' + 1). query() is little-endian (s[l] has weight
-// p^0), so compare it only with this tree's own queries, not with other hashing templates.
+// Use when: "set s[l..r] to c" mixed with "is s[a..b] == s[c..d]".
+// Usage: Hash_LazySegmentTree<> st(n, s); update(l, r, c); equal(a, b, c, d) · 1-based [l, r]
+// Note: 'a'..'z' only. query() values do not match other hashing templates.
 
 #include <bits/stdc++.h>
 using namespace std;

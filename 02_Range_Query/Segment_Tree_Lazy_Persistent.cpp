@@ -1,11 +1,6 @@
-// Segment Tree Lazy Persistent: range add, range sum, and every old version stays queryable.
-// Use when: "add v on [l, r] creating a new version; sum on [l, r] of version k; go back to k"
-//           (SPOJ TTM, "To the moon").
-// Usage: PersistentSegTree<ll> t(n, a);  (version 0 = a)
-//        t.update(ver, l, r, v) -> new newest version; t.query(ver, l, r); t.roots.resize(k + 1)
-// Time: build O(n) | update, query O(log n); each update or query may add O(log n) nodes
-// Indexing: 1-based positions, a[i - 1] is position i; versions 0-based in creation order
-// Note: n >= 1. Use T = ll: lazy * length overflows int. Going back = roots.resize(k + 1).
+// Use when: range add / range sum, each add makes a new version, query any version (SPOJ TTM).
+// Usage: PersistentSegTree<ll> t(n, a); t.update(ver, l, r, v);  // version 0 = a · 1-based
+//        go back to version k: t.roots.resize(k + 1)
 
 #include <bits/stdc++.h>
 using namespace std;

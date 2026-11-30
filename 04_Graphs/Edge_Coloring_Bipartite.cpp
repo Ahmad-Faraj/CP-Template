@@ -1,13 +1,7 @@
-// Edge Coloring Bipartite: colour the edges of a bipartite (multi)graph with exactly D colours,
-//                          D = max degree, so that edges sharing a node get different colours.
-// Use when: "schedule matches / lessons in the fewest rounds, each person once per round",
-//           "split edges into D matchings", Latin-square / timetable style constructions.
-// Usage: Edge_Coloring_Bipartite ec(nl, nr); ec.add_edge(l, r); int D = ec.solve();
-//        ec.color[id] in 0..D-1 for edge id (0-based, order added)
-// Handles: multi-edges, isolated nodes, no edges (D = 0).
-// Time: O(m * (n + D)); memory O((nl + nr) * D)
-// Indexing: left nodes 1..nl, right nodes 1..nr (separate numbering); edge ids 0-based
-// Note: general (non-bipartite) graphs need D + 1 colours (Vizing), not this.
+// Use when: "fewest rounds, each person at most once per round": rounds = max degree D
+// Usage: Edge_Coloring_Bipartite ec(nl, nr); int D = ec.solve(); ec.color[id] in 0..D-1
+//        left 1..nl, right 1..nr; edge ids 0-based in order added
+// Time: O(m * (n + D)), memory O((nl + nr) * D)
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,10 +1,6 @@
-// Booth: the lexicographically least rotation of a string, in O(n).
-// Use when: "smallest cyclic shift", canonical form of a necklace / circular string.
+// Use when: smallest cyclic shift of a string.
 // Usage: string r = least_rotation(s);
-// Handles: empty string, repeated characters, fully periodic strings.
-// Time: O(n)
-// Indexing: none (returns the rotation; k at the end is its 0-based start in s)
-// Note: compares plain char: for bytes > 127 the order differs from std::string's (unsigned).
+// Note: compares plain (signed) char: bytes > 127 sort differently from std::string.
 
 #include <bits/stdc++.h>
 using namespace std;

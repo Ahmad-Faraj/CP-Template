@@ -1,10 +1,7 @@
-// Strong Orientation: direct every undirected edge so the digraph has as few SCCs as possible.
-// Use when: "make all roads one-way and keep every city reachable", "fewest one-way pieces".
-// Usage: Strong_Orientation S(n); S.add_edge(u, v); int k = S.run(); S.orient[i] is '>' or '<'.
-// Handles: disconnected graphs, multi-edges, self loops. min SCCs = components + bridges.
-// Time: O(n + m)
-// Indexing: 0-based nodes and edge ids (order added); '>' = u -> v as added, '<' = v -> u
-// Note: one SCC iff connected and bridgeless (run() == 1). find_bridges recurses up to n deep.
+// Use when: "make every road one-way so every city can still reach every other"
+// Usage: int k = S.run() (= SCC count, 1 iff connected and no bridges); S.orient[i]: '>' = u -> v,
+//        '<' = v -> u as added · 0-based nodes and edge ids
+// Note: recursive, depth up to n.
 
 #include <bits/stdc++.h>
 using namespace std;

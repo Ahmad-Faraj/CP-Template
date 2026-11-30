@@ -1,22 +1,8 @@
-// Indexed Heap: min-heap of ids 0..n-1 keyed by a value, with change-key and erase by id; plus
-//               a pb_ds pairing heap (modify through an iterator, join two heaps in O(1)).
-// Use when: "decrease-key" Dijkstra / Prim on dense graphs, "remove element x from the heap",
-//           "the key of task i changes", priority of an item updated many times; merging heaps
-//           (pb_ds join).
-// Usage: Indexed_Heap<ll> h(n);
-//        h.push(id, key);   // insert, or change the key if id is already in the heap
-//        h.contains(id); h.key(id); h.erase(id); h.empty(); h.size();
-//        int id = h.top(); ll k = h.top_key(); h.pop();       // smallest key (ties: any)
-//        Indexed_Heap<ll, greater<ll>> for a max-heap.
-//        PB_Heap<ll> q;            // max-heap by default; PB_Heap<ll, greater<ll>> = min-heap
-//        auto it = q.push(x);  q.modify(it, y);  q.erase(it);  q.top();  q.pop();
-//        q.join(q2);               // moves every element of q2 into q, q2 becomes empty
-// Handles: re-pushing an id (= change key, either direction), erase of an absent id (no-op).
-// Time: Indexed_Heap: every op O(log n), top O(1) | PB_Heap: push, join O(1), pop, modify,
-//       erase O(log n) amortized
-// Indexing: ids 0-based in [0, n)
-// Note: top / pop on an empty heap is undefined. pb_ds iterators stay valid until that element
-//       is popped or erased.
+// Use when: Dijkstra / Prim with decrease-key, "remove item x from the heap", "key of task i
+//           changes"; merging heaps in O(1) (PB_Heap join).
+// Usage: Indexed_Heap<ll> h(n); h.push(id, key);  // insert or change key · ids 0..n-1
+//        PB_Heap<ll> q;  // MAX-heap by default; auto it = q.push(x); q.modify(it, y); q.join(q2)
+// Note: top / pop on an empty heap is undefined.
 
 #include <bits/stdc++.h>
 #pragma push_macro("int") // pb_ds breaks under #define int long long

@@ -1,11 +1,7 @@
-// NTT: exact polynomial product modulo 998244353 (integers only).
-// Use when: convolution / polynomial product "modulo 998244353", counting ways combined by sums.
-// Usage: vector<ll> c = NTT::multiply(a, b); | NTT::poly_pow_mod(a, e) | generator(p)
-// Handles: empty input (returns {}), coefficients outside [0, MOD) incl. negatives (reduced first).
-// Time: multiply O(n log n) | poly_pow_mod O(L log L log e), L = result length | generator O(sqrt)
-// Indexing: 0-based; c[k] = sum a[i] * b[j] over i + j == k (mod MOD), |c| = |a| + |b| - 1
-// Note: padded length <= 2^23 (|a| + |b| <= ~8.3e6); longer: NTT_Large; other modulus: NTT_Any_Mod.
-//       poly_pow_mod keeps every term (length (|a| - 1) * e + 1). generator(p) = primitive root.
+// Use when: polynomial product / convolution modulo 998244353.
+// Usage: NTT::multiply(a, b)[k] = sum a[i] b[j] over i + j = k | NTT::poly_pow_mod(a, e)
+//        generator(p) = g whose powers give 1..p-1
+// Note: |a| + |b| <= ~8.3e6 (padded 2^23); longer: NTT_Large.
 
 #include <bits/stdc++.h>
 using namespace std;

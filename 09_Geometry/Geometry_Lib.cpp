@@ -1,14 +1,7 @@
-// Geometry Lib: 2D toolkit on complex<double>: lines, segments, angles, circles, polygons.
-// Use when: non-integer coordinates, rotations, angles, circle intersections, cutting a polygon.
-// Usage: using namespace geo_lib; line l(pt(0, 0), pt(3, 4)); l.side(p); seg_inters(a, b, c, d);
-// Handles: vertical lines, parallel lines, touching/overlapping segments, tangent circles.
-// Not: exact. For integer coordinates up to 1e9 use Points_And_Polygons (exact) / Convex_Hull_2.
-// Time: O(1) per call, polygons O(n)
-// Indexing: polygon = vertices in order (any orientation); cut_polygon repeats the first at the end
-// Note: EPS = 1e-9 is absolute, so keep coordinates within ~1e4. Angles are radians.
-// Note: in_angle on the two boundary rays answers 1 when b->c turns left, 0 when right.
-// Note: is_convex assumes a simple polygon (a pentagram passes); an all-collinear one passes too.
-// Note: line from two equal points, circle_points_radius_center(p, p, ..) divide by zero.
+// Use when: 2D with non-integer coordinates: lines, segments, angles, circles, polygon cuts
+// Usage: using namespace geo_lib; line l(pt(0, 0), pt(3, 4)); l.side(p); seg_inters(a, b, c, d)
+// Note: EPS = 1e-9 absolute: keep coordinates within ~1e4; radians. A line through two equal
+//       points divides by 0. is_convex accepts a pentagram. cut_polygon repeats the first vertex.
 
 #include <bits/stdc++.h>
 using namespace std;

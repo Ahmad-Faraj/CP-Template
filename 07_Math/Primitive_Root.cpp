@@ -1,14 +1,8 @@
-// Primitive Root: a generator g of (Z/mZ)*, element orders, and all k-th roots x^k = a (mod p).
-// Use when: "generator modulo p", turning products into sums of exponents (NTT roots, x^k = a),
-// "order of a modulo m", "all x with x^k = a mod p", counting k-th power residues.
-// Usage: primitive_root(m);            // smallest generator, -1 if none (m not 1,2,4,p^k,2p^k)
-//        is_primitive_root(g, m);  multiplicative_order(a, m);   // order -1 if gcd(a, m) > 1
-//        kth_roots(k, a, p);           // sorted vector of every x in [0, p) with x^k = a mod p
-// Handles: m = 1 and 2, prime powers, 2 * prime powers, a = 0 in kth_roots, k = 0, k > p.
-// Time: primitive_root O(sqrt(m) + tries * divisors * log m) | multiplicative_order O(sqrt(m) +
-//       log^2 m) | kth_roots O(sqrt(p) + answers)
-// Indexing: none
-// Note: kth_roots needs p PRIME (p up to ~1e12). m up to ~1e12 everywhere (trial division).
+// Use when: g whose powers give every residue coprime to m, order of a (smallest k > 0 with
+//           a^k = 1 mod m), all x with x^k = a (mod p).
+// Usage: primitive_root(m) -> -1 if none (m not 1, 2, 4, p^k, 2p^k);  multiplicative_order(a, m)
+//        -> -1 if gcd(a, m) > 1;  kth_roots(k, a, p) -> sorted
+// Note: m up to ~1e12; kth_roots needs p PRIME.
 
 #include <bits/stdc++.h>
 using namespace std;

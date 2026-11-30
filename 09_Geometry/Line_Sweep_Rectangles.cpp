@@ -1,11 +1,6 @@
-// Line Sweep Rectangles: area of the union of axis-aligned rectangles.
-// Use when: "total area covered by n rectangles", overlapping posters/photos, union of boxes.
-// Usage: Rect_Union ru; ll a = ru.area(rects);  // rects: vector<Rectangle>{x1, y1, x2, y2}
-// Handles: no rectangles, zero-width/height rectangles, nesting, duplicates, negative coordinates.
-// Time: O(n log n)
-// Indexing: Rectangle(x1, y1, x2, y2) with x1 <= x2, y1 <= y2 (lower-left, upper-right corners)
-// Note: |coordinates| <= 1e9 keeps the area inside long long. intersect() returns
-//       Rectangle() (all zero) when two proper rectangles only touch or are apart.
+// Use when: area of the union of n axis-aligned rectangles (CSES 1741 Area of Rectangles)
+// Usage: Rect_Union ru; ll a = ru.area(rects); // Rectangle{x1, y1, x2, y2}, x1 <= x2, y1 <= y2
+// Note: intersect() returns Rectangle() (all 0) when two rectangles only touch.
 
 #include <bits/stdc++.h>
 using namespace std;

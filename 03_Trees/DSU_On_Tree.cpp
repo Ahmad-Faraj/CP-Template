@@ -1,12 +1,6 @@
-// DSU On Tree (Sack): a statistic for every subtree, reusing one counter (heavy child is kept).
-// Use when: "for each subtree: how many distinct colours / most frequent value / count of c".
-// Usage: DSU_On_Tree D(n); D.add_edge(u, v); D.col[u] = c; vector<int> ans = D.run(root);
-// Handles: any statistic you can add / remove one node at a time; n = 1. Subtrees only.
-// Not: small-to-large set merging (that is Small_To_Large.cpp, O(n log^2 n)).
-// Time: O(n log n) calls to add
-// Indexing: 1-based nodes; colours >= 0, cnt is sized max colour + 1 (compress big colours)
-// Note: the problem-specific parts are add()'s counter update and the line recording ans[u].
-// Note: recursive (depth = tree height), so a 2e5 path needs a big stack.
+// Use when: for each subtree: distinct colours / most frequent value / count of c (CF 600E).
+// Usage: DSU_On_Tree D(n); D.col[u] = c; auto ans = D.run(root);  // edit add() · 1-based
+// Note: colours index cnt directly - compress big ones. Recursive: big stack for a 2e5 path.
 
 #include <bits/stdc++.h>
 using namespace std;

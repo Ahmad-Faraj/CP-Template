@@ -1,15 +1,7 @@
-// Prim MST: minimum spanning tree grown from a node, heap version for sparse graphs and an
-//           O(n^2) version for dense / complete graphs whose weights come from a formula.
-// Use when: "connect all points, cost = distance between them" (complete graph, n <= ~5000),
-//           or any MST where Kruskal's edge list would be n^2 long.
-// Usage: Prim_MST p(n); p.add_edge(u, v, w); ll c = p.build();          // sparse, O(m log n)
-//        ll c = p.build_dense([&](int u, int v) { return cost; });      // dense, O(n^2)
-//        p.is_spanning(); p.par[v] (0 for a root); p.par_w[v]; p.edges() -> {par, v, w}
-// Handles: disconnected graphs (spanning forest, one root per component), multi-edges, self
-//          loops, negative weights. build_dense: return Prim_MST::INF from cost for "no edge".
-// Time: build O(m log n) | build_dense O(n^2) calls of cost
-// Indexing: 1-based nodes 1..n
-// Note: build_dense ignores add_edge edges. Maximum spanning tree: negate the weights.
+// Use when: MST of a complete graph with cost from a formula (n <= ~5000), or a sparse graph
+// Usage: ll c = p.build();                                       // add_edge edges, O(m log n)
+//        ll c = p.build_dense([&](int u, int v) { return cost; }); // O(n^2), ignores add_edge
+//        Prim_MST::INF = no edge; p.is_spanning(); p.par[v] (0 = root), p.par_w[v] · 1-based
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,15 +1,6 @@
-// Negative Base: write integers in base -b (b >= 2, e.g. negabinary base -2) and back; add,
-// negate and subtract numbers given as long base -b digit strings.
-// Use when: "represent n in base -2", "sum of (-2)^i over chosen i equals n", "add two
-// negabinary numbers of length 1e5", any number system with a negative radix (no sign needed).
-// Usage: string s = to_neg_base(n, 2);        // base -2: to_neg_base(6, 2) = "11010"
-//        ll n = from_neg_base(s, 2);
-//        string c = neg_base_add(a, b, 2); neg_base_negate(a, 2); neg_base_sub(a, b, 2);
-// Handles: 0 ("0"), negative n (no '-' needed), the full ll range, leading zeros on input,
-//          digit strings far longer than ll (add / negate / sub work digit by digit).
-// Time: O(number of digits)
-// Indexing: strings are most significant digit first; digits 0-9 then A-Z (b <= 36)
-// Note: from_neg_base overflows if the value does not fit in ll.
+// Use when: write n in base -2 (or -b), add / subtract long base -b digit strings.
+// Usage: to_neg_base(6, 2) = "11010"; from_neg_base(s, 2); neg_base_add / negate / sub(a, b, 2)
+//        most significant digit first, b <= 36
 
 #include <bits/stdc++.h>
 using namespace std;

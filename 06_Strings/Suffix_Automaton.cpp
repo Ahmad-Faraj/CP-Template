@@ -1,24 +1,9 @@
-// Suffix Automaton: minimal DFA of all substrings of s; occurrence counts, distinct substrings,
-// k-th smallest substring, first occurrence, longest common substring with another string.
-// Use when: "number of distinct substrings" (CSES 2105), "how many times does p occur in s"
-// (many patterns), "k-th lexicographically smallest substring" (CSES 2108 / 2109, SPOJ SUBLEX),
-// "longest common substring of s and t" (SPOJ LCS), "is p a substring of s".
-// Usage: Suffix_Automaton sa(s);                    // builds + counts (or: sa.extend(c) online,
-//                                                    //   then sa.prepare() before cnt/kth)
-//        sa.is_substring(p); sa.occurrences(p);     // count of (possibly overlapping) matches
-//        sa.first_occurrence(p);                    // 0-based start of first match, -1 if none
-//        sa.distinct_substrings();                  // non-empty, ll
-//        sa.kth(k, true);                           // k-th (1-based) distinct substring; false =
-//                                                    //   count every occurrence; "" if k too big
-//        auto [len, pos] = sa.lcs(t);               // longest common substring: t.substr(pos, len)
-//        sa.len[v], sa.link[v], sa.cnt[v] (endpos size), states 0..sz-1, 0 = root
-// Handles: empty s, empty p (is_substring true, occurrences 0), letters outside the alphabet in
-//          p / t (treated as "no match"), repeated letters, online extension.
-// Time: build O(n K) | is_substring / occurrences / first_occurrence O(|p|) | lcs O(|t|)
-//       | kth O(|answer| * K) | prepare O(n K)
-// Indexing: positions 0-based
-// Note: alphabet = K letters starting at BASE (default 'a'..'z'); EDIT for other alphabets.
-//       Memory 2n states * K * 4 bytes (~ 21 MB for n = 1e5, K = 26). Up to 2n - 1 states.
+// Use when: distinct substrings (CSES 2105), occurrences of many patterns, k-th substring
+// (CSES 2108 / 2109), longest common substring with t (SPOJ LCS).
+// Usage: Suffix_Automaton sa(s) (or extend(c) online, then prepare() before cnt / kth)
+//        first_occurrence(p) 0-based, -1 if none; kth(k, true) = k-th distinct (false: with
+//        repeats), "" if too big; auto [len, pos] = sa.lcs(t)
+// Note: 'a'..'z' (EDIT K / BASE). Memory 2n K ints (~21 MB at n = 1e5).
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,17 +1,8 @@
-// Linear Sieve: primes, smallest prime factor, phi and mu for every i <= n in O(n), plus any
-// multiplicative function (d(i), sigma(i), ...) from its value on prime powers.
-// Use when: "for every i up to 1e7" you need phi / mu / number of divisors / sum of divisors /
-// smallest prime factor, Mobius inversion tables, factorizing many numbers <= n.
-// Usage: Linear_Sieve s(n);  s.primes;  s.spf[i];  s.phi[i];  s.mu[i];  s.is_prime(i);
-//        s.factorize(x);                 // vector of {p, e}, x <= n
-//        vector<ll> d = s.divisor_count(), sg = s.divisor_sum();
-//        vector<ll> f = s.multiplicative([](ll p, ll e, ll pe) { return e + 1; }); // f(p^e)
-//        s.multiplicative(g, mod);       // same, every product reduced mod mod
-// Handles: n = 0 and 1 (phi[1] = mu[1] = 1, spf[1] = 1), f(1) = 1 for multiplicative.
-// Time: build O(n) | multiplicative O(n) | factorize O(log x)
-// Indexing: tables of length n + 1, index i is the number i; index 0 holds 0
-// Note: memory 9 bytes per i for the tables, multiplicative needs 24 more per i while it runs:
-//       n = 1e7 is fine. Without mod, f values must fit ll (d and sigma always do).
+// Use when: phi / mu / spf / d(i) / sigma(i) for every i <= n (~1e7), or any f with f(ab) =
+//           f(a) f(b) for coprime a, b, given f(p^e).
+// Usage: Linear_Sieve s(n);  s.factorize(x) -> {p, e} pairs;  divisor_count(), divisor_sum()
+//        s.multiplicative([](ll p, ll e, ll pe) { return e + 1; } [, mod]);  // f(p^e), pe = p^e
+// Note: memory ~9 bytes per i (+24 during multiplicative): n = 1e7 is fine.
 
 #include <bits/stdc++.h>
 using namespace std;

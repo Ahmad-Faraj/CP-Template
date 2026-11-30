@@ -1,11 +1,6 @@
-// Merge Sort Tree: counts the elements of a[l..r] that are strictly greater than k, online.
-// Use when: "how many values in [l, r] exceed k" (online, so no offline sort + BIT).
-// Usage: Merge_Sort_Tree st(n, a); st.query(l, r, k); (a is a 0-based vector)
-// Handles: duplicates, negatives, any k, empty ranges (l > r gives 0).
-// Not: frequent updates - update() re-merges whole nodes and costs O(n).
-// Time: build O(n log n) | query O(log^2 n) | update O(n) | memory O(n log n)
-// Indexing: 1-based positions in query/update; the vector passed to build() is 0-based
-// Note: count <= k is (r - l + 1) - query(l, r, k); count < k is (r - l + 1) - query(l, r, k - 1).
+// Use when: "how many values in a[l..r] are > k", online.
+// Usage: Merge_Sort_Tree st(n, a); st.query(l, r, k);  // a 0-based, query 1-based [l, r]
+// Time: query O(log^2 n) | update O(n), memory O(n log n)
 
 #include <bits/stdc++.h>
 using namespace std;

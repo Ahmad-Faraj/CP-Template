@@ -1,9 +1,5 @@
-// DSU Rollback: union-find that can undo its most recent unions, newest first.
-// Use when: offline dynamic connectivity, divide and conquer over time, "persist / rollback".
-// Usage: DSU dsu(n); dsu.join(u, v); int cp = dsu.stk.size(); dsu.rollback(dsu.stk.size() - cp);
-// Handles: union, same-set test, component count, component size, joins of already-connected nodes.
-// Time: find / join / same / get_size O(log n) | rollback O(k)
-// Indexing: 1-based nodes 1..n
+// Use when: offline connectivity with edge deletions, divide and conquer over time.
+// Usage: DSU dsu(n); int cp = dsu.stk.size(); ... dsu.rollback(dsu.stk.size() - cp); · 1-based
 // Note: every join() pushes one entry (even a no-op), so rollback(k) undoes exactly k joins.
 
 #include <bits/stdc++.h>

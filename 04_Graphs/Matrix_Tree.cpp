@@ -1,18 +1,9 @@
-// Matrix Tree: count spanning trees (Kirchhoff) of an undirected multigraph, or arborescences
-//              of a directed graph (Tutte), mod a prime, as a determinant of the Laplacian.
-// Use when: "number of spanning trees mod p", "ways to pick n - 1 roads keeping it connected",
-//           "number of directed spanning trees rooted at r", sum over spanning trees of the
-//           product of edge weights (pass w as the weight).
-// Usage: Matrix_Tree mt(n); mt.add_edge(u, v, w = 1);    // undirected, w = multiplicity
-//        mt.add_arc(u, v, w = 1);                        // directed u -> v
-//        mt.count_trees(mod);            // undirected spanning trees (uses add_edge edges)
-//        mt.count_out_trees(root, mod);  // arcs point away from root (uses add_arc arcs)
-//        mt.count_in_trees(root, mod);   // arcs point toward root
-//        determinant(matrix, mod);       // free function, square matrix of values in [0, mod)
-// Handles: multi-edges (multiplicity adds), self loops (ignored), disconnected graph (0), n = 1.
-// Time: O(n^3)
-// Indexing: 1-based nodes 1..n
-// Note: mod must be prime (inverses). n <= ~500.
+// Use when: "number of spanning trees mod p", directed trees rooted at r,
+//           sum over spanning trees of the product of edge weights
+// Usage: mt.add_edge(u, v, w = 1) undirected; mt.add_arc(u, v, w = 1) directed
+//        mt.count_trees(mod); mt.count_out_trees(root, mod) / count_in_trees (away / toward root)
+//        determinant(matrix, mod) · 1-based
+// Note: mod must be prime. O(n^3), n <= ~500.
 
 #include <bits/stdc++.h>
 using namespace std;

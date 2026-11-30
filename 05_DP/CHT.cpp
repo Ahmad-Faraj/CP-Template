@@ -1,13 +1,7 @@
-// CHT (monotonic): min of lines y = m x + b added with non-increasing slopes, O(1) amortised.
-// Use when: dp[i] = min over j < i of dp[j] + b[j] * a[i] with b[j] decreasing (CF 319C), and
-// the query x only grows (query) or is arbitrary (query_bs).
-// Usage: CHT c; c.add(m, b); c.query(x) /* x non-decreasing */; c.query_bs(x) /* any x */;
-// Handles: equal slopes, duplicate lines, negative m/b/x, adds interleaved with queries.
-// Max: add(-m, -b) with slopes non-DEcreasing, negate the answer.
-// Not: slopes in any order (use Li_Chao_Tree).
-// Time: add O(1) amortised | query O(1) amortised | query_bs O(log n)
-// Indexing: none (lines are not addressable)
-// Note: query on an empty hull is undefined. |m*x + b| must fit in ll; the hull test is __int128.
+// Use when: dp[i] = min_{j<i} dp[j] + b[j] * a[i] with b[j] decreasing (CF 319C).
+// Usage: add(m, b) with non-increasing m; query(x) needs x non-decreasing, query_bs(x) any x
+//        Max: add(-m, -b), negate the answer. Slopes in any order: Li_Chao_Tree.
+// Note: query on an empty hull is undefined.
 
 #include <bits/stdc++.h>
 using namespace std;

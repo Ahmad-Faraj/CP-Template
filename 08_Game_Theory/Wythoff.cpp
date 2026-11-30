@@ -1,10 +1,7 @@
-// Wythoff: two piles; a move takes any amount from one pile or the same amount from both.
-// Use when: "two piles, remove from one or equally from both", queen moving toward the corner.
-// Usage: is_wythoff_losing(a, b) -> the player to move loses; get_kth_wythoff_pair(k).
-// Handles: either pile order, empty piles, piles up to 1e18 with no floating-point drift.
-// Time: O(1) per query | wythoff_pairs O(N) | generate_wythoff_moves O(a + b)
-// Indexing: losing pairs (floor(k*phi), floor(k*phi) + k) indexed by k from 0
-// Note: a plain int(k * phi) in double is wrong from k = 102334155 on; floor_k_phi corrects it.
+// Use when: two piles, take any amount from one or the same from both (queen to the corner)
+// Usage: is_wythoff_losing(a, b) = the mover loses; get_kth_wythoff_pair(k), k from 0
+//        losing pairs (floor(k * phi), floor(k * phi) + k)
+// Note: int(k * phi) in double is wrong from k = 102334155; floor_k_phi corrects it.
 
 #include <bits/stdc++.h>
 using namespace std;

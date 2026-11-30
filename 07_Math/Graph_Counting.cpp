@@ -1,27 +1,8 @@
-// Graph Counting: number of labelled graphs of each kind on n vertices (connected, DAG, bipartite,
-// forests, rooted trees / forests), all mod a prime, tables for every n <= N.
-// Use when: "how many connected graphs on n labelled vertices", "count acyclic orientations /
-//           DAGs", "count bipartite graphs", "number of forests", "rooted labelled trees",
-//           vertices are distinguishable (labelled), answer modulo 1e9+7 / 998244353.
-// Usage: Graph_Counting gc(N, mod);           // tables for 0 <= n <= N
-//        gc.graphs[n];          // all simple graphs, 2^C(n,2)
-//        gc.connected[n];       // connected simple graphs
-//        gc.even_graphs[n];     // every degree even (Eulerian, not nec. connected), 2^C(n-1,2)
-//        gc.dag[n];             // DAGs (acyclic directed, no 2-cycles)
-//        gc.two_colored[n];     // graphs + a proper 2-colouring of the vertices
-//        gc.bipartite[n];  gc.connected_bipartite[n];
-//        gc.forests[n];         // unrooted forests (acyclic simple graphs)
-//        gc.trees(n);  gc.rooted_trees(n);    // n^(n-2), n^(n-1)
-//        gc.rooted_forests(n);                // (n+1)^(n-1), any number of trees
-//        gc.rooted_forests_k(n, k);           // exactly k rooted trees: C(n-1,k-1) n^(n-k)
-//        gc.forests_with_roots(n, k);         // k fixed vertices in different trees: k n^(n-k-1)
-//        gc.ncr(n, r);
-// Handles: n = 0 (empty graph counts as 1 everywhere: connected[0] = 0), n = 1, k = 0, k > n.
-// Time: build O(N^2 log mod) (the 2^(k(n-k)) powers) | trees / formulas O(log n)
-// Indexing: n = number of labelled vertices
-// Note: mod must be PRIME and > N. Build at N = 3000 takes ~0.8 s.
-//       To count connected X from all X use the same "log" trick as connected[]:
-//       conn[n] = all[n] - sum_{k=1}^{n-1} C(n-1, k-1) conn[k] all[n-k].
+// Use when: count labelled graphs on n vertices mod a prime: connected, DAG, bipartite, forests,
+//           all degrees even, trees n^(n-2), rooted forests with k trees C(n-1,k-1) n^(n-k).
+// Usage: Graph_Counting gc(N, mod);  gc.connected[n], dag, bipartite, connected_bipartite,
+//        two_colored, even_graphs, forests (n <= N);  gc.rooted_forests_k(n, k)
+// Time: build O(N^2 log mod), N = 3000 ~0.8 s · Note: mod PRIME > N; connected[0] = 0.
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,15 +1,6 @@
-// Floor Sum: sum over i = 0..n-1 of floor((a * i + b) / m), in O(log m) (AtCoder Library).
-// Use when: "sum of floor((a*i + b) / m)", lattice points under a line, counting i with
-// (a*i + b) mod m in a range, sum of (a*i + b) mod m.
-// Usage: floor_sum(n, m, a, b);
-//        // sum of (a*i+b) mod m over i < n  =  a*n*(n-1)/2 + b*n - m * floor_sum(n, m, a, b)
-//        // count of i < n with (a*i+b) mod m >= c  =  floor_sum(n, m, a, b + m - c)
-//        //                                          - floor_sum(n, m, a, b)   (0 <= c <= m)
-// Handles: negative a and b (true floor, not truncation), n = 0.
-// Time: O(log m)
-// Indexing: i runs over 0..n-1
-// Note: needs 0 <= n < 2^32 and 1 <= m < 2^32. The answer must fit in ll; intermediates wrap
-//       mod 2^64 on purpose, which is fine.
+// Use when: sum_{i=0..n-1} floor((a*i + b) / m), lattice points under a line.
+// Usage: sum of (a*i + b) mod m over i < n = a*n*(n-1)/2 + b*n - m * floor_sum(n, m, a, b)
+// Note: 0 <= n < 2^32 and 1 <= m < 2^32; negative a, b are fine (true floor).
 
 #include <bits/stdc++.h>
 using namespace std;

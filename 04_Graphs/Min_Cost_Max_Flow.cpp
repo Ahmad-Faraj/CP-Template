@@ -1,13 +1,8 @@
-// Min Cost Max Flow: the cheapest way to send the maximum (or a capped) s-t flow.
-// Use when: "send k units at least cost", assignment with costs, max flow where edges have prices.
-// Usage: MCMF F(n); F.add_edge(u, v, cap, cost, id); auto [flow, cost] = F.solve(s, t, goal);
-// Handles: negative edge costs, multi-edges, a flow cap via goal.
-// Not: negative cycles (answer is wrong). Undirected edges (directed = false) with negative cost.
-// Time: O(F * E log V) with F = total flow sent
-// Indexing: any; nodes 0..n+9 are valid (the constructor pads by 10). Edge ids are >= 0.
-// Note: max cost flow: add -cost, negate the returned cost. flow_through[id] = flow on the edge
-// with that id (only the u->v arc of an undirected edge). Call solve() once per graph.
-// send_flow recurses path-length deep.
+// Use when: send the max (or goal) flow at least cost, assignment with costs
+// Usage: MCMF F(n); F.add_edge(u, v, cap, cost, id); auto [flow, cost] = F.solve(s, t, goal) once
+//        F.flow_through[id]; nodes 0..n+9 valid; max cost: add -cost, negate
+// Time: O(F * E log V), F = total flow sent
+// Note: no negative cycles, no negative cost on undirected edges. Recursion path-length deep.
 
 #include <bits/stdc++.h>
 using namespace std;

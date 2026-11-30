@@ -1,11 +1,7 @@
-// Big Int: arbitrary-precision signed integers with + - * / %, comparisons, stream I/O and power.
-// Use when: values outrun 64 bits and __int128 - huge powers or factorials, 100+ digit input.
-// Usage: BigInt a("-1234567890123456789012345"), b = 42; cout << a * b + a / b << ' ' << a % b;
-// Handles: negatives, zero, long long operands (a * v, a / v, a % v), divmod, gcd, power(a, k).
-// Time: + - O(n) | * O(n^2), FFT once limbs(a) * limbs(b) > 1e6 | / % O(n^2) | n = digits / 9
-// Indexing: not applicable
-// Note: / and % truncate toward zero like C++ (-7 / 2 = -3, -7 % 2 = -1). a % (ll v) returns a ll
-//       and needs |v| <= 9e9. Dividing by zero is undefined. gcd returns a non-negative value.
+// Use when: numbers beyond __int128 (100+ digits, huge factorials).
+// Usage: BigInt a("-123"), b = 42; + - * / % (also with ll), power(a, k), gcd, cin / cout
+// Time: * O(n^2) (FFT when big), / and % O(n^2), n = digits / 9
+// Note: / and % truncate toward zero (-7 / 2 = -3). a % (ll v) needs |v| <= 9e9.
 
 #include <bits/stdc++.h>
 using namespace std;

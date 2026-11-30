@@ -1,18 +1,8 @@
-// Segment Tree Graph: shortest paths when edges go from a node to a whole range of nodes, from a
-//                     range to a node, or from a range to a range (segment-tree helper nodes).
-// Use when: "a portal from planet u to every planet in [l, r] costs w", "from any city in [l, r]
-//           you can fly to v", range-to-range edges, too many edges to list (CF 786B Legacy).
-// Usage: Segment_Tree_Graph g(n);
-//        g.add_edge(u, v, w);              // directed u -> v
-//        g.add_edge_to_range(u, l, r, w);  // u -> every v in [l, r]
-//        g.add_edge_from_range(l, r, v, w);// every u in [l, r] -> v
-//        g.add_edge_range(l1, r1, l2, r2, w); // every u in [l1, r1] -> every v in [l2, r2]
-//        auto d = g.shortest_path(src);    // d[1..n], INF if unreachable
-// Handles: l == r, overlapping ranges, multi-edges, self loops, n = 1.
-// Time: each range edge O(log n) helper edges | Dijkstra O((n + E log n) log n)
-// Indexing: 1-based nodes, inclusive ranges
-// Note: weights must be >= 0. Node count is about 3n + (number of add_edge_range calls).
-//       Memory: n = 2e5 with 2e5 range-to-range edges peaks near 350 MB; check the limit.
+// Use when: shortest paths with edges u -> [l, r], [l, r] -> v, [l1, r1] -> [l2, r2] (CF 786B).
+// Usage: Segment_Tree_Graph g(n); g.add_edge_to_range(u, l, r, w);
+//        g.add_edge_from_range(l, r, v, w);
+//        g.add_edge_range(l1, r1, l2, r2, w); auto d = g.shortest_path(s);  // INF if unreachable
+// Note: weights >= 0. 2e5 nodes + 2e5 range-to-range edges ~350 MB. · Indexing: 1-based
 
 #include <bits/stdc++.h>
 using namespace std;

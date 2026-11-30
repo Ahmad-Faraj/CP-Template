@@ -1,12 +1,5 @@
-// Sieve: primes up to n, plus a smallest-prime-factor table that factorizes any x <= n in O(log n).
-// Use when: "all primes up to n", "is this prime", factorizing many numbers, divisor/Mobius tables.
-// Usage: Sieve s(1e7); s.prime(x); s.factorize(x); s.divisors(x);  primes_up_to(n); is_prime(x);
-// Handles: n = 0 and 1, a single primality test past the sieve limit, repeated factorizations.
-// Time: sieve O(n log log n) | smallest_prime_factor build O(n) | factorize O(log n) | is_prime
-//       O(sqrt(n))
-// Indexing: 0-based tables of length n + 1, so index i describes the number i
-// Note: build the table once and reuse it. factorize only works for values <= the limit; is_prime
-//       works for any value.
+// Use when: all primes up to n, factorizing many x <= n, divisors of x.
+// Usage: Sieve s(1e7);  s.factorize(x), s.divisors(x) for x <= limit;  is_prime(x) for any x
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,22 +1,12 @@
-// Rerooting: a rooted tree DP evaluated for EVERY choice of root in O(n) merges.
-// Use when: "for each vertex, if it were the root ...", "sum of distances from every node",
-//           "farthest node from every vertex", answers per root of the same subtree DP.
-// Usage: Rerooting<T> r(n); r.add_edge(u, v, w = 1);
-//        vector<T> ans = r.solve(id, merge, edge, add_root);
-//          id                 : identity of merge (the value of "no children")
-//          merge(T a, T b)    : combine two children's contributions (associative, commutative)
-//          edge(T x, ll w)    : turn a child's dp into its contribution through an edge of weight w
-//          add_root(T x, int v): turn the merged contributions of v's children into dp[v]
-//        dp[v] = add_root(merge over children c of edge(dp[c], w(v, c)), v);
-//        ans[r] = dp[r] when the tree is rooted at r
+// Use when: tree DP for every root: sum of distances from every node (CSES 1133), farthest
+//           node from every vertex (CSES 1132).
+// Usage: Rerooting<T> r(n); auto ans = r.solve(id, merge, edge, add_root);
+//        dp[v] = add_root(merge over children c of edge(dp[c], w(v, c)), v); · 1-based
 // Example (sum of distances): T = pair<ll, ll> {size, sum}; id = {0, 0};
 //        merge = [](T a, T b) { return T{a.first + b.first, a.second + b.second}; };
 //        edge = [](T x, ll w) { return T{x.first, x.second + x.first * w}; };
 //        add_root = [](T x, int v) { return T{x.first + 1, x.second}; }; // ans[v].second
-// Handles: forests (each component separately), n = 1, weighted edges, path-shaped trees.
-// Time: O(n) calls of each lambda
-// Indexing: 1-based nodes 1..n
-// Note: iterative (no recursion). merge must not depend on child order.
+// Note: merge must not depend on child order.
 
 #include <bits/stdc++.h>
 using namespace std;

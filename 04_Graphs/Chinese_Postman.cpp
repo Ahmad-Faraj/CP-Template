@@ -1,15 +1,7 @@
-// Chinese Postman: cheapest closed walk using every edge of an undirected weighted graph at least
-//                  once (or an a -> b walk), by pairing odd-degree nodes with shortest paths.
-// Use when: "street sweeper / postman must traverse every road and return", "inspect every
-//           corridor", route inspection; "start at a, finish at b" with solve(a, b).
-// Usage: Chinese_Postman cp(n); cp.add_edge(u, v, w); ll c = cp.solve();    // closed, -1 if none
-//        ll c = cp.solve(a, b);                                              // walk a -> b
-//        vector<int> walk = cp.tour();   // nodes in visiting order, after solve() != -1
-// Handles: multi-edges, self loops, isolated nodes (ignored), no edges (cost 0), a == b.
-// Time: k Dijkstras O(k * m log n) + O(2^k * k), k = number of odd-degree nodes
-// Indexing: 1-based nodes 1..n; edge ids 0-based in the order added
-// Note: k <= ~22 (memory 2^k). Weights >= 0. -1 when the edges (and a, b) are not all in one
-//       connected component. Directed version is a min cost flow problem, not this.
+// Use when: shortest closed walk using every edge at least once (postman), or a -> b: solve(a, b)
+// Usage: ll c = cp.solve();  // -1 if the edges are not connected; cp.tour() = nodes · 1-based
+// Time: O(k * m log n + 2^k * k), k = number of odd-degree nodes, k <= ~22 (memory 2^k)
+// Note: weights >= 0, undirected only.
 
 #include <bits/stdc++.h>
 using namespace std;

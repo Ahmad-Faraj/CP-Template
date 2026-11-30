@@ -1,19 +1,8 @@
-// Binary Lifting: functional graph (every node has one successor): k-th successor for huge k,
-//                 first time u reaches v, cycle structure, and sums of values along k steps.
-// Use when: "teleporter / planet i sends you to t_i", "where are you after k (<= 1e18) moves",
-//           "fewest moves from a to b", "permutation applied k times", tail + cycle questions.
-// Usage: Binary_Lifting f(nxt, val);   // nxt[v] = successor of v; val optional (default all 0)
-//        f.jump(v, k);                // node after k moves from v
-//        f.reach(u, v);               // min k >= 0 with jump(u, k) == v, or -1
-//        f.sum(v, k);                 // val of the k nodes v, nxt[v], ..., jump(v, k - 1)
-//        f.tail[v]  : moves until v first stands on a cycle (0 if v is on a cycle)
-//        f.entry[v] : the first cycle node reached;  f.cyc[v] : cycle id (same for its whole tree)
-//        f.cyc_len[id], f.cyc_sum[id] : length and val sum of cycle id;  f.pos[v] : index on cycle
-// Handles: self loops, many components, k = 0, k up to 1e18 (uses the cycle, not 60 tables).
-// Time: build O(n log n) | jump, sum, reach O(log n)
-// Indexing: any; nodes are 0..nxt.size()-1 (for 1-based pass nxt[0] = 0)
-// Note: sum overflows when k * max|val| >= 9e18. pos[v] is only meaningful on cycle nodes.
-//       Memory ~12 * n * log n bytes (n = 2e5: ~45 MB); drop sm if sums are not needed.
+// Use when: every node v has one next node nxt[v] (CSES 1750 Planets Queries I): where after k
+//           (<= 1e18) moves, fewest moves from u to v, cycle questions, sums over k moves.
+// Usage: Binary_Lifting f(nxt, val);  f.jump(v, k); f.reach(u, v);  // -1 if never · 0-based
+//        f.tail[v] (moves to reach a cycle), f.entry[v], f.cyc[v], f.cyc_len[id], f.pos[v]
+// Note: memory ~12 n log n bytes (2e5: ~45 MB). sum overflows when k * max|val| >= 9e18.
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,13 +1,6 @@
-// Characteristic_Polynomial: det(x I - A) of an n x n matrix modulo a prime, as coefficients.
-// Use when: "characteristic polynomial", eigenvalues mod p, det(A - t I) or det(t I + A) for many
-//           t at once, Cayley-Hamilton (A^k via x^k mod char poly, with Poly_Ops::divmod).
-// Usage: Characteristic_Polynomial cp(998244353);
-//        vector<ll> c = cp.get(a);  // a = n rows of n entries; c has n + 1 entries
-//        c[i] = coefficient of x^i, c[n] = 1, c[0] = (-1)^n det(A), c[n - 1] = -trace(A)
-// Handles: entries outside [0, p) incl. negatives, zero / singular matrices, n = 0 (returns {1}).
-// Time: O(n^3); n = 500 takes about 0.5 s.
-// Indexing: 0-based; a[i][j] = row i, column j.
-// Note: p must be prime and < 2^31 (products fit in long long). Matrix is taken by value.
+// Use when: coefficients of det(x I - A) mod a prime: det(A + t I) for many t, A^k via x^k mod it.
+// Usage: Characteristic_Polynomial cp(p);  c = cp.get(a);   // c[i] = coeff of x^i, c[n] = 1
+// Time: O(n^3); n = 500 about 0.5 s · Note: p prime < 2^31.
 
 #include <bits/stdc++.h>
 using namespace std;

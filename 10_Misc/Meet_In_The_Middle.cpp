@@ -1,10 +1,6 @@
-// Meet In The Middle: counts the subsets with sum exactly x by splitting the array in two halves.
-// Use when: n up to ~40, values too large for a knapsack, "how many subsets sum to x".
-// Usage: ll ways = count_subsets_with_sum(a, x);
-// Handles: negatives, zeros, duplicates, the empty subset (counted when x == 0), n = 0.
-// Time: O(2^(n/2) * n)  |  Memory: O(2^(n/2))
-// Indexing: 0-based; subset_sums(a, l, r) covers a[l..r] inclusive
-// Note: n > ~44 does not fit in memory. Sums and the answer (up to 2^n) are long long.
+// Use when: count subsets with sum exactly x, n <= ~40, values too big for a knapsack.
+// Usage: ll ways = count_subsets_with_sum(a, x);   // empty subset counts when x == 0
+// Time: O(2^(n/2) n), memory O(2^(n/2)) (n > ~44 does not fit)
 
 #include <bits/stdc++.h>
 using namespace std;

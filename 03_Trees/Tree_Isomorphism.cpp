@@ -1,12 +1,6 @@
-// Tree Isomorphism: a canonical bracket string per tree; isomorphic exactly when the strings match.
 // Use when: "are these two trees the same shape", rooted or unrooted.
-// Usage: canonical_rooted(adj, root) == canonical_rooted(adj2, root2); canonical_unrooted(adj, n).
-// Handles: rooted (fixed roots) and unrooted (tries both centres, keeps the smaller string); n = 1.
-// Time: O(n * height) time AND memory: random 2e5 tree 0.1s, but a 5e4 path 5.6s / ~2.5 GB and
-//   a 1e5 path runs out of memory. Deep trees need hashing instead.
-// Indexing: 1-based nodes; adj sized n + 1 (index 0 unused)
-// Note: different sizes give different strings, so no separate n1 == n2 check is needed.
-// Note: canonical_rooted recurses (depth = tree height), so deep trees need a big stack.
+// Usage: canonical_rooted(adj, r) == canonical_rooted(adj2, r2); canonical_unrooted(adj, n);
+// Time: O(n * height) time AND memory: a 5e4 path: 5.6 s / 2.5 GB - deep trees need hashing.
 
 #include <bits/stdc++.h>
 using namespace std;

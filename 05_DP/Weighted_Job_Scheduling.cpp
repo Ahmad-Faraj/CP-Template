@@ -1,11 +1,6 @@
-// Weighted Job Scheduling: max total profit of pairwise non-overlapping jobs {start, end, profit}.
-// Use when: "choose non-overlapping intervals maximising total value" - meetings, bookings.
-// Usage: ll best = max_profit(jobs); // jobs[i] = {start, end, profit}
-// Handles: unsorted input, ties, duplicates, negative times, negative profits (skipped), n = 0.
-// Time: O(n log n)
-// Indexing: 0-based
-// Note: intervals are CLOSED: a job ending at t and one starting at t overlap. For half-open [s, e)
-// change `j[1] < s` to `j[1] <= s`. Needs start <= end.
+// Use when: choose non-overlapping jobs {start, end, profit} with max total profit.
+// Usage: ll best = max_profit(jobs);
+// Note: CLOSED intervals: ending at t and starting at t overlap. Half-open: `j[1] < s` -> `<=`.
 
 #include <bits/stdc++.h>
 using namespace std;

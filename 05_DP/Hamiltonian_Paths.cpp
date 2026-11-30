@@ -1,16 +1,8 @@
-// Hamiltonian Paths: number of paths from s to t that visit every vertex exactly once, in a
-// directed multigraph, by bitmask DP; plus a yes/no check with one path.
-// Use when: "count routes from city 1 to city n visiting each city once" (CSES 1690 Hamiltonian
-// Flights), "is there an order visiting all n <= 20 nodes", TSP-like counting.
-// Usage: Hamiltonian_Paths h(n);  h.add_edge(u, v);   // directed; call twice for undirected
-//        ll ways = h.count(s, t, mod);                 // default s = 0, t = n - 1, mod 1e9+7
-//        vector<int> p = h.find_path(s, t);            // one path s..t, empty if none
-// Handles: multi-edges (counted with multiplicity), self-loops (ignored), n = 1 with s == t.
-// Time: count O(2^n * n^2) (masks without s skipped) | find_path O(2^n * n^2)
-// Indexing: 0-based vertices
-// Note: n <= 20, mod < 2^31 (dp is int32). Memory 2^n * n * 4 bytes (80 MB at n = 20).
-//       If s == t the answer is 1 when n == 1 and 0 otherwise
-//       (for Hamiltonian cycles: sum count(s, u) * edges(u -> s) over u != s).
+// Use when: count paths s -> t visiting every vertex once, n <= 20 (CSES 1690 Hamiltonian Flights).
+// Usage: Hamiltonian_Paths h(n); add_edge(u, v) directed; count(s = 0, t = n-1, mod = 1e9+7)
+//        find_path(s, t) = one path, empty if none · 0-based
+// Handles: multi-edges (counted with multiplicity), self-loops (ignored).
+// Time: O(2^n n^2) · memory 2^n n ints (80 MB at n = 20) · mod < 2^31
 
 #include <bits/stdc++.h>
 using namespace std;

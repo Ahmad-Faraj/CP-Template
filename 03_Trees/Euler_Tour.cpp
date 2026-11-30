@@ -1,11 +1,6 @@
-// Euler Tour: number the nodes in dfs order so every subtree becomes one contiguous range.
-// Use when: "update a node, query the sum / max over the subtree of u", "is u an ancestor of v".
-// Usage: Euler_Tour E(n); E.add_edge(u, v); E.build(root); range [E.start[u], E.finish[u]].
-// Handles: forests (unvisited nodes start new trees after root), n = 1.
-// Not: path queries (use HLD.cpp). Pair it with any range structure (Fenwick, segment tree).
-// Time: build O(n), is_ancestor O(1)
-// Indexing: 1-based nodes and 1-based positions; order[pos] = the node at position pos
-// Note: dfs is recursive (depth = tree height), so a 2e5 path needs a big stack.
+// Use when: update a node, query the subtree of u (CSES 1137), "is u an ancestor of v".
+// Usage: Euler_Tour E(n); E.build(root);  // subtree of u = positions [start[u], finish[u]]
+// Indexing: 1-based nodes and positions · Note: recursive: big stack for a 2e5 path.
 
 #include <bits/stdc++.h>
 using namespace std;

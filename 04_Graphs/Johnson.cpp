@@ -1,15 +1,8 @@
-// Johnson: all-pairs shortest paths on a sparse directed graph with negative edges (no negative
-//          cycle), Bellman-Ford potentials + n Dijkstras.
-// Use when: all pairs are needed, weights can be negative, n too big for Floyd (n ~ 1000-3000,
-//           m sparse); also "reweight so Dijkstra works" (potential h[]).
-// Usage: Johnson J(n); J.add_edge(u, v, w); if (!J.build()) { /* negative cycle */ }
-//        J.d[u][v] (INF if unreachable); J.is_inf(x); J.h[v] (the potentials);
-//        J.from(s) -> distances from s only, without building the whole table
-// Handles: negative edges, negative cycle detection (anywhere in the graph), unreachable pairs,
-//          multi-edges, self loops.
-// Time: Bellman-Ford O(n * m) + n * Dijkstra O(m log n); memory O(n^2) for d
-// Indexing: 1-based nodes 1..n; directed edges (add both ways for undirected)
-// Note: an undirected negative edge is already a negative cycle. from() needs build() first.
+// Use when: all-pairs shortest paths, negative edges, sparse, n ~ 1000-3000 (too big for Floyd)
+// Usage: if (!J.build()) negative cycle; J.d[u][v] (INF: J.is_inf); J.from(s) after build()
+//        J.h[v] gives w(u, v) + h[u] - h[v] >= 0 · 1-based, directed
+// Time: O(n m log n), memory O(n^2)
+// Note: an undirected negative edge is already a negative cycle.
 
 #include <bits/stdc++.h>
 using namespace std;

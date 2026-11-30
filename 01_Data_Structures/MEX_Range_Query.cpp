@@ -1,11 +1,5 @@
-// MEX Range Query: the mex of a[l..r] for many queries on a static array, offline in one sweep.
-// Use when: "mex of the subarray [l, r]" asked q times, all queries known up front, no updates.
-// Usage: vector<int> ans = mex_queries(a, qs);  qs = {{l, r}, ...}
-//        MexSegTree alone (online sweep): s(n + 1); for each r, if 0 <= a[r] < n
-//        s.set(a[r], r + 1); then mex(a[l..r]) = s.get(l + 1).
-// Handles: any values (negatives, values >= n), duplicates, repeated queries.
-// Time: O((n + q) log n)
-// Indexing: 0-based positions, queries [l, r] inclusive
+// Use when: "mex of a[l..r]" for q offline queries, no updates.
+// Usage: vector<int> ans = mex_queries(a, qs);  // qs = {{l, r}, ...} · 0-based [l, r]
 
 #include <bits/stdc++.h>
 using namespace std;

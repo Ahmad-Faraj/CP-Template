@@ -1,12 +1,7 @@
-// Manhattan MST: minimum spanning tree of points where an edge costs |x1 - x2| + |y1 - y2|.
-// Use when: "connect all points, cost = Manhattan distance", n up to 2e5 (O(n^2) edges too many),
-//           "max over Chebyshev" after rotating (x + y, x - y).
-// Usage: auto [cost, tree] = manhattan_mst(pts); // pts: vector<pair<ll,ll>>; tree: {w, i, j}
-//        manhattan_candidates(pts);              // the <= 4n candidate edges, run any MST on them
-// Handles: duplicate points (edge of weight 0), n = 1 (no edges), negative coordinates.
-// Time: O(n log n)
-// Indexing: point indices 0-based in input order
-// Note: coordinates up to ~1e9 fit easily; weights are ll.
+// Use when: MST of n <= 2e5 points, cost |x1 - x2| + |y1 - y2|
+//           (cost max(|dx|, |dy|): use points (x + y, x - y), halve the cost)
+// Usage: auto [cost, tree] = manhattan_mst(pts); // pts: vector<pair<ll,ll>>, tree: {w, i, j}
+//        manhattan_candidates(pts) = <= 4n edges for your own MST · 0-based indices
 
 #include <bits/stdc++.h>
 using namespace std;

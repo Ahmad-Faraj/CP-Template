@@ -1,11 +1,8 @@
-// Bellman Ford: shortest paths from one source with negative edges; finds negative cycles.
-// Use when: weights can be negative, "is there an ever-cheaper cycle", longest path via negation.
-// Usage: Bellman_Ford<ll> g(n); g.add_edge(u, v, w); auto d = g.shortest_path(src); g.path(s, t);
-// Handles: negative weights, negative cycles (every affected node), unreachable nodes, multi-edges.
+// Use when: shortest paths with negative weights, negative cycles, longest path (negate w,
+//           CSES 1673 High Score)
+// Usage: Bellman_Ford<ll> g(n); auto d = g.shortest_path(src); g.path(s, t) · 1-based
 // Time: O(n * m)
-// Indexing: 1-based nodes; the constructor takes the node count
-// Note: nodes pulled down forever by a negative cycle get NEG, unreachable ones INF:
-//       test with is_neg / is_inf, never compare to them directly.
+// Note: on a negative cycle d = NEG, unreachable INF: test with is_neg / is_inf, never ==.
 
 #include <bits/stdc++.h>
 using namespace std;

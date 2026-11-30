@@ -1,15 +1,8 @@
-// Gomory Hu: a tree on the same nodes where min cut(u, v) of the undirected graph = the smallest
-//            edge on the tree path u..v; built with n - 1 max flows (Gusfield).
-// Use when: "min cut between every pair", "sum over all pairs of max flow", many s-t min cut
-//           queries on one undirected graph, "pair with the smallest / largest min cut".
-// Usage: Gomory_Hu G(n); G.add_edge(u, v, cap);           // undirected
-//        auto tree = G.build();      // vector of {u, par, cut}: tree edge u - par of weight cut
-//        G.min_cut(u, v);            // after build: O(n) walk on the tree
-//        G.all_pairs();              // after build: n+1 x n+1 matrix of min cuts, O(n^2)
-// Handles: disconnected graphs (cut 0), multi-edges, self loops (ignored), n = 1.
-// Time: build (n - 1) * Dinic = O(n * V^2 * E) worst, fast in practice for n <= ~3000
-// Indexing: 1-based nodes 1..n
-// Note: undirected only. Dinic's dfs recurses up to V deep.
+// Use when: min cut between every pair of an undirected graph, "sum of max flow over all pairs"
+// Usage: auto tree = G.build();  // {u, par, cut} edges; then G.min_cut(u, v), G.all_pairs()
+//        1-based
+// Time: n - 1 max flows, fine for n <= ~3000
+// Note: recursion up to V deep.
 
 #include <bits/stdc++.h>
 using namespace std;

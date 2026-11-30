@@ -1,14 +1,7 @@
-// Implicit Treap: a sequence keyed by position - insert/erase anywhere, reverse, affine update and
-//                 sum on any range.
-// Use when: an array that changes length (insert/erase in the middle), range reverse, cut-and-
-//           paste of blocks, plus range add/assign/affine and range sum.
-// Usage: Treap_Implicit<ll> t(a); t.insert(i, x); t.erase(i); t.reverse(l, r);
-//        t.update(l, r, b, c); t.query(l, r); t.get(i); t.size(); t.split(x, k); t.merge(a, b);
-// Handles: update is a[i] = b * a[i] + c: add x -> (1, x), assign x -> (0, x). Empty ranges l == r.
-// Time: every operation O(log n) expected
-// Indexing: 0-based, ranges HALF-OPEN [l, r); insert(i, x) puts x before a[i] (i = size() appends)
-// Note: T needs + * and T(int); use ModInt<998244353> for "sum mod p". Erased nodes are not
-//       reused. Node 0 is the empty tree. split(x, k) = (first k elements, rest).
+// Use when: insert / erase in the middle, reverse [l, r), cut-and-paste blocks, plus
+//           a[i] = b * a[i] + c and sum on a range.
+// Usage: Treap_Implicit<ll> t(a); t.update(l, r, b, c);  // add x: (1, x), assign x: (0, x)
+// Indexing: 0-based [l, r); insert(i, x) puts x before a[i]
 
 #include <bits/stdc++.h>
 using namespace std;

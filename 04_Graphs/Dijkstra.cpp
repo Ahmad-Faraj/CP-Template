@@ -1,11 +1,6 @@
-// Dijkstra: shortest paths from one or several sources with non-negative weights.
-// Use when: "cheapest route from a to b", "shortest time to every city", weighted grid paths.
-// Usage: Dijkstra<ll> g(n); g.add_edge(u, v, w); auto d = g.shortest_path(src); g.path(s, t);
-// Handles: directed or undirected (add_edge is undirected by default), multi-edges, self loops,
-//          several sources, path recovery. Not: negative weights.
-// Time: O((n + m) log n)
-// Indexing: 1-based nodes; the constructor takes the node count, not the edge count
-// Note: unreachable nodes get INF and path() is empty. Every call recomputes from scratch.
+// Use when: shortest paths, weights >= 0, one or several sources (CSES 1671 Shortest Routes I)
+// Usage: g.add_edge(u, v, w, bidirectional = true); auto d = g.shortest_path(src); g.path(s, t)
+//        1-based; unreachable = INF, path empty
 
 #include <bits/stdc++.h>
 using namespace std;

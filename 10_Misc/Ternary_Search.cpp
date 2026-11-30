@@ -1,15 +1,6 @@
-// Ternary Search: the argmin / argmax of a unimodal function over integers or reals.
-// Use when: the cost first falls then rises (or the reverse): "minimise the total distance",
-//           "best meeting point / time / speed", convex function of one parameter.
-// Usage: ll x = ternary_min(lo, hi, [&](ll t) { return cost(t); });     // also ternary_max
-//        double x = ternary_min_real(lo, hi, f);  ternary_max_real(lo, hi, f, iters);
-//        double x = golden_min(lo, hi, f);        golden_max(lo, hi, f, iters);
-// Handles: integer flat stretch AT the optimum (returns its left end), lo == hi, negative ranges.
-// Not: flat stretches away from the optimum, two separate dips (no error, just a wrong answer).
-// Time: integer O(log(hi - lo)) evaluations | real 2 * iters (default 200) | golden iters + 2
-// Indexing: inclusive [lo, hi]
-// Note: f is called with the value, so f can return ll, double, pair... anything with <.
-//       golden_* calls f once per step: use it when f is expensive (default 100 steps).
+// Use when: f falls then rises (or the reverse) on [lo, hi]: best meeting point / time / speed.
+// Usage: ternary_min(lo, hi, f) (also _max, _real, golden_* when f is slow) · inclusive [lo, hi]
+// Note: a flat stretch away from the optimum or two dips give a wrong answer silently.
 
 #include <bits/stdc++.h>
 using namespace std;

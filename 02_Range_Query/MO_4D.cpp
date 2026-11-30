@@ -1,18 +1,9 @@
-// MO 4D: offline queries on TWO ranges at once - Mo's algorithm with four moving pointers.
-// Use when: answer depends on pairs (i in [l1, r1], j in [l2, r2]): "count pairs with
-//           a[i] == a[j]", "most frequent value in subtree(u) + subtree(v)" (Euler tour ranges,
-//           CF 1767F), and a one-element add / remove of either range is O(1).
-// Usage: MO_4D mo(n);  mo.add_query(l1, r1, l2, r2);   // per query, in input order
-//        vector<ll> ans = mo.run(
-//            [&](int i, int side) { ... },   // add element i to range side (0 or 1)
-//            [&](int i, int side) { ... },   // remove element i from range side
-//            [&]() -> ll { return cur; });   // current answer
-// Handles: empty ranges (r < l), overlapping or identical ranges, answers in input order.
-// Time: O(n * q^(3/4)) hook calls with the default B = n / q^(1/4) (n = q = 1e5: ~6e8 worst);
-//       set mo.B before run() to tune
-// Indexing: 0-based positions in [0, n), ranges inclusive
-// Note: the two ranges share nothing inside MO_4D; if elements are counted in a shared table,
-//       an index present in both ranges is added twice (once per side) - design hooks for that.
+// Use when: offline queries on pairs i in [l1, r1], j in [l2, r2]: "count pairs a[i] == a[j]",
+//           "most frequent value in subtree(u) + subtree(v)" (CF 1767F).
+// Usage: MO_4D mo(n); mo.add_query(l1, r1, l2, r2);
+//        mo.run(add(i, side), remove(i, side), answer())  · 0-based [l, r]
+// Time: O(n * q^(3/4)) add / remove calls (~6e8 at n = q = 1e5)
+// Note: an index in both ranges is added twice (once per side).
 
 #include <bits/stdc++.h>
 using namespace std;

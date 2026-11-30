@@ -1,11 +1,6 @@
-// Fibonacci: F(n) mod m - linear loop, 2x2 matrix power, or fast doubling giving (F(n), F(n+1)).
-// Use when: "n-th Fibonacci number modulo m" with n up to 1e18; any 2-term recurrence via matpow.
-// Usage: fib(n, m);  fib_pair(n, m).first;  matpow(matrix{{{1, 1}, {1, 0}}}, n, m).mat[0][1];
-// Handles: n = 0, m = 1, n up to 9e18, m up to 9e18.
-// Time: fibonacci O(n) | fib, fib_pair O(log n)
-// Indexing: F(0) = 0, F(1) = 1, F(2) = 1
-// Note: every value is taken mod m (F(93) already overflows a long long). fib_pair recurses
-//       log2(n) deep. m defaults to 1e9 + 7.
+// Use when: F(n) mod m with n up to 1e18; any 2-term recurrence via matpow.
+// Usage: fib(n, m) (m defaults to 1e9 + 7);  matpow(matrix{{{1, 1}, {1, 0}}}, n, m).mat[0][1]
+//        F(0) = 0, F(1) = 1
 
 #include <bits/stdc++.h>
 using namespace std;

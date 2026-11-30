@@ -1,12 +1,5 @@
-// XOR Basis Range: an XOR basis over a[l..current end], answering for any suffix start l.
-// Use when: "largest XOR of a subset of a[l..r]", queries sharing a right end (sort by r).
-// Usage: XOR_Basis_Range<> b; b.add(a[i], i) for i <= r; then
-//        b.max_xor_from(l), b.can_make_from(x, l);
-// Handles: duplicates and zeros, any suffix start l, rank / reachability within that suffix.
-// Time: add O(BITS) | every suffix query O(BITS)
-// Indexing: 0-based positions, added in increasing order; queries take the suffix start l
-// Note: this answers SUFFIX queries [l, current end). For arbitrary [l, r] add elements up to r,
-//       then query with l.
+// Use when: largest XOR of a subset of a[l..r] (offline, queries sorted by r).
+// Usage: b.add(a[i], i) for i = 0..r in order, then b.max_xor_from(l), b.can_make_from(x, l)
 
 #include <bits/stdc++.h>
 using namespace std;

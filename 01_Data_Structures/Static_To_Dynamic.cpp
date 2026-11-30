@@ -1,22 +1,9 @@
-// Static To Dynamic: turns any structure that is built once from a list of items (and then only
-//                    queried) into one that also supports inserts, using log n binary groups.
-// Use when: the structure is static (sorted array, Aho-Corasick, convex hull, suffix array,
-//           KD tree, ...) but items arrive online between queries; the answer is decomposable
-//           (count / sum / min / OR over the groups). Deletions: keep a second instance holding
-//           the deleted items and subtract (counts) when the answer allows it.
-// Usage: struct S {                                   // your static structure
-//            vector<ll> v;
-//            S() {}
-//            S(const vector<ll> &items) : v(items) { sort(v.begin(), v.end()); }
-//            ll count_le(ll x) const { return upper_bound(v.begin(), v.end(), x) - v.begin(); }
-//        };
-//        Static_To_Dynamic<ll, S> d;  d.insert(x);  d.size();
-//        ll ans = 0; d.for_each([&](const S &s) { ans += s.count_le(x); });
-// Handles: any item type T, any query (you combine the per-group answers in the lambda).
-// Time: each item is rebuilt O(log n) times: total O(build(n) log n) | a query visits <= log n
-//       groups
-// Indexing: none
-// Note: S needs S() and S(const vector<T> &). Group g holds exactly 2^g items or is empty.
+// Use when: a structure built once from a list (sorted array, Aho-Corasick, hull) but items
+//           arrive between queries, and ans(all) = combine of ans(each group) (count / sum / min).
+// Usage: struct S { vector<ll> v; S() {}
+//            S(const vector<ll> &items) : v(items) { sort(v.begin(), v.end()); } };
+//        Static_To_Dynamic<ll, S> d; d.insert(x); d.for_each([&](const S &s) { ... });
+// Time: total O(build(n) log n) | a query visits <= log n groups
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,15 +1,6 @@
-// Fraction: exact rational number num / den, always reduced, den > 0, with + - * / and compare.
-// Use when: answers "as an irreducible fraction p/q", exact slopes / ratios as map keys, comparing
-//           ratios without floating-point error, Gaussian elimination over the rationals.
-// Usage: Fraction a(1, 3), b(2), c = a + b * a / b - a;  a < b; a == b; c.num; c.den;
-//        cout << c;  // prints "p/q" (or "p" when q = 1);  c.to_double();
-//        map<Fraction, int> cnt;  // ordered, works as a key
-// Handles: negative values (sign kept in num), zero (0/1), den < 0 on input, big intermediates
-//          (products are done in __int128 and reduced before going back to long long).
-// Time: O(log) per operation (gcd)
-// Indexing: none
-// Note: the REDUCED result must fit in long long, else it silently wraps. Den 0 is not checked
-//       (Fraction(1, 0) stays 1/0; dividing by zero creates it).
+// Use when: exact p/q answers, ratios as map keys, comparing ratios without doubles.
+// Usage: Fraction a(1, 3), b(2); + - * / < ==; c.num, c.den (reduced, den > 0); cout << c
+// Note: the reduced value must fit in ll (silent wrap). Den 0 is not checked.
 
 #include <bits/stdc++.h>
 using namespace std;

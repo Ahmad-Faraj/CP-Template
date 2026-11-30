@@ -1,11 +1,6 @@
-// Monotonic Queue: a FIFO queue that also reports its maximum, all in O(1) amortized.
 // Use when: sliding-window maximum, "max of the last k elements" as the window advances.
-// Usage: Monotonic_Queue<int> q; q.push(x); if (window too big) q.pop(); q.top();
-// Handles: duplicates, negatives. For a minimum, push -x and negate top() (or flip <= in push).
-// Time: push O(1) amortized | pop O(1) | top O(1)
-// Indexing: none
-// Note: pop() removes the OLDEST element (not the max). top() on an empty queue is undefined.
-// Note: memory grows with the number of pushes (popped slots at the front are not reused).
+// Usage: Monotonic_Queue<int> q;   // pop() removes the OLDEST element, top() = max
+// Note: for a minimum, push -x and negate top().
 
 #include <bits/stdc++.h>
 using namespace std;

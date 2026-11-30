@@ -1,14 +1,7 @@
-// Dates: leap years, day of week, days between two dates, the date k days later (Gregorian).
-// Use when: "what weekday is d/m/y", "how many days between two dates", "date after n days",
-//           calendars, counting Fridays the 13th, ages in days.
-// Usage: is_leap(y); days_in_month(y, m); day_number(y, m, d);      // days since 1970-01-01
-//        days_between(y1, m1, d1, y2, m2, d2);                       // signed, 2nd minus 1st
-//        day_of_week(y, m, d);                                       // 0 = Sunday .. 6 = Saturday
-//        auto [y, m, d] = from_day_number(day_number(y0, m0, d0) + k);
-// Handles: negative years and dates before 1970 (proleptic Gregorian), Feb 29, century rules.
-// Time: O(1)
-// Indexing: month 1..12, day 1..31
-// Note: proleptic Gregorian: dates before 1582-10-15 are NOT the historical (Julian) calendar.
+// Use when: weekday of a date, days between dates, the date k days later (Gregorian).
+// Usage: day_number(y, m, d) = days since 1970-01-01; from_day_number(n) = {y, m, d}
+//        day_of_week: 0 = Sunday; days_between(y1, m1, d1, y2, m2, d2) = 2nd minus 1st
+// Note: dates before 1582 also use Gregorian rules, not Julian.
 
 #include <bits/stdc++.h>
 using namespace std;

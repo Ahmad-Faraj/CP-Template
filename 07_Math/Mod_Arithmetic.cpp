@@ -1,12 +1,6 @@
-// Mod Arithmetic: add / sub / mul / pow / inverse under a modulus, and a huge decimal string mod m.
-// Use when: "print the answer modulo 1e9+7", division mod a prime, a number too long to store.
-// Usage: add_mod(a, b, m);  sub_mod(a, b, m);  mul_mod(a, b, m);  // m defaults to MOD
-//        mod_pow(a, e, m);  mod_inv(a, m);  Big_Mod(s, m);
-// Handles: negative inputs (results in [0, m)), m up to 9e18, e = 0, m = 1.
-// Time: O(1) add/sub/mul | O(log e) pow and inverse | O(|s|) Big_Mod
-// Indexing: not applicable
-// Note: mod_inv needs a PRIME m and a % m != 0 (else use Extended_GCD).
-//       Big_Mod takes digits only (no sign, no spaces).
+// Use when: answer modulo m, division mod a prime, a huge decimal string mod m.
+// Usage: add_mod / sub_mod / mul_mod / mod_pow / mod_inv (m defaults to MOD);  Big_Mod(s, m)
+// Note: mod_inv needs a PRIME m and a % m != 0. Big_Mod takes digits only (no sign, no spaces).
 
 #include <bits/stdc++.h>
 using namespace std;

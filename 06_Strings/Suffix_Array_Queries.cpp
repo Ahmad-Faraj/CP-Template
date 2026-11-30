@@ -1,20 +1,8 @@
-// Suffix Array Queries: suffix array + LCP + sparse table answering substring questions by
-// POSITION: LCP / compare of any two substrings, occurrences of s[l..r] in s, k-th distinct
-// substring, pattern counting.
-// Use when: "compare s[a..b] with s[c..d] lexicographically", "how many times does s[l..r] occur",
-//           "k-th smallest distinct substring", "LCP of two suffixes", many such queries.
-// Usage: Suffix_Array_Queries S(s);
-//        S.sa[k] (k-th smallest suffix), S.rnk[i], S.lcp[k] = LCP(sa[k-1], sa[k]), lcp[0] = 0
-//        S.lcp_suffix(i, j);  S.lcp_sub(l1, r1, l2, r2);  S.compare(l1, r1, l2, r2) -> -1 / 0 / 1
-//        S.occurrences(l, r);         // times s[l..r] occurs in s (overlapping)
-//        auto [lo, hi] = S.rank_range(l, r);  // sa[lo..hi] = all starts of s[l..r]
-//        S.count(p);  S.distinct();   // occurrences of a pattern string, # distinct substrings
-//        auto [st, ln] = S.kth_distinct(k);   // k-th (1-based) distinct substring, {-1, 0} if none
-// Handles: n = 1, equal substrings, prefixes (shorter < longer), any char values.
-// Time: build O(n log n) | lcp / compare O(1) | occurrences, kth_distinct O(log n)
-//       | count O(m log n)
-// Indexing: 0-based, inclusive ranges l <= r. sa / rnk / lcp are over the n real suffixes.
-// Note: sparse table is n * log n ints (~80 MB at n = 1e6).
+// Use when: many substring queries by position: compare s[a..b] with s[c..d], occurrences of
+// s[l..r], k-th distinct substring.
+// Usage: Suffix_Array_Queries S(s); compare(l1, r1, l2, r2) -> -1/0/1; occurrences(l, r)
+//        kth_distinct(k) = {start, len}, 1-based k, {-1, 0} if none · 0-based [l, r]
+// Note: memory n log n ints (~80 MB at n = 1e6).
 
 #include <bits/stdc++.h>
 using namespace std;

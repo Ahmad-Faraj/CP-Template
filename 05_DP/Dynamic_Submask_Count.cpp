@@ -1,15 +1,7 @@
-// Dynamic Submask Count: multiset of B-bit masks with insert / erase, and online queries
-//           "how many stored masks are submasks of q" / "how many are supermasks of q".
-// Use when: add / remove numbers < 2^16..2^20 and ask "count a with a & q == a" (or a | q == a)
-//           between updates, so a static SOS pass would have to be redone each time.
-// Usage: Dynamic_Submask_Count d(B);  d.insert(x);  d.erase(x);  // erase one copy (x must exist)
-//        d.count_sub(q);   // #stored a with (a & q) == a
-//        d.count_super(q); // #stored a with (a & q) == q
-//        d.insert(x, c);   // add c copies (c may be negative)
-// Handles: duplicates, x = 0, q = 0, q = 2^B - 1, B odd.
-// Time: every operation O(2^(B/2)) | memory 2 * 2^B long longs (B = 20: 16 MB)
-// Indexing: masks in [0, 2^B)
-// Note: B <= 22 or memory grows past 64 MB. Without erase/insert between queries, use SOS.cpp.
+// Use when: insert / erase masks < 2^B and online "count stored a with a & q == a" (or == q).
+// Usage: Dynamic_Submask_Count d(B); insert(x, c = 1); erase(x) (x must exist)
+//        count_sub(q) = #a with a & q == a; count_super(q) = #a with a & q == q
+// Time: O(2^(B/2)) per op · memory 2^(B+1) ll (B = 20: 16 MB), keep B <= 22
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,14 +1,5 @@
-// Permutation Kth Root: find a permutation q with q^k = p (q applied k times), or report none.
-// Use when: "which shuffle, done k times, gives this order", "square root of a permutation"
-// (k = 2), "find q such that q(q(x)) = p(x)", does a k-th root exist.
-// Usage: vector<int> q = kth_root(p, k);   // empty if no root exists (and p is non-empty)
-//        bool ok = has_kth_root(p, k);
-// Handles: k = 0 (root exists only if p is the identity; returns identity), k = 1, huge k
-//          (up to 1e18), fixed points, many equal-length cycles.
-// Time: O(n log n)
-// Indexing: 0-based, p is a permutation of 0..n-1; q^k(x) = q[q[..q[x]..]] (k times)
-// Note: a k-th root exists iff for every length L the number of L-cycles is divisible by t(L),
-//       where t(L) is the largest divisor of k built only from primes dividing L.
+// Use when: find q with q^k = p (q applied k times), e.g. the square root of a permutation.
+// Usage: kth_root(p, k) = q, empty if none; has_kth_root(p, k) · 0-based
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,21 +1,7 @@
-// String Period Tools: periods and repetition structure of a string from its prefix function:
-// all periods, minimal period of every prefix, "is s = t^k", distinct cyclic shifts, run-length.
-// Use when: "smallest period", "is s some string repeated k times", "largest k with s = t^k",
-//           "for each prefix, is it a power / how many times repeated" (POJ 1961 Period),
-//           "number of distinct rotations", "compress runs of equal letters".
-// Usage: String_Period_Tools P(s);
-//        P.periods();               // all p in [1, n] with s[i] == s[i + p], increasing (incl. n)
-//        P.min_period();            // smallest period (n - longest border)
-//        P.prefix_period(i);        // smallest period of the prefix s[0..i]
-//        P.root();                  // smallest d with s = (s[0..d))^(n / d), d divides n
-//        P.prefix_power(i);         // largest k with s[0..i] = t^k
-//        P.is_repeated(k);          // s = t^k for some t (k >= 1)
-//        P.distinct_rotations();    // number of distinct cyclic shifts (= root())
-//        auto runs = run_length(s);  // vector<pair<char, int>> {char, length}
-// Handles: n = 1, all-equal strings, k not dividing n (false), n = 0 for run_length.
-// Time: build O(n) | periods O(n) | everything else O(1)
-// Indexing: 0-based prefix ends i (prefix s[0..i] has length i + 1).
-// Note: needs n >= 1 for String_Period_Tools.
+// Use when: smallest period, is s = t^k, period of every prefix (POJ 1961), distinct rotations.
+// Usage: String_Period_Tools P(s) (n >= 1); periods() = all p in [1, n] with s[i] == s[i + p]
+//        root() = smallest d with s = s[0..d)^(n/d); prefix_period(i), prefix_power(i) on s[0..i]
+//        is_repeated(k); distinct_rotations(); run_length(s) = {char, length}
 
 #include <bits/stdc++.h>
 using namespace std;

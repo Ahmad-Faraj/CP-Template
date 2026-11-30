@@ -1,10 +1,6 @@
-// Segment Tree Beats: range chmin / chmax / add / assign with range sum, min and max queries.
-// Use when: "a[i] = min(a[i], x)" or "a[i] = max(a[i], x)" over a range, mixed with sum queries.
-// Usage: SGTBeats t(a); t.update_min(l, r, x); t.add_val(l, r, x); t.query_sum(l, r);
-// Handles: chmin, chmax, range add, range assign, range sum/min/max, negatives, n = 0.
-// Time: amortized O(log^2 n) per update | O(log n) per query
-// Indexing: 0-based, ranges HALF-OPEN [l, r) - the whole array is [0, n)
-// Note: |values| must stay far below inf = 1e18 (a sentinel) and sums must fit in ll.
+// Use when: a[i] = min(a[i], x) / max(a[i], x) / += x on a range, with range sum / min / max.
+// Usage: SGTBeats t(a); t.update_min(l, r, x); t.query_sum(l, r); · 0-based [l, r)
+// Time: O(log^2 n) per update on average
 
 #include <bits/stdc++.h>
 using namespace std;

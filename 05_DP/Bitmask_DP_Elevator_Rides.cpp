@@ -1,10 +1,6 @@
-// Elevator Rides (bitmask DP): fewest rides of capacity x carrying people of weights w (CSES 1653).
-// Use when: "pack n <= 20 items into the fewest bins of capacity x", any subset-of-items DP.
-// Usage: int rides = elevator_rides(w, x);
-// Handles: n = 0 (0 rides).
-// Time: O(2^n * n), memory O(2^n)
-// Indexing: 0-based people, bit j of mask = person j
-// Note: needs 1 <= w[i] <= x.
+// Use when: pack n <= 20 items into the fewest bins of capacity x (CSES 1653 Elevator Rides).
+// Usage: int rides = elevator_rides(w, x);   // needs 1 <= w[i] <= x
+// Time: O(2^n n), memory O(2^n)
 
 #include <bits/stdc++.h>
 using namespace std;

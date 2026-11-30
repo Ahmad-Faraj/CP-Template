@@ -1,11 +1,6 @@
-// Closest Pair: the two nearest points among n (exact, integer coordinates), with their indices.
-// Use when: "minimum distance between any two points", nearest pair of towns/stars, duplicates.
-// Usage: auto [d2, i, j] = closest_pair(pts);   // pts: vector<PT>; d2 = squared distance
-//        printf("%.6Lf", sqrtl(d2));
-// Handles: duplicate points (d2 = 0), collinear input, negative coordinates, n < 2 (i = j = -1).
-// Time: O(n log n)
-// Indexing: 0-based, i < j are indices into the ORIGINAL vector
-// Note: |coordinates| <= 1e9 keeps d2 inside long long. The answer is SQUARED: sqrt it to print.
+// Use when: minimum distance between any two of n integer points (CSES 2194)
+// Usage: auto [d2, i, j] = closest_pair(pts); // d2 SQUARED; i < j original 0-based; n < 2: -1
+// Note: |coordinates| <= 1e9.
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,22 +1,10 @@
-// Long Path Decomposition: O(n) tree DP indexed by depth - f_v[d] over the nodes at depth d below
-//                          v - where v inherits its deepest child's array for free.
-// Use when: "for each v, the depth with most nodes in its subtree" (CF 1009F), "count pairs at
-//           distance exactly k" (CF 161D), "number of nodes k levels below v", per-depth DP whose
-//           size is the subtree height (O(n log n) small-to-large is too slow / too much memory).
-// Usage: Long_Path_Decomposition T(n); T.add_edge(u, v); T.build(root = 1);
-//        T.run<ll>(init, merge, done);
-//          init(v)                        -> T value of f_v[0] (v itself)
-//          merge(v, T* f, const T* g, lg) : fold a light child c into v: g[d] = f_c[d] for
-//                                           d < lg, and it lands on f[d + 1] (f = f_v, size len[v])
-//          done(v, T* f, int lv)          : f_v is final (lv = len[v]); answer queries of v here
-//        T.len[v] = height(v) + 1 = size of f_v;  T.heavy[v] = deepest child (0 for a leaf)
-//        Example (nodes at each depth): init = 1; merge: for d < lg: f[d + 1] += g[d];
-// Handles: n = 1, path-shaped trees (iterative), any root.
-// Not: DPs where inheriting the deep child must change every entry (shift / add to all).
-// Time: O(n) plus the cost of your merges (sum of lg over light children <= n)
-// Indexing: 1-based nodes; f_v[d] = depth d below v, d = 0 is v
-// Note: f_v aliases f_heavy shifted by one: after done(v) the heavy child's array is overwritten.
-//       Memory: one buffer of n values of T.
+// Use when: O(n) tree DP f_v[d] over the nodes d levels below v: CF 1009F, "pairs at distance
+//           exactly k" (CF 161D), when small-to-large is too slow / too much memory.
+// Usage: Long_Path_Decomposition T(n); T.build(root); T.run<ll>(init, merge, done);
+//          init(v)                   -> f_v[0]
+//          merge(v, T* f, const T* g, lg) : light child c, g[d] = f_c[d] (d < lg) -> f[d + 1]
+//          done(v, T* f, int lv)    : f_v final (size lv); answer v's queries here
+// Note: after done(v) the heavy child's array is overwritten.
 
 #include <bits/stdc++.h>
 using namespace std;

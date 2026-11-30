@@ -1,11 +1,6 @@
-// Dynamic 2D Segment Tree: point assign and rectangle sum over huge coordinates, nodes on demand.
-// Use when: points at coordinates up to 1e9 (online, no compression), "sum in rectangle" queries.
-// Usage: SegTree2D st(0, 1e9, 0, 1e9); st.update(x, y, val); st.query(x1, y1, x2, y2);
-// Handles: point assign (not add), rectangle sum, negative coordinates, empty rectangles (x1 > x2).
-// Time: update O(log^2 C) | query O(log^2 C) | memory O(log C) nodes per update, C = span
-// Indexing: raw coordinates inside [r_min, r_max] x [c_min, c_max]; rectangles inclusive
-// Note: update() ASSIGNS (to add: update(x, y, query(x, y, x, y) + d)). Spans must fit in int.
-// Note: heavy - 1e5 points on [0,1e9]^2: ~2 s, ~300 MB. Never freed; `delete st.root` if needed.
+// Use when: point assign + rectangle sum at coordinates up to 1e9, online.
+// Usage: SegTree2D st(0, 1e9, 0, 1e9); st.query(x1, y1, x2, y2);  // update ASSIGNS
+// Note: heavy: 1e5 points on [0, 1e9]^2 ~2 s, ~300 MB. Spans must fit in int.
 
 #include <bits/stdc++.h>
 using namespace std;

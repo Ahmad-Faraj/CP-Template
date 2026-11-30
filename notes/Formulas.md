@@ -17,6 +17,7 @@
 - Lucas: $\binom{n}{k} \equiv \prod \binom{n_i}{k_i} \pmod p$ (base-$p$ digits)
 - Derangements $D_n = (n-1)(D_{n-1}+D_{n-2})$: 1 0 1 2 9 44 265
 - Stirling 2nd $S(n,k) = kS(n-1,k) + S(n-1,k-1)$; Bell = row sums: 1 1 2 5 15 52 203
+- Connected from all (labelled graphs, trees, ...): $c_n = a_n - \sum_{k=1}^{n-1} \binom{n-1}{k-1} c_k a_{n-k}$ (fix the component of vertex 1)
 
 ## Bitwise
 - $x + y = (x \oplus y) + 2(x \,\&\, y) = (x \mid y) + (x \,\&\, y)$

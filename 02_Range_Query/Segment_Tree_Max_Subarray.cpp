@@ -1,14 +1,6 @@
-// Segment Tree Max Subarray: max subarray sum inside a[l..r], plus best prefix / suffix sums,
-//                            with point updates.
-// Use when: "maximum sum of a contiguous segment inside [l, r]", "set a[i] = v then ask the best
-//           subarray" (SPOJ GSS1 / GSS3, CSES Subarray Sum Queries), "max prefix sum of a[l..r]".
-// Usage: Segment_Tree_Max_Subarray st(a);   (a 0-based vector)   or st(n) (all zeros)
-//        st.set(i, v);  st.max_subarray(l, r);  st.max_prefix(l, r);  st.max_suffix(l, r);
-//        st.sum(l, r);  auto nd = st.query(l, r);   // nd.sum, nd.pre, nd.suf, nd.best
-// Handles: all-negative arrays (answers are over NON-empty pieces: the largest element);
-//          for "empty subarray allowed" take max(0, answer).
-// Time: build O(n) | set O(log n) | query O(log n)
-// Indexing: 0-based, inclusive [l, r], needs l <= r
+// Use when: max subarray sum inside a[l..r] with point updates (SPOJ GSS1 / GSS3, CSES 1190).
+// Usage: Segment_Tree_Max_Subarray st(a); st.query(l, r).best;  // .sum .pre .suf · 0-based [l, r]
+// Note: pieces are NON-empty; for "empty allowed" take max(0, answer).
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,15 +1,7 @@
-// Max Manhattan Distance: largest |x1-x2| + |y1-y2| + ... over pairs of points in k dimensions,
-//           with insert / erase, and the farthest stored point from a query point.
-// Use when: "maximum Manhattan (L1 / taxicab) distance between two points", points added and
-//           removed online, "farthest point from q in L1", k up to ~5 dimensions.
-// Usage: Max_Manhattan_Distance d(k);  d.insert(p);  d.erase(p);  // p: vector<ll> of size k
-//        d.max_pair();       // max distance between two stored points (0 if fewer than 2)
-//        d.farthest(q);      // max distance from q to a stored point (-1 if empty)
-//        Max_Manhattan_Distance::static_max(pts);   // one-shot, no multisets, O(n 2^(k-1))
-// Handles: duplicates (multiset), negative coordinates, k = 1, erase of one copy only.
-// Time: insert / erase O(2^(k-1) log n); max_pair / farthest O(2^(k-1))
-// Indexing: coordinates 0..k-1
-// Note: |coordinate| * k must stay below ~4e18. erase(p) needs p to be stored.
+// Use when: max |x1 - x2| + |y1 - y2| + ... over pairs, k <= ~5 dims, insert / erase online
+// Usage: Max_Manhattan_Distance d(k); d.erase(p) (p must be stored, one copy); d.max_pair();
+//        d.farthest(q) (-1 = empty); Max_Manhattan_Distance::static_max(pts) one-shot
+// Time: O(2^(k-1) log n) per insert / erase
 
 #include <bits/stdc++.h>
 using namespace std;

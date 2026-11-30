@@ -1,12 +1,7 @@
-// Stoer Wagner: global minimum cut of an undirected weighted graph (no s / t given) and one side.
-// Use when: "cut the network into two non-empty parts as cheaply as possible", "min edges to
-//           remove to disconnect the graph" (edge connectivity), no source / sink fixed.
-// Usage: Stoer_Wagner sw(n); sw.add_edge(u, v, w);
-//        auto [cut, side] = sw.min_cut();   // side = nodes of one part (non-empty, not all)
-// Handles: multi-edges (weights add), self loops (ignored), disconnected graph (cut 0).
-// Time: O(n^3)
-// Indexing: 1-based nodes 1..n
-// Note: n >= 2. Adjacency matrix: n <= ~500. Weights >= 0, total < 1e18.
+// Use when: cheapest cut splitting the graph into two non-empty parts, no s / t given
+// Usage: auto [cut, side] = sw.min_cut();  // side = nodes of one part · 1-based
+// Time: O(n^3), n <= ~500
+// Note: n >= 2. Weights >= 0.
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,18 +1,8 @@
-// Difference Constraints: find integers x_1..x_n with x_a - x_b <= c for every given constraint,
-//                         or report that none exist (Bellman-Ford on the constraint graph).
-// Use when: "x_a - x_b <= c", "a happens at least c after b", "x_a <= x_b + c", ranges on prefix
-//           sums (x = prefix sums), "is the schedule consistent", max / min of x_t - x_s.
-// Usage: Difference_Constraints dc(n);
-//        dc.add_le(a, b, c);  // x_a - x_b <= c        dc.add_ge(a, b, c); // x_a - x_b >= c
-//        dc.add_eq(a, b, c);  // x_a - x_b == c
-//        dc.upper(a, c);      // x_a <= c              dc.lower(a, c);     // x_a >= c
-//        bool ok = dc.solve(); dc.x[a];               // a solution with x_0 = 0
-//        dc.max_diff(s, t);   // max x_t - x_s over all solutions (INF = unbounded, NEG = none)
-// Handles: negative c, unreachable variables (free), equalities, contradictory systems.
-// Time: solve, max_diff O(n * m)
-// Indexing: 1-based variables 1..n; variable 0 is the constant zero used by upper / lower
-// Note: solve() gives one valid solution (shifted so x_0 = 0); for the best value of one
-//       difference use max_diff. min x_t - x_s = -max_diff(t, s). Integer c gives integer x.
+// Use when: find x with x_a - x_b <= c for every constraint, "a happens at least c after b"
+// Usage: dc.add_le / add_ge / add_eq(a, b, c) on x_a - x_b; dc.upper / lower(a, c) on x_a
+//        bool ok = dc.solve(); dc.x[a] (x_0 = 0); dc.max_diff(s, t) = max x_t - x_s
+//        (INF unbounded, NEG none); min x_t - x_s = -max_diff(t, s) · 1-based
+// Time: O(n * m)
 
 #include <bits/stdc++.h>
 using namespace std;

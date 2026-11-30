@@ -1,15 +1,7 @@
-// Max Density Subgraph: the node set S maximizing (edge weight inside S) / |S|, exact as a
-//                       fraction, via Goldberg's min cut + Dinkelbach iteration.
-// Use when: "choose a group of people maximizing friendships per person", "densest subgraph",
-//           "maximize average (edges / nodes)" (UVa 1389 Hard Life).
-// Usage: Max_Density_Subgraph g(n); g.add_edge(u, v, w = 1); auto [num, den] = g.solve();
-//        g.nodes (the chosen set S, sorted)
-// Handles: no edges (density 0, S = {1}), multi-edges (weights add up), isolated nodes, edge
-//          weights. Self loops count once inside S if their node is chosen.
-// Time: a few (usually < 10) max flows of O(V^2 E), V = n + 2, E = n + m
-// Indexing: 1-based nodes 1..n
-// Note: weights >= 0 integers. n * total weight * n must fit in long long. The returned S is a
-//       smallest-cut optimal set; other optimal sets may exist.
+// Use when: choose S maximizing (edge weight inside S) / |S| (UVa 1389 Hard Life)
+// Usage: auto [num, den] = g.solve(); g.nodes = chosen S, sorted · 1-based
+// Time: < ~10 max flows on n + 2 nodes
+// Note: integer weights >= 0; n^2 * total weight must fit in long long.
 
 #include <bits/stdc++.h>
 using namespace std;

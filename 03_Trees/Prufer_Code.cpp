@@ -1,14 +1,8 @@
-// Prufer Code: labelled tree <-> Prufer sequence (length n - 2), plus labelled-tree counting.
-// Use when: "count labelled trees on n nodes" (n^(n-2)), "trees where node i has degree d_i",
-//           "add edges to connect k components" (s_1 * ... * s_k * n^(k-2)), build a tree from a
-//           sequence, random labelled tree (random sequence -> decode).
-// Usage: vector<int> code = prufer_encode(n, edges);      // edges: vector<pair<int,int>>
-//        vector<pair<int,int>> edges = prufer_decode(code); // n = code.size() + 2
+// Use when: count labelled trees (n^(n-2)), trees with degrees d_i, "add edges to connect k
+//           components" (s_1 * ... * s_k * n^(k-2)), tree <-> sequence, random tree.
+// Usage: prufer_encode(n, edges); prufer_decode(code);  // n = code.size() + 2 · labels 1..n
 //        count_labeled_trees(n, mod); count_with_degrees(deg, mod); count_connect(sizes, n, mod);
-// Handles: n = 1 and n = 2 (empty code), any edge order; degrees in code = deg[v] - 1 times.
-// Time: encode / decode O(n) | counting O(n log mod)
-// Indexing: 1-based labels 1..n; deg is 1-based too (deg[0] ignored)
-// Note: decode of an empty code gives the 2-node tree. mod must be prime for count_with_degrees.
+// Note: mod must be prime for count_with_degrees.
 
 #include <bits/stdc++.h>
 using namespace std;

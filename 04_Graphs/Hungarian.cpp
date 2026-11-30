@@ -1,14 +1,8 @@
-// Hungarian: min-cost maximum matching in a bipartite graph with edge costs (assignment problem).
-// Use when: "assign workers to jobs at least total cost", n <= ~500, a dense cost matrix.
-// Usage: Hungarian M(n1, n2); M.add_edge(u, v, cost); ll c = M.maximum_matching(); M.l[u];
-// Handles: rectangular (pads to max(n1, n2)), missing edges, negative costs, multi-edges (min
-//          kept).
-// Time: O(n^3) with n = max(n1, n2)
-// Indexing: 1-based both sides: left 1..n1, right 1..n2. l[u] = right partner (0 = none), r[v].
-// Note: matches as many pairs as possible, then minimises cost (needs |cost| * n << 1e18).
-// Max cost: add -cost, negate the answer. Max weight with ANY number of pairs: add_edge(u, v, 0)
-// for every pair too, add -w for real edges, answer = -result (pairs with l[u] at a 0 edge are
-// unmatched). Call maximum_matching() once.
+// Use when: assign workers to jobs at least total cost, n <= ~500 (CSES 2129 Task Assignment)
+// Usage: Hungarian M(n1, n2); ll c = M.maximum_matching() once; M.l[u] (0 = none), M.r[v]
+//        1-based both sides; max cost: add -cost, negate the answer
+// Time: O(n^3)
+// Note: most pairs first, then least cost; |cost| * n << 1e18.
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,13 +1,7 @@
-// Matrix Power: matrices mod p with + - * and fast power, plus fast v * A^k jumps via A^(2^i).
-// Use when: linear recurrence with huge n ("f(n) = sum of last M terms, n <= 1e18"), counting walks
-// of length k, many jumps of one matrix ("Q overrides / queries, each jump M^2 log n, not M^3").
-// Usage: Matrix A(m, m); A.mat[i][j] = ..; Matrix B = A ^ k; (A * B), (A + B), (A - B);
-//        Matrix_Jumper J(A, 60); vector<ll> w = J.jump(v, k); // row vector v * A^k
-// Handles: negative entries (normalised on load), k = 0 (identity), non-square products.
-// Time: * O(n m p) | ^ O(m^3 log k) | Jumper build O(m^3 LOG), each jump O(m^2 log k)
-// Indexing: 0-based mat[row][col]; v is a row vector (state as a row, transition A[from][to])
-// Note: Matrix::mod is shared by all matrices (default 1e9+7), set it before use; mod < 2^31.
-//       Entries must stay in [0, mod) if you write mat[i][j] directly (the vector ctor normalises).
+// Use when: f(n) = c_1 f(n-1) + ... + c_M f(n-M) with n up to 1e18, walks of length k; many
+//           v * A^k for one A (Matrix_Jumper: O(M^2 log k) each).
+// Usage: Matrix A(m, m); A.mat[i][j] = ..; A ^ k;  Matrix_Jumper J(A, 60); J.jump(v, k) = v * A^k
+// Note: set Matrix::mod first (shared, default 1e9+7, < 2^31). Keep mat[i][j] in [0, mod).
 
 #include <bits/stdc++.h>
 using namespace std;

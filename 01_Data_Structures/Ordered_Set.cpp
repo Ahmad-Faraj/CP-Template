@@ -1,13 +1,7 @@
-// Ordered Set: a std::set / std::multiset that also answers "k-th smallest" and "how many < x".
 // Use when: rank of a value, k-th element of a changing set, count smaller elements so far.
-// Usage: ordered_set<int> s; s.insert(x); *s.find_by_order(k); s.order_of_key(x);
-//        ordered_multiset<int> m; m.insert(x); multiset_erase(m, x);
-// Handles: order_of_key(x) = number of elements < x (both); find_by_order(k) = k-th smallest
-//          (0-based), end() if k >= size. ordered_set also has find / erase / lower_bound.
-// Time: O(log n) per operation
-// Indexing: find_by_order is 0-based
-// Note: ordered_multiset uses less_equal, so find / erase(value) silently fail and
-//       lower_bound / upper_bound are swapped. Erase one copy with multiset_erase(m, x) only.
+// Usage: ordered_set<int> s; *s.find_by_order(k); s.order_of_key(x);   // k-th (0-based), #< x
+// Note: ordered_multiset: find / erase(value) fail and lower / upper_bound are swapped;
+//       erase one copy with multiset_erase(m, x).
 
 #include <bits/stdc++.h>
 #pragma push_macro("int") // pb_ds breaks under #define int long long

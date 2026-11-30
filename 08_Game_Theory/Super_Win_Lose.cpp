@@ -1,12 +1,8 @@
-// Super Win Lose: Sprague-Grundy for a sum where finishing ANY one component ends the whole game.
-// Use when: several piles/boards, a move changes one of them, and "whoever empties a pile wins"
-//   (normal) or "whoever empties a pile loses" (misere) - plain Grundy XOR is wrong there.
-// Usage: Super_Win_Lose g(get_moves); g.first_player_wins(states, misere); g.grundy_normal(s).
-// Time: O(sum of moves over reachable states), memoised
-// Indexing: a state is any int; get_moves(s) lists the states reachable from s (empty = terminal)
-// Note: grundy_* returns SL (mover has already lost), SW (mover wins at once) or a Grundy value.
-//       Normal: terminal = SL, a move to SL = SW. Misere: terminal = SW, moves into SW are suicide.
-//       The moves must be acyclic. Recursive: depth up to the longest chain of states.
+// Use when: sum of games where finishing ANY one ends all: "whoever empties a pile wins"
+//           (misere = false) or loses (misere = true); plain Grundy XOR is wrong there
+// Usage: Super_Win_Lose g(get_moves); g.first_player_wins(states, misere)
+//        get_moves(s) = states reachable from s (empty = terminal)
+// Note: moves must be acyclic. Recursive: depth up to the longest chain.
 
 #include <bits/stdc++.h>
 using namespace std;

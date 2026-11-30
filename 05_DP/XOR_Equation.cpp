@@ -1,16 +1,7 @@
-// XOR Equation: bitwise counting with XOR constraints.
-//   (1) all x with lo <= (x xor a) <= hi as O(log) disjoint x-intervals, and their count in [L, R];
-//   (2) number of tuples 0 <= x_i <= A_i with x_0 xor x_1 xor ... xor x_{n-1} = X (mod m).
-// Use when: "count x in [L, R] with (x ^ a) <= b", "x ^ a lies in [l, r]", "how many arrays with
-//           0 <= x_i <= a_i have XOR equal to X", Nim positions bounded by piles with xor 0.
-// Usage: auto iv = XOR_Equation::ranges(a, lo, hi);           // vector<pair<ll,ll>> [first, last]
-//        ll c = XOR_Equation::count(L, R, a, lo, hi);         // x in [L, R], lo <= x^a <= hi
-//        ll c = XOR_Equation::count(L, R, a, 0, b);           // (x ^ a) <= b
-//        ll t = XOR_Equation::count_tuples(A, X, 1000000007); // tuples, mod m
-// Handles: lo > hi / empty ranges (0), L > R, A_i = 0, all A zero (answer [X == 0]), n = 0.
-// Time: ranges / count O(62); count_tuples O(62 * n)
-// Indexing: values are non-negative, bit 0 = least significant
-// Note: every value (a, lo, hi, L, R, A_i, X) must be in [0, 2^62).
+// Use when: count x in [L, R] with lo <= (x ^ a) <= hi, or tuples 0 <= x_i <= A_i with
+// x_0 ^ ... ^ x_{n-1} = X.
+// Usage: XOR_Equation::ranges(a, lo, hi) = x-intervals [first, last]; count(L, R, a, lo, hi)
+//        count_tuples(A, X, mod) · every value in [0, 2^62)
 
 #include <bits/stdc++.h>
 using namespace std;

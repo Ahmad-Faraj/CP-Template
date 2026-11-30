@@ -1,14 +1,7 @@
-// Onion Layers: convex layers (onion decomposition): peel the convex hull, repeat on what is left.
-// Use when: "remove the hull points again and again, which round removes each point", depth of a
-//           point in nested convex hulls, number of convex layers.
-// Usage: auto layer = onion_layers(pts);         // layer[i] = 0 for the outer hull, 1 next, ...
-//        auto layer = onion_layers(pts, false);  // only hull VERTICES peel, not edge points
-//        int count = *max_element(layer.begin(), layer.end()) + 1;
-// Handles: duplicate points (same layer), collinear sets (one layer), n = 1, n = 0 (empty).
-// Time: O(n^2) total (O(n * h) per layer of size h); n up to ~5000
-// Indexing: 0-based, layer[i] refers to pts[i] in the ORIGINAL order
-// Note: with_edges = true (default): points lying on a hull edge are peeled with that layer.
-//       |coordinates| <= 1e9 (cross products fit in long long).
+// Use when: peel the convex hull again and again: layer of each point, number of layers
+// Usage: auto layer = onion_layers(pts, with_edges = true); layer[i] (0 = outer) for pts[i]
+//        with_edges = false: only hull VERTICES peel, points on hull edges stay
+// Time: O(n^2), n up to ~5000
 
 #include <bits/stdc++.h>
 using namespace std;

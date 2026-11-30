@@ -1,19 +1,10 @@
-// Cactus: decompose a cactus (every edge on at most one cycle) into its cycles and bridges, build
-//         the cactus tree, and answer shortest-distance and "cycles on the u-v path" queries.
-// Use when: "each edge belongs to at most one simple cycle", "each vertex on at most one cycle"
-//           (vertex cactus), "number of simple paths from u to v" (= 2^cycles_on_path),
-//           shortest path queries on a cactus, DP over cycles of a cactus.
-// Usage: Cactus C(n); C.add_edge(u, v, w = 1); C.build();   // C.ok = false if not an edge cactus
-//        C.cycles[c] = vertices of cycle c in cycle order, cycles[c][0] = its top (closest to root)
-//        C.dist(u, v);            // shortest distance, -1 if disconnected
-//        C.cycles_on_path(u, v);  // cycles that every u-v simple path passes through (>= 2 nodes)
-//        C.is_vertex_cactus();    // no vertex on two cycles
-//        tree: node v (1..n) = vertex, node n + 1 + c = cycle c; C.par[x], C.dep[x];
-//        a cycle node's parent is its top, its children are the other cycle vertices
-// Handles: forests, multi-edges (a double edge is a cycle of 2), weighted edges, n = 1.
-// Time: build O((n + m) log n) | dist, cycles_on_path O(log n)
-// Indexing: 1-based vertices, cycles 0-based (tree node n + 1 + c)
-// Note: self loops are ignored. Iterative DFS. Weights >= 0, distances in ll.
+// Use when: every edge on at most one cycle: distance queries, "number of simple u-v paths"
+//           (= 2^cycles_on_path), DP over cycles
+// Usage: C.add_edge(u, v, w = 1); C.build();       // C.ok = false if not a cactus
+//        C.dist(u, v) (-1 = disconnected); C.cycles_on_path(u, v); C.is_vertex_cactus()
+//        C.cycles[c] in cycle order, [0] = top; tree node of cycle c = n + 1 + c; C.par, C.dep
+//        1-based vertices, 0-based cycles
+// Note: weights >= 0.
 
 #include <bits/stdc++.h>
 using namespace std;

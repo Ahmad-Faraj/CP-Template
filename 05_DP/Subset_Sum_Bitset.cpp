@@ -1,16 +1,7 @@
-// Subset Sum Bitset: every subset sum reachable from a multiset of non-negative integers, as a
-// bitset, with the sqrt trick when the TOTAL sum is bounded.
-// Use when: "can we split into two parts with sums ...", "which sums are reachable",
-// sum of all a[i] <= ~1e6 (many equal values), or n * S / 64 fits (n, S <= ~1e5).
-// Usage: // EDIT SS_MAX = 1 + the largest sum you care about (bitset size, compile-time)
-//        bitset<SS_MAX> b = subset_sums(a);          // plain
-//        bitset<SS_MAX> b = subset_sums_sqrt(a);     // when the total sum S is small
-//        if (b[x]) ...                               // x reachable (b[0] is always 1)
-// Handles: zeros, duplicates, values >= SS_MAX (ignored: they overflow the bitset).
-// Time: subset_sums O(n * SS_MAX / 64) | subset_sums_sqrt O(sqrt(S) * SS_MAX / 64)
-// Indexing: bit x = sum x
-// Note: values must be >= 0. Each copy of a value is used at most once (multiset, not unbounded).
-//       A bitset<SS_MAX> is SS_MAX / 8 bytes per copy; for SS_MAX > 1e7 keep it global.
+// Use when: which subset sums are reachable, total sum <= ~1e6 or n S / 64 small.
+// Usage: EDIT SS_MAX = 1 + largest sum needed; bitset<SS_MAX> b = subset_sums(a); b[x]
+//        subset_sums_sqrt(a) when the total sum S is small: O(sqrt(S) SS_MAX / 64)
+// Note: a[i] >= 0, each copy used once. SS_MAX > 1e7: keep the bitset global.
 
 #include <bits/stdc++.h>
 using namespace std;

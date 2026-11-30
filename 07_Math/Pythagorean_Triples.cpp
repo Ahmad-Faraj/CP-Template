@@ -1,17 +1,7 @@
-// Pythagorean Triples: generate primitive / all triples a^2 + b^2 = c^2 with c <= N, and count
-// them for large N without listing.
-// Use when: "right triangles with integer sides", "a^2 + b^2 = c^2 with c <= N", "how many
-//           primitive Pythagorean triples with hypotenuse <= 1e12", list legs for each c.
-// Usage: using PT = Pythagorean_Triples;
-//        PT::for_each_primitive(N, [&](ll a, ll b, ll c) { ... });  // gcd = 1, a odd, b even
-//        PT::for_each_triple(N, [&](ll a, ll b, ll c) { ... });     // every multiple too
-//        PT::count_primitive(N);   // #primitive triples with c <= N ({a, b} unordered)
-//        PT::count_all(N);         // #all triples with c <= N ({a, b} unordered)
-// Handles: N < 5 (none), each unordered triple exactly once (a, b not both swapped).
-// Time: for_each_primitive O(sqrt(N)^2 / 2) pairs | for_each_triple O(#triples ~ N log N / (2 pi))
-//       | count_primitive O(sqrt N * 2^omega) | count_all O(N^(3/4)), ~2 s at 1e10
-// Indexing: none
-// Note: a = m^2 - n^2 is odd and b = 2mn is even, so a may be > b. count_primitive(N) ~ N / (2 pi).
+// Use when: integer right triangles a^2 + b^2 = c^2 with c <= N: list them, or count up to 1e12.
+// Usage: Pythagorean_Triples::for_each_primitive(N, f) / for_each_triple(N, f), f(a, b, c);
+//        count_primitive(N), count_all(N) count unordered {a, b}
+// Time: count_all O(N^(3/4)), ~2 s at 1e10 · Note: a = m^2 - n^2 is odd, so a may be > b.
 
 #include <bits/stdc++.h>
 using namespace std;

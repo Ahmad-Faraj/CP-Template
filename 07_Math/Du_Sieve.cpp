@@ -1,18 +1,9 @@
-// Du Sieve: prefix sum S(n) = f(1) + ... + f(n) of a multiplicative f in about O(n^(2/3)), when
-// some g makes the prefix sums of g and of the Dirichlet product f * g easy (Dirichlet hyperbola).
-// Use when: "sum of phi(i) for i <= n" / "Mertens function" / "sum of mu(i)" with n up to 1e10,
-// count coprime pairs (x, y <= n), any f with known G = prefix of g and H = prefix of f * g.
-// Usage: Du_Sieve::phi_sum(n, mod);   Du_Sieve::mu_sum(n, mod);   // mod = 0: arithmetic mod 2^64
-//        // generic: small[i] = S(i) for i <= L (sieve f yourself, L ~ n^(2/3)), then
-//        Du_Sieve d(n, small, [&](ll x) { return G(x); }, [&](ll x) { return H(x); }, mod);
-//        d.get(x);   // S(x) for x = n / i (x = n always works)
-//        // phi: g = 1, f * g = id, H(x) = x(x+1)/2.  mu: g = 1, f * g = [x == 1], H(x) = 1.
-// Handles: n <= L (answered from small), n = 1, mu sums that go negative (returned as signed).
-// Time: O(n^(2/3)) with L = n^(2/3): n = 1e10 about 1 s
-// Indexing: S(0) = 0, f(1) is included
-// Note: needs g(1) = 1. G and H must return values already reduced mod mod (any value if
-//       mod = 0). mod = 0 is exact only while the true answer fits: sum phi(1e10) does NOT
-//       fit in long long (~3e19), use a mod. Recursion depth is only O(log n).
+// Use when: sum_{i<=n} phi(i) or mu(i) for n up to 1e10, or S(n) = sum f(i) given g, g(1) = 1, with
+//           easy prefix sums G of g and H of h(n) = sum_{d|n} f(d) g(n/d).
+// Usage: Du_Sieve::phi_sum(n, mod);  Du_Sieve::mu_sum(n, mod);   // mod = 0: arithmetic mod 2^64
+//        generic: small[i] = S(i), i <= ~n^(2/3);  Du_Sieve d(n, small, G, H, mod);  d.get(n / i)
+// Time: O(n^(2/3)): n = 1e10 about 1 s
+// Note: G, H return values reduced mod mod. sum phi(1e10) ~ 3e19 does not fit: use a mod.
 
 #include <bits/stdc++.h>
 using namespace std;

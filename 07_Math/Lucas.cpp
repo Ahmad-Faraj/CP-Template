@@ -1,13 +1,6 @@
-// Lucas: nCr mod a small prime p (Lucas), and nCr mod ANY m (prime powers by Granville, then CRT).
-// Use when: "C(n, k) mod p" with n up to 1e18 but p small, or "modulo m" where m is not prime
-// (e.g. 1e6, 142857, 27), many queries under one modulus.
-// Usage: Lucas L(p);  L.ncr(n, r);              // p prime, table of size p
-//        Binom_Mod B(m);  B.ncr(n, r);          // any m >= 1, tables of size p^e per p^e | m
-// Handles: r < 0 or r > n (0), n and r up to 1e18, m = 1 (0), m prime, prime power or composite.
-// Time: Lucas build O(p), query O(log_p n) | Binom_Mod build O(sum of p^e) <= O(m), query
-//       O(sum over p^e | m of log_p(n) * log n)
-// Indexing: none
-// Note: memory is O(p) / O(m): practical for p, m <= ~1e7. Lucas needs p PRIME.
+// Use when: C(n, r) mod a small prime p with n up to 1e18, or mod a non-prime m (1e6, 142857).
+// Usage: Lucas L(p);  L.ncr(n, r);   Binom_Mod B(m);  B.ncr(n, r);   // any m >= 1
+// Note: memory O(p) / O(m): keep p, m <= ~1e7. Lucas needs p PRIME.
 
 #include <bits/stdc++.h>
 using namespace std;

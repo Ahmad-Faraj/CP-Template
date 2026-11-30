@@ -1,12 +1,5 @@
-// All Substring LCS: LCS(a, b[i..j]) for EVERY substring b[i..j] of b, from one O(n m) DP.
-// Use when: "LCS of a with each substring / window of b", "for all i <= j report LCS(a, b[i..j])",
-//           many window LCS queries on the same a, b with n, m up to ~2000-5000.
-// Usage: All_Substring_LCS A(a, b);
-//        A.query(i, j);                        // LCS(a, b[i..j]) in O(j - i + 1)
-//        auto T = A.table();                   // T[i][j] = LCS(a, b[i..j]) for all i <= j, O(m^2)
-// Handles: empty a (all 0), any == comparable value type (string or vector<T>).
-// Time: build O(n m), memory O(m) | query O(j - i) | table O(m^2) time and memory
-// Indexing: 0-based, inclusive i <= j over b.
+// Use when: LCS(a, b[i..j]) for every substring of b, n, m ~2000-5000 (O(n m) total).
+// Usage: All_Substring_LCS A(a, b); A.query(i, j) O(j - i); A.table()[i][j] O(m^2) · 0-based
 
 #include <bits/stdc++.h>
 using namespace std;

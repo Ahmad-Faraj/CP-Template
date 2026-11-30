@@ -1,13 +1,7 @@
-// Disjoint Sparse Table: O(1) range query on a static array for ANY associative operation
-// (sum, product mod p, matrix product, xor, gcd, ...), no identity element needed.
-// Use when: "f(a[l..r]) for many queries, no updates" and f is not idempotent (so the plain sparse
-//           table's overlap trick fails): range product mod p, range sum mod m, composition of
-//           functions / matrices, string hash of a range under a non-commutative merge.
+// Use when: f(a[l..r]) in O(1), no updates, f with (x*y)*z = x*(y*z) but f(x, x) != x:
+//           range product mod p, product of matrices / functions, hash of a range.
 // Usage: Disjoint_Sparse_Table<ll> st(a, [](ll x, ll y) { return x * y % MOD; });
-//        st.query(l, r);   // op(a[l], a[l+1], ..., a[r]) in left-to-right order
-// Handles: non-commutative ops (order is preserved), n = 1, l == r, any n (not only powers of 2).
-// Time: build O(n log n) op calls | query O(1) (at most one op call)
-// Indexing: 0-based, inclusive [l, r]
+// Indexing: 0-based [l, r]
 // Note: memory n * ceil(log2 n) values. For min / max / gcd, Sparse_Table.cpp is enough.
 
 #include <bits/stdc++.h>

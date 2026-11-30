@@ -1,17 +1,7 @@
-// Fenwick Tree Range: range add + range sum in 1D (two BITs), point add + rectangle sum in 2D,
-// and rectangle add + rectangle sum in 2D (four BITs).
-// Use when: "add x to a[l..r]" AND "sum of a[l..r]" together (plain Fenwick_Tree.cpp only does
-//           one of them ranged); "add v to cell / sum of a rectangle"; "add v to every cell of a
-//           rectangle, sum of a rectangle" on a grid that fits in memory.
-// Usage: Fenwick_Tree_Range b(n);  or b(a) (a 0-based -> positions 1..n)
-//        b.add(l, r, x); b.add(i, x); b.sum(l, r); b.get(i); b.set(i, v);
-//        Fenwick_Tree_2D g(n, m);   g.add(x, y, v); g.sum(x1, y1, x2, y2); g.get(x, y);
-//        Fenwick_Tree_2D_Range h(n, m);  h.add(x1, y1, x2, y2, v); h.sum(x1, y1, x2, y2);
-// Handles: empty ranges (l > r or x1 > x2: sum 0, add no-op), negative values, n != m.
-// Time: 1D O(log n) per op | 2D O(log n log m) per op | memory 2D: n*m (x4 for _Range)
-// Indexing: 1-based inclusive on every axis
-// Note: values are ll; the 2D range version multiplies v by coordinates (~v * n * m), so keep
-//       |v| * n * m * (#updates) under 9e18.
+// Use when: "add x to a[l..r]" AND "sum of a[l..r]"; in 2D: point or rectangle add + rectangle sum.
+// Usage: Fenwick_Tree_Range b(n); Fenwick_Tree_2D g(n, m); Fenwick_Tree_2D_Range h(n, m);
+// Indexing: 1-based on every axis
+// Note: memory n*m (x4 for 2D_Range); 2D_Range needs |v| * n * m * (#updates) < 9e18.
 
 #include <bits/stdc++.h>
 using namespace std;

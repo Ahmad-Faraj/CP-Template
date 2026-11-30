@@ -1,11 +1,6 @@
-// Bits: set / clear / toggle / test bit i, and count set or zero bits, for int and long long.
-// Use when: bitmask code, "is element i in the mask", popcount of a value.
-// Usage: m = set_bit(m, i); if (check_bit(m, i)) ...; count_bits(m); count_zero_bits(m)
-// Handles: int (bits 0..31) and long long (bits 0..63), negative values (two's complement).
-// Time: O(1)
-// Indexing: bit 0 is the least significant
-// Note: the shifted 1 has the type of n, so pass a long long mask for bits >= 31.
-//       count_zero_bits counts zeros over the whole width of the type (32 or 64).
+// Use when: set / clear / toggle / test bit i, popcount.
+// Usage: m = set_bit(m, i); check_bit(m, i); count_bits(m); count_zero_bits(m) (over 32 / 64)
+// Note: bit i >= 31 needs a long long mask.
 
 #include <bits/stdc++.h>
 using namespace std;

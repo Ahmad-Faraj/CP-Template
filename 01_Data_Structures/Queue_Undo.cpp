@@ -1,20 +1,11 @@
-// Queue Undo: turns any structure with apply(u) + undo-last into a QUEUE - push a new update,
-//             pop the OLDEST one - with O(log n) amortized re-applies per operation.
-// Use when: two pointers / sliding window over updates that are easy to add and roll back but
-//           not to delete in FIFO order: "for each l, the largest r such that edges l..r keep
-//           the graph bipartite / a forest" (CF 1386C), sliding-window DSU / knapsack / basis.
-// Usage: struct D {                           // your rollback structure, any updates U
-//            DSU dsu; D(int n) : dsu(n) {}      // DSU from DSU_Rollback.cpp (1-based)
+// Use when: sliding window over updates you can add and undo but not delete oldest-first:
+//           "for each l, the largest r such that edges l..r keep the graph bipartite" (CF 1386C).
+// Usage: struct D { DSU dsu; D(int n) : dsu(n) {}
 //            void apply(const pair<int, int> &e) { dsu.join(e.first, e.second); }
-//            void undo() { dsu.rollback(1); }   // undo exactly the latest apply
-//        };
-//        Queue_Undo<D, pair<int, int>> q{D(n)}; // braces, not ()
-//        q.push({u, v});  q.pop();  q.ds.dsu.same(a, b);  q.size();  q.empty();
-// Handles: any interleaving of push / pop, pop right after the queue was rebuilt, size 1.
-// Time: push O(1) applies | pop O(log n) applies + undos amortized (times the DS cost)
-// Indexing: FIFO order of push
-// Note: ds must undo in strict LIFO order (DSU by size / rank WITHOUT path compression). Read
-//       queries from q.ds directly; it always holds exactly the updates currently in the queue.
+//            void undo() { dsu.rollback(1); } };       // DSU from DSU_Rollback.cpp
+//        Queue_Undo<D, pair<int, int>> q{D(n)};        // braces; q.push(e); q.pop(); q.ds
+// Time: O(log n) applies per operation on average
+// Note: undo must be strict last-in first-out (DSU WITHOUT path compression).
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,11 +1,6 @@
-// MO: answers offline range queries by moving a window [l, r] in sqrt-sized steps.
-// Use when: many "[l, r]" queries, no updates, adding/removing one element is O(1) but ranges
-// cannot be merged. The default statistic is sum over values x of cnt(x)^2 * x (CF 86D).
-// Usage: MO mo(a, max_val); mo.add_query(l, r) per query; vector<ll> ans = mo.run();
-// Handles: any window statistic with O(1) add/remove - edit add(), remove(), cur and cnt.
-// Not: updates (use MO with time), tree paths (MO_On_Tree).
-// Time: O((n + q) * sqrt(q)) calls to add/remove
-// Indexing: 0-based, ranges inclusive; answers come back in the order queries were added
+// Use when: offline "[l, r]" queries, no updates, adding / removing one element is O(1) (CF 86D).
+// Usage: MO mo(a, max_val); mo.add_query(l, r); auto ans = mo.run();  // edit add / remove
+// Time: O((n + q) sqrt q) · Indexing: 0-based [l, r]
 // Note: values index cnt directly, so they must be in [0, max_val] - compress first.
 
 #include <bits/stdc++.h>

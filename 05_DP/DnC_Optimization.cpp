@@ -1,11 +1,7 @@
-// DnC Optimization: min cost to split items 1..n into exactly k non-empty consecutive groups.
-// Use when: dp[i][j] = min over t < j of dp[i-1][t] + cost(t+1, j) and the best t never moves
-// left as j grows: cost = (group sum)^2, "pairs inside a group" (CF 321E), quadrangle inequality.
-// Usage: ll best = dnc_dp(n, k, [&](int l, int r) -> ll { return cost of items l..r; });
-// Handles: k = 1, k = n; k > n or k = 0 give LLONG_MAX / 4. Max: pass -cost, negate the answer.
-// Time: O(k * n log n) calls of cost, recursion depth O(log n)
-// Indexing: 1-based items; cost(l, r) is called with 1 <= l <= r <= n
-// Note: cost must be O(1) (prefix sums). Without the monotone split point it is silently wrong.
+// Use when: dp[i][j] = min_{t<j} dp[i-1][t] + cost(t+1, j) and the best t never moves left as j
+// grows, e.g. split 1..n into k groups, cost = (group sum)^2 (CF 321E).
+// Usage: dnc_dp(n, k, [&](int l, int r) -> ll {...}) · 1-based 1 <= l <= r <= n · max: -cost
+// Time: O(k n log n) calls of cost, so cost must be O(1). k > n gives LLONG_MAX / 4.
 
 #include <bits/stdc++.h>
 using namespace std;

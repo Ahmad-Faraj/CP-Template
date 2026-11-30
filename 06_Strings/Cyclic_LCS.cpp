@@ -1,12 +1,6 @@
-// Cyclic LCS: longest common subsequence of two strings when they may be rotated freely, i.e.
-// max over all cyclic shifts s' of s (and t' of t) of LCS(s', t'), in O(n m).
-// Use when: "circular / necklace strings", "LCS of two cyclic sequences", "rotate one string to
-//           maximise the LCS", n, m up to ~2000-5000 (the naive n * LCS is O(n^2 m)).
-// Usage: int len = cyclic_lcs(s, t);              // strings
-//        int len = cyclic_lcs(vector<T> a, b);     // any == comparable values
-// Handles: empty inputs (0), n = 1, repeated values. Rotating only s already covers rotating both.
-// Time: O(n m) | memory (2n + 1)(m + 1) bytes
-// Indexing: none (returns a length)
+// Use when: max LCS over all rotations of s and t (circular strings), n, m ~2000-5000.
+// Usage: int len = cyclic_lcs(s, t);   // strings or vectors
+// Time: O(n m)
 
 #include <bits/stdc++.h>
 using namespace std;

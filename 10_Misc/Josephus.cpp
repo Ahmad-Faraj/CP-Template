@@ -1,16 +1,6 @@
-// Josephus: n people in a circle, every k-th is removed; the survivor, the m-th removed, the order.
-// Use when: "every k-th person leaves the circle", "who is the last one standing", elimination
-//           counting games, "who is removed m-th".
-// Usage: josephus(n, k);          // survivor, O(k log n), huge n with small k
-//        josephus_linear(n, k);   // survivor, O(n), any k
-//        josephus_k2(n);          // survivor for k = 2, O(1)
-//        kth_removed(n, k, m);    // the m-th person removed, O(k log n)
-//        removal_order(n, k);     // everyone in removal order, O(n log n)
-// Handles: k = 1, k > n, n = 1.
-// Time: see Usage
-// Indexing: people 1..n, counting starts at person 1 (the first removed is person k), m in 1..n
-// Note: josephus / kth_removed use about k * ln(n) steps and memory: switch to the O(n) ones
-//       when k is large.
+// Use when: every k-th of n people in a circle is removed: survivor, m-th removed, the order.
+// Usage: josephus(n, k) O(k log n), huge n; josephus_linear(n, k) O(n); josephus_k2(n)
+//        kth_removed(n, k, m); removal_order(n, k) · people 1..n, the first removed is person k
 
 #include <bits/stdc++.h>
 using namespace std;

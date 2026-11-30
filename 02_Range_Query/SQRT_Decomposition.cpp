@@ -1,10 +1,6 @@
-// SQRT Decomposition: range sum with point assignment, using sqrt(n) precomputed block sums.
-// Use when: an operation a segment tree cannot merge but a block can summarize; a base to adapt.
-// Usage: SqrtDecomp sd(a); sd.update(i, val); sd.query(l, r);
-// Handles: point assign, range sum, negatives, n = 0. Swap the block aggregate for count/min/etc.
-// Time: build O(n) | update O(1) | query O(sqrt n)
-// Indexing: 0-based, ranges inclusive
-// Note: for plain sum queries a Fenwick / segment tree is faster; this is the skeleton to modify.
+// Use when: a range question a segment tree cannot merge but a block of sqrt n can summarize.
+// Usage: SqrtDecomp sd(a); sd.update(i, v); sd.query(l, r); · 0-based [l, r]
+// Time: update O(1) | query O(sqrt n)
 
 #include <bits/stdc++.h>
 using namespace std;

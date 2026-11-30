@@ -1,17 +1,8 @@
-// LIS: longest increasing (or non-decreasing) subsequence in O(n log n): length, one optimal
-// subsequence, the LIS length ending at each index, and the number of LIS mod p.
-// Use when: "longest increasing subsequence" (CSES 1145), "longest non-decreasing", "minimum
-// number of removals to make it sorted" (= n - LIS), "how many longest increasing subsequences".
-// Usage: vector<int> idx = lis(a);              // indices of one LIS, increasing; size = length
-//        vector<int> idx = lis(a, false);       // non-decreasing (LNDS)
-//        int len = lis_length(a, strict);
-//        vector<int> e = lis_ending_at(a, strict);   // e[i] = longest one that ends at i
-//        ll ways = count_lis(a, mod, strict);   // number of index sets forming a longest one
-// Handles: empty input (length 0; count_lis returns 1, the empty sequence), duplicates (strict
-// vs non-strict), negative values, any T with operator<.
-// Time: O(n log n) everything
-// Indexing: 0-based indices
-// Note: LDS (decreasing): run on the negated array (or reversed comparator). Counts are mod `mod`.
+// Use when: longest increasing / non-decreasing subsequence (CSES 1145), n - LIS removals to sort,
+// LIS ending at each i, number of LIS.
+// Usage: lis(a, strict = true) = indices of one LIS; lis_length(a, strict)
+//        lis_ending_at(a, strict)[i] = longest ending at i; count_lis(a, mod, strict)
+// Note: decreasing: negate the array.
 
 #include <bits/stdc++.h>
 using namespace std;

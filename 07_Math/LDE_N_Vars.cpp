@@ -1,12 +1,6 @@
-// LDE N Vars: one integer solution of a[0]*x[0] + ... + a[n-1]*x[n-1] = c (x[i] any sign), or none.
-// Use when: "reach exactly c with steps a[i] forwards or backwards", Diophantine with > 2 terms.
-// Usage: vector<ll> x = find_any_solution(a, c);  // empty = no solution
-//        find_any_solution(a, b, c, x0, y0, g)     // a*x0 + b*y0 = c, g = gcd(|a|, |b|)
-// Handles: zero and negative coefficients, all-zero a (solvable iff c == 0), n = 1.
-// Time: O(n log(max |a|))
-// Indexing: 0-based; x[i] pairs with a[i]
-// Note: a solution exists iff gcd(a) divides c. x[0..n-2] are kept small (in [0, suffix gcd / g));
-//       the last one absorbs the rest. Safe in ll for |a[i]|, |c| <= 1e9. n = 0 returns {} always.
+// Use when: one integer solution of a[0]*x[0] + ... + a[n-1]*x[n-1] = c, x[i] any sign.
+// Usage: vector<ll> x = find_any_solution(a, c);  // empty = none (solvable iff gcd(a) | c)
+// Note: safe in ll for |a[i]|, |c| <= 1e9. n = 0 returns {}.
 
 #include <bits/stdc++.h>
 using namespace std;

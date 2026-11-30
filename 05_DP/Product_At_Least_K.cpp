@@ -1,13 +1,6 @@
-// Product At Least K: number of subsequences (subsets) whose product is >= K (or <= M), mod m.
-// Use when: "count subsequences with product at least K / at most M", K up to ~1e12, values >= 1;
-//           DP over the product would be too big, but floor(M / product) has O(sqrt M) values.
-// Usage: ll c = Product_At_Least_K::at_most(a, M, mod);  // product <= M (empty subset counts)
-//        ll c = Product_At_Least_K::at_least(a, K, mod); // product >= K (empty: product 1)
-// Handles: a_i = 1 (doubles), a_i > M, M = 0 (nothing), K <= 1 (every subset), duplicates.
-// Time: O(n sqrt M) | memory O(sqrt M)
-// Indexing: subsets of positions; equal values at different positions are different subsets
-// Note: every a_i must be >= 1 (zeros: handle apart). The empty subset is counted (product 1);
-//       subtract it if the problem wants non-empty. M up to ~1e13 (2 sqrt M states).
+// Use when: count subsets with product >= K or <= M (up to ~1e13), all a_i >= 1, mod m.
+// Usage: Product_At_Least_K::at_most(a, M, mod); at_least(a, K, mod); empty subset counted
+// Time: O(n sqrt M)
 
 #include <bits/stdc++.h>
 using namespace std;

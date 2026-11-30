@@ -1,11 +1,6 @@
-// Convex Hull 2: convex hull of integer points, exact arithmetic, no epsilons.
-// Use when: "smallest convex polygon containing all points", fence/perimeter, integer coordinates.
-// Usage: vector<Point> h = convexHull(pts);
-// Handles: duplicates, all points identical (returns 1 point), all collinear (returns 2 ends).
-// Not: collinear points on hull edges are dropped, not kept.
-// Time: O(n log n)
-// Indexing: hull is counter-clockwise, starting at the lowest (then leftmost) point, no repeat
-// Note: |coordinates| <= 1e9 keeps cross and squared distances inside long long.
+// Use when: convex hull of integer points, exact
+// Usage: vector<Point> h = convexHull(pts); // CCW from the lowest (then leftmost), no repeat
+// Note: collinear points on hull edges are dropped. |coordinates| <= 1e9.
 
 #include <bits/stdc++.h>
 using namespace std;

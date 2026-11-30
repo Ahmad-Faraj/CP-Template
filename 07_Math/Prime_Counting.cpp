@@ -1,14 +1,6 @@
-// Prime Counting: pi(x) and the sum of primes <= x for every x of the form n / k (Lucy Hedgehog),
-// so pi(n) for n up to 1e11 (1e12 still fits in a few seconds).
-// Use when: "how many primes are <= n" or "sum of primes <= n" with n far past sieve range, or
-// a multiplicative-function prefix sum that needs prime counts at every n / k.
-// Usage: Prime_Counting pc(n);            // counts only
-//        Prime_Counting pc(n, true, mod); // also prime sums mod mod (default 1e9+7)
-//        pc.pi(x);  pc.prime_sum(x);      // x must equal n / k for some k (any x <= sqrt n is)
-// Handles: n < 2 (pi = 0), x = n, x <= sqrt(n).
-// Time: O(n^(3/4) / log n): n = 1e11 about 0.3 s counts only, about 2x with sums
-// Indexing: none
-// Note: memory O(sqrt n). pi(x) for an x that is not some n / k returns a wrong value.
+// Use when: #primes <= n or sum of primes <= n for n up to 1e11 (1e12 in a few seconds).
+// Usage: Prime_Counting pc(n [, true, mod]);  pc.pi(x), pc.prime_sum(x) for x = n / k only
+// Time: O(n^(3/4) / log n): 1e11 ~0.3 s · Note: an x not of the form n / k gives a wrong value.
 
 #include <bits/stdc++.h>
 using namespace std;

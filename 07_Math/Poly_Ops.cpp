@@ -1,21 +1,8 @@
-// Poly_Ops: formal power series / polynomial toolkit modulo 998244353 (self-contained NTT).
-// Use when: generating functions "modulo 998244353": 1/f, ln f, e^f, sqrt f, f^k mod x^n,
-//           f / g and f % g, evaluate f at many points, polynomial through n points, f(x + c).
-// Usage: using P = Poly_Ops;  vector<ll> f = {...};          // f[i] = coefficient of x^i
-//        P::multiply(f, g);  P::add(f, g);  P::sub(f, g);  P::eval(f, x);
-//        P::inverse(f, n);  P::log(f, n);  P::exp(f, n);  P::pow(f, k, n);  // all mod x^n
-//        P::sqrt(f, n) -> {} if no square root;  auto [q, r] = P::divmod(f, g);
-//        P::evaluate(f, xs) -> f(xs[i]);  P::interpolate(xs, ys);  P::taylor_shift(f, c) = f(x + c)
-//        P::derivative(f);  P::integral(f);  P::sqrt_mod(a) -> -1 if a is no square mod MOD
-// Handles: coefficients outside [0, MOD) incl. negatives, empty inputs, n = 0, f shorter or
-//          longer than n, pow with k up to 1e18 and k = 0 (gives 1), leading zeros in pow and sqrt.
-// Time: multiply / inverse / log / exp / sqrt / pow / divmod / taylor_shift O(n log n);
-//       evaluate / interpolate O(n log^2 n). Measured n = 2e5 (-O2): multiply 0.04 s, exp 0.22 s,
-//       pow 0.31 s, divmod 0.12 s, evaluate 0.5 s, interpolate 0.8 s (n = 5e5: about 2.4x).
-// Indexing: 0-based coefficients; results of the "mod x^n" ops have exactly n entries.
-// Note: needs inverse: f[0] != 0 | log: f[0] == 1 | exp: f[0] == 0 (else assert fails).
-//       divmod trims trailing zeros (zero polynomial = {}); g must be nonzero.
-//       interpolate needs distinct xs. Lengths up to 2^23 (MOD - 1 = 119 * 2^23).
+// Use when: generating functions mod 998244353: 1/f, ln f, e^f, sqrt f, f^k mod x^n, f / g, f % g,
+//           evaluate at many points, interpolate, f(x + c).
+// Usage: using P = Poly_Ops;  P::inverse / log / exp / pow(f, k, n): all mod x^n;  sqrt: {} if none
+// Time: n = 2e5: exp 0.22 s, pow 0.31 s, evaluate 0.5 s, interpolate 0.8 s
+// Note: inverse: f[0] != 0 | log: f[0] == 1 | exp: f[0] == 0 (else assert). Length <= 2^23.
 
 #include <bits/stdc++.h>
 using namespace std;

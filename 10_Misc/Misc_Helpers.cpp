@@ -1,12 +1,6 @@
-// Misc Helpers: substring test, closed-form sums of 1..x / odds / evens, and logarithms.
-// Use when: quick "is s1 inside s2", sum of 1..n without a loop, floor(log_b(a)).
-// Usage: issubstring(a, b); sumall(n); sumodd(n); sumeven(n); log_floor(a, b); get_log(a, b)
-// Handles: x = 0, x up to the largest value whose sum still fits in ll (see Note).
-// Time: issubstring O(|s1| * |s2|) worst case; the rest O(1), log_floor O(log a)
-// Indexing: none
-// Note: sumall(x) = 1+..+x fits for x <= 4.29e9; sumodd(x) = sum of odd k <= x and
-//       sumeven(x) = sum of even k <= x fit for x <= 6074000997. All need x >= 0.
-//       get_log is floating point: floor(get_log(1000, 10)) == 2. Use log_floor for exact answers.
+// Use when: sum of 1..n / odds / evens in O(1), floor(log_b a), substring test.
+// Usage: sumall(n); sumodd(n); sumeven(n); log_floor(a, b) exact; get_log(a, b) is a double
+// Note: sumall fits for n <= 4.29e9 (sumodd / sumeven to 6.07e9). issubstring is O(|a| |b|).
 
 #include <bits/stdc++.h>
 using namespace std;

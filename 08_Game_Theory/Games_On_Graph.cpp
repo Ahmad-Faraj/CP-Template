@@ -1,12 +1,6 @@
-// Games On Graph: win / lose / draw for every position of a game whose move graph may have cycles.
-// Use when: positions can repeat so Grundy does not apply, "Win / Lose / Loop", token on a graph.
-// Usage: Games_On_Graph g(n); g.add_move(u, v); g.run(); g.winning[v] / g.losing[v] / g.draw(v)
-// Handles: cycles and self-loops (-> draw), multi-edges, several terminal positions.
-// Time: O(n + m)
-// Indexing: 0-based positions; add_move(u, v): the player to move at u may move the token to v
-// Note: a position with no moves is lost for the player to move. Neither winning nor losing = draw
-//       (play goes on forever). Call run() once, after all add_move. Recursive dfs, depth up to n:
-//       run with a big stack for n ~ 1e5+.
+// Use when: win / lose / draw when positions can repeat (move graph with cycles), Grundy fails
+// Usage: g.add_move(u, v); g.run() once; g.winning[v] / g.losing[v] / g.draw(v) · 0-based
+// Note: no moves = mover loses. Recursive dfs: big stack for n ~ 1e5.
 
 #include <bits/stdc++.h>
 using namespace std;

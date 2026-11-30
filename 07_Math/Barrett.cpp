@@ -1,18 +1,7 @@
-// Barrett: fast a * b mod m and x mod m for a modulus known only at runtime (no slow `%` by a
-// variable), plus Montgomery form for 64-bit odd moduli.
-// Use when: TLE from millions of `% m` where m is read from input, mod-mul heavy loops (matrix
-//           power, NTT-free convolution, DP) with runtime m, Miller-Rabin / Pollard rho speed-up.
-// Usage: Barrett br(m);           br.mul(a, b);  br.reduce(x);   // m < 2^32, a, b, x < m^2
-//        Fast_Mod fm(m);          fm.reduce(x);                 // any x < 2^64, m < 2^64
-//        Montgomery mg(m);        // m ODD, m < 2^62
-//        auto A = mg.to(a), B = mg.to(b);  auto C = mg.mul(A, B);  mg.from(C) == a*b % m
-//        mg.pow(a, e);            // a^e mod m on plain values
-// Handles: m = 1 (everything is 0), a or b = 0, any x < 2^64 for Fast_Mod.
-// Time: O(1) per op (one or two 128-bit multiplies, no division)
-// Indexing: none
-// Note: Barrett.mul needs a, b < m < 2^32 (then a*b < 2^64). Montgomery values live in
-//       "Montgomery form": convert with to() before mul() and back with from(); add/sub work
-//       on that form as usual mod m. Montgomery needs m odd.
+// Use when: TLE from millions of `% m` with m read at runtime (matrix power, DP, Miller-Rabin).
+// Usage: Barrett br(m) (m < 2^32, x < m^2) | Fast_Mod fm(m) (any x, m < 2^64)
+//        Montgomery mg(m): mg.from(mg.mul(mg.to(a), mg.to(b))) == a * b % m;  mg.pow(a, e)
+// Note: Montgomery needs m ODD and < 2^62; mul() takes to()-converted values, pow() plain ones.
 
 #include <bits/stdc++.h>
 using namespace std;

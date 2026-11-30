@@ -1,10 +1,7 @@
-// Combinatorics: factorial / inverse-factorial tables mod a prime; nCr, nPr, Catalan, stars-bars.
-// Use when: "how many ways to choose / arrange", "modulo 1e9+7", balls into boxes, Catalan numbers.
-// Usage: CountLib C(2e6);  C.nCr(n, r);  C.nPr(n, r);  C.catalan(n);  C.stars_bars(n, k);
-// Handles: r < 0 or r > n (returns 0), n = 0, any prime modulus below 2^31.
-// Time: build O(N) | every query O(1)
-// Indexing: build with N = largest factorial index used (catalan(n) needs 2n, stars_bars n + k - 1)
-// Note: mod must be PRIME and > N. Asking past N reads out of bounds.
+// Use when: "how many ways to choose / arrange" mod a prime: nCr, nPr, Catalan, balls in boxes.
+// Usage: CountLib C(N), N = largest factorial index used (catalan(n): 2n, stars_bars: n + k - 1)
+//        C.stars_bars(n, k) = C(n + k - 1, k - 1): n equal balls into k boxes
+// Note: mod must be PRIME and > N; asking past N reads out of bounds. r < 0 or r > n gives 0.
 
 #include <bits/stdc++.h>
 using namespace std;

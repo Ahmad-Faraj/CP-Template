@@ -1,9 +1,5 @@
-// NTT Large: polynomial product mod 998244353 for ANY length, even past NTT's 2^23 limit.
-// Use when: product length > 2^23 (~8.4e6) under 998244353, where plain NTT has no root that big.
+// Use when: product mod 998244353 longer than NTT's 2^23 (~8.4e6).
 // Usage: vector<int> c = NTT_Large::fast_ntt_poly_mul(a, b);  // a, b are restored on return
-// Handles: any lengths >= 1, lengths that are not powers of two.
-// Time: O(n log n + 64 n)
-// Indexing: 0-based; c[k] = sum a[i] * b[j] over i + j == k (mod 998244353), |c| = |a| + |b| - 1
 // Note: inputs in [0, 998244353), non-empty, |a| + |b| <= ~5e8.
 
 #include <bits/stdc++.h>

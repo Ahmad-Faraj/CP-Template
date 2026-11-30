@@ -1,17 +1,8 @@
-// Dynamic Convex Hull: insert points online; ask "is q inside the hull", max dot product, area.
-// Use when: points arrive one by one and queries interleave: "is this point inside the convex
-// hull of the points so far" (CF 70D), "max a*x + b*y over the points so far", running hull area.
-// Usage: Dynamic_Convex_Hull h;
-//        h.add(PT(x, y));          // insert a point (no-op if it is inside or on the hull)
-//        h.contains(PT(x, y));     // true if inside OR on the boundary
-//        h.max_dot(PT(a, b));      // max over all inserted points of a*x + b*y (ll)
-//        h.area2();                // twice the hull area (ll, exact)
-//        h.points();               // hull vertices, counter-clockwise, no collinear points
-// Handles: duplicates, collinear inserts, vertical / horizontal hulls, a single point, empty
-//          hull (contains false, area 0, max_dot LLONG_MIN).
-// Time: add O(log n) amortized | contains O(log n) | max_dot O(log n) | points O(h)
-// Indexing: none
-// Note: exact for |coordinates| <= 1e9 and |a|, |b| <= 1e9. Insert-only (no deletions).
+// Use when: points inserted online, queries "is q inside the hull so far" (CF 70D),
+//           max a*x + b*y over the points so far, running hull area
+// Usage: h.add(PT(x, y)); h.contains(q) (border counts); h.max_dot(PT(a, b)); h.area2() = 2 * area
+//        empty hull: contains false, max_dot LLONG_MIN
+// Note: exact for |coordinates|, |a|, |b| <= 1e9. No deletions.
 
 #include <bits/stdc++.h>
 using namespace std;

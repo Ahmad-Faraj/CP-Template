@@ -1,11 +1,7 @@
-// NTT Any Mod: exact polynomial product modulo ANY m (e.g. 1e9+7), no doubles.
-// Use when: convolution "modulo 1e9+7" (any non-NTT modulus) where FFT would lose precision.
-// Usage: vector<ll> c = NTT_Any_Mod::multiply(a, b);  // mod 1e9+7 | NTT_Any_Mod::multiply(a, b, m)
-// Handles: empty input (returns {}), coefficients outside [0, m) incl. negatives (reduced first).
-// Time: O(n log n), about 3x NTT.cpp
-// Indexing: 0-based; c[k] = sum a[i] * b[j] over i + j == k (mod m), |c| = |a| + |b| - 1
-// Note: exact while min(|a|, |b|) * (m - 1)^2 < M1 * M2 * M3 ~ 5.9e25 (m = 1e9+7: any length) and
-//       |a| + |b| - 1 <= 2^24 (~1.6e7). For m = 998244353 use NTT.cpp: it is 3x faster.
+// Use when: polynomial product modulo any m (e.g. 1e9+7) with no precision loss.
+// Usage: NTT_Any_Mod::multiply(a, b [, m = 1e9+7]);   // c[k] = sum a[i] b[j] over i + j = k
+// Time: about 3x NTT.cpp
+// Note: |a| + |b| - 1 <= 2^24; exact while min(|a|, |b|) * (m - 1)^2 < ~5.9e25.
 
 #include <bits/stdc++.h>
 using namespace std;

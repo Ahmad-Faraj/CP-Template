@@ -1,20 +1,8 @@
-// Persistent Treap: implicit (by position) sequence where every operation returns a NEW root and
-//                   old roots stay valid - split / merge / insert / erase / range sum / copy-paste.
-// Use when: "version k of the text", "undo", "copy substring [l, r) and paste it at p" (the
-//           string can grow exponentially by copy-pastes), rope with history.
-// Usage: Persistent_Treap<ll> pt; int r0 = pt.build(a);       // root id, 0 = empty sequence
-//        int r1 = pt.insert(r0, pos, x);  int r2 = pt.erase(r1, l, r);
-//        ll s = pt.sum(r2, l, r);  ll v = pt.get(r2, i);  int len = pt.size(r2);
-//        int r3 = pt.paste(r2, l, r, pos);   // insert a copy of [l, r) of r2 before position pos
-//        auto [a, b] = pt.split(r, k);  int r4 = pt.merge(a, b);  vector<ll> v = pt.to_vector(r);
-//        int r5 = pt.rebuild(r);             // compact copy, use when the pool grows too big
-// Handles: every old root stays unchanged, the same node reused many times (copy-paste), empty
-//          ranges l == r, pos == size (append).
-// Time: every operation O(log n) expected and O(log n) new nodes | build, to_vector O(n)
-// Indexing: 0-based, ranges HALF-OPEN [l, r); split(r, k) = (first k elements, rest)
-// Note: merge picks the root by subtree sizes (not stored priorities), so copy-pasted subtrees
-//       stay balanced. Nodes are never freed: if the pool passes ~1e7, rebuild() the live root
-//       and start a new Persistent_Treap from to_vector(). size() fits int only below 2^31.
+// Use when: "version k of the text", "undo", "copy [l, r) and paste it at p" (the string can
+//           grow exponentially).
+// Usage: Persistent_Treap<ll> pt; int r0 = pt.build(a);  // 0 = empty · 0-based [l, r)
+//        int r1 = pt.paste(r0, l, r, pos);  // copy [l, r) and insert it before pos
+// Note: nodes are never freed: past ~1e7, rebuild() the live root and start a new treap.
 
 #include <bits/stdc++.h>
 using namespace std;

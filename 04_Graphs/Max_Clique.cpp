@@ -1,13 +1,8 @@
-// Max Clique: largest set of pairwise adjacent nodes (and, on the complement, the largest
-//             independent set / smallest vertex cover).
-// Use when: n <= ~150: "largest group where everyone knows everyone", "most nodes with no edge
-//           between any two" (complement), "minimum vertex cover" = n - max independent set.
-// Usage: Max_Clique mc(n); mc.add_edge(u, v); vector<int> c = mc.solve();       // node list
-//        vector<int> s = mc.max_independent_set();                             // complement
-// Handles: n = 0, empty graph (answer 1 node), multi-edges, self loops (ignored).
-// Time: exponential; ~1 s for n = 155 dense random graphs, much faster on sparse ones
-// Indexing: 1-based nodes 1..n
-// Note: n <= MAXN (EDIT MAXN for bigger, the bitset size).
+// Use when: n <= ~150, "largest group where everyone knows everyone", max independent set
+//           (min vertex cover = n - max independent set)
+// Usage: vector<int> c = mc.solve(); mc.max_independent_set() · 1-based
+// Time: exponential; ~1 s at n = 155 dense
+// Note: n <= MAXN (EDIT MAXN, the bitset size).
 
 #include <bits/stdc++.h>
 using namespace std;

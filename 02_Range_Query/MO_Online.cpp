@@ -1,23 +1,11 @@
-// MO Online: forced-online range queries - precompute one window state per pair of blocks, then
-//            answer [l, r] by adding only the two partial tails; point updates touch every state.
-// Use when: Mo-style statistic (distinct count, mode, mex, sum of cnt^2) but queries are ONLINE
-//           ("l = (l' + last) mod n") so offline Mo is not allowed; optional point updates.
-// Usage: struct S {                              // your window, holding a reference to the data
-//            vector<ll> &a; vector<int> cnt; ll cur = 0;
+// MO Online: Mo-style queries that are forced online ("l = (l' + last) mod n").
+// Use when: distinct count, mode, mex, sum of cnt^2 on [l, r], online, optional point updates.
+// Usage: struct S { vector<ll> &a; vector<int> cnt; ll cur = 0;
 //            S(vector<ll> &a, int mx) : a(a), cnt(mx + 1) {}
-//            void add(int i) { if (cnt[a[i]]++ == 0) cur++; }
-//            void remove(int i) { if (--cnt[a[i]] == 0) cur--; }
-//            ll get() { return cur; }
-//        };
-//        MO_Online<S> mo(n, B, S(a, mx));        // B = block size, ~ n^(2/3) with updates
-//        ll ans = mo.query(l, r);
-//        mo.update(i, [&] { a[i] = v; });       // remove(i) from states, assign, add(i) back
-// Handles: queries inside one block (scratch state), l == r, updates between queries.
-// Time: build O(n^2 / B) adds + C^2 / 2 copies of S | query O(B) | update O((n / B)^2)
-// Indexing: 0-based, ranges inclusive [l, r]
-// Note: keeps C (C + 1) / 2 copies of S, C = ceil(n / B): pick B so they fit in memory
-//       (n = 1e5, B = 4500 -> 276 copies). add / remove must be exact inverses. S needs only a
-//       copy constructor (a reference member is fine).
+//            void add(int i); void remove(int i); ll get(); };   // remove must undo add
+//        MO_Online<S> mo(n, B, S(a, mx)); mo.query(l, r); mo.update(i, [&] { a[i] = v; });
+// Time: query O(B) | update O((n / B)^2) · Indexing: 0-based [l, r]
+// Note: keeps C (C + 1) / 2 copies of S, C = n / B: n = 1e5, B = 4500 -> 276 copies.
 
 #include <bits/stdc++.h>
 using namespace std;

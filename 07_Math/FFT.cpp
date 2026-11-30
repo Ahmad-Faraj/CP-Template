@@ -1,11 +1,6 @@
-// FFT: exact product of two integer polynomials (no modulus).
-// Use when: "number of pairs with sum k", convolution of counts, big-number multiplication.
-// Usage: vector<ll> c = multiply(a, b); | poly_pow(a, e) | mul_big_int("123", "456") == "56088"
-// Handles: negative coefficients, empty input (returns {}), leading zeros in mul_big_int input.
-// Time: O(n log n), n = padded size >= |a| + |b| - 1. long double is slow: 2^20 padded ~1.4 s
-// Indexing: 0-based; c[k] = sum a[i] * b[j] over i + j == k, |c| = |a| + |b| - 1
-// Note: exact while the TRUE |c[k]| <= ~1e17 (2^19 x 2^19 terms of 1e6 is fine).
-//       Mod answers: NTT / NTT_Any_Mod. poly_pow keeps every term: (|a| - 1) * e + 1.
+// Use when: exact integer polynomial product (no modulus): pair-sum counts, big-number multiply.
+// Usage: multiply(a, b)[k] = sum a[i] b[j] over i + j = k | poly_pow(a, e) | mul_big_int("12", "3")
+// Time: O(n log n), long double: 2^20 padded ~1.4 s · Note: exact while true |c[k]| <= ~1e17.
 
 #include <bits/stdc++.h>
 using namespace std;

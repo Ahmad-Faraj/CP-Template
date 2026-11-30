@@ -1,12 +1,8 @@
-// Li Chao Tree: minimum at x over inserted lines y = m x + c, each valid everywhere or on [l, r].
-// Use when: CHT with slopes and queries in any order, or a line only counts on a range of x
-// (Library Checker "Segment Add Get Min"), dp[i] = min over j of dp[j] + k[j] * x[i] online.
-// Usage: LiChaoTree t(-1e9, 1e9); t.add_line({m, c}); t.add_segment({m, c}, l, r); t.query(x);
-// Handles: any slope/query order, equal lines, negative m/c/x, segments [l, r] (inclusive),
-// clipped to [L, R]. query returns INF when no line covers x. Max: insert {-m, -c}, negate.
-// Time: add_line O(log C) | add_segment O(log^2 C) | query O(log C), C = R - L + 1
-// Indexing: integer x in [L, R], fixed at construction (default [-1e9, 1e9])
-// Note: nodes are made with new and never freed. Keep |m * x + c| < INF = 2e18 on [L, R].
+// Use when: min of lines y = m x + c added and queried in any order, or a line only valid on
+// [l, r] (Library Checker Segment Add Get Min).
+// Usage: LiChaoTree t(L, R) (integer x, default [-1e9, 1e9]); add_line({m, c}); query(x)
+//        add_segment({m, c}, l, r) inclusive, O(log^2); query = INF if no line; max: negate
+// Note: keep |m x + c| < 2e18 on [L, R].
 
 #include <bits/stdc++.h>
 using namespace std;

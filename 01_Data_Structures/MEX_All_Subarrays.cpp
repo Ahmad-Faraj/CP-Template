@@ -1,11 +1,7 @@
-// MEX All Subarrays: which values occur as the mex of some subarray, and the mex of all of them.
 // Use when: "mex of the mexes of all subarrays" (CF 1436E), "can some subarray have mex k".
-// Usage: vector<bool> f = subarray_mexes(a); int m = mex_of_subarray_mexes(a);
-// Handles: any values (negatives and values >= n are ignored), n = 0.
-// Time: O(n log n)
-// Indexing: a is 0-based; f has size n + 2 and f[k] = 1 iff some non-empty subarray has mex k
-// Note: mex here is the smallest missing NON-NEGATIVE integer. CF 1436E uses values 1..n and a
-//       positive mex: subtract 1 from every value, then answer mex_of_subarray_mexes(a) + 1.
+// Usage: auto f = subarray_mexes(a);  // f[k] = 1 iff some subarray has mex k
+//        int m = mex_of_subarray_mexes(a);
+// Note: mex counts from 0. CF 1436E counts from 1: subtract 1 from every value, add 1 to answer.
 
 #include <bits/stdc++.h>
 using namespace std;

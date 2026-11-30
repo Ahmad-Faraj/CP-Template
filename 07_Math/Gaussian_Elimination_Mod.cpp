@@ -1,14 +1,8 @@
-// Gaussian Elimination Mod: linear algebra over the prime field Z_p (solve, rank, det, inverse).
-// Use when: equations / determinant / rank / inverse "modulo 998244353" or any prime, counting
-//           solutions (p^(m - rank)), spanning trees mod p (det of the Laplacian minor).
-// Usage: Gauss_Mod g(p);  g.rank(a);  g.det(a);  g.inverse(a, inv) -> false if singular;
-//        g.solve(A, b, x, basis) -> false if no solution, else x = one solution and
-//        basis = null space of A (every solution is x + any combination of basis).
-// Handles: rectangular n x m, singular systems, zero rows/columns, entries outside [0, p).
-// Not: composite moduli (pivots need inverses); use Gaussian_Elimination.cpp for doubles / XOR.
-// Time: O(n * m * min(n, m)); inverse O(n^3). n = m = 500 runs in well under a second.
-// Indexing: 0-based; A is n rows of m columns, b has n entries, x and basis vectors have m.
-// Note: p must be prime and < 2^31 (products fit in long long). Matrices are taken by value.
+// Use when: solve / rank / det / inverse mod a prime; #solutions = p^(m - rank); spanning trees
+//           = det of (degree - adjacency) without row/col 0.
+// Usage: Gauss_Mod g(p);  g.inverse(a, inv) -> false if singular;  g.solve(A, b, x, basis) ->
+//        false if none, else every solution = x + any combination of basis
+// Note: p prime < 2^31.
 
 #include <bits/stdc++.h>
 using namespace std;

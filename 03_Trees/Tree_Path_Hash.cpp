@@ -1,15 +1,7 @@
-// Tree Path Hash: polynomial hash of the string read along tree path u -> v, with point updates.
-// Use when: "each node has a letter; is the word on path u-v a palindrome", "are the strings on
-//           paths a-b and c-d equal", "change the letter of node x", compare a path to a pattern.
-// Usage: Tree_Path_Hash T(n); T.add_edge(u, v); T.build(val, root = 1);  // val[v], 1..n
-//        T.get(u, v);           // hash of val[u], ..., val[lca], ..., val[v] (direction matters)
-//        T.is_palindrome(u, v); T.len(u, v);  // nodes on the path
-//        T.set(x, c);           // val[x] = c
-//        T.hash_of(s);          // hash of any sequence s (string / vector), comparable with get()
-// Handles: u == v, u ancestor of v, any root, values in [0, 2^61 - 1) (letters: use s[i] directly).
-// Time: build O(n log n) | get / is_palindrome / set O(log n)
-// Indexing: 1-based nodes; val has size n + 1 (val[0] unused)
-// Note: one random base mod 2^61 - 1; compare len() too when lengths can differ. One tree only.
+// Use when: letters on nodes: is the path u-v a palindrome, are paths a-b and c-d equal, with
+//           letter changes.
+// Usage: Tree_Path_Hash T(n); T.build(val, root);  // val[1..n]; T.get(u, v) depends on direction
+// Note: compare len(u, v) too when lengths can differ.
 
 #include <bits/stdc++.h>
 using namespace std;

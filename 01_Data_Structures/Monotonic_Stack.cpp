@@ -1,12 +1,7 @@
-// Monotonic Stack: for each index, the nearest index left / right with a smaller / greater value.
-// Use when: largest rectangle in a histogram, "next greater element", count subarrays where a[i] is
-//           the min / max (contribution technique), stock span.
-// Usage: vector<int> L = prev_smaller(a), R = next_smaller(a);  a[i] = min of a[L[i]+1 .. R[i]-1]
-// Handles: all four directions, duplicates, n = 0, any comparable T.
-// Time: O(n) each
-// Indexing: 0-based; -1 means nothing to the left, n means nothing to the right
-// Note: strict - equal values do not count. For "smaller or equal" flip >= to > (and <= to <).
-// Note: contribution counting with duplicates: use one strict side and one non-strict side.
+// Use when: nearest smaller / greater to the left / right: histogram rectangle, next greater,
+//           count subarrays where a[i] is the min / max.
+// Usage: auto L = prev_smaller(a), R = next_smaller(a);  // -1 / n when none · 0-based
+// Note: strict - equal values do not count. Counting with duplicates: one strict side only.
 
 #include <bits/stdc++.h>
 using namespace std;

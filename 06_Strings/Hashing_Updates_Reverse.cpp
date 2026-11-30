@@ -1,16 +1,6 @@
-// Hashing Updates Reverse: hash of any s[l..r] AND of its reverse while single characters change,
-// so substring equality and "is s[l..r] a palindrome" work on a mutating string.
-// Use when: "change s[i] to c" mixed with "is s[l..r] a palindrome" / "are s[a..b] and s[c..d]
-//           equal" / "longest palindrome centred at i" (binary search on is_palindrome).
-// Usage: Hashing_Updates_Reverse H(s);
-//        H.update(i, c);              // s[i] = c
-//        H.get_hash(l, r);            // hash of s[l..r]
-//        H.rev_hash(l, r);            // hash of reverse(s[l..r]); comparable with get_hash
-//        H.is_palindrome(l, r);  H.equal(l1, r1, l2, r2);
-// Handles: any char values, l == r, update to the same char. Random base, mod 2^61 - 1.
-// Time: build O(n) | update, get_hash, rev_hash, is_palindrome, equal O(log n)
-// Indexing: 0-based, inclusive l <= r.
-// Note: hashes are uint64_t: compare equal-length ranges only (equal() checks lengths).
+// Use when: updates s[i] = c mixed with "is s[l..r] a palindrome" / substring equality.
+// Usage: Hashing_Updates_Reverse H(s); update(i, c); is_palindrome(l, r); equal(l1, r1, l2, r2)
+//        rev_hash(l, r) compares with get_hash · 0-based [l, r]
 
 #include <bits/stdc++.h>
 using namespace std;

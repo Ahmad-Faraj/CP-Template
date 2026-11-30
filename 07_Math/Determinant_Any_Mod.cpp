@@ -1,13 +1,6 @@
-// Determinant Any Mod: determinant of a square matrix modulo ANY m (composite allowed), or real.
-// Use when: "determinant modulo m" where m is not prime (no inverses), spanning trees / Kirchhoff
-//           modulo a composite, or a plain floating determinant.
-// Usage: ll d = Determinant_Any_Mod::det_mod(a, m);     // a: vector<vector<ll>>, any entries
-//        long double d = Determinant_Any_Mod::det_real(a); // a: vector<vector<long double>>
-// Handles: m = 1 (answer 0), negative / huge entries, singular matrices (0), n = 0 (answer 1 % m).
-// Time: det_mod O(n^3 log m) (Euclid-style row reduction), det_real O(n^3)
-// Indexing: 0-based, a is n x n
-// Note: m up to ~4e18 (products use __int128). det_real uses partial pivoting, EPS 1e-12 on
-//       |pivot|: scale tiny matrices yourself. Matrices are taken by value.
+// Use when: det(A) mod a composite m (spanning trees mod m), or a real determinant.
+// Usage: Determinant_Any_Mod::det_mod(a, m) (m up to ~4e18) | det_real(a) (long double)
+// Time: det_mod O(n^3 log m) · Note: det_real treats |pivot| < 1e-12 as zero.
 
 #include <bits/stdc++.h>
 using namespace std;

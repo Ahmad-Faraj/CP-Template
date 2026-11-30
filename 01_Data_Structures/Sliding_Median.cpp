@@ -1,17 +1,7 @@
-// Sliding Median: multiset with insert, erase, median and the cost sum |x - median| (two
-//                 balanced multisets + their sums).
-// Use when: "median of every window of size k" (CSES Sliding Median), "min cost to make all
-//           elements of the window equal" (CSES Sliding Cost), running median of a stream,
-//           "move every point to one meeting place, minimise total distance".
-// Usage: Sliding_Median s; s.insert(x); s.erase(x); s.median(); s.cost(); s.size();
-//        s.sum_low(); s.sum_high();                 // sums of the lower / upper halves
-//        auto m = sliding_medians(a, k);            // median of every window a[i..i+k-1]
-//        auto c = sliding_costs(a, k);              // sum |a[j] - median| per window
-// Handles: duplicates, negatives, erase of one copy only (returns false if x is absent).
-// Time: insert, erase O(log n) | median, cost O(1)
-// Indexing: windows are 0-based: result[i] is for a[i..i+k-1]
-// Note: median() is the LOWER median ((size+1)/2-th smallest); cost() uses it (any median gives
-//       the same cost). median() on an empty set is undefined.
+// Use when: median of every window of size k (CSES 1076), min cost to make the window equal
+//           (CSES 1077), running median.
+// Usage: sliding_medians(a, k), sliding_costs(a, k);  // result[i] is for a[i..i+k-1]
+// Note: median() is the LOWER median.
 
 #include <bits/stdc++.h>
 using namespace std;

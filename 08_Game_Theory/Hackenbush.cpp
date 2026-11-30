@@ -1,10 +1,7 @@
-// Hackenbush: Grundy value of green Hackenbush on a graph (cut an edge; what loses ground falls).
-// Use when: "remove an edge, parts cut off from the root disappear", tree/graph cutting games.
-// Usage: Hackenbush h(n); h.set_ground(1); h.add_edge(u, v); ... h.grundy() (0 = mover loses).
-// Handles: trees, cycles, multi-edges, self loops anywhere, several ground nodes, detached parts.
-// Time: O(n + m)
-// Indexing: 1-based nodes. set_ground every ground node BEFORE add_edge (default ground: node 1).
-// Note: recursive DFS, depth up to n: big stack for long paths.
+// Use when: "cut an edge, whatever loses its path to the root falls off" (trees / graphs)
+// Usage: h.set_ground(v) BEFORE add_edge (default ground 1); h.grundy() (0 = mover loses)
+//        1-based
+// Note: recursive DFS: big stack for long paths.
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,16 +1,5 @@
-// Segment Tree AP: add an arithmetic progression to a range (a[l] += A, a[l+1] += A + D, ...,
-// a[r] += A + (r - l) * D) and ask range sums.
-// Use when: "add 1 to a[l], 2 to a[l+1], ..., r-l+1 to a[r]", "add x, x+d, x+2d ... on [l, r]",
-//           staircase / triangle updates, "a[i] += i - l + 1" style ramps.
-// Usage: Segment_Tree_AP st(n);  or st(a) (a 0-based -> positions 1..n)
-//        st.add(l, r, A, D);   // a[i] += A + (i - l) * D for i in [l, r]
-//        st.add(l, r, x);      // plain range add (D = 0)
-//        st.sum(l, r); st.get(i);
-// Handles: D negative, single-point ranges, l > r (no-op / 0), building from an array.
-// Time: build O(n) | add / sum O(log n)
-// Indexing: 1-based inclusive [l, r]
-// Note: plain ll arithmetic; for "mod p" answers replace ll with a modint. A falling progression
-//       ending at r: add(l, r, A + (r - l) * D, -D).
+// Use when: a[i] += A + (i - l) * D for i in [l, r] ("add 1, 2, 3, ..."), and range sums.
+// Usage: Segment_Tree_AP st(n); st.add(l, r, A, D); st.sum(l, r); · 1-based [l, r]
 
 #include <bits/stdc++.h>
 using namespace std;

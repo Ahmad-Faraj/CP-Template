@@ -1,16 +1,8 @@
-// DAG Reachability: for every node, how many nodes it can reach, and offline "does u reach v"
-//                   queries, by 64-bit chunked bitsets (memory O(n + m), not n^2 / 8).
-// Use when: "count the cities reachable from each city" (CSES 2138), "q queries: can u reach v"
-//           (CSES 2143), n ~ 5e4 and m ~ 1e5 in a DAG (or condense SCCs first).
-// Usage: DAG_Reachability g(n); g.add_edge(u, v);       // directed u -> v
-//        if (!g.is_dag()) ...                          // false if there is a cycle
-//        vector<int> c = g.count_reachable();          // c[u] = #v reachable from u, u included
-//        vector<char> a = g.answer({{u, v}, ...});     // a[i] = 1 if u reaches v (u reaches u)
-// Handles: multi-edges, isolated nodes, queries in any order, u == v.
-// Time: O((n + m) * n / 64) each call; ~1.2e8 word ops at n = 5e4, m = 1e5
-// Indexing: 1-based nodes; answers in query order
-// Note: needs a DAG (self loop = cycle). For a general digraph run SCC_Tarjan.cpp, build the
-//       condensation and use answer() on components (count_reachable would then need sizes).
+// Use when: "count nodes reachable from each node" (CSES 2138), "q queries: can u reach v"
+//           (CSES 2143), n ~ 5e4 (not a DAG: condense SCCs first)
+// Usage: g.is_dag(); c = g.count_reachable() (u counts itself); a = g.answer({{u, v}, ...})
+//        1-based; answers in query order
+// Time: O((n + m) * n / 64) per call
 
 #include <bits/stdc++.h>
 using namespace std;

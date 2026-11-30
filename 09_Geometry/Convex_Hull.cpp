@@ -1,11 +1,6 @@
-// Convex Hull: convex hull of floating-point points (complex<double>).
-// Use when: "smallest convex polygon containing all points" and the coordinates are not integers.
-// Usage: CH ch; vector<pt> h = ch.hull_points(pts);
-// Handles: duplicates (within EPS), all points equal (returns 1 point), all collinear (2 ends).
-// Not: collinear points on hull edges are dropped. Integer coordinates: use Convex_Hull_2 (exact).
-// Time: O(n log n)
-// Indexing: hull is counter-clockwise from the lowest-x (then lowest-y) point, no repeat
-// Note: sorts pts in place. EPS = 1e-9 is absolute, so keep coordinates within ~1e4.
+// Use when: convex hull of non-integer points (complex<double>)
+// Usage: CH ch; vector<pt> h = ch.hull_points(pts); // sorts pts in place; CCW, collinear dropped
+// Note: EPS = 1e-9 absolute: keep coordinates within ~1e4.
 
 #include <bits/stdc++.h>
 using namespace std;

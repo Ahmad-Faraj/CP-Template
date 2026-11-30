@@ -1,21 +1,8 @@
-// Segment Tree Merging: one sparse segment tree over values per set (usually per tree vertex),
-// merged child-into-parent so each vertex ends up with the multiset of its whole subtree.
-// Use when: "for every vertex, ... over the values in its subtree": most frequent colour (sum of
-//           dominating colours, CF 600E), k-th smallest, count of values in [x, y], number of
-//           distinct values; also merging sets of values small-to-large in O(log V) amortized.
-// Usage: Segment_Tree_Merging st(V, 20 * n);     // values 1..V, reserve nodes
-//        int root = 0;                            // 0 = empty set
-//        root = st.update(root, value, +1);       // insert (delta may be negative)
-//        root_p = st.merge(root_p, root_c);       // root_c is destroyed, use only root_p after
-//        st.count(root, l, r); st.kth(root, k); st.size(root);
-//        st.max_frequency(root); st.frequent_sum(root);  // top count, sum of values reaching it
-//        st.distinct(root);                       // #values with count > 0
-// Handles: empty trees, merging into empty, negative deltas (counts back to 0), ties in max freq.
-// Time: update / count / kth O(log V) | all merges together O(total inserted * log V)
-// Indexing: values 1..V
-// Note: merge is DESTRUCTIVE (b's nodes are reused). Answer each vertex's queries right after its
-//       children are merged in (offline, in post-order). Nodes ~ inserts * (log2 V + 1), 28 bytes
-//       each. Recursion depth is only log V.
+// Use when: for every vertex, a question over the values in its subtree: most frequent colour
+//           (CF 600E), k-th smallest, count in [x, y], number of distinct values.
+// Usage: Segment_Tree_Merging st(V, 20 * n); int root = 0;  // 0 = empty, values 1..V
+//        root = st.update(root, val, +1); rp = st.merge(rp, rc);  // rc is destroyed
+// Note: answer each vertex right after merging its children (post-order).
 
 #include <bits/stdc++.h>
 using namespace std;

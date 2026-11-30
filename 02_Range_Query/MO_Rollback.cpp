@@ -1,20 +1,8 @@
-// MO Rollback: Mo's algorithm that only ever ADDS and then rolls back (no remove), for windows
-// whose statistic cannot be undone element by element (max, DSU components, mex of insertions).
 // Use when: offline "[l, r]" queries where add is easy but remove is hard: max distance between
-//           equal values in a range, components using edges l..r (DSU with rollback), "max of
-//           cnt[x] * x" (JOI Historical Research), longest consecutive run of values.
-// Usage: MO_Rollback mo(n);           // positions 0..n-1 (array cells or edge indices)
-//        mo.add_query(l, r);
-//        vector<ll> ans = mo.run(
-//            [&](int i) { /* add position i, pushing undo info on your stack */ },
-//            [&]() -> int { return /* snapshot, e.g. stk.size() */; },
-//            [&](int s) { /* undo until snapshot s */ },
-//            [&]() -> ll { return /* current answer */; });
-// Handles: queries inside one block (brute force), l == r, n = 1, any query order.
-// Time: O(n sqrt(q) + q * n / sqrt(q)) add calls, i.e. O(n sqrt q) total; rollback O(undone)
-// Indexing: 0-based inclusive [l, r]; ans[i] = answer to the i-th add_query
-// Note: your structure must start empty; run() rolls back to its first snapshot per block.
-//       Pair with DSU_Rollback.cpp for connectivity (no path compression there).
+//           equal values, components of edges l..r, "max cnt[x] * x" (JOI Historical Research).
+// Usage: MO_Rollback mo(n); mo.add_query(l, r);
+//        mo.run(add(i), snapshot() -> int, undo_to(s), answer())  · 0-based [l, r]
+// Time: O(n sqrt q) adds · Note: your structure must start empty.
 
 #include <bits/stdc++.h>
 using namespace std;

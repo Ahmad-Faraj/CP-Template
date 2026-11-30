@@ -1,16 +1,8 @@
-// Suffix Array: all suffixes sorted, with the LCP array and O(1) LCP of any two suffixes.
-// Use when: "find / count a pattern", distinct substrings, longest repeated substring, longest
-//           common substring of two strings, k-th substring, comparing two substrings fast.
-// Usage: SuffixArray sa(s);  sa.p[r] = start of the r-th smallest suffix, sa.c[i] = rank of
-//        suffix i, sa.lcp[r] = LCP(p[r-1], p[r]);  sa.count(pat), sa.longest_common_prefix(i, j)
-// Handles: find, count, lower/upper, distinct_substrings, longest_repeated_substring, compare,
-//          longest_common_substring(a, b), kth_substring, min_common_substring (all listed below).
-// Time: build O(n log n) | find / count O(m log n) | longest_common_prefix, compare(i, j, l) O(1)
-// Indexing: 0-based; n = |s| + 1 (the empty suffix is included), so p[0] = |s| and lcp[0] = 0.
-// Note: characters must be > '\0' as signed char (no '\0', no bytes >= 128).
-//       Sparse table is n * 21 ints: about 85 MB at n = 1e6.
-//       longest_common_substring / min_common_substring: a and b must not contain '#' or '$'.
-//       kth_substring is O(n + k): counts substrings WITH repetition, k in [1, n(n+1)/2].
+// Use when: find / count a pattern, distinct substrings, longest repeated / common substring,
+// k-th substring, O(1) LCP of two suffixes.
+// Usage: SuffixArray sa(s); p[r] = start of the r-th smallest suffix, c[i] = rank of suffix i,
+//        lcp[r] = LCP(p[r-1], p[r]) · the empty suffix is included: p[0] = |s|
+// Note: no '\0', no bytes >= 128 (no '#' / '$' for two-string queries). ~85 MB at n = 1e6.
 
 #include <bits/stdc++.h>
 using namespace std;

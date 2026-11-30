@@ -1,11 +1,6 @@
-// Floyd Warshall: shortest paths between every pair of nodes in one O(n^3) pass.
-// Use when: n up to a few hundred and all pairs are needed, transitive closure.
-// Usage: Floyd<ll> f(n); f.add_edge(u, v, w); f.build(); f.get(u, v); f.path(u, v);
-// Handles: negative weights, negative cycles, unreachable pairs, multi-edges, paths, edges added
-//          after build (add_edge_after_build).
-// Time: build O(n^3) | get O(1) | add_edge_after_build O(n^2)
-// Indexing: 1-based nodes; the constructor takes the node count
-// Note: call build() once after all add_edge calls. Unreachable pairs stay INF: use is_inf.
+// Use when: all-pairs shortest paths, n up to ~500
+// Usage: Floyd<ll> f(n); f.build() once after edges; f.get(u, v); f.path(u, v) · 1-based
+//        f.add_edge_after_build(u, v, w) O(n^2); unreachable = INF: test with is_inf
 
 #include <bits/stdc++.h>
 using namespace std;

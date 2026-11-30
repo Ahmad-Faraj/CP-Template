@@ -1,13 +1,6 @@
-// Mod Int: an integer mod a fixed prime that does + - * / and powers with plain operators.
-// Use when: "print the answer modulo 1e9+7 / 998244353", DP counts, combinatorics, expected values
-// as p * q^-1, anywhere a forgotten % would overflow.
-// Usage: using mint = ModInt<1000000007>; mint a = -5, b = 3; mint c = a * b / 2 + 1; c.val;
-//        a.power(k); a.inverse(); 7 - a (plain integers mix in on either side); a == 3
-// Handles: negative or huge (any ll) inputs, normalised into [0, MOD); negative exponents.
-// Time: + - * O(1) | / inverse power O(log MOD)
-// Indexing: none
-// Note: MOD must be a prime below 2^31. inverse(0) = 0.
-//       No stream operators: read an ll and assign it, print x.val.
+// Use when: "answer modulo 1e9+7 / 998244353" with plain + - * / operators.
+// Usage: using mint = ModInt<1000000007>;  mint c = a * b / 2 + 1;  c.val
+// Note: MOD prime < 2^31. inverse(0) = 0. No stream operators: read an ll, print x.val.
 
 #include <bits/stdc++.h>
 using namespace std;

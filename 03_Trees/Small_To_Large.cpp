@@ -1,11 +1,6 @@
-// Small To Large: merge each child's set into its parent's, always the smaller into the larger.
-// Use when: "number of distinct colours in every subtree", per-subtree sets / maps of values.
-// Usage: Small_To_Large S(n); S.add_edge(u, v); S.colors[u].insert(c); auto d = S.run(root);
-// Handles: several values per node (insert more than one), any value range, n = 1.
-// Not: the O(n log n) sack technique (that is DSU_On_Tree.cpp); swap set<int> for map to count.
-// Time: O(n log^2 n)
-// Indexing: 1-based nodes; run() returns distinct_num with distinct_num[u] for u in 1..n
-// Note: run() empties colors[] (it is consumed). dfs is recursive (depth = tree height).
+// Use when: number of distinct colours in every subtree (CSES 1139), per-subtree sets / maps.
+// Usage: Small_To_Large S(n); S.colors[u].insert(c); auto d = S.run(root);  // d[u] · 1-based
+// Time: O(n log^2 n) · Note: run() empties colors[]. Recursive.
 
 #include <bits/stdc++.h>
 using namespace std;

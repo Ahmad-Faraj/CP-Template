@@ -1,18 +1,10 @@
-// Partisan Hackenbush: value (a dyadic surreal number) of Blue-Red Hackenbush on rooted trees /
-//           stalks; the sign says who wins.
-// Use when: "Chef deletes black edges, Ksen deletes white edges, parts cut from the root vanish",
-//           two players own different edges, sums of such games, "who wins if X moves first".
-// Usage: Partisan_Hackenbush h(n);  h.add_edge(u, v, c);   // c = 0 Blue (Left), 1 Red (Right)
-//        Partisan_Hackenbush::Surreal v = h.value(root);  // tree hanging from the ground node
-//        auto s = Partisan_Hackenbush::stalk({0, 0, 1});  // colours from the ground upward
-//        v += s;  v.sign();   // > 0 Blue wins always, < 0 Red wins always, 0 second player wins
-//        v.to_double();       // approximate value, e.g. stalk {0, 0, 1} = 1.5
-// Handles: several trees (sum their values, or hang them all on one ground node), n = 1,
-//          deep paths (iterative DFS), huge denominators (exact, no overflow).
-// Time: O(n log^2 n) (small-to-large on the binary digits)
-// Indexing: 1-based nodes; value(root) treats root as the ground
-// Note: trees only (no cycles). Green (shared) edges are not supported: use Hackenbush.cpp
-//       for all-green graphs.
+// Use when: edge cutting on rooted trees, Blue cuts only blue edges, Red only red
+//           ("Chef deletes black edges, Ksen white"), sums of such games
+// Usage: h.add_edge(u, v, c) (0 Blue, 1 Red); auto v = h.value(root) (root = ground);
+//        v += Partisan_Hackenbush::stalk({0, 0, 1}) (colours from the ground up);
+//        v.sign(): > 0 Blue wins, < 0 Red wins, 0 second player wins · 1-based
+// Time: O(n log^2 n)
+// Note: trees only (no cycles).
 
 #include <bits/stdc++.h>
 using namespace std;

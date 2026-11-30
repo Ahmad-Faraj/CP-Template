@@ -1,10 +1,6 @@
-// Sparse Table 2D: max over any submatrix of a static grid in O(1).
-// Use when: "max/min/gcd of the submatrix (x1,y1)..(x2,y2)", no updates, very many queries.
-// Usage: SparseTable2D<int> st(grid); st.query(x1, y1, x2, y2);
-// Handles: idempotent merges only (max, min, gcd, and, or). Static grid, no updates.
-// Time: build O(n m log n log m) | query O(1) | memory O(n m log n log m)
-// Indexing: 0-based, rectangles inclusive (x = row, y = column); grid must be non-empty
-// Note: 500 x 500 ints take ~65 MB. To change the operation, edit merge() only.
+// Use when: max / min / gcd of a submatrix, static grid, very many queries.
+// Usage: SparseTable2D<int> st(grid); st.query(x1, y1, x2, y2);  // edit merge() · 0-based
+// Note: 500 x 500 ints take ~65 MB.
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,18 +1,7 @@
-// Smallest K Divisors: smallest number with exactly k divisors, the same answer mod p when it is
-// astronomically large, and the most divisors any number <= N has (highly composite search).
-// Use when: "smallest n with exactly k divisors" (CF 27E), "answer modulo 1e9+7" for k up to
-//           1e12, "max number of divisors of a number <= 1e18", "smallest number with the most
-//           divisors up to N".
-// Usage: using SK = Smallest_K_Divisors;
-//        SK::smallest_exact(k);            // exact value, or -1 if it exceeds limit (default 1e18)
-//        SK::smallest_exact_mod(k, mod);   // the same number mod `mod`, any k <= ~1e12
-//        auto [cnt, x] = SK::max_divisors(N);  // max d(x) over x <= N, smallest such x
-// Handles: k = 1 (answer 1), k prime (2^(k-1)), N < 2 ({1, 1}).
-// Time: smallest_exact / max_divisors well under 1 ms for 1e18 | smallest_exact_mod O(d(k)^2)
-//       memoised states
-// Indexing: none
-// Note: smallest_exact_mod compares candidates by log (double): ties within 1e-9 relative may
-//       pick either. max d(x) for x <= 1e18 is 103680.
+// Use when: smallest n with exactly k divisors (CF 27E), also mod p for k up to 1e12; the most
+//           divisors any x <= N has (103680 for 1e18).
+// Usage: Smallest_K_Divisors::smallest_exact(k) -> -1 if > 1e18;  smallest_exact_mod(k, mod);
+//        max_divisors(N) -> {max d(x), smallest such x}
 
 #include <bits/stdc++.h>
 using namespace std;

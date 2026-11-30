@@ -1,12 +1,7 @@
-// DSU Range Parallel: union a+i with b+i for all i in [0, len), one DSU per power-of-two block.
-// Use when: "s[a..a+len) equals s[b..b+len)", palindrome / equal-substring constraints, "add edges
-// (a+i, b+i) for i < k", then count classes (answer = 26^components) or merge sums online.
-// Usage: DSU_Range_Parallel d(n); d.unite(a, b, len); d.find(x); d.components;
-//        d.unite(a, b, len, [&](int keep, int gone) { val[keep] += val[gone]; }); // real merges
-// Handles: len = 0, overlapping ranges, a == b, repeats; online (find is valid after any unite).
-// Time: all unites together O((n log n + q) * alpha); f runs once per level-0 merge (<= n - 1)
-// Indexing: 0-based, needs 0 <= a, b and a + len, b + len <= n
-// Note: f(keep, gone): keep = the new root, gone = the root merged into it.
+// Use when: union a+i with b+i for all i < len: "s[a..a+len) equals s[b..b+len)", palindrome
+//           constraints, then answer = 26^components.
+// Usage: DSU_Range_Parallel d(n); d.unite(a, b, len, [&](int keep, int gone) {...}); · 0-based
+// Time: O((n log n + q) * alpha); the lambda runs once per real merge (<= n - 1)
 
 #include <bits/stdc++.h>
 using namespace std;

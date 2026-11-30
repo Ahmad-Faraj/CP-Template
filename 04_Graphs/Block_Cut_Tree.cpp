@@ -1,15 +1,8 @@
-// Block Cut Tree: vertex-biconnected components (blocks), cut vertices, and the block-cut tree.
-// Use when: "must every path from u to v pass through x", "cut vertices on the u-v path",
-//           "split into 2-vertex-connected parts", queries on paths through articulation points.
-// Usage: Block_Cut_Tree B(n); B.add_edge(u, v); B.build();
-//        B.comps[b] = vertices of block b, B.is_cut[v], B.tree = adjacency of the block-cut tree.
-// Handles: disconnected graphs, multi-edges, self loops (ignored), isolated vertices (own block).
-// Time: O(n + m)
-// Indexing: 1-based vertices. Blocks 0-based; in tree, vertex v is node v and block b is node
-//           n + 1 + b (tree has n + 1 + comps.size() nodes, node 0 unused). Each tree edge joins
-//           a vertex and a block containing it, so it is bipartite (a forest if disconnected).
-// Note: a bridge is a block of 2 vertices. Cut vertices strictly inside the u-v tree path are the
-//       vertices every u-v path must use. dfs recurses up to n deep.
+// Use when: "must every u-v path pass through x", parts that survive losing any one vertex
+// Usage: B.build(); B.comps[b] = vertices of block b; B.is_cut[v]; B.tree = adjacency
+//        tree nodes: vertex v = v (1-based), block b = n + 1 + b (blocks 0-based)
+// Note: the cut vertices strictly inside the u-v tree path are exactly those every u-v path uses.
+//       dfs recurses up to n deep.
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,11 +1,6 @@
-// Deque Trick: DP whose transition is a max over the last k states, kept in a monotonic deque.
-// Use when: dp[i][j] = a[i] + max(dp[i-k..i-1][j-1]), "every k consecutive must contain a pick"
-// (CF 1077F2), any sliding-window max/min inside a DP transition.
-// Usage: ll best = max_pick_every_k(a, k, x); // exactly x picks, every k in a row has one, else -1
-// Handles: impossible (-1), k >= n, x = 0, x > n.
-// Time: O(n * x), memory O(n)
-// Indexing: a is 0-based
-// Note: needs a[i] >= 0 (-1 means impossible). For a min window pop on <= and use +INF for "none".
+// Use when: dp[i][j] = a[i] + max(dp[i-k..i-1][j-1]), every k in a row has a pick (CF 1077F2).
+// Usage: max_pick_every_k(a, k, x) = best sum with exactly x picks, -1 if impossible (a[i] >= 0)
+// Time: O(n x)
 
 #include <bits/stdc++.h>
 using namespace std;

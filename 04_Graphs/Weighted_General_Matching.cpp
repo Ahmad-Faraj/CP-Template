@@ -1,16 +1,8 @@
-// Weighted General Matching: maximum total weight matching in any undirected graph (weighted
-//                            blossom, O(n^3)); not necessarily a maximum-cardinality matching.
-// Use when: "pair up items (odd cycles allowed), each pair has a profit, maximize total profit",
-//           min-cost perfect matching on a general graph (see Note), Chinese postman with many
-//           odd nodes.
-// Usage: Weighted_General_Matching M(n); M.add_edge(u, v, w); auto [weight, cnt] = M.solve();
-//        M.match[v] : partner of v, 0 if unmatched;  M.pairs() : list of matched (u, v), u < v
-// Handles: multi-edges (keeps the heaviest), isolated nodes, disconnected graphs.
-// Time: O(n^3); memory O(n^2), about 16 MB at n = 400 (keep n <= ~500)
-// Indexing: 1-based nodes 1..n (0 means "none")
-// Note: weights must be > 0; an edge with w <= 0 is treated as absent. Min-cost PERFECT
-//       matching: use w' = BIG - w with BIG > n * max w, check pairs == n / 2, cost =
-//       pairs * BIG - weight. Self loops are ignored.
+// Use when: pair up items (not bipartite), each pair has a profit, maximize total profit
+// Usage: auto [weight, cnt] = M.solve(); M.match[v] (0 = unmatched); M.pairs() · 1-based
+// Time: O(n^3), memory 16 MB at n = 400 (n <= ~500)
+// Note: w <= 0 = no edge. Min-cost perfect: w' = BIG - w (BIG > n * max w), check
+//       cnt == n / 2, cost = cnt * BIG - weight.
 
 #include <bits/stdc++.h>
 using namespace std;

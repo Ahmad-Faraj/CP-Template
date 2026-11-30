@@ -1,14 +1,7 @@
-// Bridges: the edges whose removal disconnects the graph, plus the two-edge-connected components
-//          they separate.
-// Use when: "which roads are critical", "how many edges must fail to split the network", building a
-//           bridge tree.
-// Usage: Bridges b(n); b.add_edge(u, v); b.run(); b.bridge_list; b.component_of(u);
-//        b.bridge_tree();
-// Handles: multi-edges (two parallel edges are never a bridge), self loops, disconnected graphs.
-// Time: O(n + m)
-// Indexing: 1-based nodes; component ids run 1..component_count
-// Note: run() is recursive. A bridge is an EDGE - for the vertex version see
-//       Articulation_Points.cpp.
+// Use when: "which roads, if closed, disconnect the network", tree of the parts between bridges
+// Usage: b.run(); b.bridge_list; b.component_of(u) (1..component_count); b.bridge_tree()
+//        1-based
+// Note: run() is recursive: big stack near 2e5.
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,16 +1,9 @@
-// Half Plane Intersection: the convex polygon common to n half-planes "left of the line a -> b".
-// Use when: "region satisfying all constraints a*x + b*y <= c", kernel of a polygon (where a guard
-//           sees every wall), feasible area / largest region, "is the intersection empty".
-// Usage: Half_Plane_Intersection H; H.add(a, b);            // keep the LEFT side of a -> b
-//        H.add_abc(A, B, C);                               // keep A*x + B*y <= C
-//        vector<Half_Plane_Intersection::P> poly = H.solve(); long double s = H.area(poly);
-// Handles: parallel and duplicate half-planes, empty intersection (empty vector), unbounded input
-//          (a box |x|, |y| <= INF is always added), points on the border count as inside.
-// Time: O(n log n)
-// Indexing: result polygon is counter-clockwise, no repeated first vertex
-// Note: EPS = 1e-9 is absolute and INF = 1e9 bounds the box: keep coordinates around <= 1e6.
-//       A zero-area answer (a segment or point) may come back with repeated vertices, or empty.
-//       Kernel of a polygon: add(p[i], p[i + 1]) for every edge of a counter-clockwise polygon.
+// Use when: region with a*x + b*y <= c for every constraint, feasible area, "is it empty",
+//           where one guard sees every wall (add(p[i], p[i + 1]) for each edge of a CCW polygon)
+// Usage: H.add(a, b) keeps LEFT of a -> b; H.add_abc(A, B, C) keeps A*x + B*y <= C
+//        auto poly = H.solve() (CCW, empty if none); H.area(poly)
+// Note: EPS = 1e-9, box |x|, |y| <= 1e9 added: keep coordinates <= ~1e6. A zero-area answer may
+//       repeat vertices or come back empty.
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,16 +1,8 @@
-// BFS 01: shortest paths when every edge costs 0 or 1 (deque BFS), from one or many sources.
-// Use when: "minimum number of walls to break / doors to open / direction changes", "cost 0 to
-//           go straight, 1 to turn", multi-source "distance to the nearest monster / exit".
-// Usage: BFS_01 g(n); g.add_edge(u, v, w, bidirectional = true);   // w is 0 or 1
-//        auto d = g.run({s1, s2, ...}); g.path(t);                  // path from its nearest source
-//        auto D = grid_bfs01(R, C, {{r, c}, ...}, cost);            // grid version
-//          cost(r, c, nr, nc) -> 0 / 1, or -1 if the move is blocked (walls, out of range is
-//          already checked); D[r][c] = -1 if unreachable
-// Handles: multi-source, plain BFS (all w = 1), 0-weight cycles, unreachable nodes (dist = INF).
-// Time: O(n + m) | grid O(R * C)
-// Indexing: graph 1-based nodes 1..n; grid 0-based (r, c)
-// Note: weights other than 0/1 break it (use Dijkstra.cpp). Grid moves are 4-directional; EDIT
-//       DR / DC for 8 directions or knight moves.
+// Use when: every edge costs 0 or 1: "fewest walls to break / turns", multi-source nearest exit
+// Usage: g.add_edge(u, v, w, bidirectional = true); auto d = g.run({s1, s2, ...}); g.path(t)
+//        D = grid_bfs01(R, C, {{r, c}, ...}, cost); cost(r, c, nr, nc) -> 0, 1, or -1 = blocked
+//        graph 1-based, unreachable INF · grid 0-based, unreachable -1
+// Note: grid moves are 4-directional; EDIT DR / DC for 8 directions or knight moves.
 
 #include <bits/stdc++.h>
 using namespace std;

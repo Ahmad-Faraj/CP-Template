@@ -1,16 +1,8 @@
-// Lagrange Interpolation: evaluates the unique degree-<=n polynomial through n+1 points at any x,
-// mod a prime; O(n) when the points are x = 0..n, O(n^2) for arbitrary points.
-// Use when: "sum of i^k for i <= n" with huge n, an answer that is a polynomial in n of small
-// degree (brute force small n, then interpolate), "n up to 1e18, k up to 1e6".
-// Usage: Lagrange_Interpolation L(mod);           // mod prime, default 1e9+7
-//        L.eval_consecutive(y, x);                // y[i] = P(i), i = 0..n; returns P(x)
-//        L.eval(xs, ys, x);                       // P(xs[i]) = ys[i], xs distinct mod p
-//        L.power_sum(n, k);                       // sum_{i=1..n} i^k mod p, O(k log)
-// Handles: x equal to a sample point, x huge or negative (taken mod p), n = 0, empty y (0).
-// Time: eval_consecutive O(n + log p) | eval O(n^2 + n log p) | power_sum O(k log k)
-// Indexing: 0-based samples
-// Note: mod must be PRIME and larger than the number of points (n + 1).
-//       A sum of a degree-d polynomial is a degree-(d+1) polynomial: give d + 2 samples.
+// Use when: the answer is a degree-d polynomial in n, n up to 1e18: brute force d + 1 values,
+//           then evaluate; sum_{i<=n} i^k.
+// Usage: Lagrange_Interpolation L(mod);  L.eval_consecutive(y, x), y[i] = P(i), i = 0..d;
+//        L.eval(xs, ys, x) O(n^2);  L.power_sum(n, k)
+// Note: mod PRIME > #points. A sum of a degree-d polynomial has degree d + 1: give d + 2 samples.
 
 #include <bits/stdc++.h>
 using namespace std;

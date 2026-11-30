@@ -1,21 +1,13 @@
-// Segment Tree Lazy Generic: lazy segment tree where you plug in the node, the tag and the ops.
-// Use when: range update + range query and the ops are not plain add/sum (affine, assign,
-//           composite, max subarray, ...); op may be non-commutative (left-to-right is kept).
-// Usage: write one struct M { S, F, op, e, mapping, composition, id } then LazySeg<M> t(v); e.g.
-//        struct M { // range affine x -> a*x+b, range sum (mod 998244353)
+// Use when: range update + range query beyond add / sum: a[i] = b*a[i] + c, assign, max subarray.
+// Usage: struct M { // range a[i] = a*a[i] + b, range sum (mod 998244353)
 //            struct S { ll sum, len; };  struct F { ll a, b; };
 //            static S op(S x, S y) { return {(x.sum + y.sum) % MOD, x.len + y.len}; }
 //            static S e() { return {0, 0}; }
 //            static S mapping(F f, S x) { return {(f.a * x.sum + f.b * x.len) % MOD, x.len}; }
 //            static F composition(F f, F g) { return {f.a * g.a % MOD, (f.a * g.b + f.b) % MOD}; }
 //            static F id() { return {1, 0}; } };   // leaves start as S{a[i], 1}
-//        t.apply(l, r, F{a, b}); t.prod(l, r).sum; t.set(p, x); t.get(p); t.all_prod();
-//        t.apply(p, f); t.max_right(l, g) / t.min_left(r, g) with g(e()) == true and g monotone.
-// Handles: n = 0, empty ranges l == r, non-commutative op, point and range updates.
-// Time: build O(n) | set, get, prod, apply, max_right, min_left O(log n) | all_prod O(1)
-// Indexing: 0-based, ranges HALF-OPEN [l, r)
-// Note: mapping(f, x) = f applied to x; composition(f, g) = "g first, then f". mapping must work
-//       on a whole segment, so keep len (or whatever it needs) inside S.
+//        LazySeg<M> t(v); t.apply(l, r, F{a, b}); t.prod(l, r).sum; · 0-based [l, r)
+// Note: composition(f, g) = "g first, then f". Keep len (or whatever mapping needs) inside S.
 
 #include <bits/stdc++.h>
 using namespace std;

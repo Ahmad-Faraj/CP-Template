@@ -1,12 +1,7 @@
-// Knuth Optimization: interval DP dp[l][r] = min over l < m < r of dp[l][m] + dp[m][r] + cost(l,r).
-// Use when: split/merge adjacent ranges - stick cutting (UVA 10003), breaking strings
-// (ZOJ 2860), optimal BST, merging piles - and the O(n^3) interval DP is too slow.
-// Usage: ll best = knuth(n, [&](int l, int r) -> ll { return x[r] - x[l]; }); // dp[0][n]
-// Handles: n = 0 and n = 1 (answer 0). Needs opt[l][r-1] <= opt[l][r] <= opt[l+1][r]: holds
-// when cost satisfies the quadrangle inequality and never shrinks as the interval grows.
+// Use when: dp[l][r] = min_{l<m<r} dp[l][m] + dp[m][r] + C(l, r), C(a,c) + C(b,d) <= C(a,d) +
+// C(b,c) and C(b,c) <= C(a,d) for a <= b <= c <= d (stick cutting UVA 10003, merging piles).
+// Usage: ll best = knuth(n, C);   // dp[0][n] over points 0..n, dp[l][l+1] = 0
 // Time: O(n^2), memory O(n^2)
-// Indexing: 0-based points 0..n; dp[l][l+1] = 0 (nothing to split)
-// Note: without the monotone opt it is silently wrong.
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,13 +1,6 @@
-// Subset Convolution: h[S] = sum over disjoint A, B with A | B = S of f[A] * g[B], mod a prime.
-// Use when: "split the set S into two disjoint parts", "sum over submasks T of S of f[T] *
-// g[S ^ T]" for every S at once, partition a set into groups (apply convolve repeatedly).
-// Usage: Subset_Convolution sc(998244353);
-//        vector<ll> h = sc.convolve(f, g);    // f.size() == g.size() == 2^B
-// Handles: B = 0 (size 1), negative or unreduced inputs (taken mod first).
-// Time: O(B^2 * 2^B): B = 20 about 1 s
-// Indexing: 0-based masks; result[S] for S in [0, 2^B)
-// Note: mod must be < 2^30. Memory 2 * (B + 1) * 2^B uint32: B = 20 is about 200 MB in total.
-//       For A | B = S with A, B allowed to overlap (OR convolution) use FWHT or SOS instead.
+// Use when: h[S] = sum_{T submask of S} f[T] * g[S ^ T] for every S, mod a prime < 2^30.
+// Usage: Subset_Convolution sc(998244353); auto h = sc.convolve(f, g);   // sizes 2^B
+// Time: O(B^2 2^B): B = 20 ~1 s · memory ~200 MB at B = 20
 
 #include <bits/stdc++.h>
 using namespace std;

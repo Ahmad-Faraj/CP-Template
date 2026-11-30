@@ -1,19 +1,7 @@
-// Pell: fundamental solution of x^2 - D y^2 = 1 (and of = -1) from the continued fraction of
-// sqrt(D), plus the next solutions.
-// Use when: "x^2 - D*y^2 = 1 in positive integers", "smallest x", "n-th solution", recurrences
-//           like "triangular numbers that are squares", "x^2 - D y^2 = -1 solvable?".
-// Usage: using P = Pell;  using u128 = unsigned __int128;
-//        auto [ok, x, y] = P::fundamental(D);       // smallest x, y > 0; ok false: none/overflow
-//        auto [ok, x, y] = P::fundamental_neg(D);   // x^2 - D y^2 = -1, ok = false if unsolvable
-//        auto [nx, ny] = P::next(x, y, x1, y1, D);  // (x + y sqrt D)(x1 + y1 sqrt D)
-//        P::period(D);                              // length of the period of sqrt(D)'s CF
-//        P::to_string(x);                           // print a u128
-// Handles: D a perfect square or D <= 0 (ok = false), D = 2, 3, any D with a short period.
-// Time: O(period) <= O(sqrt(D) log D)
-// Indexing: none
-// Note: x can be enormous (D = 61: x = 1766319049; D = 991: x ~ 3.8e29). Values are u128;
-//       ok = false when a value passes 2^127. For bigger answers you need Big_Int (10_Misc).
-//       next() multiplies, so it also overflows quickly: check sizes.
+// Use when: x^2 - D y^2 = 1 (or = -1) in positive integers: smallest x, then the next ones.
+// Usage: auto [ok, x, y] = Pell::fundamental(D) / fundamental_neg(D);  // u128, ok false: none or
+//        overflow;  Pell::next(x, y, x1, y1, D) = (x + y sqrt D)(x1 + y1 sqrt D);  to_string(x)
+// Note: x can be huge (D = 991: x ~ 3.8e29); past 2^127 needs Big_Int (10_Misc).
 
 #include <bits/stdc++.h>
 using namespace std;

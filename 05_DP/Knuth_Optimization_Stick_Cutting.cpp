@@ -1,10 +1,6 @@
-// Stick Cutting: min total cost to make every cut of a stick; a cut costs the current piece length.
-// Use when: UVA 10003 / ZOJ 2860 "breaking strings", any "cut or merge in some order, pay the
-// piece size" interval DP (matrix-chain shape) whose O(n^3) is too slow.
-// Usage: ll best = stick_cutting(len, cuts); // cuts = distinct positions in (0, len), any order
-// Handles: no cuts (0), unsorted cuts.
-// Time: O(n^2), n = number of cuts
-// Indexing: none (cuts are positions along the stick)
+// Use when: cut a stick at given points, each cut costs the current piece length (UVA 10003).
+// Usage: ll best = stick_cutting(len, cuts);   // distinct cuts in (0, len), any order
+// Time: O(n^2)
 
 #include <bits/stdc++.h>
 using namespace std;

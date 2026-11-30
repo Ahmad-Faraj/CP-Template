@@ -1,15 +1,8 @@
-// Virtual Tree: compress a tree onto k marked nodes plus their pairwise LCAs (<= 2k - 1 nodes).
-// Use when: many queries, each on a small set of "important" / marked nodes, sum of k <= 2e5;
-//           "cut the fewest nodes to separate the marked ones", DP over only the marked nodes.
-// Usage: Virtual_Tree vt(n); vt.add_edge(u, v, w = 1); vt.build(root);
-//        vector<int> nodes = vt.make(keys); // nodes[0] = virtual root, sorted by DFS entry time
-//        vt.vpar[x] (-1 for nodes[0]), vt.ch[x] (children), vt.len(x) = weighted length x..vpar[x]
-//        vt.lca(u, v), vt.dist(u, v), vt.dep[u], vt.wdep[u] also available.
-// Handles: duplicate keys, k = 1, keys that are ancestors of other keys, empty keys (returns {}).
-// Time: build O(n log n) | make O(k log k)
-// Indexing: 1-based nodes 1..n
-// Note: make() clears ch[] of the previous make()'s nodes only. Process nodes in reverse order
-//       for a bottom-up DP (children always come after their parent).
+// Use when: many queries, each on k marked nodes, sum of k <= 2e5: DP over the marked nodes
+//           and their LCAs only (<= 2k - 1 nodes).
+// Usage: Virtual_Tree vt(n); vt.build(root); auto nodes = vt.make(keys);  // nodes[0] = root
+//        vt.vpar[x] (-1 for root), vt.ch[x], vt.len(x) · 1-based
+// Note: nodes are in dfs order: go in reverse for a bottom-up DP.
 
 #include <bits/stdc++.h>
 using namespace std;

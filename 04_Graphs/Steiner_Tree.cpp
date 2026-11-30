@@ -1,13 +1,7 @@
-// Steiner Tree: cheapest connected subgraph (a tree) containing all k terminal nodes, other
-//               nodes may be used as relays. DP over terminal subsets + Dijkstra.
-// Use when: "connect these k special cities (k <= ~10) as cheaply as possible, any other city
-//           may be used", "minimum cost to connect the houses to the power plants".
-// Usage: Steiner_Tree st(n); st.add_edge(u, v, w); ll c = st.solve(terminals);
-//        st.dp[mask][v] : min cost of a tree joining terminals in mask and node v
-// Handles: k = 0 or 1 (cost 0), duplicate terminals, disconnected terminals (returns INF).
-// Time: O(3^k * n + 2^k * m log m)
-// Indexing: 1-based nodes 1..n; terminals is a list of node ids
-// Note: memory 2^k * n ll (k = 10, n = 1e4 -> 80 MB). Weights >= 0. Undirected edges.
+// Use when: connect k <= ~10 special nodes at least cost, other nodes may be used
+// Usage: ll c = st.solve(terminals) (INF = disconnected); st.dp[mask][v] · 1-based, undirected
+// Time: O(3^k n + 2^k m log m); memory 2^k * n ll (k = 10, n = 1e4 -> 80 MB)
+// Note: weights >= 0.
 
 #include <bits/stdc++.h>
 using namespace std;

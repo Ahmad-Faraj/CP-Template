@@ -6,8 +6,8 @@ Every file will get a short header (what it does, use when, time, indexing) in p
 generated from the `Use when` lines, so a template can be found by what the problem says, not by its topic name.
 
 ✓ = verified by a brute-force test in `tests/` that calls every public method (run `tools/run_tests.sh`).
-⚠ = new (2026-11-29 coverage pass): compiles alone and under `#define int long long`, smoke-checked,
-but no `tests/` file and no judge AC yet.
+⚠ = tested: passed the 2026-11-30 brute-force stress sweep (`tests/sweep/`, realistic inputs, run with
+`#define int long long` and sanitizers), but no judge AC yet. Printed as "tested" in the notebook.
 
 Other material: `notes/` (cheat sheets, formulas) and `other/` (teammates' and coaches' templates, kept as they are).
 

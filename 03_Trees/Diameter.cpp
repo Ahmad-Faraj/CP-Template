@@ -1,11 +1,6 @@
-// Tree Diameter: the longest path in an unweighted tree - length, both endpoints, the path itself.
-// Use when: "longest path in the tree", "farthest pair of nodes", tree centre / radius.
-// Usage: Tree_Diameter T(n); T.add_edge(u, v); auto [len, a, b] = T.diameter(); T.path();
-// Handles: n = 1 (length 0, a = b = 1). After diameter(), dist[] and parent[] are rooted at a.
-// Not: weighted edges, forests (only the component of node 1 is searched).
-// Time: O(n)
-// Indexing: 1-based nodes; length counts edges
-// Note: dfs is recursive (depth = tree height), so a 2e5 path needs a big stack.
+// Use when: longest path in an unweighted tree (CSES 1131), farthest pair, tree centre.
+// Usage: Tree_Diameter T(n); auto [len, a, b] = T.diameter(); T.path();  // len in edges · 1-based
+// Note: recursive: a 2e5 path needs a big stack. Only node 1's component is searched.
 
 #include <bits/stdc++.h>
 using namespace std;

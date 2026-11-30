@@ -1,14 +1,6 @@
-// LCA O1: lowest common ancestor in O(1) per query after an O(n log n) sparse table build.
-// Use when: up to ~1e6 LCA / distance queries, LCA inside a hot loop (virtual tree, sorting by
-//           distance), "is u an ancestor of v", weighted distance between two nodes.
-// Usage: LCA_O1 g(n); g.add_edge(u, v, w = 1); g.build(root); g.lca(u, v); g.dist(u, v);
-//        g.edges_between(u, v);
-//        g.depth(u); g.is_anc(u, v); // fields: par[u] (0 for the root), dep[u], wdep[u], tin[u]
-// Handles: n = 1, u == v, weighted or unweighted edges, path-shaped trees (iterative).
-// Not: k-th ancestor or jumps (use LCA.cpp); edges changing after build().
-// Time: build O(n log n) | lca, dist, is_anc O(1)
-// Indexing: 1-based nodes 1..n
-// Note: only the component of root is built; lca of nodes outside it is garbage.
+// Use when: up to ~1e6 LCA / weighted distance queries, LCA inside a hot loop.
+// Usage: LCA_O1 g(n); g.add_edge(u, v, w = 1); g.build(root); g.lca(u, v); · 1-based
+// Note: only root's component is built. No k-th ancestor (use LCA.cpp).
 
 #include <bits/stdc++.h>
 using namespace std;

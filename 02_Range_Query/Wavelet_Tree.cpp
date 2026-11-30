@@ -1,11 +1,6 @@
-// Wavelet Tree: k-th smallest, count <= k, count == k and sum of values <= k on a static range.
-// Use when: "k-th smallest in a[l..r]", "how many in [l, r] are <= x", median of a subarray.
-// Usage: wavelet_tree t; t.init(a + 1, a + n + 1, -1e9, 1e9); t.kth(l, r, k); t.LTE(l, r, x);
-// Handles: negative values, duplicates, any value range [lo, hi] passed to init(). Static only.
-// Time: build O(n log V) | kth / LTE / count / sum O(log V), V = hi - lo + 1
-// Indexing: 1-based positions: l, r index into [from, to) as from[0] = position 1
-// Note: init() REORDERS the input array (copy it first if needed). Every value must be in [lo, hi].
-// Note: kth needs 1 <= k <= r - l + 1. "count >= x" = (r - l + 1) - LTE(l, r, x - 1).
+// Use when: k-th smallest in a[l..r], "how many in [l, r] are <= x", median of a subarray.
+// Usage: wavelet_tree t; t.init(a + 1, a + n + 1, lo, hi); t.kth(l, r, k); t.LTE(l, r, x);
+// Note: init() REORDERS the input array. Every value must be in [lo, hi]. k is 1-based.
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,18 +1,9 @@
-// Flow Lower Bounds: flows where every edge must carry between lo and hi units (L-R flow):
-//                    feasible circulation, max flow and min flow with lower bounds.
-// Use when: "each road must be used at least l and at most r times", "every edge at least once"
-//           (min flow, lo = 1), demands / supplies with ranges, "is there a valid assignment".
-// Usage: Flow_Lower_Bounds F(n); F.add_edge(u, v, lo, hi, id = -1);
-//        bool ok = F.feasible();        // circulation: no source / sink
-//        ll f = F.max_flow(s, t);       // -1 if no flow meets the bounds
-//        ll f = F.min_flow(s, t);       // -1 if no flow meets the bounds
-//        F.flow_of(id);                 // after any of the three: actual flow on edge id (>= lo)
-// Handles: lo = 0 edges, lo = hi (forced edges), multi-edges, self loops, s / t with lower-bound
-//          edges touching them.
-// Time: one or two Dinic runs: O(V^2 * E)
-// Indexing: any; nodes 0..n+9 are valid (like Max_Flow_Dinic.cpp). Edge ids >= 0 are yours.
-// Note: needs 0 <= lo <= hi. Each call rebuilds the network, so they can be called in any order.
-//       Dinic's dfs recurses up to V deep.
+// Use when: every edge needs lo <= flow <= hi: "use each road at least once" (min flow, lo = 1)
+// Usage: F.add_edge(u, v, lo, hi, id = -1); F.feasible() (no s / t, in = out at every node)
+//        F.max_flow(s, t) / F.min_flow(s, t) (-1 = no valid flow); F.flow_of(id) after any of them
+//        nodes 0..n+9 valid
+// Time: O(V^2 E)
+// Note: recursion up to V deep.
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,13 +1,7 @@
-// Random: time-seeded 64-bit generator, uniform ints / reals, shuffle, and an anti-hack hash.
-// Use when: randomized algorithms (treap priorities, hashing bases, random pivots), generators
-//           for stress tests, unordered_map that must survive anti-hash tests.
-// Usage: rand_int(l, r); rand_real(l, r); shuffle_vec(v); rng();      // raw 64-bit value
-//        unordered_map<ll, int, Splitmix_Hash> mp;  gp_hash_table<ll, int, Splitmix_Hash> g;
-//        unordered_map<pair<ll, ll>, int, Splitmix_Hash> mp2;         // pairs work too
-// Handles: negative ranges, l == r, full 64-bit keys.
-// Time: O(1) per call, shuffle O(n)
-// Indexing: rand_int is inclusive [l, r]; rand_real is [l, r)
-// Note: for a reproducible stress generator use rng.seed(atoi(argv[1])) instead of the clock.
+// Use when: random numbers, shuffles, an unordered_map safe from anti-hash tests.
+// Usage: rand_int(l, r) inclusive; rand_real(l, r) is [l, r); shuffle_vec(v); rng()
+//        unordered_map<ll, int, Splitmix_Hash> (pairs too); gp_hash_table<ll, int, Splitmix_Hash>
+// Note: reproducible stress tests: rng.seed(atoi(argv[1])).
 
 #include <bits/stdc++.h>
 using namespace std;

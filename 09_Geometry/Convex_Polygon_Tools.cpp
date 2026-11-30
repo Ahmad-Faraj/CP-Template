@@ -1,19 +1,9 @@
-// Convex Polygon Tools: point in convex polygon O(log n), diameter and minimum width (rotating
-// calipers), Minkowski sum, and cutting a polygon by a line.
-// Use when: many "is the point inside the convex fence" queries, "farthest pair of points",
-//           "narrowest slit the polygon fits through", "sum/difference of two convex shapes" (A - B
-//           touches the origin <=> the shapes touch), "the part of the polygon left of a line".
-// Usage: int s = in_convex(h, q);          // 2 inside, 1 on the border, 0 outside
-//        ll d2 = diameter2(h);              // squared farthest-pair distance, exact
-//        long double w = min_width(h);
-//        vector<PT> m = minkowski_sum(A, B);
-//        vector<PTD> c = cut_polygon(poly, a, b); long double s = area(c);  // keeps LEFT of a -> b
-// Handles: in_convex for n = 1, 2; diameter2 / min_width for n <= 2; Minkowski with points or
-//          segments; cut that removes everything (empty) or nothing.
-// Time: in_convex O(log n) | diameter2, min_width O(n) | minkowski_sum O(n + m) | cut O(n)
-// Indexing: h, A, B = convex, counter-clockwise, NO three collinear vertices (Convex_Hull_2 output)
-// Note: |coordinates| <= 1e9 keeps crosses inside long long (Minkowski sums: <= 5e8 each).
-//       Convex hull of the points first: diameter of a point set = diameter2(convex hull).
+// Use when: many "is q inside the convex polygon" queries, farthest pair, narrowest width,
+//           A + B = {a + b} (A - B contains the origin <=> they touch), cut a polygon by a line
+// Usage: in_convex(h, q) (2 in, 1 border, 0 out); diameter2(h) squared; min_width(h)
+//        minkowski_sum(A, B); cut_polygon(poly, a, b) keeps LEFT of a -> b
+//        h, A, B: convex, CCW, no three collinear (Convex_Hull_2 output)
+// Note: |coordinates| <= 1e9 (minkowski_sum: <= 5e8).
 
 #include <bits/stdc++.h>
 using namespace std;

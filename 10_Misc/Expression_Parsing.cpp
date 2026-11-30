@@ -1,14 +1,7 @@
-// Expression Parsing: evaluate an infix expression with + - * / % ^, brackets and unary minus.
-// Use when: the input IS a formula: calculator problems, nested brackets, "evaluate the expression"
-// Usage: ll v = Expression_Parsing<ll>::evaluate("2*(3+-4)^2");     // integer arithmetic
-//        double d = Expression_Parsing<double>::evaluate("1.5/(2-0.5)"); // reals, "1.5" literals
-// Handles: spaces, multi-digit and (double) decimal numbers, unary + and -, nested brackets,
-//          ^ right associative (2^3^2 = 2^9), -2^2 = -(2^2) = -4.
-// Time: O(length)
-// Indexing: none
-// Note: ll division truncates toward zero (C++), x / 0 and x % 0 crash: guard the input.
-//       ll ^ with a negative exponent gives 1. Overflow is not checked. No validation of syntax.
-//       EDIT apply() to add operators (precedence() ranks them, higher binds tighter).
+// Use when: evaluate a formula string with + - * / % ^, brackets and unary minus.
+// Usage: Expression_Parsing<ll>::evaluate("2*(3+-4)^2"); Expression_Parsing<double> for reals
+//        2^3^2 = 2^9, -2^2 = -4. EDIT apply() / precedence() for new operators.
+// Note: x / 0 and x % 0 crash, overflow and syntax are not checked.
 
 #include <bits/stdc++.h>
 using namespace std;

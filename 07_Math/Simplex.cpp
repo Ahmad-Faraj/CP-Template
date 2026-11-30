@@ -1,14 +1,6 @@
-// Simplex: linear programming, maximize c^T x subject to A x <= b and x >= 0 (real numbers).
-// Use when: "linear programming", maximize / minimize a linear objective under linear
-//           inequalities with real (fractional) variables, LP relaxations, small flow-like LPs.
-// Usage: Simplex lp(A, b, c);  // A: m rows of n entries, b: m, c: n (all double)
-//        vector<double> x;  double v = lp.solve(x);   // x = an optimal point
-//        v == -Simplex::INF -> infeasible;  v == Simplex::INF -> unbounded;  else v = max c^T x
-// Handles: negative b (two-phase start), infeasible and unbounded LPs, degenerate pivots (Bland).
-// Time: O(n m * pivots); exponential worst case, fast in practice for n, m <= a few hundred.
-// Indexing: 0-based; x has n entries.
-// Note: minimize c^T x = -max(-c)^T x. Equality a.x == v: add a.x <= v and -a.x <= -v.
-//       x >= l: substitute x = y + l. Doubles with EPS = 1e-8: no exactness, scale inputs.
+// Use when: maximize c . x subject to A x <= b, x >= 0, x real; n, m up to a few hundred.
+// Usage: Simplex lp(A, b, c);  v = lp.solve(x);   // -Simplex::INF infeasible, INF unbounded
+// Note: min c . x = -max (-c) . x; a.x == v: add <= and >=; x >= l: x = y + l. EPS = 1e-8.
 
 #include <bits/stdc++.h>
 using namespace std;

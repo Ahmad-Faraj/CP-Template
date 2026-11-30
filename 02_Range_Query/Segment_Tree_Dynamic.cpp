@@ -1,11 +1,6 @@
-// Dynamic Segment Tree: point add, range sum over a huge index range; nodes made only when touched.
-// Use when: indices up to 1e9 (or negative) arrive online, so coordinate compression is impossible.
-// Usage: Dynamic_Segment_Tree st(1, 1e9); st.update(x, +1); st.query(l, r);
-// Handles: negative coordinates, the full [-1e9, 1e9] default range, l > r (returns 0).
-// Not: range updates, assignment (update() ADDS to a position).
-// Time: update O(log C) | query O(log C), C = Rx - Lx + 1; memory O(q log C) nodes
-// Indexing: positions are the integers in [Lx, Rx] given to the constructor (inclusive)
-// Note: update() outside [Lx, Rx] corrupts the tree. Nodes are never freed (~60 bytes each).
+// Use when: point add + range sum at indices up to 1e9 (or negative), online.
+// Usage: Dynamic_Segment_Tree st(Lx, Rx);  // update() ADDS · positions in [Lx, Rx]
+// Note: update outside [Lx, Rx] corrupts the tree. Memory O(q log C) nodes, ~60 bytes each.
 
 #include <bits/stdc++.h>
 using namespace std;

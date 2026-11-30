@@ -1,11 +1,7 @@
-// Centroid Decomposition: builds the centroid tree (depth O(log n)) of a tree.
-// Use when: counting or optimising over all paths - "paths of length k", "nearest marked node".
-// Usage: centroid_decomposition cd(n); cd.add_edge(u, v); cd.decompose(); then cd.par[c].
-// Handles: any tree, n = 1. par[c] is c's parent in the centroid tree, -1 for its root.
-// Time: O(n log n)
-// Indexing: 1-based nodes
-// Note: call decompose() once; a rerun needs a fresh object.
-// Note: recursive (depth = tree height), so a 2e5 path needs a big stack.
+// Use when: counting or optimising over all paths: "paths of length k" (CSES 2080),
+//           "nearest marked node" with updates (CF 342E).
+// Usage: centroid_decomposition cd(n); cd.add_edge(u, v); cd.decompose(); cd.par[c];  // -1 = root
+// Time: O(n log n) · Indexing: 1-based · Note: recursive: a 2e5 path needs a big stack.
 
 #include <bits/stdc++.h>
 using namespace std;

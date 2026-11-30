@@ -1,11 +1,6 @@
-// Cycle Count: number of triangles (3-cycles) and 4-cycles in a simple undirected graph.
-// Use when: "count triples of mutual friends", "number of rectangles / squares of edges",
-//           "count cycles of length 3 or 4", m up to ~2e5.
-// Usage: Cycle_Count cc(n); cc.add_edge(u, v); ll t = cc.triangles(); ll q = cc.four_cycles();
-// Handles: multi-edges and self loops (dropped: the graph is made simple), isolated nodes.
-// Time: O(m * sqrt(m)) each
-// Indexing: 1-based nodes 1..n
-// Note: two cycles differ when their edge sets differ. Counts fit ll (4-cycles can be ~m^2 / 8).
+// Use when: "count triangles / 4-cycles (rectangles of edges)", m up to ~2e5
+// Usage: ll t = cc.triangles(); ll q = cc.four_cycles() · 1-based; the graph is made simple
+// Time: O(m sqrt m)
 
 #include <bits/stdc++.h>
 using namespace std;

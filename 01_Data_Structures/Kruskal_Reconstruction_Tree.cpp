@@ -1,21 +1,9 @@
-// Kruskal Reconstruction Tree: Kruskal's merges as a tree; leaves = vertices, each internal node =
-// one merge carrying its edge weight, so "edges with weight <= w" = one subtree.
-// Use when: "reachable from u using only edges of weight <= w" (count / k-th / max over that set),
-//           "minimise the largest edge on a path u..v" (minimax / bottleneck path), offline
-//           "after the roads with cost <= w are built", Peaks-style queries.
-// Usage: Kruskal_Reconstruction_Tree krt(n, edges);   // edges: vector<array<ll,3>> {w, u, v}
-//        int x = krt.component(u, w);   // KRT node whose leaves = vertices u reaches with <= w
-//        krt.lo[x], krt.hi[x];          // its leaves are krt.leaf_order[lo[x] .. hi[x] - 1]
-//        krt.component_size(u, w); krt.vertices(x); krt.val[x] (merge weight, 0 at a leaf)
-//        krt.max_edge(u, v);            // minimax edge on any u-v path; LLONG_MAX if disconnected
-//        krt.connected(u, v); krt.lca(u, v); krt.roots (one per component)
-// Handles: disconnected graphs, multi-edges, self loops, u == v (max_edge = 0), isolated vertices.
-// Time: build O(m log m + n log n) | component / max_edge / lca O(log n)
-// Indexing: vertices 1..n are the leaves, internal nodes n+1 .. total-1, node 0 = sentinel;
-//           lo / hi are positions in leaf_order (Euler order of leaves), half-open [lo, hi)
-// Note: vertex v sits at position lo[v] in leaf_order, so "subtree of x" is a contiguous range:
-//       build any array / segment tree over leaf_order. For "edges >= w" (max bottleneck) pass
-//       {-w, u, v} and negate the answers.
+// Use when: count / k-th / max over the vertices u reaches using edges <= w, "minimise the
+//           largest edge on a path u..v", offline "after the roads with cost <= w are built".
+// Usage: Kruskal_Reconstruction_Tree krt(n, edges);   // edges: {w, u, v}
+//        int x = krt.component(u, w);  // vertices = krt.leaf_order[lo[x] .. hi[x] - 1]
+//        krt.max_edge(u, v);           // LLONG_MAX if disconnected · vertices 1..n
+// Note: for "edges >= w" pass {-w, u, v} and negate the answers.
 
 #include <bits/stdc++.h>
 using namespace std;

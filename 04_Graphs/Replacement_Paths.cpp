@@ -1,15 +1,7 @@
-// Replacement Paths: shortest s-t distance in an undirected weighted graph when each single edge is
-//                    deleted (or its weight changed), all edges at once.
-// Use when: "for each road, the shortest route from s to t if that road is closed", "most vital
-//           edge", "q queries: edge i now has weight x, shortest 1 -> n" (CF 1163F).
-// Usage: Replacement_Paths g(n); int id = g.add_edge(u, v, w);   // undirected, ids 0, 1, ...
-//        auto r = g.solve(s, t);   // r[id] = shortest s-t without edge id, -1 if disconnected
-//        g.with_weight(id, x);     // shortest s-t if edge id gets weight x (after solve)
-//        g.ds[v], g.dt[v] : distances from s and to t;  g.on_path[id] : edge on the chosen path
-// Handles: multi-edges, self loops, s == t (all 0), t unreachable (all -1), several shortest paths.
-// Time: O((n + m) log n)
-// Indexing: 1-based nodes, 0-based edge ids in insertion order
-// Note: weights must be > 0 (zero-weight edges break the distance-order DP). ll distances.
+// Use when: for each edge, shortest s-t if that edge is removed / reweighted (CF 1163F)
+// Usage: int id = g.add_edge(u, v, w);  // undirected, ids 0, 1, ...
+//        auto r = g.solve(s, t) (-1 = disconnected); g.with_weight(id, x) after solve · 1-based
+// Note: weights > 0 (zero-weight edges break it).
 
 #include <bits/stdc++.h>
 using namespace std;

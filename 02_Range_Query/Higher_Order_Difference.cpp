@@ -1,17 +1,8 @@
-// Higher Order Difference: offline "add a polynomial in (i - l) to every a[i], i in [l, r]",
-//                          via difference arrays of order k; read the array once at the end.
-// Use when: "add C(i - l + k, k) to a[i] for i in [l, r]" (CF 407C Curious Array), "add 1, 2,
-//           3, ... / 1, 4, 9, ... / triangular numbers on [l, r]", many range polynomial adds
-//           and only the final array (or prefix sums of it) is asked.
-// Usage: Higher_Order_Difference h(n, K, MOD);      // K = max degree used, MOD prime
-//        h.add_binom(l, r, k, c);   // a[i] += c * C(i - l + k, k), k <= K
-//        h.add_poly(l, r, P);       // a[i] += P(i - l), P[j] = coeff of x^j, deg <= K
-//        h.add_values(l, r, v);     // a[i] += Q(i - l), Q = the poly with Q(j) = v[j], deg <= K
-//        vector<ll> a = h.build();  // a[1..n] mod MOD (a[0] unused)
-// Handles: k = 0 (plain range add), l == r, ranges ending at n, negative coefficients.
-// Time: add_binom O(k) | add_poly / add_values O(K^2) | build O(n K) | memory O(n K)
-// Indexing: 1-based inclusive [l, r]
-// Note: answers are mod a PRIME MOD (binomials need inverses). Add the original array yourself.
+// Use when: offline a[i] += P(i - l) on [l, r], P a polynomial: "add C(i - l + k, k)" (CF 407C),
+//           "add 1, 2, 3, ... / 1, 4, 9, ... on [l, r]", only the final array is asked.
+// Usage: Higher_Order_Difference h(n, K, MOD);  h.add_binom(l, r, k, c); h.add_poly(l, r, P);
+//        vector<ll> a = h.build();  // a[1..n] · 1-based [l, r]
+// Time: build O(n K), memory O(n K) · Note: MOD must be PRIME.
 
 #include <bits/stdc++.h>
 using namespace std;

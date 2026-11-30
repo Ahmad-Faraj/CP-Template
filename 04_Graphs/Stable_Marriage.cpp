@@ -1,15 +1,7 @@
-// Stable Marriage: Gale-Shapley stable matching of proposers and receivers by preference lists.
-// Use when: "no pair would both rather be with each other than with their partners", "stable
-//           matching", students / schools, men / women, residents / hospitals with capacity 1.
-// Usage: Stable_Marriage sm(n, m);           // n proposers 1..n, m receivers 1..m
-//        sm.pref_p[i] = {best receiver, ..., worst};   // receivers acceptable to proposer i
-//        sm.pref_r[j] = {best proposer, ..., worst};   // proposers acceptable to receiver j
-//        sm.solve();  sm.match_p[i] = receiver of i (0 = none);  sm.match_r[j] = proposer of j
-// Handles: n != m, incomplete lists (only mutually listed pairs can match; some stay single).
-// Time: O(sum of list sizes + n * m) (rank table)
-// Indexing: 1-based on both sides
-// Note: the result is proposer-optimal (best stable partner for every proposer, worst for every
-//       receiver); swap the roles for the receiver-optimal one. Memory: n * m int32 ranks.
+// Use when: match two sides by preference lists so no pair both prefer each other
+// Usage: sm(n, m); sm.pref_p[i] / sm.pref_r[j] = lists, best first; sm.solve();
+//        sm.match_p[i], sm.match_r[j] (0 = single) · 1-based; unlisted pairs never match
+// Note: proposers get their best stable partner, receivers their worst. Memory n * m ints.
 
 #include <bits/stdc++.h>
 using namespace std;

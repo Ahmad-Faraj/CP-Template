@@ -1,12 +1,5 @@
-// Tonelli Shanks: a square root of a modulo a prime p, i.e. x with x^2 = a (mod p).
-// Use when: "x^2 = a mod p", quadratic residue test, solving a quadratic mod p (sqrt of the
-// discriminant), "is a a perfect square modulo p".
-// Usage: sqrt_mod(a, p);   // one root r in [0, p), the other is (p - r) % p; -1 if none
-//        is_quadratic_residue(a, p);
-// Handles: a = 0 (root 0), p = 2, negative or huge a, p up to 9e18.
-// Time: O(log^2 p)
-// Indexing: none
-// Note: p must be PRIME. For a composite modulus, solve per prime (Hensel lift powers) and CRT.
+// Use when: x with x^2 = a (mod p), p prime: quadratic mod p, "is a a square mod p".
+// Usage: sqrt_mod(a, p) -> one root r, the other is (p - r) % p; -1 if none
 
 #include <bits/stdc++.h>
 using namespace std;

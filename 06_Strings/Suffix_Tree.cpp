@@ -1,24 +1,8 @@
-// Suffix Tree: compressed trie of all suffixes of s (Ukkonen, online), with node depths and leaf
-// counts; occurrence counting/listing, longest repeated substring, distinct substrings, LCS.
-// Use when: "how many times does p occur", "all positions of p", "longest substring that appears
-// at least twice", "number of distinct substrings", "longest common substring of s and t", or any
-// DFS over the suffix tree (substrings = paths from the root).
-// Usage: Suffix_Tree st(s);
-//        st.count(p);                    // occurrences of p in s (overlapping), 0 if none
-//        st.positions(p);                // sorted 0-based starts of every occurrence
-//        auto [len, pos] = st.longest_repeated();    // s.substr(pos, len), len 0 if none
-//        st.distinct_substrings();       // non-empty, ll
-//        auto [len, pos] = Suffix_Tree::lcs(s, t);   // s.substr(pos, len)
-//   Traversal: nodes are st.order (BFS from root 0, parents first); for node v:
-//        st.children(v); st.depth[v] (string depth); st.leaves[v] (occurrences of its string);
-//        edge into v spells st.a[st.l[v] .. st.r[v]) (codes); st.is_leaf(v);
-//        st.suffix_start(v) for a leaf = start of that suffix in s.
-// Handles: empty s, empty p (count = |s|, positions 0..|s|-1),
-//          letters outside the alphabet in p (count 0). s itself must use only the alphabet.
-// Time: build O(|s| * ALPHA); count O(|p|); positions O(|p| + occ log occ)
-// Indexing: 0-based positions in s; node 0 = root, node 1 is internal scratch (skip it)
-// Note: alphabet is 'a'..'z' (EDIT code() and ALPHA). Memory ~ 2|s| * ALPHA ints (int32_t):
-//       |s| = 5e5 is ~110 MB, keep |s| <= ~3e5 or shrink ALPHA.
+// Use when: occurrences / positions of p, longest repeated substring, distinct substrings, LCS of
+// s and t, or a DFS over all substrings.
+// Usage: Suffix_Tree st(s); count(p); positions(p); longest_repeated() = {len, pos}; lcs(s, t)
+//        nodes in st.order (root 0, skip node 1); depth[v], leaves[v] = occurrences, children(v)
+// Note: 'a'..'z' (EDIT code(), ALPHA). ~110 MB at |s| = 5e5: keep |s| <= ~3e5.
 
 #include <bits/stdc++.h>
 using namespace std;

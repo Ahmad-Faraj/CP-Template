@@ -1,13 +1,6 @@
-// Dynamic Diameter: weighted tree diameter (longest path) while edge weights change.
-// Use when: "change the weight of edge i, then print the diameter" after every update
-//           (CEOI 2019 Diameter / CF 1192B), longest path under edge updates.
-// Usage: Dynamic_Diameter dd(n, edges);   // edges[i] = {u, v, w}, n - 1 of them, a tree
-//        dd.set_weight(i, w);  ll d = dd.diameter();  dd.weight[i];
-// Handles: n = 1 (diameter 0), star / path shapes, repeated updates of the same edge.
-// Time: build O(n) | set_weight O(log n) | diameter O(1)
-// Indexing: vertices 0-based, edges 0-based in input order
-// Note: weights must be >= 0 (the answer uses depth[x] - 2 depth[y] + depth[z] over the Euler
-//       tour). Path weight sum must fit ll.
+// Use when: "change the weight of edge i, then print the diameter" (CEOI 2019 Diameter / CF 1192B).
+// Usage: Dynamic_Diameter dd(n, edges);  // edges[i] = {u, v, w}; set_weight(i, w); diameter()
+// Indexing: vertices and edges 0-based · Note: weights must be >= 0.
 
 #include <bits/stdc++.h>
 using namespace std;

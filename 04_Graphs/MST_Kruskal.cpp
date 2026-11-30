@@ -1,11 +1,5 @@
-// MST Kruskal: the cheapest set of edges connecting every node.
-// Use when: "connect all cities as cheaply as possible", bottleneck edges, maximum spanning tree.
-// Usage: MST_Kruskal k(n); k.add_edge(u, v, w); ll c = k.build(); if (k.is_spanning()) ...
-// Handles: disconnected graphs (spanning forest), multi-edges, self loops, negative weights,
-//          maximum spanning tree via build(true).
-// Time: O(m log m)
-// Indexing: 1-based nodes; edge ids are 0-based in the order added
-// Note: call build() once. Check is_spanning() before trusting the cost.
+// Use when: connect all nodes at least total cost (CSES 1675 Road Reparation)
+// Usage: ll c = k.build() once (build(true) = maximum); check k.is_spanning() · 1-based
 
 #include <bits/stdc++.h>
 using namespace std;

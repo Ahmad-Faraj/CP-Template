@@ -1,13 +1,7 @@
-// MO on Tree: offline path queries on a tree - by default, the number of distinct values on the
-//             path u..v.
-// Use when: "q queries each asking something about the path between u and v", no updates, ranges
-//           cannot be merged.
-// Usage: MoTree<int> mo(n, q, G, V); mo.add_query(u, v) per query; auto ans = mo.run();
-// Handles: values on nodes (default) or on edges via MoTree<int, true>. Offline only.
-// Time: O((n + q) * sqrt(q)) calls to add/remove
-// Indexing: 1-based nodes; answers come back in the order the queries were added
-// Note: values must be small non-negative ints - compress them first. Edit add()/remove() per
-//       problem.
+// Use when: offline queries about the path u..v (default: distinct values on it), no updates.
+// Usage: MoTree<int> mo(n, q, G, V); mo.add_query(u, v); mo.run();  // MoTree<int, true>: edges
+// Time: O((n + q) sqrt q) · Indexing: 1-based nodes
+// Note: values must be small non-negative ints - compress them first.
 
 #include <bits/stdc++.h>
 using namespace std;

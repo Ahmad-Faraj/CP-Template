@@ -1,10 +1,6 @@
-// Logarithmic Subarray Aggregator: counts how many subarrays give each gcd (or AND / OR) value.
-// Use when: "how many subarrays have gcd exactly x", same for bitwise AND / OR, distinct values.
+// Use when: how many subarrays have gcd (or AND / OR) exactly x.
 // Usage: auto cnt = subarray_counts(a, [](ll x, ll y) { return __gcd(x, y); }); cnt[x];
-// Handles: gcd, AND, OR (any op where growing a subarray moves the value one way), duplicates.
-// Time: O(n log(max) log n)
-// Indexing: 0-based array; the result maps each achievable value to its subarray count
-// Note: wrong for sum, max-min or xor (values do not collapse). Counts reach n(n+1)/2, so ll.
+// Note: wrong for sum, max - min, xor: the value must change only O(log) times as l moves left.
 
 #include <bits/stdc++.h>
 using namespace std;

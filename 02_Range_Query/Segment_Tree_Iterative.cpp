@@ -1,12 +1,5 @@
-// Iterative Segment Tree: range query over any associative merge, with point assignment.
-// Use when: "range sum/min/max on [l, r] with point updates" and you want the shortest, fastest
-//           segment tree.
-// Usage: SegTree st(n); st.build(a); st.update(i, v); st.query(l, r);  (edit merge and identity)
-// Handles: any associative merge with an identity; point assign, range query. No lazy, no range
-//          updates.
-// Time: build O(n) | update O(log n) | query O(log n)
-// Indexing: 0-based, query range inclusive
-// Note: change merge() and none together - none must be the identity element of merge().
+// Use when: range sum / min / max with point updates, shortest and fastest version.
+// Usage: SegTree st(n); st.build(a);  // edit merge() and none: merge(none, x) = x · 0-based
 
 #include <bits/stdc++.h>
 using namespace std;

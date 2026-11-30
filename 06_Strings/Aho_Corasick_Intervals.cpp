@@ -1,14 +1,6 @@
-// Aho Corasick Intervals: every occurrence of every pattern in a text, as [start, end] intervals.
-// Use when: "cover / delete / count all pattern occurrences", intervals for a sweep or DP.
-// Usage: Aho ac(patterns); auto iv = ac.search(text, patterns); // iv = {start, end} pairs
-//        (or: Aho ac; ac.insert(p, idx) per pattern; ac.build();)
-// Handles: overlapping occurrences, patterns inside patterns. Equal patterns give ONE interval
-//          (the last idx inserted wins), so intervals are distinct.
-// Time: build O(26 * nodes) | search O(|text| * max |p|)
-// Indexing: 0-based, inclusive [start, end] in the text; sorted by end, then by decreasing length.
-// Note: lowercase 'a'..'z' only. Empty patterns are never reported. Memory: one node per trie
-//       character (~240 bytes each). Not copyable. Long fail chains make search slow: fine
-//       for short patterns (|p| <= ~100), use Aho_Corasick.cpp output lists otherwise.
+// Use when: every pattern occurrence in a text as [start, end] intervals (cover / delete / DP).
+// Usage: Aho ac(patterns); auto iv = ac.search(text, patterns);   // 0-based inclusive, by end
+// Note: search is O(|text| max |p|): fine for |p| <= ~100. Equal patterns give one interval.
 
 #include <bits/stdc++.h>
 using namespace std;

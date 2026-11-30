@@ -1,12 +1,7 @@
-// Hashing: double-mod polynomial hash of any substring of a string or vector, O(1) per query.
-// Use when: "are these two substrings equal", distinct substrings, binary search on a length.
-// Usage: Hash<> h(s); h.equal(l1, r1, l2, r2); h.sub(l, r); h.merge_hash(l1, r1, l2, r2); h.at(i);
-// Handles: strings (any char) or vector<T> (any values, negatives too). Random base and mods.
-// Time: build O(n) | sub / at / equal / merge_hash O(1)
-// Indexing: queries are ALWAYS 1-based, l <= r. Base = 0: input is 0-based (s[0] is position 1);
-//           Base = 1: input is 1-based (s[0] is a dummy and is skipped).
-// Note: sub() / merge_hash() values are comparable only for equal lengths (equal() checks it).
-//       p, m are static: every Hash<T, Base> of the same type shares them. T must be 64-bit.
+// Use when: are two substrings equal in O(1), binary search on a length.
+// Usage: Hash<> h(s); h.equal(l1, r1, l2, r2); h.sub(l, r) · queries 1-based [l, r]
+//        Base = 1: s[0] is a dummy. sub() values compare only for equal lengths.
+// Note: T must be 64-bit; p, m are shared by every Hash of one type.
 
 #include <bits/stdc++.h>
 using namespace std;

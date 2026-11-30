@@ -1,10 +1,5 @@
-// Bipartite Check: 2-colours an undirected graph by BFS, or reports that no 2-colouring exists.
-// Use when: "split into two teams so no two friends share a team", "is the graph bipartite".
-// Usage: Bipartite_Check B(n); B.add_edge(u, v); vector<int> c = B.run(); // empty = IMPOSSIBLE
-// Handles: disconnected graphs, isolated nodes, multi-edges; a self loop makes it impossible.
-// Time: O(n + m)
-// Indexing: 1-based nodes; run() gives color[1..n] in {1, 2} (color[0] unused), {} on odd cycle
-// Note: iterative BFS, no recursion. Each component's smallest node gets colour 1.
+// Use when: "split into two teams so no two friends share a team", "is the graph bipartite"
+// Usage: vector<int> c = B.run(); c[1..n] in {1, 2}; empty = impossible (odd cycle / self loop)
 
 #include <bits/stdc++.h>
 using namespace std;

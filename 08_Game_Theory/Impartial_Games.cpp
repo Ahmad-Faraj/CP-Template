@@ -1,17 +1,9 @@
-// Impartial Games: Sprague-Grundy values, Nim (normal and misere) and compound-game win tests.
-// Use when: "both play optimally, who wins", Nim, subtraction games, several games at once.
+// Use when: "who wins", Nim, subtraction games, sums: mover wins iff g(G1) ^ ... ^ g(Gk) != 0,
+//           g(x) = mex of g over the moves of x
 // Usage: compute_grundy(h, moves, dp); normal_disjunctive_long(piles); nim_winning_move(piles)
-//        Grundy_Graph G(n); G.add_move(u, v); G.grundy(u);
-// Handles: normal play (last move wins), misere Nim, sums where you move in one game (disjunctive)
-//          or in any non-empty set of games (selective).
-// Not: sums where finishing ANY one game ends everything (Super_Win_Lose.cpp), moving in EVERY game
-//      (conjunctive: Remoteness_Suspense.cpp), cyclic move graphs (Games_On_Graph.cpp).
-// Time: compute_grundy / Grundy_Graph O(states * moves) total; the Nim tests O(number of piles)
-// Indexing: states 0..; a state with no moves has Grundy 0 (lost for the mover in normal play)
-// Note: misere is NOT "invert the answer" except for plain Nim (misere_disjunctive_long).
-//       normal_selective_variant is only proven for Nim piles; on Grundy values of other games
-//       it is unproven (matched brute force on small cases).
-//       Grundy_Graph recurses: depth up to the longest chain of moves.
+//        Grundy_Graph G(n); G.add_move(u, v); G.grundy(u) · no moves = Grundy 0
+// Note: last-move-loses is NOT "invert the answer" except plain Nim (misere_disjunctive_long).
+//       normal_selective_variant is proven only for Nim piles. Grundy_Graph recurses.
 
 #include <bits/stdc++.h>
 using namespace std;

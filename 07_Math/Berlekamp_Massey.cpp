@@ -1,15 +1,7 @@
-// Berlekamp Massey: finds the shortest linear recurrence of a sequence mod a prime, and its k-th
-// term for k up to 1e18 (Kitamasa: x^k mod the characteristic polynomial).
-// Use when: "n up to 1e18" and a DP / count whose transition is linear (matrix power would work
-// but is too slow or unknown): brute force the first ~2L terms, then ask for term k.
-// Usage: Berlekamp_Massey bm(mod);             // mod prime, default 1e9+7
-//        vector<ll> c = bm.find(s);            // s[i] = sum c[j] * s[i-1-j], j < c.size()
-//        bm.kth(s, k);                         // s[k] (0-based) from the first terms s
-//        bm.kth_with(s, c, k);                 // same with a known recurrence c, |s| >= |c|
-// Handles: all-zero sequence (empty recurrence, kth = 0), k < |s| (returned directly), negatives.
-// Time: find O(|s|^2) | kth O(L^2 log k), L = recurrence length
-// Indexing: 0-based terms
-// Note: give at least 2L terms (more is safer: 2L + 10). mod must be PRIME.
+// Use when: n up to 1e18 and s[i] = sum_j c[j] s[i-1-j] for some unknown c: brute force the
+//           first 2L + 10 terms, then ask for s[k].
+// Usage: Berlekamp_Massey bm(mod);  bm.find(s) -> c;  bm.kth(s, k) -> s[k] (0-based)
+// Time: find O(|s|^2) | kth O(L^2 log k), L = |c| · Note: mod must be PRIME.
 
 #include <bits/stdc++.h>
 using namespace std;

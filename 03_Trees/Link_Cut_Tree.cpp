@@ -1,10 +1,6 @@
-// Link Cut Tree: a rooted forest under link / cut / re-root, with path and subtree sums.
-// Use when: edges appear and vanish online and you need connectivity, LCA, path or subtree sums.
-// Usage: LCT t(n); t.upd(u, val); t.link(p, u); t.cut(u); t.query(u, v); t.subtree_sum(u);
-// Handles: make_root, find_root, get_parent, depth, lca, path add, subtree sum under any root.
-// Time: every operation O(log n) amortized
-// Indexing: 1-based nodes, all start isolated with value 0; node 0 is the null sentinel
-// Note: link needs 2 trees, cut(u) a non-root u, lca connected nodes. Queries keep the root.
+// Use when: edges added / removed online, change root; connectivity, LCA, path or subtree sums.
+// Usage: LCT t(n); t.link(p, u); t.cut(u);  // all isolated, value 0 · 1-based
+// Note: link needs 2 different trees, cut(u) a non-root u, lca connected nodes.
 
 #include <bits/stdc++.h>
 using namespace std;

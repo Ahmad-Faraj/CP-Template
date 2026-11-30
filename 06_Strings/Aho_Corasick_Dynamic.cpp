@@ -1,16 +1,8 @@
-// Aho Corasick Dynamic: a pattern set with online insert / delete, counting matches in a text.
-// Use when: "add a pattern", "remove a pattern", "how many pattern occurrences in this text".
-// Usage: aho_corasick ac; ac.insert(p); ac.delete_word(p); ac.count(t); auto occ = ac.get_occ(t);
-// Handles: duplicate patterns (counted once per copy), deleting one copy, deleting a missing word.
-// Time: insert amortised O(|p| * 26 * log n); count / get_occ O(|t| * log n + matches);
-//       delete_word rebuilds the whole bucket holding the word (O(bucket total length * 26)).
-// Indexing: patterns get ids 0, 1, 2, ... in insertion order; get_occ(t)[id] lists end positions
-//           (0-based index in t of the last character) of every match of that pattern.
-// Note: lowercase 'a'..'z' only; no empty patterns. Ids of deleted words stay reserved.
-//       Each node copies the ids of every pattern that is a suffix of it (for get_occ), even if
-//       you only call count(): many short / repeated patterns (a, a, aa, ...) blow up time+memory.
-//       One delete_word hit can cost ~50 ms on 1e5 words. For many deletes of live words, insert
-//       them into a second aho_corasick del instead and answer ac.count(t) - del.count(t).
+// Use when: patterns are added and removed online; count pattern occurrences in a text.
+// Usage: aho_corasick ac; insert(p); delete_word(p); count(t); get_occ(t)[id] = 0-based ends
+//        (ids 0, 1, ... in insert order)
+// Note: one delete can cost ~50 ms: for many deletes put them in a second `del` and answer
+//       ac.count(t) - del.count(t). Many short repeated patterns blow up time and memory.
 
 #include <bits/stdc++.h>
 using namespace std;

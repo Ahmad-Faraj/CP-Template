@@ -1,14 +1,6 @@
-// Wildcard Matching: every position where pattern p matches text t when '?' (in p, t or both)
-// matches any single character, via three NTT convolutions.
-// Use when: "pattern with wildcards / don't-care characters", "?" matches anything, |p|, |t| up
-// to ~5e5 so O(n m) is too slow (CF 1334G-like, LOJ "fuzzy matching").
-// Usage: vector<int> pos = wildcard_match(t, p);          // wildcard '?' in either string
-//        vector<int> pos = wildcard_match(t, p, '*');     // other wildcard character
-// Handles: wildcards in pattern and text, |p| > |t| (empty result), empty p (every 0..|t|).
-// Time: O((n + m) log(n + m)), 7 NTTs of size >= n + m
-// Indexing: returns 0-based starts i with t[i..i+m) matching p, increasing
-// Note: randomised (random letter values mod 998244353); a false match has probability about
-//       1 / 998244353 per position. Self-contained NTT inside.
+// Use when: '?' in the pattern or the text matches any char, |p|, |t| up to ~5e5.
+// Usage: wildcard_match(t, p, '?') = 0-based starts, increasing
+// Note: random: a false match has probability ~1e-9 per position.
 
 #include <bits/stdc++.h>
 using namespace std;

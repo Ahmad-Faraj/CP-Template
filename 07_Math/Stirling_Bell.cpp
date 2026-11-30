@@ -1,19 +1,10 @@
-// Stirling Bell: Stirling numbers (1st and 2nd kind) tables, Bell numbers, derangements,
-// Catalan and ballot counts, all mod a prime.
-// Use when: "partition n items into k non-empty groups" (S2), "permutations with k cycles" (s1),
-// "number of ways to partition a set" (Bell), "nobody gets their own gift" (derangements),
-// balanced brackets / "A stays ahead of B" (Catalan, ballot), surjections k! * S2(n, k).
-// Usage: Stirling_Bell sb(N, mod);          // tables for n <= N, mod prime (default 1e9+7)
-//        sb.s1[n][k];  sb.s2[n][k];          // unsigned 1st kind, 2nd kind, 0 <= k <= n <= N
-//        sb.bell[n];  sb.derange[n];  sb.catalan(n);  sb.ncr(n, r);  // n <= N (catalan 2n<=2N)
-//        sb.ballot_strict(a, b);  // A gets a votes, B b votes, A strictly ahead all the way
-//        sb.ballot_weak(n, m);    // n '(' and m ')' with every prefix #( >= #), n >= m
-//        sb.stirling2_single(n, k);  // S2(n, k) for huge n, k <= 2N, O(k log n)
-// Handles: k > n (0), s1[0][0] = s2[0][0] = bell[0] = derange[0] = 1, derange[1] = 0.
-// Time: build O(N^2) for the tables (set with_tables = false to skip: O(N) then)
-// Indexing: n and k from 0
-// Note: two (N+1)^2 int tables: N = 5000 is ~200 MB, keep N <= ~3000 or pass with_tables=false.
-//       mod must be PRIME and > 2N for ncr / catalan / ballot.
+// Use when: n items into k non-empty groups S2(n, k), permutations with k cycles s1(n, k), set
+//           partitions (Bell), derangements, ballot "A stays ahead of B", mod a prime.
+// Usage: Stirling_Bell sb(N, mod, with_tables);  sb.s1[n][k], sb.s2[n][k] (unsigned);
+//        ballot_strict(a, b): A always ahead;  ballot_weak(n, m): every prefix #( >= #)
+//        stirling2_single(n, k): S2 for huge n, k <= 2N
+// Note: tables are 2 (N+1)^2 ints: N = 5000 is ~200 MB, keep N <= ~3000 or with_tables = false.
+//       mod PRIME > 2N.
 
 #include <bits/stdc++.h>
 using namespace std;

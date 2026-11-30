@@ -1,15 +1,6 @@
-// Strongly Connected Components: groups a digraph into maximal sets where every node reaches every
-//                                other, by Tarjan.
-// Use when: "collapse the cycles", 2-SAT, "can everyone reach everyone", running a DAG algorithm on
-//           a cyclic graph.
-// Usage: Strongly_Connected_Components g(n); g.add_edge(u, v); g.run(); g.component_of(u);
-//        g.condensation();
-// Handles: self loops, multi-edges, disconnected graphs. Also builds the condensation DAG and
-//          answers ancestor queries.
-// Time: O(n + m)
-// Indexing: 1-based nodes; component ids run 1..count
-// Note: run() is recursive, so ~1e5 deep needs a bigger stack. Component ids come out in reverse
-//       topological order.
+// Use when: "can everyone reach everyone", collapse cycles into a DAG (CSES 1683, 1686)
+// Usage: g.run(); g.component_of(u) in 1..count; g.condensation() · 1-based
+// Note: ids come out in reverse topological order. run() is recursive: big stack at ~1e5.
 
 #include <bits/stdc++.h>
 using namespace std;

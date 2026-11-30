@@ -1,13 +1,6 @@
-// Segment Tree: range query over any associative merge, with point assignment (recursive).
-// Use when: "range sum/min/max/gcd on [l, r]" with point updates; Node can carry several fields.
-// Usage: SegTree st; st.init(n); st.build(a); st.update(i, v); st.query(l, r);
-// Handles: any associative merge with an identity, non-commutative too (merges left to right).
-// Not: range updates - see Segment_Tree_Lazy.
-// Time: init O(n) | build O(n) | update O(log n) | query O(log n)
-// Indexing: 1-based positions, query range inclusive; build() reads a[0] into position 1
-// Note: change Node, merge() and Default together - Default must be the identity of merge().
-// build() may get fewer than n values (call it right after init: it never clears the other leaves).
-// query(l, r) with l > r returns Default.
+// Use when: range sum / min / max / gcd with point updates; any f with (x*y)*z = x*(y*z).
+// Usage: SegTree st; st.init(n); st.build(a);  // a[0] -> position 1 · 1-based [l, r]
+// Note: change Node, merge() and Default together: merge(Default, x) = x.
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,20 +1,9 @@
-// Circles: circle-line / circle-circle intersection, tangents, circumcircle, incircle, minimum
-// enclosing circle and the area of two circles' overlap.
-// Use when: "where does the line cut the circle", "do the circles meet", tangent lines / belts
-//           around two pulleys, "smallest circle covering all points", "area covered by both".
-// Usage: Circle o(pt(x, y), r); point_in_circle(o, p);            // 0 out, 1 on rim, 2 inside
-//        circle_line(o, a, b); circle_segment(o, a, b);           // vector<pt>, 0..2 points
-//        bool same; circle_circle(o1, o2, same);                  // same: identical circles
-//        circle_circle_area(o1, o2); tangents_from_point(o, q);   // touch points on o
-//        tangents(o1, o2, inner);   // vector<pair<pt, pt>>: (touch on o1, touch on o2) per line
-//        circumcircle(a, b, c); incircle(a, b, c); min_enclosing_circle(pts);
-// Handles: tangency (1 point), nested / far circles (0), identical circles (same = true), q on
-//          the circle (1 tangent), collinear circumcircle (radius 0), duplicate points in MEC.
-// Time: O(1) each | min_enclosing_circle O(n) expected
-// Indexing: none
-// Note: EPS = 1e-9 is absolute, so keep coordinates within ~1e4. Angles are radians.
-//       tangents: outer (inner = false) gives 2 lines (1 if internally tangent, 0 if nested);
-//       inner gives 2 (1 if externally tangent, 0 if overlapping). Equal circles: none.
+// Use when: circle-line / circle-circle meet points, tangents, circumcircle, incircle,
+//           smallest circle covering all points, overlap area of two circles
+// Usage: Circle o(pt(x, y), r); point_in_circle(o, p) (0 out, 1 on rim, 2 in); circle_line(o, a, b)
+//        circle_circle(o1, o2, same); tangents(o1, o2, inner) -> (touch on o1, touch on o2)
+//        min_enclosing_circle(pts) O(n) expected
+// Note: EPS = 1e-9 absolute: keep coordinates within ~1e4. Angles in radians.
 
 #include <bits/stdc++.h>
 using namespace std;

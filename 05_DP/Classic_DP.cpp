@@ -1,16 +1,7 @@
-// Classic DP: edit distance (Levenshtein, with the list of operations) and longest common
-// subsequence (with one optimal subsequence), for strings or any vectors.
-// Use when: "minimum insertions / deletions / replacements to turn a into b" (CSES 1639),
-// "longest common subsequence" (AtCoder DP F), print the LCS or the edit script.
-// Usage: int d = edit_distance(a, b);                    // O(m) memory
-//        auto [d, ops] = edit_script(a, b);              // ops: {'I'|'D'|'R'|'M', i, j}
-//        int len = lcs_length(a, b);                     // O(m) memory
-//        string s = lcs(a, b);                           // one LCS (same type as a)
-// Handles: empty strings, equal strings, vector<int> or string inputs.
-// Time: O(n m) all | memory O(m) for *_length / edit_distance, O(n m) for edit_script / lcs
-// Indexing: ops give 0-based positions in the ORIGINAL a (i) and b (j): 'D' delete a[i],
-//           'I' insert b[j] before a[i], 'R' replace a[i] by b[j], 'M' a[i] == b[j] kept.
-// Note: n * m cells: reconstruction stores (n+1)(m+1) ints, keep n * m <= ~2.5e7.
+// Use when: edit distance (CSES 1639) or LCS (AtCoder DP F), also printing the edit script / LCS.
+// Usage: edit_distance(a, b), lcs_length(a, b): O(m) memory; edit_script(a, b), lcs(a, b): O(n m)
+//        ops {'I'|'D'|'R'|'M', i, j}, 0-based in the original a, b; 'I' inserts b[j] before a[i]
+// Note: edit_script / lcs store (n+1)(m+1) ints: keep n m <= ~2.5e7.
 
 #include <bits/stdc++.h>
 using namespace std;

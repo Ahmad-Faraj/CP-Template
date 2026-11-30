@@ -1,23 +1,9 @@
-// Point Location: offline, for each query point find the face of a planar subdivision (or the
-// polygon) containing it, or the segment it lies on, by one sweep line.
-// Use when: "for each of q points, which region / country / polygon contains it", "which
-// polygon does each point fall into" (Timus 1848), "the first wall below each point", with
-// up to ~2e5 non-crossing segments and queries.
-// Usage: Point_Location pl;
-//        pl.add_polygon(poly, id);            // simple polygon, either orientation
-//        pl.add_segment(a, b, above, below);  // or raw segments with the face id on each side
-//        auto res = pl.locate(queries);       // vector<Point_Location::Result>, same order
-//        res[i].face  // face / polygon id containing the point, -1 = outside everything
-//        res[i].on_edge, res[i].seg  // on a segment: seg = its index (in insertion order of
-//                                    //   distinct segments), face = that segment's 'above'
-//        res[i].seg   // otherwise: the segment directly below the point (-1 if none)
-// Handles: polygons sharing edges (merged into one segment with both faces), shared vertices,
-//          vertical edges, points on edges and on vertices, points outside every polygon.
-// Not: crossing or overlapping segments. Nested polygons via add_polygon (an inner polygon's
-//      outside is reported as -1): give such edges explicit faces with add_segment.
-// Time: O((n + q) log (n + q))
-// Indexing: 0-based; face ids are yours (any int except -1, which means "outer face")
-// Note: exact (__int128 inside), |coordinates| <= 1e9.
+// Use when: offline, which polygon / region of non-crossing segments contains each of q points
+//           (Timus 1848), or the first segment below each point, n, q up to ~2e5
+// Usage: pl.add_polygon(poly, id); pl.add_segment(a, b, above, below); res = pl.locate(queries)
+//        res[i].face (-1 = outside); res[i].on_edge; res[i].seg (the segment on, or directly below)
+// Note: no crossing segments. Nested polygons: add_polygon reports the inner one's outside as -1,
+//       use add_segment with explicit faces. |coordinates| <= 1e9.
 
 #include <bits/stdc++.h>
 using namespace std;

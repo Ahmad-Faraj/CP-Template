@@ -1,18 +1,7 @@
-// Harmonic Blocks: walks the O(sqrt n) blocks [l, r] where n / i is constant, plus the classic
-// sums built on it: sum of n mod i, sum of d(i), sum of sigma(i), sum of f(i) * (n / i).
-// Use when: "sum over i = 1..n of floor(n / i)" with n up to 1e12, "sum of n mod i", "sum of the
-// number / sum of divisors of every i <= n", Mobius sums sum mu(d) * (n/d) * (m/d).
-// Usage: for_each_block(n, [&](ll l, ll r, ll q) { ... });          // n / i = q for i in [l, r]
-//        for_each_block2(n, m, [&](ll l, ll r, ll qn, ll qm) { ... }); // n/i and m/i both fixed
-//        sum_floor(n);            // sum n / i = sum_{i<=n} d(i), exact
-//        sum_mod_i(n, mod);       // sum_{i=1..n} (n mod i), mod mod
-//        sum_sigma(n, mod);       // sum_{i<=n} sigma(i) = sum i * (n / i), mod mod
-//        // sum over i <= n of f(i) * g(n / i): inside the block add (F(r) - F(l - 1)) * g(q)
-// Handles: n = 0 (no blocks), n up to 1e18 for the walk, m != n in for_each_block2.
-// Time: O(sqrt n) blocks (for_each_block2: O(sqrt n + sqrt m))
-// Indexing: i runs over 1..n
-// Note: sum_floor is exact (fits for n <= ~4e17). Other sums are taken mod mod (any mod >= 1).
-//       For the divisors-of-d pattern sum_{d | x} use a sieve (Linear_Sieve), not blocks.
+// Use when: sum_{i=1..n} f(i) * g(n / i) for n up to 1e12: sum floor(n / i), sum n mod i,
+//           sum d(i), sum sigma(i), sum mu(d) (n/d) (m/d).
+// Usage: for_each_block(n, [&](ll l, ll r, ll q) {...});   // n / i = q for every i in [l, r]
+//        for_each_block2(n, m, [&](ll l, ll r, ll qn, ll qm) {...});  sum_floor exact, others mod
 
 #include <bits/stdc++.h>
 using namespace std;

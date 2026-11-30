@@ -1,21 +1,8 @@
-// Slope Trick: keep a convex piecewise-linear f(x) as two heaps of breakpoints; add |x - a|-type
-// terms, take prefix / suffix / sliding-window minima, read min f in O(log n) per operation.
-// Use when: "make the array non-decreasing with min total |change|" (CSES 2132 / CF 713C),
-// dp[i][x] = min_y dp[i-1][y] + |x - a_i| with x over all integers, "move by at most d per step".
-// Usage: Slope_Trick st;
-//        st.add_const(c);         // f += c
-//        st.add_x_minus_a(a);     // f += max(0, x - a)
-//        st.add_a_minus_x(a);     // f += max(0, a - x)
-//        st.add_abs(a);           // f += |x - a|
-//        st.prefix_min();         // f(x) = min_{y <= x} f(y)   (non-decreasing constraint)
-//        st.suffix_min();         // f(x) = min_{y >= x} f(y)
-//        st.shift(a);             // f(x) = f(x - a)
-//        st.shift(a, b);          // f(x) = min_{x - b <= y <= x - a} f(y), needs a <= b
-//        st.get_min(); st.argmin_lo(); st.argmin_hi(); st.eval(x);
-// Handles: empty function (f = 0), argmin of a half-open function (returns -INF / INF).
-// Time: every update O(log n) | eval O(n) (copies the heaps)
-// Indexing: none
-// Note: all values in ll; min_f can grow up to n * max|a|.
+// Use when: dp[i][x] = min_y dp[i-1][y] + |x - a_i| over all integer x, "make the array
+// non-decreasing with min total |change|" (CSES 2132, CF 713C).
+// Usage: add_const(c); add_abs(a); add_x_minus_a(a): += max(0, x - a); add_a_minus_x(a)
+//        prefix_min(): f(x) = min_{y<=x} f(y); suffix_min(); shift(a): f(x) = f(x - a)
+//        shift(a, b): f(x) = min_{x-b <= y <= x-a} f(y); get_min(); eval(x) O(n)
 
 #include <bits/stdc++.h>
 using namespace std;

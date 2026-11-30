@@ -1,13 +1,5 @@
-// Palindrome Range Queries: number of palindromic substrings inside s[l..r] (offline, many
-// queries) and the longest palindrome inside s[l..r] (online).
-// Use when: "how many palindromic substrings does s[l..r] have" (CF 245H), "longest palindromic
-//           substring of the substring s[l..r]", q and n up to ~2e5 / 1e6.
-// Usage: Palindrome_Range_Queries pq(s);
-//        vector<long long> c = pq.count_offline(queries);  // queries: vector<pair<int,int>> {l, r}
-//        auto [st, ln] = pq.longest(l, r);                    // s.substr(st, ln) is a longest one
-// Handles: l == r (count 1, length 1), odd and even palindromes, any char values.
-// Time: build O(n log n) | count_offline O((n + q) log n) | longest O(log n)
-// Indexing: 0-based, inclusive l <= r. Counts are with multiplicity (positions), not distinct.
+// Use when: number of palindromic substrings in s[l..r] (CF 245H, offline) or the longest one.
+// Usage: pq.count_offline(queries) with {l, r}; auto [st, ln] = pq.longest(l, r) · 0-based [l, r]
 
 #include <bits/stdc++.h>
 using namespace std;

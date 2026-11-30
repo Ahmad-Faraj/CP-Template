@@ -1,13 +1,7 @@
-// Gaussian Elimination: solves n linear equations in m unknowns (doubles, or XOR over GF(2)).
-// Use when: "solve this system", expected values via equations, rank / determinant, XOR systems.
-// Usage: Gauss g(aug, n, m);  g.kind (NO_SOLUTION / ONE_SOLUTION / INFINITE_SOLUTIONS), g.answer
-//        Gauss_XOR gx(rows, m);  // rows[i] = {mask of variables, rhs bit}; gx.solvable, gx.answer
-// Handles: singular systems (none / infinitely many), rectangular n != m, determinant if square.
-// Not: anything "mod p" (use Gaussian_Elimination_Mod.cpp).
-// Time: O(n * m * min(n, m))
-// Indexing: 0-based; aug has n rows of m coefficients then the right-hand side (m + 1 columns)
+// Use when: n linear equations in m unknowns over doubles, or over bits with XOR.
+// Usage: Gauss g(aug, n, m), aug = n rows of m coeffs + rhs;  g.kind, g.answer
+//        Gauss_XOR gx(rows, m), rows[i] = {mask of variables, rhs bit}, m <= 64;  gx.solvable
 // Note: |v| < EPS counts as zero; scale EPS with the input. Free variables come back as 0.
-//       Gauss_XOR needs m <= 64.
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -36,6 +36,7 @@
 
 ## Probability and expected value
 - **Linearity:** E[sum] = sum E[X_i], even when dependent. Count by indicators: E[#good] = sum P(i good).
+- E[#distinct values in k draws from n] = n * (1 - ((n-1)/n)^k).
 - E[#fixed points of a random permutation] = 1; E[#records] = H_n; E[#cycles] = H_n.
 - **Geometric:** success with probability p each try: E[tries] = 1/p. Coupon collector: n * H_n.
 - **Contribution trick:** E[max] = sum_{k>=1} P(max >= k) (non-negative integers).

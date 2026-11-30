@@ -1,15 +1,8 @@
-// Min Mean Cycle: the directed cycle with the smallest average edge weight (Karp), exact as a
-//                 fraction, plus one such cycle.
-// Use when: "minimum average cost per step of a loop", "best ratio cycle" with unit times,
-//           "can you profit forever" thresholds, maximum mean cycle (negate weights).
-// Usage: Min_Mean_Cycle g(n); g.add_edge(u, v, w); auto [num, den] = g.solve();
-//        if (g.has_cycle) ... ; g.cycle (nodes c0 -> c1 -> ... -> c0, c0 not repeated)
-// Handles: no cycle at all (has_cycle = false), self loops, multi-edges, negative weights,
-//          disconnected graphs.
-// Time: O(n * m); memory O(n^2) ints + longs (n <= ~2000)
-// Indexing: 1-based nodes 1..n; directed edges
-// Note: the mean is num / den with den > 0 and gcd 1. |w| * n must fit in long long.
-//       Maximum mean: negate all weights, then negate num.
+// Use when: min over directed cycles of (sum of w) / (length), "least average cost per step"
+// Usage: auto [num, den] = g.solve(); g.has_cycle; g.cycle = c0 -> c1 -> ... (c0 not repeated)
+//        1-based; max mean: negate weights, then negate num
+// Time: O(n m), memory O(n^2) (n <= ~2000)
+// Note: |w| * n must fit in long long.
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,15 +1,8 @@
-// KMP: prefix function (lp) of a pattern, its occurrences in a text, borders and prefix counts.
-// Use when: "find all occurrences of p in s", borders, periods, "how often does each prefix occur".
-// Usage: KMP k(p); k.match(s) (1-based starts); k.get_prefixes(); k.count(); k.countInAnother(t);
-//        k.build_non_overlapping(); then k.nol[i].
-// Handles: overlapping matches, any alphabet except '\0' (and '#' in countInAnother).
-// Time: build, match, count, countInAnother, build_non_overlapping all O(|p| + |text|)
-// Indexing: lp[i] / nol[i] are 0-based over the pattern: lp[i] = longest proper border of p[0..i],
-//           nol[i] = longest border of p[0..i] with 2 * len <= i + 1 (non-overlapping, may touch).
-//           match() returns 1-based start positions in the text.
-// Note: pattern must be non-empty. count()[len] = occurrences of the prefix of length len inside
-//       the pattern itself (len 1..|p|; ignore [0]). countInAnother(t)[len - 1] = occurrences of
-//       the prefix of length len inside t. get_prefixes() = borders, increasing, then |p|.
+// Use when: all occurrences of p in s, prefix = suffix lengths, periods.
+// Usage: KMP k(p); k.match(s) = 1-based starts; lp[i] = longest proper prefix = suffix of p[0..i]
+//        count()[len] = occurrences of the length-len prefix in p; countInAnother(t)[len - 1] in t
+//        nol[i] after build_non_overlapping(): lp with 2 len <= i + 1
+// Note: non-empty p, no '\0' (and no '#' for countInAnother).
 
 #include <bits/stdc++.h>
 using namespace std;

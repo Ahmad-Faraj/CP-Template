@@ -1,20 +1,9 @@
-// Inclusion Exclusion: count of 1..n coprime to m, generic PIE over subsets of k properties,
-// and Mobius counts of pairs with gcd exactly d (in a box, or among array values).
-// Use when: "how many numbers in [1, n] are divisible by none of a1..ak", "coprime to m",
-// "at least one / none of k conditions", "number of pairs (x, y), x <= A, y <= B, gcd = d",
-// "pairs i < j in the array with gcd(a_i, a_j) = g" for every g.
-// Usage: count_coprime(n, m);                  // #x in [1, n] with gcd(x, m) = 1
-//        pie_none(k, [&](ll mask) { return cnt_all(mask); });   // items with NONE of k props
-//        pie_any(k, f);                        // items with AT LEAST ONE prop
-//        // f(mask) = how many items have EVERY property in mask; f(0) = total
-//        Gcd_Pairs g(maxV);  g.count(A, B, d);   // ordered (x, y), 1<=x<=A, 1<=y<=B, gcd = d
-//        vector<ll> e = exact_gcd_pairs(a, maxV);  // e[g] = #pairs i < j with gcd = g
-// Handles: n <= 0 (0), m = 1, d > min(A, B) (0), duplicate values, values equal to 0 skipped.
-// Time: count_coprime O(sqrt m + 2^w), w <= 15 | pie O(2^k * cost f) | Gcd_Pairs build O(V),
-//       count O(sqrt(min(A, B) / d)) | exact_gcd_pairs O(V log V)
-// Indexing: properties are bits 0..k-1 of mask
-// Note: Gcd_Pairs needs maxV >= min(A, B) / d. Unordered pairs with x != y in [1, n]^2 with
-//       gcd 1: (count(n, n, 1) - 1) / 2.
+// Use when: #x in [1, n] coprime to m / divisible by none of a1..ak, "none / at least one of k
+//           conditions" = sum over subsets S of (-1)^|S| f(S), #pairs with gcd exactly d.
+// Usage: pie_none(k, f) / pie_any(k, f), f(mask) = #items with EVERY property in mask, f(0) = all
+//        Gcd_Pairs g(maxV);  g.count(A, B, d) = #ordered (x, y), x <= A, y <= B, gcd = d
+//        exact_gcd_pairs(a, maxV)[g] = #pairs i < j with gcd(a_i, a_j) = g
+// Note: Gcd_Pairs needs maxV >= min(A, B) / d.
 
 #include <bits/stdc++.h>
 using namespace std;

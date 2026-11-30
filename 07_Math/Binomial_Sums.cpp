@@ -1,17 +1,7 @@
-// Binomial Sums: row sums of C(n, i) for huge n: over i = r (mod k), over i <= k, alternating,
-// and a whole row of C(n, 0..k).
-// Use when: "sum of C(n, i) over i divisible by k" / "i mod k = r" with n up to 1e18,
-//           "sum_{i<=k} C(n, i) mod p" for one huge n, "subsets whose size is a multiple of 3".
-// Usage: using BS = Binomial_Sums;
-//        vector<ll> c = BS::by_residue(n, k, mod);  // c[r] = sum_{i = r mod k} C(n, i), any mod
-//        BS::prefix(n, k, p);       // sum_{i=0..k} C(n, i) mod prime p, needs k < p
-//        BS::row(n, k, p);          // {C(n,0), ..., C(n,k)} mod prime p, needs k < p
-//        BS::alt_prefix(n, k, p);   // sum_{i=0..k} (-1)^i C(n, i) = (-1)^k C(n-1, k)
-// Handles: n = 0, k > n (full row 2^n), n >= p (Lucas-consistent), k = 1 in by_residue.
-// Time: by_residue O(k^2 log n) | prefix, row O(k + log p) | alt_prefix O(k)
-// Indexing: i from 0
-// Note: by_residue is naive cyclic convolution: k <= ~1000 (use NTT for larger k). Its mod can be
-//       any value < 2^31 (no division). prefix / row / alt_prefix need p PRIME and k < p.
+// Use when: one huge n (1e18): sum of C(n, i) over i = r (mod k), or sum_{i<=k} C(n, i) mod p.
+// Usage: using BS = Binomial_Sums;  BS::by_residue(n, k, mod)[r] (any mod, k <= ~1000)
+//        BS::prefix(n, k, p);  BS::row(n, k, p) = C(n, 0..k);  BS::alt_prefix = sum (-1)^i C(n, i)
+// Note: prefix / row / alt_prefix need p PRIME and k < p.
 
 #include <bits/stdc++.h>
 using namespace std;

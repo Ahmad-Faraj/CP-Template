@@ -1,14 +1,7 @@
-// Dominator Tree: for a directed graph and a root, idom[v] = the closest node that EVERY path
-//                 root -> v must pass through (Lengauer-Tarjan).
-// Use when: "nodes that every path from 1 to v visits", "critical / unavoidable rooms",
-//           "removing which single node disconnects v from the source", flow-graph dominators.
-// Usage: Dominator_Tree d(n); d.add_edge(u, v); vector<int> idom = d.build(root);
-//        d.dominates(a, b);  // every root -> b path passes a (a == b counts)
-//        d.tree[u] : children of u in the dominator tree;  d.reachable(v)
-// Handles: unreachable nodes (idom = -1), multi-edges, self loops, idom[root] = root.
-// Time: O((n + m) log n)
-// Indexing: 1-based nodes 1..n
-// Note: iterative DFS and DSU (safe for n = 2e5 chains). Call build once.
+// Use when: "nodes that every path from the source to v visits", "removing which single node
+//           disconnects v from the source".
+// Usage: Dominator_Tree d(n); auto idom = d.build(root); d.dominates(a, b); · 1-based
+// Handles: unreachable nodes (idom = -1), idom[root] = root.
 
 #include <bits/stdc++.h>
 using namespace std;

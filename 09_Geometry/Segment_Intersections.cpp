@@ -1,15 +1,6 @@
-// Segment Intersections: does any pair among n segments intersect (touching counts)? Returns it.
-// Use when: "do any two roads/wires cross", "is the polyline self-intersecting", "is the set of
-//           segments non-crossing", find one crossing pair among up to 2e5 segments.
-// Usage: auto [i, j] = any_intersection(segs);   // segs: vector<pair<PT, PT>>; {-1, -1} if none
-//        segments_intersect(a, b, c, d);           // single test, closed segments
-// Handles: touching at endpoints, collinear overlaps, vertical segments, point segments (a == b),
-//          duplicate segments.
-// Not: counting or listing ALL intersecting pairs (that is O((n + k) log n) Bentley-Ottmann).
-// Time: O(n log n)
-// Indexing: 0-based indices into segs, i != j
-// Note: exact (__int128 inside), |coordinates| <= 1e9. Self-intersecting polygon: consecutive
-//       edges always touch, so test edges i, j that are not neighbours yourself or shrink them.
+// Use when: "do any two of n segments cross or touch", self-intersecting polyline, n up to 2e5
+// Usage: auto [i, j] = any_intersection(segs); // {-1, -1} if none; segments_intersect(a, b, c, d)
+// Note: finds one pair, not all. Polygon: neighbouring edges always touch, skip them yourself.
 
 #include <bits/stdc++.h>
 using namespace std;

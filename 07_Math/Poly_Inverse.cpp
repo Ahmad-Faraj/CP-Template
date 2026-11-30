@@ -1,11 +1,6 @@
-// Poly Inverse: the first n terms of 1 / a(x) as a formal power series modulo 998244353.
-// Use when: "inverse of a power series", dividing generating functions, b = 1 / (1 - f) counts.
-// Usage: vector<ll> b = poly_inverse(a, n);  // a(x) * b(x) == 1 (mod x^n)
-// Handles: coefficients outside [0, MOD) incl. negatives (reduced first), any |a| vs n, n = 0.
-// Time: O(n log n)
-// Indexing: 0-based; b[k] = coefficient of x^k, |b| = n
-// Note: needs a[0] % MOD != 0 (otherwise no inverse: returns {}). Paste NTT.cpp first and drop the
-//       #include line below.
+// Use when: first n terms of 1 / a(x) modulo 998244353 (dividing generating functions).
+// Usage: poly_inverse(a, n) -> b with a * b == 1 (mod x^n);  {} if a[0] % MOD == 0
+// Note: paste NTT.cpp first and drop the #include line below.
 
 #include <bits/stdc++.h>
 using namespace std;

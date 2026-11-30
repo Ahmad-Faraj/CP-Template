@@ -1,10 +1,6 @@
-// Coordinate Compression: replaces values by their rank, so sparse coordinates fit an array.
-// Use when: indices reach 1e9 but only 1e5 are distinct - segment trees, sweeps, offline queries.
-// Usage: Coordinate_Compression<int> cc; cc.add(v); cc.build(); cc.rank(x); cc.value_at(r);
-// Handles: duplicates, negatives, values added after the build, mapping ranks back to values.
-// Time: build O(n log n) | rank O(log n)
-// Indexing: ranks are 0-based and dense (valid array indices)
-// Note: rank() of a value never added returns where it WOULD sit - call contains first.
+// Use when: values up to 1e9 but few distinct: map them to dense ranks 0..k-1.
+// Usage: Coordinate_Compression<int> cc; cc.add(v); cc.build(); cc.rank(x); cc.value_at(r)
+// Note: rank(x) of a value never added gives where it WOULD sit: check contains(x) first.
 
 #include <bits/stdc++.h>
 using namespace std;

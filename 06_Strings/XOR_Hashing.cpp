@@ -1,13 +1,6 @@
-// XOR Hashing: a random 64-bit tag per distinct value, so a SET of values hashes to one XOR.
-// Use when: "do prefixes a[0..x] and b[0..y] contain the same set of distinct values", set equality
-//           where multiplicity and order do not matter.
-// Usage: XorHashing h; auto pa = h.prefix(a), pb = h.prefix(b);  same set <=> pa[x] == pb[y]
-// Handles: any integer values (negative, huge), duplicates (counted once), arrays of different
-//          lengths.
-// Time: prefix O(n log n) (map + set, about 0.6 s per 1e6 elements) | each comparison O(1)
-// Indexing: 0-based; pref[i] covers a[0..i]
-// Note: every compared array must use the SAME XorHashing object (they share the tag table).
-//       Randomised: two different sets collide with probability about 2^-64 per comparison.
+// Use when: do a[0..x] and b[0..y] hold the same SET of values (counts and order ignored).
+// Usage: XorHashing h; auto pa = h.prefix(a), pb = h.prefix(b); same set iff pa[x] == pb[y]
+// Note: use ONE XorHashing object for all arrays. prefix ~0.6 s per 1e6.
 
 #include <bits/stdc++.h>
 using namespace std;

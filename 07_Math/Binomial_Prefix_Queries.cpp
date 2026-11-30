@@ -1,15 +1,6 @@
-// Binomial Prefix Queries: answers many offline queries S(n, k) = sum_{i=0..k} C(n, i) mod p
-// with Mo's algorithm on the point (n, k).
-// Use when: "q queries: sum of C(n, i) for i <= k", "number of subsets of size at most k" for
-//           many (n, k), n, k, q up to ~1e5..2e5 (HDU 6333).
-// Usage: Binomial_Prefix_Queries bq(N, mod);   // N >= every n in the queries
-//        bq.add_query(n, k);  ...              // in input order
-//        vector<ll> ans = bq.solve();          // ans[j] for the j-th added query
-//        bq.ncr(n, r);                         // plain C(n, r) from the same tables
-// Handles: k >= n (2^n), k < 0 (0), n = 0, duplicate queries.
-// Time: O(N + q log q + (N + q) sqrt q)
-// Indexing: queries 0-based in insertion order
-// Note: mod must be PRIME and > N. Moving n uses S(n+1, k) = 2 S(n, k) - C(n, k).
+// Use when: q offline queries sum_{i<=k} C(n, i) mod p, n, k, q up to ~2e5 (HDU 6333).
+// Usage: bq(N, mod), N >= every n, mod PRIME > N;  add_query(n, k) ...;  solve()[j] = j-th query
+// Time: O(N + (N + q) sqrt q)
 
 #include <bits/stdc++.h>
 using namespace std;

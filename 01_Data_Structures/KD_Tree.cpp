@@ -1,19 +1,8 @@
-// KD Tree: 2D points with weights - nearest / k-nearest neighbour and rectangle count / sum.
-// Use when: "closest point to (x, y)", "k nearest stations", "how many points / total weight in
-//           the rectangle", points arrive online between queries, n, q up to ~1e5..2e5.
-// Usage: KD_Tree kd(init);   // optional vector<array<ll, 3>> {x, y, w}, ids 0..n-1, fastest
-//        int id = kd.insert(x, y, w);                          // w defaults to 1, next id
-//        auto [d2, id] = kd.nearest(x, y, skip_id);           // skip_id = -1 keeps every point
-//        vector<pair<ll, int>> v = kd.k_nearest(x, y, k);     // (dist^2, id), closest first
-//        auto [cnt, sum] = kd.rect(x1, x2, y1, y2);           // x1 <= x <= x2, y1 <= y <= y2
-//        kd.pts[id] -> {x, y, w, id};  kd.size();
-// Handles: duplicate points, empty tree (nearest -> {LLONG_MAX, -1}), k > size, empty rectangle,
-//          "nearest OTHER point" via skip_id.
-// Time: insert O(log^2 n) amortized | rect O(sqrt n), ~15 us per query at n = 2e5 |
-//       nearest / k_nearest O(log^2 n) typical, O(sqrt n) worst on adversarial layouts
-// Indexing: point ids 0-based in insertion order
-// Note: distances are squared Euclidean in ll: needs |x|, |y| <= ~1e9. Points cannot be deleted
-//       (insert weight -w at the same point to cancel it for rect sums only).
+// KD Tree: 2D weighted points, online inserts.
+// Use when: "closest point to (x, y)", "k nearest", count / weight of points in a rectangle.
+// Usage: KD_Tree kd; kd.nearest(x, y, skip_id = -1) -> {dist^2, id}; kd.rect(x1, x2, y1, y2)
+// Time: rect O(sqrt n) | nearest O(log^2 n) typical, O(sqrt n) worst
+// Note: squared distances in ll: |x|, |y| <= ~1e9. No delete. Empty tree: {LLONG_MAX, -1}.
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,16 +1,7 @@
-// Hash Map: anti-hack hash (splitmix64 + random seed) for unordered_map / gp_hash_table, with
-// pair keys supported.
-// Use when: map keyed by int / long long / pair is too slow, or anti-hash tests (Codeforces
-//           hacks) blow up plain unordered_map; counting values up to 1e18, "seen" sets.
-// Usage: Fast_Map<ll, int> cnt; cnt[x]++;  cnt.find(x) != cnt.end();   // gp_hash_table
-//        Fast_Set<ll> seen; seen.insert(x);
-//        Safe_Map<ll, int> m; tune(m, n);   // unordered_map interface (reserve, erase by key...)
-//        Safe_Map<pair<ll, ll>, int> mp;   Safe_Set<ll> s;
-// Handles: any integral key, pair keys, a seed that changes every run.
-// Time: O(1) expected per operation; gp_hash_table is usually 2-4x faster than unordered_map
-// Indexing: n/a
-// Note: m[x] inserts x; test membership with find(). Iteration order is random, so never
-//       iterate a hash map when output order matters.
+// Use when: map keyed by int / ll / pair is too slow, or anti-hash tests (Codeforces hacks) blow
+//           up plain unordered_map.
+// Usage: Fast_Map<ll, int> cnt; Fast_Set<ll> s;  // fastest; Safe_Map / Safe_Set: unordered_map API
+// Note: m[x] inserts x; test membership with find().
 
 #include <bits/stdc++.h>
 #pragma push_macro("int") // pb_ds breaks under #define int long long, so lift it while including

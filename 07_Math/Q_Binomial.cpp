@@ -1,21 +1,8 @@
-// Q Binomial: Gaussian binomial [n choose r]_q mod a prime (number of r-dim subspaces of F_q^n),
-// q-factorials, and the standard counts of independent vectors / matrices of given rank.
-// Use when: "number of k-dimensional subspaces", "count sequences of n vectors in [0, 2^k) whose
-//           XOR basis has size r" (q = 2), "linearly independent vectors", "matrices of rank r
-//           over GF(q)", q-analogue of C(n, r).
-// Usage: Q_Binomial qb(N, q, mod);       // tables for 0 <= n <= N
-//        qb.binom(n, r);                  // [n choose r]_q
-//        qb.perm(n, r);                   // [n]_q! / [n-r]_q!
-//        qb.independent(n, k);            // ordered k-tuples of independent vectors in F_q^n
-//                                         //   = prod_{i<k} (q^n - q^i)
-//        qb.rank_count(n, k, r);          // n vectors in F_q^k spanning exactly rank r
-//                                         //   (= n x k matrices of rank r)
-// Handles: r < 0 or r > n (0), q = 1 mod p (ordinary binomial), q = 0 mod p.
-// Time: build O(N + log mod) | queries O(1) (independent / rank_count O(log mod))
-// Indexing: n, r = dimensions
-// Note: mod PRIME. If q^i = 1 (mod p) for some 1 <= i <= N with q != 1 mod p, then [i]_q = 0 and
-//       the inverse tables break: pick N < ord_p(q) (true for q = 2, p = 1e9+7 / 998244353
-//       when N < ~5e8).
+// Use when: counting over F_q, e.g. q = 2: "n vectors in [0, 2^k) whose XOR basis has size r",
+//           k-dim subspaces, independent vectors, matrices of rank r.
+// Usage: Q_Binomial qb(N, q, mod);  qb.binom(n, r) = #r-dim subspaces of F_q^n;
+//        qb.independent(n, k) = prod_{i<k} (q^n - q^i);  qb.rank_count(n, k, r) = #rank-r n x k
+// Note: mod PRIME; tables break if q^i = 1 mod p for some i <= N (q != 1): fine for q = 2, N < 5e8.
 
 #include <bits/stdc++.h>
 using namespace std;

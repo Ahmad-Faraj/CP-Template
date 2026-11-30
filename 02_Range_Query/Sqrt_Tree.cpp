@@ -1,14 +1,8 @@
-// Sqrt Tree: O(1) range query for ANY associative operation (no idempotence or inverse needed),
-//            with O(sqrt n) point update.
-// Use when: many "[l, r]" queries (1e6..1e7) with an associative op such as + mod p, matrix or
-//           affine-map product, gcd, min, string-hash concat, where O(log n) per query is too slow.
+// Sqrt Tree: f(a[l..r]) in O(1) for any f with (x*y)*z = x*(y*z), O(sqrt n) point update.
+// Use when: 1e6..1e7 queries with + mod p, matrix product, hash concat, too many for O(log n).
 // Usage: auto op = [](ll a, ll b) { return a * b % MOD; };
-//        Sqrt_Tree<ll, decltype(op)> st(a, op);
-//        ll x = st.query(l, r);   st.update(i, v);
-// Handles: n = 1, l == r, non-commutative ops (keeps left-to-right order).
-// Time: build O(n log log n) | query O(1) | update O(sqrt n)
-// Indexing: 0-based, ranges inclusive [l, r]
-// Note: memory ~ n * (3 log log n + 3) values of T. T must be default-constructible.
+//        Sqrt_Tree<ll, decltype(op)> st(a, op); · 0-based [l, r]
+// Note: memory ~ n * (3 log log n + 3) values of T.
 
 #include <bits/stdc++.h>
 using namespace std;

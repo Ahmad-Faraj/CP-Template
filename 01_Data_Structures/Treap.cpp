@@ -1,13 +1,5 @@
-// Treap: a balanced BST keyed by value, with order statistics - k-th smallest and the rank of a
-//        value.
-// Use when: a sorted multiset that must also answer "k-th smallest" and "how many elements are
-//           below x".
-// Usage: Treap<int> t; t.insert(x); t.erase(x); t.kth(k); t.lower_bound(x); t.count(x); t.size();
-// Handles: insert, erase, k-th, lower_bound, upper_bound, duplicates.
-// Not: sequences by position (insert at i, reverse [l, r)) - use Treap_Implicit.cpp.
-// Time: every operation O(log n) expected
-// Indexing: kth() is 0-based; lower_bound returns a rank, not an iterator
-// Note: upper_bound and count need an integer type.
+// Use when: k-th smallest / rank of x in a changing multiset.
+// Usage: Treap<int> t;   // t.kth(k) 0-based; t.lower_bound(x) returns a rank, not an iterator
 
 #include <bits/stdc++.h>
 using namespace std;

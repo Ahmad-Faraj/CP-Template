@@ -1,18 +1,7 @@
-// KMP Automaton: transition table aut[state][c] of the prefix function of a pattern p, where
-// state = length of the longest prefix of p that is a suffix of what was read so far.
-// Use when: DP over strings that must avoid / contain / count occurrences of a pattern
-// ("number of length-n strings without p as a substring", "fill the '?' to maximise the number
-// of occurrences of p"), dp[i][state] with O(1) transitions.
-// Usage: KMP_Automaton<> A(p);                     // alphabet 'a'..'z'
-//        int st = A.next(st, ch);                   // ch is a char; st == A.m means p just ended
-//        A.aut[st][c];                              // c = ch - BASE, states 0..m
-//        ll w = A.count_avoiding(n, mod);           // length-n strings with no occurrence of p
-// Handles: overlapping occurrences (from state m the automaton falls back via the border),
-//          pattern of one letter, n = 0.
-// Time: build O(m K) | next O(1) | count_avoiding O(n m K)
-// Indexing: states 0..m (m = |p|); state m is "p matched, ending here"
-// Note: pattern must be non-empty and use only letters BASE..BASE+K-1. EDIT K / BASE for other
-//       alphabets (e.g. K = 2, BASE = '0' for binary strings).
+// Use when: dp[i][state] over strings that avoid / contain / count a pattern p ("length-n
+// strings without p").
+// Usage: KMP_Automaton<> A(p); st = A.next(st, ch); st == m: p just ended; states 0..m
+//        A.count_avoiding(n, mod) · 'a'..'z' (EDIT K / BASE, e.g. K = 2, BASE = '0')
 
 #include <bits/stdc++.h>
 using namespace std;

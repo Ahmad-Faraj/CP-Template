@@ -1,18 +1,7 @@
-// Bitset Matching: all occurrences of a pattern in a text with bitsets; '?' in the pattern matches
-// any char, and the text supports point updates between queries.
-// Use when: "change t[i] to c, then how many times does p occur in t[l..r]", many short-ish
-// patterns with wildcards, n, total |p| up to ~1e5 (O(n |p| / 64) per query is fast enough).
-// Usage: static Bitset_Matching<100005> bm;  bm.init(t);   // N > |t|; static/global: it is big
-//        bm.update(i, c);                     // t[i] = c
-//        auto oc = bm.match(p);               // bitset: oc[i] = 1 iff p occurs starting at i
-//        bm.count(p); bm.positions(p);        // number / sorted list of start positions
-//        bm.count_in(p, l, r);                // occurrences lying fully inside t[l..r]
-// Handles: '?' anywhere in p (all-'?' too), |p| > |t| (0), overlapping matches,
-//          empty p (matches at every start 0..|t|).
-// Time: match O(|p| * N / 64) | update O(1) | positions O(N / 64 + occ)
-// Indexing: 0-based, l <= r inclusive
-// Note: chars must be 0..127 (ASCII). Memory 128 * N / 8 bytes (N = 1e6 -> 16 MB).
-//       EDIT WILD if the wildcard is not '?'.
+// Use when: occurrences of p ('?' matches any char) in t with updates t[i] = c, n, |p| ~1e5.
+// Usage: static Bitset_Matching<N> bm; bm.init(t);   // N > |t|, static: it is big
+//        match(p)[i] = p starts at i; count(p); positions(p); count_in(p, l, r) inside t[l..r]
+// Time: match O(|p| N / 64) · chars 0..127 · memory 16 N bytes
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,11 +1,6 @@
-// All Permutations: visit every distinct permutation of an array or string, and apply one k times.
-// Use when: brute force over all orders (n <= ~10), "list all distinct rearrangements of a string",
-//   "where is every element after k identical shuffles".
-// Usage: all_permutations(v, [&](const auto &p) { ... }); auto r = permute(seq, perm, k);
-// Handles: duplicates (each distinct order once, in sorted order), strings, k = 0, k up to 1e18.
-// Time: all_permutations O(n * distinct permutations); applyPermutation O(n); permute O(n log k)
-// Indexing: 0-based; applyPermutation(s, p)[i] = s[p[i]] (position i reads from p[i])
-// Note: for p's cycles, order, or p^k as cycles use Permutation_Cycles.cpp.
+// Use when: brute force over every distinct order (n <= ~10), or apply a shuffle k (1e18) times.
+// Usage: all_permutations(v, [&](const auto &p) {...}); permute(seq, perm, k)
+//        applyPermutation(s, p)[i] = s[p[i]]
 
 #include <bits/stdc++.h>
 using namespace std;

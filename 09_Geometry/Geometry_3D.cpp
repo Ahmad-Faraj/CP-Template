@@ -1,22 +1,9 @@
-// Geometry 3D: 3D points (dot, cross, triple product), planes, lines, distances, intersections,
-// and the 3D convex hull (faces, volume, surface area).
-// Use when: points/segments in space, "distance from a point to a plane / line", "where does the
-// line hit the plane", "distance between two skew lines", "volume / surface area of the convex
-// hull of n points in 3D", "is the point inside the polyhedron".
-// Usage: P3 a(x, y, z); dot(a, b); cross(a, b); triple(a, b, c); norm(a); dist(a, b);
-//        Plane pl(a, b, c);  pl.side(p); pl.dist(p); pl.proj(p);      // Plane(normal, point) too
-//        Line3 ln(a, b);     ln.dist(p); ln.proj(p);
-//        P3 x; bool ok = line_plane(ln, pl, x);   // false if parallel
-//        line_line_dist(l1, l2); closest_on_first(l1, l2); seg_point_dist(a, b, p);
-//        Hull_3D h(pts);  h.faces (each {a, b, c} indexes pts, CCW seen from OUTSIDE);
-//        h.volume(); h.area(); h.contains(p)
-// Handles: hull with duplicate / coplanar / collinear input points (coplanar faces come back
-//          triangulated); fewer than 4 points or all coplanar -> no faces, volume 0, area 0.
-// Time: everything O(1) except Hull_3D O(n^2)
-// Indexing: 0-based indices into the input vector
-// Note: doubles with EPS_3D = 1e-9 absolute: keep |coordinates| <= ~1e4 (or scale EPS).
-//       Hull_3D uses an n x n int32_t table: n <= ~3000. Plane side() > 0 is the normal's side,
-//       and Plane(a, b, c)'s normal is cross(b - a, c - a).
+// Use when: points, lines, planes in 3D: distances, line-plane meet, 3D convex hull volume / area
+// Usage: Plane pl(a, b, c) (normal = cross(b - a, c - a)); pl.side(p) > 0 on the normal's side
+//        line_plane(ln, pl, x) false if parallel; line_line_dist(l1, l2); seg_point_dist(a, b, p)
+//        Hull_3D h(pts); h.faces = {a, b, c} indices, CCW from outside; h.volume(); h.contains(p)
+// Time: Hull_3D O(n^2), n x n table: n <= ~3000
+// Note: EPS_3D = 1e-9 absolute: keep |coordinates| <= ~1e4. < 4 points or coplanar: no faces.
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,17 +1,9 @@
-// Girth And Min Cycle: shortest cycle of a graph (girth), the shortest cycle through each vertex,
-//                      and the shortest cycle through each edge; weighted or unweighted.
-// Use when: "length of the shortest cycle", "girth", "cheapest round trip through city v",
-//           "for each road, the shortest cycle that uses it", n * m up to ~1e8 (unweighted BFS).
-// Usage: Girth_And_Min_Cycle g(n, directed = false); g.add_edge(u, v, w = 1);  // returns edge id
-//        g.min_cycle();               // shortest cycle overall (girth when all w = 1), -1 if none
-//        g.through_vertex(s);         // shortest cycle containing s, -1 if none
-//        g.each_vertex();             // vector, index 1..n
-//        g.each_edge();               // vector, index = edge id 0..m-1 (shortest cycle using it)
-// Handles: undirected or directed, multi-edges (cycle of 2), self loops (cycle of w), disconnected.
-// Time: through_vertex O(m) BFS if every w = 1, else O(m log n) | min_cycle, each_vertex,
-//       each_edge: n of those
-// Indexing: 1-based nodes, 0-based edge ids in insertion order
-// Note: weights >= 0. Undirected cycles are simple (no edge used twice).
+// Use when: shortest cycle (CSES 1707 Graph Girth), cheapest round trip through v, per edge
+// Usage: Girth_And_Min_Cycle g(n, directed = false); int id = g.add_edge(u, v, w = 1);
+//        g.min_cycle(); g.through_vertex(s); g.each_vertex()[v]; g.each_edge()[id]; -1 = none
+//        1-based nodes, 0-based edge ids
+// Time: n BFS O(n m) if every w = 1, else n Dijkstra O(n m log n)
+// Note: weights >= 0.
 
 #include <bits/stdc++.h>
 using namespace std;

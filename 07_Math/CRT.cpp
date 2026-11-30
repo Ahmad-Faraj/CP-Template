@@ -1,11 +1,5 @@
-// CRT: combines congruences x = r_i (mod m_i) into one, or reports that they contradict.
-// Use when: "x leaves remainder r_i when divided by m_i", recombining results under small moduli.
-// Usage: bool ok; auto [r, m] = crt(rems, mods, ok);  (x = r mod m when ok)
-// Handles: moduli that are NOT coprime (consistency is checked), any count of congruences, large
-//          moduli (up to 9e18).
-// Time: O(k log m) for k congruences
-// Indexing: 0-based parallel vectors of remainders and moduli
-// Note: ok = false when the system contradicts. Check ok before using {r, m}.
+// Use when: x = r_i (mod m_i) for every i; moduli need not be coprime, up to 9e18.
+// Usage: bool ok; auto [r, m] = crt(rems, mods, ok);   // if ok: all solutions are x = r mod m
 
 #include <bits/stdc++.h>
 using namespace std;

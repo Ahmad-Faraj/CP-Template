@@ -1,13 +1,6 @@
-// Bitset LCS: length of the longest common subsequence of two strings in O(n m / 64).
-// Use when: "longest common subsequence" with n, m up to ~5e4 (plain O(nm) DP is too slow),
-// LCS of t's prefixes against all of s, LCS of integer sequences.
-// Usage: int len = bitset_lcs(s, t);                 // strings, any chars
-//        int len = bitset_lcs(vector<int> a, b);      // any comparable values
-//        bitset_lcs(s, t, [&](int i, int len) {...});  // len = LCS(s, t[0..i]) for each i
-// Handles: empty inputs (0), any alphabet (values are compressed), repeated values.
-// Time: O(n m / 64 + (n + m) log) | memory O(distinct values of s * n / 64)
-// Indexing: 0-based i in t
-// Note: only the LENGTH. To print the subsequence use the O(nm) DP (or Hirschberg).
+// Use when: LCS length with n, m up to ~5e4, O(n m / 64).
+// Usage: bitset_lcs(s, t) (or vectors); bitset_lcs(s, t, [&](int i, int len) {...}):
+//        len = LCS(s, t[0..i]) · length only, no subsequence
 
 #include <bits/stdc++.h>
 using namespace std;

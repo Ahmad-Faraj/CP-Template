@@ -1,18 +1,8 @@
-// Faulhaber: Bernoulli numbers B_0..B_K mod p and power sums S_k(n) = sum_{i=1..n} i^k for EVERY
-// k <= K at once, plus the polynomial coefficients of S_k.
-// Use when: "sum of i^k for all k from 0 to K" at one huge n, "sum_{i<=n} P(i) for a polynomial
-//           P of degree K" (combine S_k), Bernoulli numbers mod p, the closed form of S_k(n).
-//           For ONE k, Lagrange_Interpolation.cpp power_sum(n, k) is simpler.
-// Usage: Faulhaber fh(K, mod);            // Bernoulli numbers up to K, mod prime > K + 1
-//        fh.B[j];                         // B_j with B_1 = -1/2
-//        fh.power_sum(n, k);              // sum_{i=1..n} i^k, k <= K, O(k)
-//        vector<ll> s = fh.all_power_sums(n);  // s[k] for k = 0..K, O(K^2)
-//        vector<ll> c = fh.poly(k);       // S_k(n) = sum_j c[j] n^j, j = 0..k+1
-//        fh.poly_sum(P, n);               // sum_{i=1..n} P(i), P[j] = coeff of i^j, deg <= K
-// Handles: n = 0 (0), n huge (reduced mod p), k = 0 (S_0(n) = n).
-// Time: build O(K^2) | power_sum O(k) | all_power_sums O(K^2) | poly O(k) | poly_sum O(K^2)
-// Indexing: k from 0
-// Note: mod must be PRIME and > K + 1. Build is K^2 / 2 mults: K <= ~5000.
+// Use when: S_k(n) = sum_{i=1..n} i^k for EVERY k <= K at one huge n, sum_{i<=n} P(i) for P of
+//           degree K, Bernoulli numbers mod p.
+// Usage: Faulhaber fh(K, mod);  fh.B[j] (B_1 = -1/2);  fh.all_power_sums(n)[k];  fh.poly(k)[j] =
+//        coeff of n^j in S_k(n);  fh.poly_sum(P, n), P[j] = coeff of i^j
+// Time: build O(K^2) · Note: mod PRIME > K + 1; K <= ~5000.
 
 #include <bits/stdc++.h>
 using namespace std;

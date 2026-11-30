@@ -1,14 +1,7 @@
-// Discrete Log: smallest x with a^x = b (mod m) by baby-step giant-step, for ANY modulus m.
-// Use when: "find the smallest k with a^k = b mod m", "after how many steps of x -> a*x mod m",
-// order of a mod m, modular logarithm, m not prime or gcd(a, m) > 1.
-// Usage: discrete_log(a, b, m);           // smallest x >= 0, or -1
-//        discrete_log_positive(a, b, m);  // smallest x >= 1, or -1 (order of a: (a, 1, m))
-//        discrete_log_with_k(a, b, m, k); // smallest x >= 0 with k * a^x = b (mod m), or -1
-// Handles: gcd(a, m) > 1, a = 0, b = 0, m = 1 (answer 0), negative or huge a, b; m up to ~1e12.
-// Time: O(sqrt(m)) hash operations
-// Indexing: none
-// Note: 0^0 = 1 here. With gcd(a, m) > 1 the solutions are x0 + t * period only once
-//       x0 >= log2(m); use discrete_log_positive(a, 1, m) as the period when gcd(a, m) = 1.
+// Use when: smallest x with a^x = b (mod m), any m up to ~1e12, gcd(a, m) > 1 allowed.
+// Usage: discrete_log(a, b, m) -> x >= 0 or -1 | discrete_log_positive: x >= 1 (order: a, 1, m)
+//        discrete_log_with_k(a, b, m, k): smallest x with k * a^x = b
+// Time: O(sqrt(m)) · Note: 0^0 = 1.
 
 #include <bits/stdc++.h>
 using namespace std;

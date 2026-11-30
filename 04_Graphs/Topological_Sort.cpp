@@ -1,18 +1,9 @@
-// Topological Sort: order a DAG (Kahn), lexicographically smallest order, longest path, path
-//                   counts, and a directed cycle when there is no order.
-// Use when: "do task a before task b", "course prerequisites", "print any / the smallest valid
-//           order or IMPOSSIBLE", "longest flight route", "number of routes from 1 to n" (DAG DP).
-// Usage: Topological_Sort g(n); g.add_edge(u, v, w = 1);     // u must come before v
-//        vector<int> ord = g.order();         // empty if there is a cycle (g.has_cycle)
-//        vector<int> lex = g.lex_order();     // smallest sequence; empty if cycle
-//        vector<ll> lp = g.longest_path(src); // max weight path src -> v, NEG if unreachable
-//        vector<ll> lp = g.longest_path();    // max weight path ending at v, starting anywhere
-//        vector<ll> c = g.count_paths(src, mod); vector<int> cyc = g.find_cycle(); // v1..vk
-// Handles: multi-edges, isolated nodes, self loops (= a cycle), disconnected graphs.
-// Time: order, longest_path, count_paths, find_cycle O(n + m) | lex_order O((n + m) log n)
-// Indexing: 1-based nodes 1..n
-// Note: longest_path / count_paths need a DAG (return empty otherwise). For the LARGEST
-//       lexicographic order, change greater<int> to less<int> in lex_order.
+// Use when: "do task a before task b", any / smallest order or IMPOSSIBLE (CSES 1679),
+//           longest path (CSES 1680), path counts (CSES 1681)
+// Usage: g.add_edge(u, v, w = 1) = u before v; g.order() / g.lex_order() (empty = cycle)
+//        g.longest_path(src) (NEG = unreachable) or longest_path() from anywhere
+//        g.count_paths(src, mod); g.find_cycle() = v1..vk · 1-based
+// Note: largest lex order: change greater<int> to less<int> in lex_order.
 
 #include <bits/stdc++.h>
 using namespace std;

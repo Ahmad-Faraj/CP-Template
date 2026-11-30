@@ -1,22 +1,7 @@
-// Expected Value: modular helpers for probabilities and expectations printed as p * q^-1 mod M.
-// Use when: "print the expected value as P * Q^-1 modulo 998244353 / 1e9+7", probability p/q,
-// "expected number of steps / tries", geometric series of probabilities, repeat-until-success.
-// Usage: Expected_Value E(mod);              // mod prime, default 1e9+7
-//        E.frac(p, q);       // p / q mod M       E.inv(a);  E.power(a, e);  E.mul(a, b)
-//        E.geo_sum(r, n);    // 1 + r + ... + r^(n-1), works even when r = 1 (no inverse used)
-//        E.geo_inf(r);       // 1 / (1 - r): sum of r^i over i >= 0, needs r != 1
-//        E.tries(p);         // expected tries until first success with probability p: 1 / p
-//        E.coupon(n);        // expected draws to see all n coupons: n * (1 + 1/2 + ... + 1/n)
-//        // Linearity: E[X] = sum of E[indicator_i] = sum of P(event_i), even if dependent.
-//        //   expected fixed points of a random permutation = n * (1/n) = 1
-//        //   expected #distinct values in k draws from n = n * (1 - ((n-1)/n)^k)
-//        // Steps DP: E[v] = 1 + sum P(v -> u) * E[u], solved backwards (or Gauss if cyclic).
-//        // E[X] = sum_{t >= 1} P(X >= t) for X a nonnegative integer.
-//        // Self-loop: E = 1 + p_stay * E  =>  E = 1 / (1 - p_stay).
-// Handles: negative numerators, huge p and q (reduced first), r = 1 in geo_sum, n = 0.
-// Time: O(log M) per inverse | geo_sum O(log n) | coupon O(n log M)
-// Indexing: none
-// Note: mod must be PRIME and q, 1 - r, p must not be 0 mod M (inverse of 0 returns 0).
+// Use when: "print the expected value / probability as P * Q^-1 modulo a prime".
+// Usage: Expected_Value E(mod);  E.frac(p, q) = p / q;  E.geo_sum(r, n) = 1 + ... + r^(n-1) (r = 1
+//        ok);  E.geo_inf(r) = 1 / (1 - r);  E.tries(p) = 1 / p;  E.coupon(n) = n (1 + ... + 1/n)
+// Note: mod must be PRIME; the inverse of 0 returns 0.
 
 #include <bits/stdc++.h>
 using namespace std;

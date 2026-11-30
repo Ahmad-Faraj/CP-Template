@@ -1,13 +1,6 @@
-// Range Mode: the most frequent value in a[l..r] and how often it occurs, online (sqrt blocks:
-//             mode of every block range precomputed, partial ends checked by occurrence lists).
-// Use when: "most frequent element in [l, r]", "maximum frequency in a range", queries forced
-//           online; ties go to the SMALLEST value.
-// Usage: Range_Mode rm(a);              (a 0-based vector of any values, positions 1..n)
-//        auto [val, freq] = rm.query(l, r);
-// Handles: any values (compressed inside), negatives, all-equal arrays, single elements.
-// Time: build O(n sqrt n) | query O(sqrt n) | memory (n / B)^2 ints, B = sqrt(n)
-// Indexing: 1-based inclusive [l, r], needs l <= r
-// Note: static array only. Offline / with a custom statistic see MO.cpp, MO_Online.cpp.
+// Use when: "most frequent value in a[l..r]" and its count, online; ties -> SMALLEST value.
+// Usage: Range_Mode rm(a); auto [val, freq] = rm.query(l, r);  // a 0-based, 1-based [l, r]
+// Time: build O(n sqrt n) | query O(sqrt n) · Note: needs l <= r. Static array.
 
 #include <bits/stdc++.h>
 using namespace std;

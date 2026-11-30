@@ -1,11 +1,5 @@
-// Hash_2D: one hash for any rectangle of a grid, so two equal-size rectangles compare in O(1).
-// Use when: "does this pattern grid occur here", count occurrences of a submatrix, repeated
-// submatrices, comparing two rectangles of a char or int grid.
-// Usage: Hash_2D H(grid); H.get_hash(x1, y1, x2, y2) == P.get_hash();
-// Time: build O(n m) | get_hash O(1)
-// Indexing: queries 1-based inclusive (rows x, columns y); the grid itself is 0-based
-// Note: grid is vector<string> or vector<vector<int>>, n, m >= 1. Hashes are ll (keep them in ll).
-//       Random bases mod 2^61 - 1: collisions are negligible even for 1e6+ comparisons.
+// Use when: compare equal-size rectangles of a grid in O(1), find a pattern grid.
+// Usage: Hash_2D H(grid); H.get_hash(x1, y1, x2, y2) · 1-based inclusive (grid itself 0-based)
 
 #include <bits/stdc++.h>
 using namespace std;

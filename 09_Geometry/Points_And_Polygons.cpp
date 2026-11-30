@@ -1,12 +1,6 @@
-// Points And Polygons: exact Point<T> with dot/cross, side of line, on segment, point in polygon.
-// Use when: integer coordinates up to 1e9, "is the point inside/on/outside the polygon", left turn.
-// Usage: Point<ll> p(x, y); pointInPolygon(p, poly); pointOnLineLeft(p, Line(a, b));
-// Handles: boundary points (pointInPolygon counts them inside), vertical edges, either orientation.
-// Not: lineIntersection divides, so call it with Point<long double> / Point<double>.
-// Time: O(1) per call, pointInPolygon O(n)
-// Indexing: polygon = vertices of a simple polygon in order, either orientation, last != first
-// Note: Point<ll> with |coordinates| <= 1e9 keeps cross of differences inside long long.
-// Note: sgn(v) = 1 on the upper half plane and the +x axis, else -1 (origin -1): a polar sort key.
+// Use when: exact integer geometry: cross, side of line, point in polygon (CSES 2189, 2192)
+// Usage: Point<ll> p(x, y); pointInPolygon(p, poly) (border counts inside); pointOnLineLeft(p, l)
+// Note: lineIntersection divides: use Point<long double>. |coordinates| <= 1e9.
 
 #include <bits/stdc++.h>
 using namespace std;

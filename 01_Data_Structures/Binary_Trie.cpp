@@ -1,11 +1,7 @@
-// Binary Trie: a multiset of non-negative integers answering max/min XOR and counting by XOR value.
-// Use when: "max XOR of a pair", "max XOR subarray" (insert prefix XORs), "count v: x ^ v <= k".
-// Usage: Binary_Trie<ll> t(40); t.insert(0); ... t.max_xor(x); t.count(x, k); t.erase(v);
-// Handles: duplicates, insert, erase, search, max/min XOR, count <= k / > k, size.
-// Time: every operation O(LOG)
-// Indexing: none; bits LOG..0 are stored, so values must be in [0, 2^(LOG+1))
+// Use when: max XOR of a pair, max XOR subarray (insert prefix XORs, insert(0) first),
+//           count v in the set with x ^ v <= k.
+// Usage: Binary_Trie<ll> t(LOG);   // values in [0, 2^(LOG+1))
 // Note: max_xor / min_xor need a non-empty trie. erase() asserts the value is present.
-// Note: for subarray-XOR problems insert(0) first (the empty prefix).
 
 #include <bits/stdc++.h>
 using namespace std;

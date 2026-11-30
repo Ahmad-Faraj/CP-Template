@@ -1,21 +1,8 @@
-// Path Intersection: tree path tools - is x on path u-v, intersection of two paths, the shortest
-//                    path containing two paths, and how many of k paths cover each node / edge.
-// Use when: "common part of the routes a-b and c-d", "does the walk u-v pass x", "length of the
-//           union of k paths", "is this set of nodes one path", "edges used by at least one trip".
-// Usage: Path_Intersection T(n); T.add_edge(u, v); T.build(root = 1);
-//        T.lca(u, v); T.dist(u, v); T.is_anc(a, u); T.on_path(x, u, v);
-//        auto [x, y] = T.intersect(a, b, c, d);  // common path x-y, {-1, -1} if empty
-//        auto [x, y] = T.merge(p, q);  // p, q = {u, v}: shortest path containing both, or
-//                                     // {-1, -1} if none. {0, 0} = empty (identity): fold it
-//                                     // over {v, v} to test "these nodes lie on one path"
-//        auto ne = T.edge_cover(paths);  // ne[v] = paths using edge (v, parent v); ne[root] = 0
-//        auto nv = T.node_cover(paths);  // nv[v] = paths containing node v
-//        T.union_edges(paths);           // edges in the union of all paths (= count ne[v] > 0)
-// Handles: u == v (one-node paths), shared endpoints, disjoint paths, paths = {} (all zeros).
-// Time: build O(n log n) | lca / dist / on_path / intersect / merge O(log n) | is_anc O(1)
-//       edge_cover / node_cover / union_edges O(n + k log n)
-// Indexing: 1-based nodes; dist counts edges, so intersection length in nodes = dist(x, y) + 1
-// Note: one tree (connected). Iterative, so a path-shaped tree of 2e5 is fine.
+// Use when: is x on path u-v, common part of paths a-b and c-d, "are these nodes one path",
+//           how many of k paths use each node / edge.
+// Usage: Path_Intersection T(n); T.build(root); T.intersect(a, b, c, d);  // {-1, -1} if empty
+//        T.merge(p, q);  // shortest path containing both, {-1, -1} if none, {0, 0} = start
+//        T.edge_cover(paths)[v] = paths using edge (v, parent v) · 1-based
 
 #include <bits/stdc++.h>
 using namespace std;

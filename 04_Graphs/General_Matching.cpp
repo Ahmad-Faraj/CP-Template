@@ -1,13 +1,6 @@
-// General Matching: maximum matching in any undirected graph (not only bipartite), Edmonds'
-//                   blossom algorithm.
-// Use when: "pair up people / cells, each at most once, maximize pairs" and the graph can have
-//           odd cycles; "can everyone be paired" (perfect matching); 2 x k dominoes on a graph.
-// Usage: General_Matching M(n); M.add_edge(u, v); int k = M.solve();
-//        M.match[v] : partner of v, 0 if unmatched;  M.pairs() : list of matched (u, v), u < v
-// Handles: multi-edges, self loops (ignored), isolated nodes, disconnected graphs.
-// Time: O(n * m) per augmentation round, O(n^3) worst; fine for n <= ~2000
-// Indexing: 1-based nodes 1..n (0 means "none")
-// Note: bipartite graphs: Hopcroft_Karp.cpp is faster. Weighted general matching is NOT this.
+// Use when: "pair up items, each at most once, max pairs" and the graph is not bipartite
+// Usage: int k = M.solve(); M.match[v] (0 = unmatched); M.pairs() = (u, v), u < v · 1-based
+// Time: O(n^3) worst, fine for n <= ~2000
 
 #include <bits/stdc++.h>
 using namespace std;

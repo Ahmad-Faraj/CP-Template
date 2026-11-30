@@ -1,18 +1,7 @@
-// Bracket Segment Tree: bracket string with point updates; on s[l..r] answers "is it a regular
-//                       bracket sequence", the longest regular subsequence, and the fix cost.
-// Use when: "is the substring [l, r] balanced" with changes / flips (CF 380C Sereja and
-//           Brackets, SPOJ BRCKTS), "maximum length of a correct bracket subsequence in [l, r]",
-//           "minimum insertions to make [l, r] correct".
-// Usage: Bracket_Segment_Tree st(s);       (string of '(' and ')', positions 1..n)
-//        st.set(i, c); st.flip(i);         // c = '(' or ')'
-//        st.balanced(l, r);                // true iff s[l..r] is a regular sequence
-//        st.longest(l, r);                 // length of the longest regular subsequence
-//        st.insertions(l, r);              // '(' + ')' to insert so s[l..r] becomes regular
-//        auto nd = st.query(l, r);         // nd.open, nd.close (unmatched), nd.pairs
-// Handles: empty range (l > r: balanced, 0), odd lengths, any other char counted as nothing.
-// Time: build O(n) | set, flip, query O(log n)
-// Indexing: 1-based inclusive [l, r]
-// Note: one bracket type only. For several types ("([)]" is wrong) use a stack or hashing.
+// Use when: "is s[l..r] balanced" with changes (CF 380C, SPOJ BRCKTS), longest balanced
+//           subsequence of s[l..r], fewest insertions to balance it.
+// Usage: Bracket_Segment_Tree st(s); auto nd = st.query(l, r);  // nd.open, nd.close, nd.pairs
+// Indexing: 1-based [l, r] · Note: one bracket type only.
 
 #include <bits/stdc++.h>
 using namespace std;

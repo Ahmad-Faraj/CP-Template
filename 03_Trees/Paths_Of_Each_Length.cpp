@@ -1,14 +1,7 @@
-// Paths Of Each Length: number of (unordered) paths with exactly k edges, for every k, in a tree.
-// Use when: "for every k count pairs at distance k", "number of pairs with dist in [L, R]",
-//           "expected / sum of f(dist(u, v))" over all pairs, n up to 2e5.
-// Usage: Paths_Of_Each_Length T(n); T.add_edge(u, v); vector<ll> c = T.solve();
-//        c[k] = number of pairs {u, v}, u != v, with dist(u, v) = k, for 1 <= k <= n - 1;
-//        c[0] = n (single nodes). sum over k >= 1 of c[k] = n (n - 1) / 2.
-// Handles: n = 1 (c = {1}), path / star trees (iterative), unweighted edges only.
-// Time: O(n log^2 n) (centroid decomposition + FFT squaring per centroid)
-// Indexing: 1-based nodes; c is 0-based by length
-// Note: forest: pairs in different trees are not counted. Self-contained double FFT (exact here:
-//       every coefficient <= n^2).
+// Use when: for every k the number of pairs at distance k; pairs with dist in [L, R]
+//           (CSES 2080 / 2081), sum of f(dist(u, v)) over all pairs.
+// Usage: Paths_Of_Each_Length T(n); auto c = T.solve();  // c[k] pairs u != v at dist k, c[0] = n
+// Time: O(n log^2 n) · Indexing: 1-based nodes
 
 #include <bits/stdc++.h>
 using namespace std;

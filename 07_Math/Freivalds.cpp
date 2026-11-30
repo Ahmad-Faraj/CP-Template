@@ -1,14 +1,6 @@
-// Freivalds: randomized check whether A * B == C without multiplying (O(n^2) per round).
-// Use when: "is the given matrix the product", verify a claimed product / square A * A == C for
-//           many queries, n up to ~2000 where O(n^3) is too slow.
-// Usage: bool ok = Freivalds::check(A, B, C);            // exact integers (checked mod 2^61 - 1)
-//        bool ok = Freivalds::check(A, B, C, 998244353); // the equality is taken mod p
-//        Freivalds::check(A, B, C, p, rounds);           // default 3 rounds
-// Handles: rectangular A (n x k), B (k x m), C (n x m); wrong shapes -> false; negative entries.
-// Time: O(rounds * (n k + k m + n m))
-// Indexing: 0-based, vector<vector<ll>>
-// Note: one-sided error: "false" is always right, "true" is wrong with prob <= (1/p)^rounds when
-//       p is prime (random r over Z_p). Exact-integer mode: entries of A*B must be < 2^61 in size.
+// Use when: check A * B == C (n up to ~2000) in O(n^2) per round instead of O(n^3).
+// Usage: Freivalds::check(A, B, C [, p [, rounds = 3]]);  // no p: exact, entries of A*B < 2^61
+// Note: "false" is always right; "true" is wrong with prob <= (1/p)^rounds.
 
 #include <bits/stdc++.h>
 using namespace std;

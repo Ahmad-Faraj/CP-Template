@@ -1,18 +1,8 @@
-// Powerful Number Sieve: sum_{i<=n} f(i) for a multiplicative f, when an easy multiplicative g
-// agrees with f on primes (f(p) = g(p)) and sum_{i<=x} g(i) is fast.
-// Use when: "sum of f(i) for i <= 1e12", f multiplicative and given on prime powers, f(p) is a
-//           simple function of p (p, p - 1, 1, p^k ...), Min_25 feels too heavy.
-// Usage: Powerful_Number_Sieve ps(n, mod,
-//            [&](ll p, int k, ll pk) { return f(p^k) mod; },   // f on prime powers, k >= 1
-//            [&](ll p, int k, ll pk) { return g(p^k) mod; },   // g on prime powers, k >= 1
-//            [&](ll x) { return (sum_{i<=x} g(i)) mod; });      // G, called O(sqrt n) times
-//        ll ans = ps.run();                                     // sum_{i<=n} f(i) mod `mod`
-//        e.g. g(n) = n: g = pk % mod, G(x) = x(x+1)/2 mod; g(n) = phi(n): use Du_Sieve for G.
-// Handles: n = 0 (0), n = 1, f(p^k) != g(p^k) for every k >= 2, any modulus (prime or not).
-// Time: O(sqrt n) powerful numbers * cost(G) + sieve O(sqrt n) + h tables O(pi(sqrt n) log^2 n)
-// Indexing: f(1) = g(1) = 1 (multiplicative)
-// Note: you MUST have f(p) == g(p) for every prime p, or the answer is wrong. mod < 2^62.
-//       G should be O(1) or memoised: it is called at every powerful m with x = n / m.
+// Use when: sum_{i<=n} f(i), n up to 1e12, f(ab) = f(a) f(b) for coprime a, b, given an easy g
+//           of the same kind with g(p) = f(p) on primes and a fast G(x) = sum_{i<=x} g(i).
+// Usage: Powerful_Number_Sieve ps(n, mod, f(p, k, pk), g(p, k, pk), G(x));  ps.run()
+//        f, g take prime powers pk = p^k (k >= 1), reduced mod; e.g. g(n) = n, G = x(x+1)/2
+// Note: f(p) MUST equal g(p) for every prime p. mod < 2^62. G should be O(1) or memoised.
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,11 +1,5 @@
-// DSU: union-find by size with path compression that also lists the members of every set.
-// Use when: "merge groups, are u and v together", component sizes, number of components,
-//           "print every group" after unions.
-// Usage: DSU<> d(n); d.union_sets(u, v); d.is_same_sets(u, v); d.get_size(u);
-//        d.get_components_number(); d.get_components();
-// Time: union / find almost O(1) amortised | get_components O(n)
-// Indexing: Base = 1 (default) means nodes 1..n; DSU<int, 0> for nodes 0..n-1
-// Note: find_leader is recursive (path compression keeps it shallow in practice).
+// Use when: "merge groups, are u and v together", group sizes, number of groups, list every group.
+// Usage: DSU<> d(n);   // nodes 1..n;  DSU<int, 0> d(n) for 0..n-1
 
 #include <bits/stdc++.h>
 using namespace std;

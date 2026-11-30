@@ -1,12 +1,6 @@
-// Articulation Points: the vertices whose removal increases the number of connected components.
-// Use when: "which cities are critical", "removing one node disconnects the network".
-// Usage: Articulation_points<> ap(n); ap.add_edge(u, v); ap.solve();
-//        set<int> s = ap.get_articulation_points();
-// Handles: disconnected graphs and isolated vertices. Undirected edges.
-// Time: O(n + m)
-// Indexing: 1-based nodes
-// Note: tarjan() is recursive (depth up to n): it can overflow an 8 MB stack near 2e5 nodes.
-//       Call solve() once.
+// Use when: "which vertices, if removed, disconnect the graph" (critical cities)
+// Usage: add_edge(u, v) undirected; ap.solve() once; ap.get_articulation_points() · 1-based
+// Note: recursive (depth up to n): can overflow an 8 MB stack near 2e5 nodes.
 
 #include <bits/stdc++.h>
 using namespace std;

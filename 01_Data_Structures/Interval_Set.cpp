@@ -1,18 +1,7 @@
-// Interval Set (ODT / Chtholly tree): the array as runs of equal values in a map, so "set
-// a[l..r] = v" is one erase, and everything else walks the few runs inside [l, r].
-// Use when: random range assign ("paint [l, r] with colour c"), Chtholly-style CF 896C (assign +
-//           add + k-th + sum of powers on random data), "how many distinct runs / colours",
-//           maintaining a set of disjoint covered segments.
-// Usage: Interval_Set s(n, init);          // a[1..n] = init
-//        s.assign(l, r, v); s.add(l, r, d); s.get(i);
-//        s.sum(l, r); s.count(l, r, v); s.kth(l, r, k);   // k-th smallest in [l, r], 1-based
-//        s.for_each_run(l, r, [&](ll from, ll to, ll v) { ... });   // runs clipped to [l, r]
-//        s.runs (map: run start -> value), s.run_count();
-// Handles: l > r (no-op), assigning over many runs, n up to 1e18 (positions are ll).
-// Time: assign O(log n) amortized + O(#runs erased); add / sum / kth O(#runs in [l, r] log n)
-// Indexing: 1-based inclusive [l, r] inside [1, n]
-// Note: fast only when assigns keep the run count small (random data or assign-heavy). Pure add
-//       queries never merge runs and degrade to O(n) per query. sum() can overflow ll.
+// Use when: "paint [l, r] with colour c" on random data (CF 896C), count runs / colours,
+//           a set of disjoint covered segments.
+// Usage: Interval_Set s(n, init); s.kth(l, r, k);  // k 1-based · 1-based [l, r]
+// Note: fast only when assigns keep the run count small; only adds give O(n) per query.
 
 #include <bits/stdc++.h>
 using namespace std;

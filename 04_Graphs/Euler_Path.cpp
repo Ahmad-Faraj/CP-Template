@@ -1,14 +1,6 @@
-// Euler Path: a walk using every edge exactly once (a circuit if possible), directed or not.
-// Use when: "traverse every road once", "visit every edge", rebuild a string from its overlapping
-//           pieces (de Bruijn), domino chains, CSES Mail Delivery / Teleporters Path.
-// Usage: Euler_Path E(n, directed); E.add_edge(u, v); if (E.run(src)) use E.path, E.edge_path;
-// Handles: multi-edges, self loops, isolated nodes, edges spread over several components (fails),
-//          a forced start src (fails if no trail starts there), m = 0 (true, path = {src} or {}).
-// Time: O(n + m)
-// Indexing: nodes 0..n (both 0- and 1-based work); edge ids 0-based in the order added.
-//           path = v0..vm, edge_path = e0..e(m-1), edge e_i joins path[i] -> path[i+1].
-// Note: run(-1) picks the start itself; when a circuit exists the walk returns to it.
-//       Iterative, no recursion.
+// Use when: walk using every edge exactly once (CSES 1691 Mail Delivery, 1693 Teleporters Path)
+// Usage: Euler_Path E(n, directed); if (E.run(src)) E.path (v0..vm), E.edge_path (e0..e(m-1))
+//        run(-1) picks the start · nodes 0..n (0- or 1-based); edge ids 0-based in order added
 
 #include <bits/stdc++.h>
 using namespace std;

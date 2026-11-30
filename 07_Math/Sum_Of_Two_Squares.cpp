@@ -1,23 +1,8 @@
-// Sum Of Two Squares: count and construct n = a^2 + b^2, plus the three-square test (Legendre)
-// and an explicit four-square decomposition (Lagrange).
-// Use when: "write n as a sum of two squares", "how many lattice points on the circle x^2+y^2=n",
-//           "is p = a^2 + b^2", "minimum number of squares summing to n" (1, 2, 3 or 4),
-//           "find four squares with sum n".
-// Usage: using S = Sum_Of_Two_Squares;
-//        S::r2(n);                 // #(a, b) in Z^2 with a^2 + b^2 = n, signs and order count
-//        S::prime_two_squares(p);  // {a, b}, a >= b >= 0, p = 2 or p % 4 == 1 prime; else {-1,-1}
-//        S::two_squares(n);        // any {a, b} with a >= b >= 0, or {-1, -1} if impossible
-//        S::all_two_squares(n);    // every {a, b}, a >= b >= 0, O(sqrt n)
-//        S::three_squares_possible(n);   // false iff n = 4^a (8b + 7)
-//        S::min_squares(n);        // 0..4 squares needed
-//        S::four_squares(n);       // array<ll,4> with sum of squares n (always exists)
-// Handles: n = 0 (r2 = 1, {0, 0}), n = 1, 2, perfect squares, primes = 3 mod 4.
-// Time: r2, two_squares, min_squares O(sqrt n) trial division | prime_two_squares O(log^2 p)
-//       | four_squares ~ a few dozen Miller-Rabin tests
-// Indexing: none
-// Note: n up to 1e18 for prime_two_squares / four_squares / three_squares_possible;
-//       r2 / two_squares / min_squares factor by trial division (n <= ~1e13).
-//       r2 counts ordered signed pairs: r2(5) = 8, r2(25) = 12.
+// Use when: n = a^2 + b^2 (count / construct), lattice points on x^2 + y^2 = n, min #squares
+//           summing to n (1..4; four always works).
+// Usage: using S = Sum_Of_Two_Squares;  S::r2(n) counts ordered signed (a, b): r2(5) = 8
+//        S::two_squares(n) -> {-1, -1} if none;  three_squares_possible: false iff n = 4^a (8b + 7)
+// Note: r2 / two_squares / min_squares need n <= ~1e13 (O(sqrt n)); the rest work to 1e18.
 
 #include <bits/stdc++.h>
 using namespace std;

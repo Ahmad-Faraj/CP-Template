@@ -1,11 +1,6 @@
-// Integration: definite integral of any function over [a, b] by composite Simpson's rule.
-// Use when: "area under the curve", a curved region's area, expected value over a continuous range.
-// Usage: simpson_integration([](double x) { return sin(x); }, 0, M_PI);  // 2.0; n = 1e6 steps
-// Handles: a > b (the sign flips), a == b (0), an odd n (rounded up to even).
-// Time: O(n) calls to f
-// Indexing: not applicable
-// Note: n ~ 1e4 is plenty for smooth f (polynomials, sin, cos, exp, short interval); use ~1e6 for
-//       log, tan, 1/x or long intervals. f must be finite on all of [a, b] (both ends are used).
+// Use when: definite integral of f over [a, b] (area under a curve).
+// Usage: simpson_integration(f, a, b [, n = 1e6]);   // f = [](double x) { ... }
+// Note: f must be finite on all of [a, b] (both ends are used). n ~ 1e4 is enough for smooth f.
 
 #include <bits/stdc++.h>
 using namespace std;

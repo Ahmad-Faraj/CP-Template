@@ -1,14 +1,7 @@
-// Broken Profile DP: number of ways to tile an n x m grid (with optional blocked cells) by 1x2
-// dominoes, cell by cell over a bitmask profile of the short side.
-// Use when: "count domino / 2x1 tilings" (CSES 2181 Counting Tilings), "fill the board except the
-// '#' cells", one side <= ~12 and the other up to ~1000. Template for other profile DPs: change
-// the three transitions marked EDIT.
-// Usage: ll ways = count_domino_tilings(n, m);               // empty n x m board, mod 1e9+7
-//        ll ways = count_domino_tilings(grid, mod);          // grid[i][j] == '#' is blocked
-// Handles: blocked cells, odd area (0), n or m = 0 (1 way), automatic transpose to the short side.
-// Time: O(n * m * 2^min(n, m)), memory O(2^min(n, m))
-// Indexing: grid is 0-based, grid[row][col]
-// Note: min(n, m) <= ~14 (2^w states). Answer is mod `mod`.
+// Use when: count 1x2 domino tilings of an n x m grid, '#' blocked (CSES 2181), min(n, m) <= ~12.
+// Usage: count_domino_tilings(n, m) mod 1e9+7, or count_domino_tilings(grid, mod) ('#' blocked)
+//        Other profile DPs: change the three transitions marked EDIT.
+// Time: O(n m 2^min(n, m))
 
 #include <bits/stdc++.h>
 using namespace std;

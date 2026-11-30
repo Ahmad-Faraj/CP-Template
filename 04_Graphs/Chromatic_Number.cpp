@@ -1,14 +1,6 @@
-// Chromatic Number: the fewest colours for the nodes of a small graph so that no edge joins two
-//                   equal colours (inclusion-exclusion over independent sets).
-// Use when: n <= ~20 and "minimum number of groups / days / frequencies so that conflicting
-//           items are apart", "can the graph be k-coloured".
-// Usage: Chromatic_Number g(n); g.add_edge(u, v); int k = g.solve(); bool ok = g.colorable(k);
-// Handles: n = 0 (answer 0), no edges (answer 1), self loops (no colouring: solve() returns -1),
-//          multi-edges.
-// Time: solve O(n * 2^n); colorable(k) O(2^n log k); memory O(2^n)
-// Indexing: 1-based nodes 1..n
-// Note: exact counts are taken mod two primes; a false "not colourable" needs both to vanish
-//       (never seen in practice). Gives the number only, not a colouring.
+// Use when: n <= ~20, "fewest groups / days / colours so that conflicting items are apart"
+// Usage: int k = g.solve() (-1 with a self loop); g.colorable(k) · 1-based; number only
+// Time: O(n * 2^n), memory O(2^n)
 
 #include <bits/stdc++.h>
 using namespace std;

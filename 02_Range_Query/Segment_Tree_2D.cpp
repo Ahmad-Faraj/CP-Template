@@ -1,12 +1,6 @@
-// Segment Tree 2D: rectangle sum (any associative merge) with point assignment on an n x m grid.
-// Use when: "sum of the submatrix (x1, y1)..(x2, y2)" with point updates, grid up to ~1000 x 1000.
-// Usage: SegTree2D st(n, m, a); st.update(x, y, v); st.query(x1, x2, y1, y2);
-// Handles: point assign, rectangle query, empty ranges (x1 > x2 or y1 > y2 give Default).
-// Not: rectangle updates, huge coordinates (see Segment_Tree_Dynamic_2D).
-// Time: build O(n m) | update O(log n log m) | query O(log n log m) | memory 16 n m ints
-// Indexing: 1-based rows/cols for query/update; the grid passed to the constructor is 0-based
-// Note: query takes (row lo, row hi, col lo, col hi) - NOT (x1, y1, x2, y2).
-// Note: change merge() and Default together; Default must be merge's identity.
+// Use when: submatrix sum with point updates, grid up to ~1000 x 1000.
+// Usage: SegTree2D st(n, m, a); st.query(x1, x2, y1, y2);  // (row lo, row hi, col lo, col hi)
+// Indexing: query / update 1-based, grid 0-based · Note: memory 16 n m ints.
 
 #include <bits/stdc++.h>
 using namespace std;

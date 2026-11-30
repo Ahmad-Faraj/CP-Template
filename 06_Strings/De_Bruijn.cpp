@@ -1,13 +1,6 @@
-// De Bruijn: shortest cyclic sequence over alphabet {0..k-1} containing every length-n word once.
-// Use when: "shortest string containing every PIN / every binary string of length n", "crack the
-// safe" (CSES 1692), Eulerian circuit on the de Bruijn graph, universal cycles.
-// Usage: vector<int> c = de_bruijn(k, n);          // cyclic, size k^n, lexicographically smallest
-//        string s = de_bruijn_string(k, n, "01");   // LINEAR: size k^n + n - 1, every word appears
-//                                                    //   exactly once as a substring
-// Handles: k = 1 (c = {0}), n = 1 (0..k-1), n = 0 (empty).
-// Time: O(k^n)
-// Indexing: symbols 0..k-1; alphabet[i] is the char for symbol i
-// Note: k^n must fit in memory (~1e7). Recursion depth n.
+// Use when: shortest string containing every length-n word over k symbols (CSES 1692).
+// Usage: de_bruijn(k, n) = cyclic, size k^n; de_bruijn_string(k, n, "01") = linear, k^n + n - 1
+// Note: k^n must fit in memory (~1e7).
 
 #include <bits/stdc++.h>
 using namespace std;

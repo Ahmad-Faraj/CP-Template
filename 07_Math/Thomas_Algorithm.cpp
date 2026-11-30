@@ -1,15 +1,8 @@
-// Thomas Algorithm: solve a tridiagonal linear system a[i] x[i-1] + b[i] x[i] + c[i] x[i+1] = d[i].
-// Use when: "each unknown depends only on its two neighbours", random walk on a line / path
-//           expected values (E[i] = p E[i-1] + q E[i+1] + 1), 1D heat / spline equations.
-// Usage: vector<long double> x = Thomas_Algorithm::solve(a, b, c, d);         // reals
-//        vector<ll> x = Thomas_Algorithm::solve_mod(a, b, c, d, 998244353);  // mod a prime
-//        // all four vectors have size n; a[0] and c[n-1] are ignored (treated as 0)
-// Handles: n = 1, n = 0 (empty), entries outside [0, p) incl. negatives (mod version).
-//          Returns {} when a pivot becomes 0 (singular, or needs pivoting: use Gaussian).
-// Time: O(n) (mod version O(n log p) for the inverses)
-// Indexing: 0-based, row i couples x[i-1], x[i], x[i+1]
-// Note: reals are stable when |b[i]| >= |a[i]| + |c[i]| (diagonally dominant). Without that a
-//       zero/tiny pivot can appear although the system is solvable. solve_mod needs p prime < 2^31.
+// Use when: a[i] x[i-1] + b[i] x[i] + c[i] x[i+1] = d[i], e.g. random walk on a line
+//           E[i] = p E[i-1] + q E[i+1] + 1.
+// Usage: Thomas_Algorithm::solve(a, b, c, d) (long double) | solve_mod(a, b, c, d, p); all size
+//        n, a[0] and c[n-1] ignored;  {} when a pivot is 0 (use Gaussian)
+// Note: reals are stable when |b[i]| >= |a[i]| + |c[i]|. solve_mod needs p prime < 2^31.
 
 #include <bits/stdc++.h>
 using namespace std;

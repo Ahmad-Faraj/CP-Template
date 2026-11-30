@@ -1,10 +1,6 @@
-// LDE N Vars Non Negative: which totals k = sum a[i] * x[i] with all x[i] >= 0 are reachable.
-// Use when: "pay exactly k with unlimited coins a[i]", "how many k in [l, r] are reachable".
-// Usage: LDE t(a); t.can(k); t.count(l, r);
-// Handles: duplicates, gcd(a) > 1 (unreachable residues), k = 0 (always reachable), negative k / l.
-// Time: build O(min(a) * n * log(min(a))) | can O(1) | count O(min(a))
-// Indexing: 0-based a
-// Note: every a[i] > 0; min(a) is the table size, so keep min(a) <= ~1e6. k up to ~9e18.
+// Use when: which k = sum a[i] * x[i] with x[i] >= 0 are reachable (exact pay, unlimited coins).
+// Usage: LDE t(a);  t.can(k);  t.count(l, r) = #reachable k in [l, r]
+// Time: build O(min(a) n log(min a)) · Note: every a[i] > 0; min(a) <= ~1e6 (table size).
 
 #include <bits/stdc++.h>
 using namespace std;

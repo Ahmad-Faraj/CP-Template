@@ -1,15 +1,8 @@
-// Aho-Corasick Automaton: the full goto automaton of a pattern set (array goto + fail links).
-// Use when: DP over "the last few characters typed" - count / build strings that avoid or contain
-//           patterns, max score of a length-L string, matrix power on states; per-pattern hits.
-// Usage: AhoCorasickAutomaton ac(patterns);  s = ac.go(s, ch);  ac.cnt[s] = patterns ending here
-//        (or: AhoCorasickAutomaton ac; ac.insert(p, idx) for each pattern; ac.build();)
-// Handles: duplicate patterns (each counted), patterns inside patterns, empty pattern set.
-// Time: build O(K * nodes) | go O(1) | total_matches O(|text|) | occurrences O(|text| + nodes)
-// Indexing: state 0 = root (empty string); states 0..size()-1. Pattern indices are those given to
-//           insert (vector order in the ctor); node_of[idx] = its terminal state.
-// Note: alphabet 'a'..'z' (change K / BASE). Call build() once, after the last insert.
-//       cnt[s] = patterns that are suffixes of state s (own count summed along fail links).
-//       order = BFS order: link[v] comes before v, so fold the fail tree with a reverse loop.
+// Use when: DP over typed characters that must avoid / contain patterns (count length-L strings
+// with no pattern inside), matrix power on states.
+// Usage: AhoCorasickAutomaton ac(patterns); s = ac.go(s, ch) (state 0 = empty);
+//        ac.cnt[s] = patterns ending at s · or insert(p, idx) each, then build() once
+// Note: 'a'..'z' (EDIT K / BASE). order = BFS order (link[v] before v): sum along link in reverse.
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,13 +1,7 @@
-// Divisors And Factors: trial-division factorization, divisor list and divisor count of one number,
-// plus sum of sigma(i) for i = 1..n.
-// Use when: "divisors of n", "how many divisors", "prime factors of n" for a few n up to ~1e13.
+// Use when: prime factors / divisors / divisor count of a few n up to ~1e13.
 // Usage: prime_factorization(n) -> {2,2,3} | get_factors(n) -> {{2,2},{3,1}} | get_divisors(n)
-//        count_divisors(n) | get_sum_div(n) = sum_{i<=n} sigma(i)
-// Handles: n = 1 (empty factor lists, divisors {1}), primes and prime squares up to 1e18.
-// Time: factor / divisors / count O(sqrt(n)) | get_sum_div O(sqrt(n))
-// Indexing: not applicable
-// Note: n >= 1. sqrt(1e18) = 1e9 steps (~1 s), so a prime near 1e18 is slow: use Pollard rho there.
-//       get_sum_div overflows ll past n ~ 3e9. For many n <= 1e7 use the spf table in Sieve.cpp.
+//        get_sum_div(n) = sum_{i<=n} sigma(i), overflows past n ~ 3e9
+// Time: O(sqrt(n)) · Note: n >= 1.
 
 #include <bits/stdc++.h>
 using namespace std;

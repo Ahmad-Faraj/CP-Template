@@ -1,14 +1,6 @@
-// Subset Sum Count: for every s in [0, S], the number of subsets with sum exactly s, mod 998244353.
-// Use when: "count subsets with sum s for each s up to S", #P subset sum, ways to pick distinct
-//           items (each used at most once) reaching every total, n and S up to ~5e5.
-// Usage: vector<ll> f = Subset_Sum_Count::count(a, S);       // f[s], log/exp, O(S log S)
-//        vector<ll> g = Subset_Sum_Count::count_slow(a, S);  // same answer, O(n S), any mod
-//        Subset_Sum_Count::count_slow(a, S, 1000000007);
-// Handles: values > S (ignored), equal values, zeros (each zero doubles every count), S = 0,
-//          empty input (f = {1, 0, ...}); f[0] counts the empty subset.
-// Time: count O(S log S + n), count_slow O(n S)
-// Indexing: 0-based, f has size S + 1
-// Note: count is mod 998244353 only (NTT). Values must be >= 0.
+// Use when: #subsets with sum exactly s for every s <= S (each item once), n, S up to ~5e5.
+// Usage: Subset_Sum_Count::count(a, S)[s] mod 998244353 | count_slow(a, S, mod) O(n S), any mod
+// Note: values >= 0; each zero doubles every count; f[0] counts the empty subset.
 
 #include <bits/stdc++.h>
 using namespace std;

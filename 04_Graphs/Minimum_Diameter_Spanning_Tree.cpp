@@ -1,16 +1,8 @@
-// Minimum Diameter Spanning Tree: spanning tree of a weighted undirected graph with the smallest
-//                                 diameter, via the absolute center (a point, maybe mid-edge).
-// Use when: "spanning tree minimising the longest path", "place a hospital anywhere on the roads
-//           (also inside a road) to minimise the farthest distance" (absolute 1-center), n <= 500.
-// Usage: Minimum_Diameter_Spanning_Tree g(n); g.add_edge(u, v, w);
-//        ll D = g.solve();            // min diameter of a spanning tree (= 2 * min eccentricity)
-//        g.tree                       // n - 1 edges {u, v} (original edge ids in g.tree_id)
-//        g.cu, g.cv, g.off2           // absolute center: on edge cu-cv, off2 / 2 away from cu
-//        g.ecc2                       // min eccentricity * 2 (= D); center may be at a half-unit
-// Handles: multi-edges, self loops (ignored), n = 1 (D = 0, no edges), center on a vertex.
+// Use when: spanning tree with the smallest longest path; a point on the roads (even inside one)
+//           minimising the farthest distance, n <= 500
+// Usage: ll D = g.solve() (-1 = disconnected); g.tree, g.tree_id
+//        best point: on edge g.cu - g.cv, g.off2 / 2 away from cu · 1-based
 // Time: O(n^3 + n m log n)
-// Indexing: 1-based nodes, edge ids 0-based in insertion order
-// Note: graph must be connected (else D = -1). Weights >= 0; ll, internally doubled.
 
 #include <bits/stdc++.h>
 using namespace std;

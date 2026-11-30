@@ -1,16 +1,7 @@
-// Bounded Knapsack: items with value v[i], weight w[i] and at most c[i] copies; best total value
-// for every capacity 0..W.
-// Use when: "each item type has a limited count / stock", "at most c_i coins of type i",
-// count-limited knapsack with n * W around 1e7..1e8 (CSES 1159 Book Shop II).
-// Usage: vector<ll> dp = bounded_knapsack(v, w, c, W);          // monotone queue, O(n W)
-//        vector<ll> dp = bounded_knapsack_split(v, w, c, W);    // binary splitting, simpler
-//        exact = false (default): dp[j] = best value with total weight <= j
-//        exact = true: dp[j] = best value with weight exactly j, or BK_NEG if impossible
-// Handles: huge counts c[i] (1e9), c[i] = 0, items heavier than W.
-// Time: bounded_knapsack O(n W) | bounded_knapsack_split O(W * sum log c[i])
-// Indexing: 0-based items
-// Note: needs w[i] >= 1 and v[i] >= 0. Feasibility only (can weight j be made?): exact = true and
-//       v = 0, then dp[j] != BK_NEG. For a bounded total sum see Subset_Sum_Bitset.
+// Use when: knapsack where item i has at most c[i] copies (CSES 1159 Book Shop II), n W <= ~1e8.
+// Usage: bounded_knapsack(v, w, c, W) O(n W) (bounded_knapsack_split: simpler, slower)
+//        dp[j] = best value with weight <= j; exact = true: weight == j, BK_NEG if impossible
+// Note: needs w[i] >= 1, v[i] >= 0. Counts c[i] up to 1e9 are fine.
 
 #include <bits/stdc++.h>
 using namespace std;

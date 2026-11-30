@@ -1,15 +1,7 @@
-// K Shortest Paths: the k smallest s -> t walk lengths (walks may repeat nodes and edges),
-//                   Dijkstra where every node may be popped k times.
-// Use when: "the k cheapest flight routes" (CSES 1196), "second shortest path" (k = 2, walks),
-//           "k-th shortest route"; equal lengths count as different routes.
-// Usage: K_Shortest_Paths<ll> g(n); g.add_edge(u, v, w); vector<ll> r = g.solve(s, t, k);
-//        auto all = g.solve_all(s, k);   // all[v] = k smallest s -> v lengths, for every v
-// Handles: directed (default) or undirected edges, multi-edges, self loops, s == t (the empty
-//          walk of length 0 counts), fewer than k walks (shorter result).
-// Time: O(k * (n + m) log(k * m))
-// Indexing: 1-based nodes 1..n
-// Note: non-negative weights only. Walks, not simple paths: for k shortest SIMPLE paths use Yen.
-//       add_edge is DIRECTED by default here (unlike Dijkstra.cpp).
+// Use when: k smallest s -> t route lengths, nodes may repeat (CSES 1196 Flight Routes)
+// Usage: K_Shortest_Paths<ll> g(n); auto r = g.solve(s, t, k); g.solve_all(s, k)[v] · 1-based
+// Time: O(k (n + m) log(k m))
+// Note: add_edge is DIRECTED by default. Weights >= 0. Not simple paths.
 
 #include <bits/stdc++.h>
 using namespace std;

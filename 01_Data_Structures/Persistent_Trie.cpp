@@ -1,18 +1,7 @@
-// Persistent Trie: binary trie that keeps every version, so a range [l, r] of an array is
-// "version r minus version l-1" (counts subtract, like a persistent segment tree).
-// Use when: "max of a[i] xor x for l <= i <= r", "max xor of a subarray ending in [l, r]"
-//           (insert prefix xors), "count i in [l, r] with a[i] xor x < k", k-th smallest in range.
-// Usage: Persistent_Trie<30> t;                 // version 0 = empty; values in [0, 2^B)
-//        for (i = 1..n) t.push(a[i]);           // version i = a[1..i]
-//        t.max_xor(l - 1, r, x); t.min_xor(l - 1, r, x);
-//        t.count_less(l - 1, r, x, k);          // #i in [l, r] with (a[i] ^ x) < k
-//        t.kth(l - 1, r, k);                    // k-th smallest a[i] in [l, r], k 1-based
-//        int v = t.insert(ver, x);              // branch: new version = version ver + {x}
-// Handles: duplicates, branching versions, values up to 2^B - 1 (B <= 62).
-// Time: every operation O(B); memory (B + 1) nodes per insert
-// Indexing: versions are 0, 1, 2, ... in creation order; queries use (vl, vr] with vl a
-//           "prefix" of vr (vl = l - 1, vr = r for arrays)
-// Note: max_xor / min_xor / kth need the range non-empty (k <= r - l + 1).
+// Use when: "max of a[i] xor x for l <= i <= r", "count i in [l, r] with a[i] xor x < k",
+//           k-th smallest in a range.
+// Usage: Persistent_Trie<30> t; t.push(a[i]) for i = 1..n; t.max_xor(l - 1, r, x);  // pass l - 1
+// Note: max_xor / min_xor / kth need a non-empty range.
 
 #include <bits/stdc++.h>
 using namespace std;

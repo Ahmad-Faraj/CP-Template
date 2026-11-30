@@ -1,13 +1,7 @@
-// Complement Graph BFS: BFS distances and components in the COMPLEMENT of a sparse graph.
-// Use when: "roads exist between every pair except the m listed", "u and v are friends unless
-//           ...", complete graph minus m edges, n and m up to 2e5 (the complement has ~n^2 edges).
-// Usage: Complement_Graph_BFS g(n); g.add_edge(u, v);  // an edge MISSING from the complement
-//        auto d = g.bfs({s1, s2, ...});  // d[v] = complement distance from the nearest source, -1
-//        auto [cnt, comp] = g.components();  // comp[v] in 1..cnt; g.sizes(comp, cnt) -> sizes
-// Handles: multi-edges and self loops in the input, n = 1, several sources, isolated nodes.
-// Time: O(n + m) per bfs / components (each remaining node is either removed or charged to an edge)
-// Indexing: 1-based nodes 1..n; comp ids 1..cnt
-// Note: answers are for the complement graph (u, v adjacent iff u != v and no listed edge u-v).
+// Use when: "a road between every pair except the m listed": BFS / components of that graph
+// Usage: g.add_edge(u, v) = a MISSING edge; auto d = g.bfs({s1, ...}) (-1 = unreachable)
+//        auto [cnt, comp] = g.components(); comp[v] in 1..cnt; g.sizes(comp, cnt) · 1-based
+// Time: O(n + m)
 
 #include <bits/stdc++.h>
 using namespace std;

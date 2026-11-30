@@ -6,7 +6,7 @@ usage: uv run --with reportlab --with pygments python tools/print_pretty.py \
            [-o notebook.pdf] [--team "Team name"] [--examples]
   A4 landscape, two columns, DejaVu Sans Mono 7pt. The repeated `#include <bits/stdc++.h>` /
   `using namespace std;` lines are left out (every file assumes them). Each title shows its README
-  status (verified / new) and the 6-character hash used by `tools/print.py --hash`.
+  status (verified / tested) and the 6-character hash used by `tools/print.py --hash`.
 """
 import hashlib
 import re
@@ -45,6 +45,14 @@ BOX_LN = Color(0.80, 0.82, 0.86)
 SHADOW = Color(0.86, 0.87, 0.89)
 OK = Color(0.12, 0.55, 0.25)
 NEW = Color(0.85, 0.45, 0.05)
+TESTED = Color(0.10, 0.45, 0.70)
+CARD_BG = Color(0.925, 0.945, 0.99)
+CARD_LN = Color(0.70, 0.76, 0.92)
+TRAP = Color(0.75, 0.12, 0.10)
+CFS, CLEAD, CMFS = 7.6, 9.4, 6.9      # card: text size, line height, mono size
+LABW = 50                            # card label column
+LABELS = {"Use when", "Usage", "Handles", "Not", "Time", "Indexing", "Note", "Memory", "Input",
+          "Output", "Returns", "Example", "Limits"}
 SKIP = {"#include <bits/stdc++.h>", "using namespace std;"}
 
 STYLE = [  # (token type, colour, font) — first match wins
@@ -75,7 +83,7 @@ def readme_status():
 
 
 def pretty(sec):
-    return re.sub(r"^\d\d_", "", sec.split("/")[-1]).replace("_", " ")
+    return re.sub(r"^\d\d_", "", sec.split("/")[-1]).replace("_", " ")  # 11_Notes -> Notes
 
 
 def style_of(tt, text):
@@ -138,6 +146,245 @@ def code_lines(text):
     return out
 
 
+# ---------- header card -------------------------------------------------------------------------
+# A card line is (label, xoff, [(text, colour, font, size)]); label is drawn in the label column.
+
+def wrap(text, font, size, width):
+    words, lines, cur = text.split(" "), [], ""
+    for w in words:
+        t = (cur + " " + w) if cur else w
+        if pdfmetrics.stringWidth(t, font, size) <= width or not cur:
+            cur = t
+        else:
+            lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(cur)
+    return lines or [""]
+
+
+def wrap_mono(text, size, width):
+    n = max(10, int(width / pdfmetrics.stringWidth("M", "Mono", size)))
+    ind = len(text) - len(text.lstrip())
+    out, first = [], True
+    while text:
+        lim = n if first else n - ind - 2
+        if len(text) <= lim:
+            out.append(text if first else " " * (ind + 2) + text)
+            break
+        cut = text.rfind(" ", int(lim * 0.5), lim)
+        cut = cut if cut > 0 else lim
+        out.append(text[:cut] if first else " " * (ind + 2) + text[:cut])
+        text, first = text[cut:].lstrip(), False
+    return out or [""]
+
+
+def split_header(text):
+    lines = text.splitlines()
+    i = 0
+    while i < len(lines) and lines[i].startswith("//"):
+        i += 1
+    return lines[:i], "\n".join(lines[i:])
+
+
+def header_card(hlines, stem):
+    """Parse '// Label: text' blocks -> card lines. Usage keeps its line breaks in monospace."""
+    fields = []
+    for k, raw in enumerate(hlines):
+        body = raw[2:]
+        lm = re.match(r" ?([A-Z][A-Za-z ]{1,14}):", body)
+        if k == 0 and not (lm and lm.group(1) in LABELS):
+            body = re.sub(r"^\s*" + re.escape(stem.replace("_", " ")) + r"\s*:\s*", "", body,
+                          flags=re.I)
+            body = re.sub(r"^\s*" + re.escape(stem) + r"\s*:\s*", "", body, flags=re.I)
+            fields.append(["", [body.strip()]])
+            continue
+        m = re.match(r" ?([A-Z][A-Za-z ]{1,14}):\s?(.*)$", body)
+        if m and (m.group(1) in LABELS or not fields):
+            label = m.group(1) if m.group(1) in LABELS else ""
+            first = m.group(2) if label else body.strip()
+            if not label and m.group(1).replace(" ", "_").lower() == stem.lower():
+                first = m.group(2)  # "// Name: sentence" -> just the sentence
+            fields.append([label, [first]])
+        elif fields:
+            fields[-1][1].append(body)
+        else:
+            fields.append(["", [body.strip()]])
+    width = COL_W - 2 * PAD - LABW
+    out = []
+    for label, parts in fields:
+        if label == "Usage":
+            base = min((len(p) - len(p.lstrip()) for p in parts[1:] if p.strip()), default=0)
+            rows = [parts[0]] + [p[base:] for p in parts[1:]]
+            first = True
+            for r in rows:
+                if not r.strip():
+                    continue
+                for w in wrap_mono(r.rstrip(), CMFS, width):
+                    out.append((label if first else "", LABW, [(w, INK, "Mono", CMFS)]))
+                    first = False
+            continue
+        text = " ".join(p.strip() for p in parts if p.strip())
+        if not label:
+            for w in wrap(text, "SansB", CFS, COL_W - 2 * PAD):
+                out.append(("", 0, [(w, INK, "SansB", CFS)]))
+            continue
+        col = TRAP if label == "Note" else INK
+        for i, w in enumerate(wrap(text, "Sans", CFS, width)):
+            out.append((label if i == 0 else "", LABW, [(w, col, "Sans", CFS)]))
+    return out
+
+
+# ---------- notes (markdown + LaTeX -> readable unicode) ----------------------------------------
+SUP = dict(zip("0123456789+-=()nikx", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿⁱᵏˣ"))
+SUB = dict(zip("0123456789+-=()aeoxhklmnpstijruv", "₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₒₓₕₖₗₘₙₚₛₜᵢⱼᵣᵤᵥ"))
+SYM = {"le": "≤", "leq": "≤", "ge": "≥", "geq": "≥", "ne": "≠", "neq": "≠", "cdot": "·",
+       "times": "×", "oplus": "⊕", "sum": "Σ", "prod": "Π", "infty": "∞", "approx": "≈",
+       "equiv": "≡", "bmod": " mod ", "mod": " mod ", "mid": "|", "lfloor": "⌊", "rfloor": "⌋",
+       "lceil": "⌈", "rceil": "⌉", "dots": "…", "ldots": "…", "cdots": "…", "to": "→", "in": "∈",
+       "cap": "∩", "cup": "∪", "forall": "∀", "phi": "φ", "varphi": "φ", "pi": "π", "mu": "μ",
+       "lambda": "λ", "sigma": "σ", "tau": "τ", "alpha": "α", "beta": "β", "gcd": "gcd",
+       "log": "log", "ln": "ln", "max": "max", "min": "min", "tan": "tan", "quad": "  ",
+       "qquad": "  ", "&": "&", "%": "%", "#": "#", "_": "_", "{": "{", "}": "}", "n": " "}
+DROP = {"left", "right", "bigl", "bigr", "Bigl", "Bigr", "bf", "displaystyle", ",", ";", "!", ":",
+        "begin", "end"}
+
+
+def tex(s):
+    out, i = [], 0
+
+    def group(j):  # -> (converted content, next index)
+        while j < len(s) and s[j] == " ":
+            j += 1
+        if j < len(s) and s[j] == "{":
+            d, k = 0, j
+            while k < len(s):
+                d += {"{": 1, "}": -1}.get(s[k], 0)
+                if d == 0:
+                    break
+                k += 1
+            return tex(s[j + 1:k]), k + 1
+        if j < len(s) and s[j] == "\\":
+            m = re.match(r"\\([A-Za-z]+|.)", s[j:])
+            return tex(m.group(0)), j + len(m.group(0))
+        return (s[j], j + 1) if j < len(s) else ("", j)
+
+    def paren(t):
+        return t if re.fullmatch(r"[\w.]+|\(.*\)", t) else f"({t})"
+
+    while i < len(s):
+        ch = s[i]
+        if ch == "\\":
+            m = re.match(r"\\([A-Za-z]+|.)", s[i:])
+            cmd, i = m.group(1), i + len(m.group(0))
+            if cmd in ("frac", "dfrac", "tfrac"):
+                a, i = group(i)
+                b, i = group(i)
+                out.append(f"{paren(a)}/{paren(b)}")
+            elif cmd in ("binom", "dbinom"):
+                a, i = group(i)
+                b, i = group(i)
+                out.append(f"C({a}, {b})")
+            elif cmd == "sqrt":
+                a, i = group(i)
+                out.append(f"√{paren(a)}")
+            elif cmd == "pmod":
+                a, i = group(i)
+                out.append(f" (mod {a})")
+            elif cmd in ("text", "textrm", "mathrm", "operatorname", "mathbf", "boxed", "mathit"):
+                a, i = group(i)
+                out.append(a)
+            elif cmd == "mathbb":
+                a, i = group(i)
+                out.append({"Z": "ℤ", "N": "ℕ", "R": "ℝ", "Q": "ℚ"}.get(a, a))
+            elif cmd in SYM:
+                out.append(SYM[cmd])
+            elif cmd not in DROP:
+                out.append(cmd)
+        elif ch in "^_":
+            a, i = group(i + 1)
+            a = a.replace(" ", "")
+            table = SUP if ch == "^" else SUB
+            if a and all(c in table for c in a):
+                out.append("".join(table[c] for c in a))
+            else:
+                out.append(ch + (a if len(a) == 1 else f"({a})"))
+        elif ch in "{}":
+            i += 1
+        else:
+            out.append(ch)
+            i += 1
+    return re.sub(r"  +", " ", "".join(out))
+
+
+def md_inline(t):
+    t = re.sub(r"\$\$?(.+?)\$\$?", lambda m: tex(m.group(1)), t)
+    t = re.sub(r"\*\*(.+?)\*\*", r"\1", t)
+    t = re.sub(r"`([^`]*)`", r"\1", t)
+    t = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", t)
+    return t
+
+
+def md_join(text):
+    """Join soft-wrapped paragraph/bullet continuation lines (outside fences and tables)."""
+    text = re.sub(r"\$\$(.+?)\$\$", lambda m: "\n" + tex(" ".join(m.group(1).split())) + "\n", text,
+                  flags=re.S)
+    text = re.sub(r"(?m)^\s*(---+|\*\*\*+)\s*$", "", text)
+    out, fence = [], False
+    for raw in text.splitlines():
+        st = raw.strip()
+        if st.startswith("```"):
+            fence = not fence
+            out.append(raw)
+            continue
+        special = (fence or not st or st.startswith(("#", "|", "-", "*", ">"))
+                   or re.match(r"\d+\.\s", st))
+        if not special and out and out[-1].strip() and not out[-1].strip().startswith(("#", "|", "```")):
+            out[-1] = out[-1].rstrip() + " " + st
+        else:
+            out.append(raw)
+    return "\n".join(out)
+
+
+def md_card(text):
+    out, fence, width = [], False, COL_W - 2 * PAD
+    for raw in md_join(text).splitlines():
+        if raw.strip().startswith("```"):
+            fence = not fence
+            continue
+        if fence or raw.lstrip().startswith("|"):
+            if re.fullmatch(r"\s*\|[\s|:-]+\|?\s*", raw):
+                continue
+            for w in wrap_mono(md_inline(raw.rstrip()) if not fence else raw.rstrip(), CMFS, width):
+                out.append(("", 0, [(w, INK, "Mono", CMFS)]))
+            continue
+        if not raw.strip():
+            continue
+        m = re.match(r"(#+)\s*(.*)", raw)
+        if m:
+            if len(m.group(1)) == 1:
+                continue  # file title is already shown
+            if out:
+                out.append(("", 0, []))
+            for w in wrap(md_inline(m.group(2)), "SansB", 8.4, width):
+                out.append(("", 0, [(w, BLUE, "SansB", 8.4)]))
+            continue
+        m = re.match(r"(\s*)([-*]|\d+\.)\s+(.*)", raw)
+        ind, bullet, body = (len(m.group(1)), m.group(2), m.group(3)) if m else (0, "", raw.strip())
+        bullet = "•" if bullet in ("-", "*") else bullet
+        x = 4 + ind * 3 if bullet else 0
+        bw = pdfmetrics.stringWidth(bullet + " ", "SansB", CFS) if bullet else 0
+        for i, w in enumerate(wrap(md_inline(body), "Sans", CFS, width - x - bw - 2)):
+            segs = [(w, INK, "Sans", CFS)]
+            if i == 0 and bullet:
+                out.append(("", x, [(bullet + " ", BLUE, "SansB", CFS)] + segs))
+            else:
+                out.append(("", x + bw, segs))
+    while out and not out[-1][2]:
+        out.pop()
+    return out
+
+
 def sources(with_examples):
     files = []
     for d in sorted(ROOT.glob("[0-9][0-9]_*")):
@@ -145,6 +392,13 @@ def sources(with_examples):
     if with_examples:
         for d in sorted((ROOT / "examples").glob("[0-9][0-9]_*")):
             files += [("examples/" + d.name, f) for f in sorted(d.glob("*.cpp"))]
+    notes = ROOT / "notes"
+    order = ["Formulas", "Modelling_Cards", "Combinatorics", "Stars_and_Bars_with_Upper_Bound",
+             "Bits", "Divisability_Rules", "Geometry", "Subarray_Hashing", "FFT_Apps", "Fast_NTT",
+             "Knowledge", "Lambda"]
+    mds = sorted(notes.glob("*.md"), key=lambda f: (order.index(f.stem) if f.stem in order else 99,
+                                                      f.stem))
+    files += [("11_Notes", f) for f in mds]
     return files
 
 
@@ -176,25 +430,34 @@ def layout(files, status):
             y -= 26
         sub_no += 1
         text = f.read_text()
-        lines = code_lines(text)
-        if y - 16 - min(len(lines), 10) * LEAD - 2 * PAD < BOT:
+        if f.suffix == ".md":
+            blocks = [("card", md_card(text), CLEAD)]
+        else:
+            hl, body = split_header(text)
+            blocks = [("card", header_card(hl, f.stem), CLEAD), ("box", code_lines(body), LEAD)]
+        blocks = [b for b in blocks if b[1]]
+        first_h = min(len(blocks[0][1]), 8) * blocks[0][2] if blocks else 0
+        if y - 16 - first_h - 2 * PAD < BOT:
             next_col()
         key = f"t{sec_no}_{sub_no}"
         num = f"{sec_no}.{sub_no}"
-        page["items"].append(("title", col, y, num, f.stem, status.get(f.stem, ""),
+        st = "" if f.suffix == ".md" else status.get(f.stem, "")
+        page["items"].append(("title", col, y, num, f.stem, st,
                               code_hash(text), key))
-        toc.append(("title", num, f.stem, len(pages) - 1, key, status.get(f.stem, "")))
+        toc.append(("title", num, f.stem, len(pages) - 1, key, st))
         y -= 15
-        i = 0
-        while i < len(lines):
-            room = int((y - BOT - 2 * PAD) / LEAD)
-            if room < 3:
-                next_col()
-                continue
-            chunk = lines[i:i + room]
-            page["items"].append(("box", col, y, chunk, i > 0, i + room < len(lines)))
-            y -= len(chunk) * LEAD + 2 * PAD + 9
-            i += room
+        for bi, (kind, lines, lead) in enumerate(blocks):
+            i = 0
+            while i < len(lines):
+                room = int((y - BOT - 2 * PAD) / lead)
+                if room < 3:
+                    next_col()
+                    continue
+                chunk = lines[i:i + room]
+                page["items"].append((kind, col, y, chunk, i > 0, i + room < len(lines)))
+                gap = 4 if kind == "card" and bi + 1 < len(blocks) else 9
+                y -= len(chunk) * lead + 2 * PAD + gap
+                i += room
     return pages, toc
 
 
@@ -226,7 +489,7 @@ def draw_page(c, page, team, n, total):
             c.setFillColor(BLUE)
             c.setFont("SansB", 15)
             c.drawString(x, y - 14, f"{num}")
-            c.drawString(x + 22, y - 14, name)
+            c.drawString(x + pdfmetrics.stringWidth(num, "SansB", 15) + 8, y - 14, name)
             c.setStrokeColor(BLUE)
             c.setLineWidth(1.2)
             c.line(x, y - 19, x + COL_W, y - 19)
@@ -242,14 +505,37 @@ def draw_page(c, page, team, n, total):
             c.setFillColor(GREYT)
             c.drawRightString(x + COL_W, y - 10, h)
             if st:
-                label = "verified" if st == "ok" else "new"
+                label = {"ok": "verified", "new": "tested"}.get(st, st)
                 tw = pdfmetrics.stringWidth(label, "SansB", 6) + 8
                 px = x + COL_W - 34 - tw
-                c.setFillColor(OK if st == "ok" else NEW)
+                c.setFillColor(OK if st == "ok" else TESTED)
                 c.roundRect(px, y - 12, tw, 9, 3, stroke=0, fill=1)
                 c.setFillColor(Color(1, 1, 1))
                 c.setFont("SansB", 6)
                 c.drawCentredString(px + tw / 2, y - 9.5, label)
+        elif kind == "card":
+            _, _, _, chunk, cont_top, cont_bot = it
+            hgt = len(chunk) * CLEAD + 2 * PAD - 2
+            by = y - hgt
+            c.setFillColor(CARD_BG)
+            c.setStrokeColor(CARD_LN)
+            c.setLineWidth(0.6)
+            c.roundRect(x, by, COL_W, hgt, 4, stroke=1, fill=1)
+            c.setFillColor(BLUE)
+            c.rect(x, by + 2, 2.2, hgt - 4, stroke=0, fill=1)
+            ty = y - PAD - CFS + 0.5
+            for label, xoff, segs in chunk:
+                if label:
+                    c.setFillColor(TRAP if label == "Note" else BLUE)
+                    c.setFont("SansB", 7)
+                    c.drawString(x + PAD + 2, ty, label)
+                tx = x + PAD + 2 + xoff
+                for text, colour, font, size in segs:
+                    c.setFillColor(colour)
+                    c.setFont(font, size)
+                    c.drawString(tx, ty, text)
+                    tx += pdfmetrics.stringWidth(text, font, size)
+                ty -= CLEAD
         else:
             _, _, _, chunk, cont_top, cont_bot = it
             hgt = len(chunk) * LEAD + 2 * PAD
@@ -308,8 +594,8 @@ def draw_toc(c, pages, team, offset, total):
             c.setFont("Sans", 7.5)
             c.drawString(M + 260, TOP - 22, "Every file assumes #include <bits/stdc++.h> and "
                          "using namespace std; and compiles after #define int long long.")
-            c.drawString(M + 260, TOP - 32, "verified = brute-force test or judge AC.   new = "
-                         "compiled and smoke-checked only.   Hash: tools/print.py --hash file.cpp")
+            c.drawString(M + 260, TOP - 32, "verified = brute-force test or judge AC.   tested = brute-force stress test "
+                         "(tests/sweep), no judge AC yet.   Hash: tools/print.py --hash file.cpp")
         y0 = TOP - 60
         for ci, col in enumerate(cols):
             x = M + ci * (cw + GAP)
@@ -334,7 +620,7 @@ def draw_toc(c, pages, team, offset, total):
                     label = name.replace("_", " ")
                     c.drawString(x + 22, y, label)
                     if st == "new":
-                        c.setFillColor(NEW)
+                        c.setFillColor(TESTED)
                         c.circle(x + 26 + pdfmetrics.stringWidth(label, "Sans", 7.2), y + 2.3, 1.3,
                                  stroke=0, fill=1)
                     c.setFillColor(INK)

@@ -1,13 +1,6 @@
-// Range Distinct Online: number of distinct values in a[l..r], answered online (persistent
-//                        segment tree, one version per right end).
-// Use when: "how many different values in [l, r]" and queries are forced online
-//           ("l = (l' + last) mod n"); offline you can also sort by r + Fenwick.
-// Usage: Range_Distinct_Online rd(a);   (a 0-based vector of any values, positions 1..n)
-//        rd.count(l, r);                // distinct values among a[l..r]
-// Handles: any values (compressed inside, negatives and 1e18 ok), l > r gives 0, duplicates.
-// Time: build O(n log n) | count O(log n) | memory about 2 * n * (log2 n + 2) nodes
-// Indexing: 1-based inclusive [l, r]
-// Note: static array only (no updates). For distinct counts with updates use MO_With_Updates.
+// Use when: "how many different values in a[l..r]", queries forced online.
+// Usage: Range_Distinct_Online rd(a); rd.count(l, r);  // a 0-based, query 1-based [l, r]
+// Note: static array. Memory ~ 2 n (log2 n + 2) nodes.
 
 #include <bits/stdc++.h>
 using namespace std;

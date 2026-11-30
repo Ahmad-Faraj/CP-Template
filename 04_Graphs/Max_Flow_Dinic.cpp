@@ -1,13 +1,7 @@
-// Max Flow (Dinic): maximum s-t flow, plus the min cut and the flow decomposed into s-t paths.
-// Use when: "max throughput", "min edges/capacity to cut s from t", disjoint paths, matching as
-//           flow.
-// Usage: Dinic F(n); F.add_edge(u, v, cap, id); ll f = F.max_flow(s, t); F.get_min_cut();
-// Handles: multi-edges, self loops, 0 capacities, ids for reading flow per edge (flow_through[id]).
-// Time: O(V^2 * E); O(E * sqrt(V)) on unit bipartite matching graphs
-// Indexing: any; nodes 0..n+9 are valid (the constructor pads by 10). Edge ids are >= 0.
-// Note: s != t. Undirected edge u-v: add_edge(u, v, c) and add_edge(v, u, c). A second max_flow
-// call only adds the extra flow. get_paths() eats the flow (call it last); its paths are walks
-// that may repeat a vertex. dfs and mark_reachable recurse up to V deep.
+// Use when: max s-t flow, min cut, disjoint paths, matching as flow (CSES 1694 Download Speed)
+// Usage: Dinic F(n); F.add_edge(u, v, cap, id); F.max_flow(s, t); F.get_min_cut(); flow_through[id]
+//        nodes 0..n+9 valid; undirected: add both ways; get_paths() eats the flow (call last)
+// Note: s != t. A second max_flow only adds the extra flow. Recursion up to V deep.
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,14 +1,6 @@
-// Line Container: dynamic convex hull trick, insert lines y = k x + m in ANY order, query the
-// max (or min) at any x, fully online.
-// Use when: dp[i] = max / min over j of (a[j] * x[i] + b[j]) with slopes and queries in no order,
-// lines added between queries (CF 1083E, CF 631E), "maximum of linear functions at x".
-// Usage: Line_Container hull;            // max hull      Line_Container hull(false); // min hull
-//        hull.add(k, m); hull.query(x); hull.empty();
-// Handles: equal slopes, duplicate lines, negative k / m / x, interleaved adds and queries.
-// Time: add O(log n) amortised | query O(log n)
-// Indexing: none
-// Note: query on an empty container asserts. |k * x + m| must fit in ll (intersection math is
-//       exact integer floor division). For doubles: inf = 1/.0, div(a, b) = a / b.
+// Use when: max (or min) of lines y = k x + m, inserted and queried in any order (CF 631E).
+// Usage: Line_Container hull;   // max      Line_Container hull(false);   // min
+// Note: query on empty asserts. |k x + m| must fit in ll. Doubles: inf = 1/.0, div(a, b) = a / b.
 
 #include <bits/stdc++.h>
 using namespace std;

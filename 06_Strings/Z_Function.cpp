@@ -1,12 +1,7 @@
-// Z Function: z[i] = length of the longest common prefix of s and the suffix of s starting at i.
-// Use when: "all occurrences of p in s", LCP of a string with each of its suffixes, periods,
-//           borders.
-// Usage: Zfunctions z; z.build(s); z[i] / z.z[i];  vector<int> pos = z.match(text, pattern);
-// Handles: any alphabet; match() reports overlapping occurrences; minString(a, b) as below.
-// Time: build O(n) | match O(|text| + |pattern|) | minString O(|a| + |b|)
-// Indexing: 0-based; z[0] = 0; match() returns 0-based start positions in the text
-// Note: '#' must not occur in the text or the pattern of match(); pattern must be non-empty.
-//       match() overwrites z. minString(a, b) = shortest string that starts with b and contains a.
+// Use when: z[i] = LCP(s, s[i..]), occurrences of p in s, periods.
+// Usage: Zfunctions z; z.build(s); z[i]; z.match(text, pattern) = 0-based starts (overwrites z)
+//        minString(a, b) = shortest string starting with b and containing a
+// Note: no '#' in text or pattern; pattern non-empty.
 
 #include <bits/stdc++.h>
 using namespace std;

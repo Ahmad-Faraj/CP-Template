@@ -1,13 +1,5 @@
-// LCA: lowest common ancestor, k-th ancestor, and distance between any two nodes, by binary
-//      lifting.
-// Use when: "LCA of u and v", "distance between u and v", "k-th ancestor of u", any path query on a
-//           rooted tree.
-// Usage: LCA g(n); g.add_edge(u, v); g.build(root); g.get_lca(u, v); g.dist(u, v);
-//        g.kth_ancestor(u, k);
-// Not: edges changing after build() (static tree).
-// Time: build O(n log n) | get_lca O(log n) | kth_ancestor O(log n) | dist O(log n)
-// Indexing: 1-based nodes
-// Note: call build(root) once, after every add_edge. Iterative, so a path-shaped tree is fine.
+// Use when: LCA, distance, k-th ancestor (CSES 1687, 1688).
+// Usage: LCA g(n); g.add_edge(u, v); g.build(root);  // build once, after all edges · 1-based
 
 #include <bits/stdc++.h>
 using namespace std;

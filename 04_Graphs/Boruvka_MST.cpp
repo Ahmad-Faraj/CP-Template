@@ -1,19 +1,10 @@
-// Boruvka MST: minimum spanning forest by rounds of "every component takes its cheapest outgoing
-//              edge"; the generic run() works on implicit graphs too.
-// Use when: the graph is implicit / complete and you can find each component's cheapest edge to
-//           the rest fast (XOR-MST with a trie, "cost = a_i + a_j", "|x_i - x_j|" with sorting).
-// Usage: Boruvka_MST b(n); b.add_edge(u, v, w); ll c = b.build();          // explicit edges
-//        ll c = b.run([&](const vector<int> &comp) {                       // implicit graph
-//            vector<tuple<ll, int, int>> cand; /* (w, u, v), comp[u] != comp[v] */ return cand;
-//        });
-//        b.is_spanning(); b.chosen (list of {w, u, v}); b.comp_of(v)
-// Handles: disconnected graphs (stops when a round merges nothing), multi-edges, self loops,
-//          negative weights, ties (candidates are merged in sorted (w, u, v) order).
-// Time: O(log n) rounds; build O((n + m) log n); run = rounds * (your cheapest() cost)
-// Indexing: 1-based nodes 1..n; comp[v] is the root id (in 1..n) of v's component
-// Note: in run(), return for every component at least its cheapest edge to another component
-//       (extra candidates are fine). Returning nothing for a component that still has an outgoing
-//       edge ends the algorithm early with a non-minimal forest.
+// Use when: MST of an implicit / complete graph where each component's cheapest edge out is fast
+//           to find (XOR-MST with a trie, cost a_i + a_j, |x_i - x_j|)
+// Usage: b.add_edge(u, v, w); ll c = b.build();                       // explicit edges
+//        ll c = b.run([&](const vector<int> &comp) { return cand; });  // cand = {(w, u, v)}
+//        comp[v] = root id of v's component; b.is_spanning(); b.chosen · 1-based
+// Time: O(log n) rounds × your candidate search
+// Note: run() must return every component's cheapest edge to another one, else it stops early.
 
 #include <bits/stdc++.h>
 using namespace std;

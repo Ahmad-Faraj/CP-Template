@@ -1,18 +1,8 @@
-// DSU Persistent: union-find whose past states can be queried (partial) or branched from (full).
 // Use when: "were u and v connected after the first t unions", "earliest time u, v joined"
-//           (binary search on t), "size of u's group at time t" -> DSU_Partially_Persistent;
-//           "start from version k and add an edge" / version tree of DSUs -> DSU_Fully_Persistent.
-// Usage: DSU_Partially_Persistent d(n);  int t = d.unite(u, v);   // t = time of this call (1, 2..)
-//        d.same(u, v, t); d.find(u, t); d.size(u, t);  d.now;    // time 0 = no unions yet
-//        DSU_Fully_Persistent f(n);       // version 0 = all singletons
-//        int nv = f.unite(ver, u, v);    // new version = ver + edge (u, v), ver is untouched
-//        f.same(ver, u, v); f.find(ver, u); f.size(ver, u); f.components(ver);
-// Handles: no-op unites (still get a time / version), any branching order of versions.
-// Time: partial: unite / same O(log n), size O(log n) | full: every op O(log^2 n), memory
-//       O((n + q) log n)
-// Indexing: nodes 1..n (0 is unused); versions / times are integers starting at 0
-// Note: no path compression on purpose (it would destroy history); union by size keeps depth
-//       O(log n).
+//           -> DSU_Partially_Persistent; "start from version k and add an edge" -> Fully.
+// Usage: DSU_Partially_Persistent d(n); int t = d.unite(u, v); d.same(u, v, t); // 0 = no unions
+//        DSU_Fully_Persistent f(n); int nv = f.unite(ver, u, v);  // version 0 = all singletons
+// Time: partial O(log n) | full O(log^2 n), memory O((n + q) log n) · Indexing: nodes 1..n
 
 #include <bits/stdc++.h>
 using namespace std;

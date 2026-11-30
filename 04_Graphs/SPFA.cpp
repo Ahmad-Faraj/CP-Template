@@ -1,12 +1,6 @@
-// Bellman Ford SPFA: queue-based Bellman Ford; single-source shortest paths, negative weights ok.
-// Use when: you need negative weights but O(n*m) is too slow in practice; typical graphs run far
-//           below the bound.
-// Handles: negative weights, negative-cycle detection, unreachable nodes, directed or undirected,
-//          path recovery.
-// Usage: SPFA<ll> g(n); g.add_edge(u, v, w); auto d = g.shortest_path(src); if (g.neg_cycle) ...
-// Time: O(n * m) worst case, close to O(n + m) on typical graphs
-// Indexing: 1-based nodes; the constructor takes the node count
-// Note: the worst case is real and constructible, so prefer Bellman_Ford.cpp on adversarial input.
+// Use when: negative weights and Bellman-Ford O(n m) is too slow on non-adversarial tests
+// Usage: SPFA<ll> g(n); auto d = g.shortest_path(src); if (g.neg_cycle) ... · 1-based
+// Note: the O(n m) worst case is constructible: use Bellman_Ford.cpp on adversarial input.
 
 #include <bits/stdc++.h>
 using namespace std;

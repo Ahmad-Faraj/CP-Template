@@ -1,15 +1,7 @@
-// Matching Game: a token starts on vertex s; players alternately move it along an edge to a vertex
-//           never visited before; whoever cannot move loses. Who wins, on any undirected graph?
-// Use when: "move the chip to an adjacent unvisited city", undirected vertex geography, "count the
-//           start vertices where the first player wins" (first player = the one who moves first).
-// Usage: Matching_Game g(n);  g.add_edge(u, v);  g.solve();       // call solve once after edges
-//        g.first_wins(s);   // true: the player to move from s wins
-//        g.max_matching;    // size of a maximum matching (bonus)
-// Handles: disconnected graphs, isolated vertices (mover loses), multi-edges, self loops (ignored).
-// Time: O(n * m) per BFS, O(n^3) worst overall; fine for n <= ~2000
-// Indexing: 1-based nodes
-// Note: rule used: the mover wins iff s is matched in EVERY maximum matching. Only for the
-//       undirected version; directed graphs need a different method (it is PSPACE-hard there).
+// Use when: token on s, move along an edge to an unvisited vertex, stuck loses: who wins?
+// Usage: g.solve() once after edges; g.first_wins(s) = the player to move from s wins · 1-based
+// Time: O(n^3) worst, n <= ~2000
+// Note: undirected graphs only.
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,20 +1,10 @@
-// Connected Component DP: count arrangements (permutations) by inserting values in sorted order
-// while tracking how many separate blocks ("components") the partial arrangement has.
-// Use when: "count permutations where each element is bigger/smaller than both neighbours",
-// zigzag with fixed first and last, "sum of |p[i] - p[i+1]| <= L" (skyscrapers), n <= ~2000.
-// Usage: Connected_Component_DP cc(n, X, mod);   // j = 0..n components, extra state x in [0, X)
-//        cc.step([&](ll j, ll x, auto go) {     // called for every reachable (j, x)
-//            go(j + 1, x, j + 1);   // new block, any of the j + 1 gaps
-//            go(j, x, 2 * j);       // glue to the left or right end of a block
-//            go(j - 1, x, j - 1);   // merge two neighbouring blocks
-//        });                        // go(new_j, new_x, ways) adds dp[j][x] * ways
-//        cc.get(1, x);              // one block = a full arrangement
-//        Connected_Component_DP::kangaroo(n, s, t, mod); // CEOI 2016 Kangaroo, worked example
-// Handles: go with new_j or new_x out of range is ignored, ways may be 0 or negative.
-// Time: O(n * (n + 1) * X * transitions) for n steps
-// Indexing: dp starts as dp[0][0] = 1; j = number of blocks, 0..n
-// Note: when the first / last position is fixed by an element already placed, blocks cannot go
-//       left of it / right of it: subtract those gaps from the counts (see kangaroo).
+// Use when: count permutations by inserting values in sorted order into separate blocks:
+// zigzag with fixed ends (CEOI 2016 Kangaroo), sum |p[i] - p[i+1]| <= L, n <= ~2000.
+// Usage: Connected_Component_DP cc(n, X, mod);   // dp[j blocks][x], x in [0, X), dp[0][0] = 1
+//        cc.step([&](ll j, ll x, auto go) {...}); // go(new_j, new_x, ways) adds dp[j][x] * ways
+//        new block go(j+1, x, j+1), glue to an end go(j, x, 2j), merge two go(j-1, x, j-1)
+//        cc.get(1, x) = full arrangements; worked example: kangaroo(n, s, t, mod)
+// Note: first / last position fixed: subtract the gaps left / right of it (see kangaroo).
 
 #include <bits/stdc++.h>
 using namespace std;

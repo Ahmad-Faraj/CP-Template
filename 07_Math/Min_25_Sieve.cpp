@@ -1,17 +1,10 @@
-// Min 25 Sieve: sum of f(i) for i = 1..n for a multiplicative f whose value at a prime p is a
-// polynomial in p (degree <= 3), plus prime power sums sum over primes p <= v of p^k.
-// Use when: "sum of f(i) for i <= n" with n up to 1e10 - 1e11 and f multiplicative (phi, sigma,
-// d(i), mu^2, f(p^e) = p xor e ...), "number of primes <= n", "sum of primes <= n".
-// Usage: Min_25_Sieve s(n, K, mod);       // K = highest power of p needed (0..3); mod = 0: exact
-//        s.pi(v);  s.prime_pow_sum(k, v); // v must be n / i for some i (v = n always works)
-//        s.multiplicative_sum({c0, c1, ..}, [&](ll p, ll e, ll pe) -> ll { return f(p^e); });
-//        // f(p) = c0 + c1 p + c2 p^2 + ...; the lambda returns f(p^e) mod mod (pe = p^e)
-//        // phi: coef {-1, 1} (f(p) = p - 1), lambda pe / p * (p - 1); sigma_0: {2}, e + 1
-// Handles: n = 1 (sum = f(1) = 1), n < 4, negative coefficients.
-// Time: O(n^(3/4) / log n): n = 1e10 about 0.5 s, n = 1e11 about 1.5 s (K = 1)
-// Indexing: f(1) = 1 is included in multiplicative_sum
-// Note: mod = 0 means arithmetic mod 2^64: exact only while true answers fit (pi(n) always does,
-//       sum of primes up to ~4e9). The lambda must agree with the polynomial at e = 1.
+// Use when: sum_{i<=n} f(i), n up to ~1e11, f(ab) = f(a) f(b) for coprime a, b and f(p) a
+//           polynomial of degree <= 3 in p; #primes <= n, sum of primes <= n.
+// Usage: Min_25_Sieve s(n, K, mod);  // K = highest power of p needed, mod = 0: exact
+//        s.pi(v), s.prime_pow_sum(k, v) for v = n / i;  s.multiplicative_sum({c0, c1, ..}, f)
+//        f(p) = c0 + c1 p + ...; f(p, e, pe) returns f(p^e) mod mod (phi: {-1, 1}, pe / p * (p-1))
+// Time: O(n^(3/4) / log n): 1e10 ~0.5 s, 1e11 ~1.5 s
+// Note: the lambda must agree with the polynomial at e = 1.
 
 #include <bits/stdc++.h>
 using namespace std;

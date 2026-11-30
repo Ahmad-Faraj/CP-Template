@@ -1,10 +1,7 @@
-// Hopcroft-Karp: maximum matching in a bipartite graph.
-// Use when: "assign workers to jobs", "max pairs", Konig cover, and Kuhn's O(V * E) is too slow.
-// Usage: HopcroftKarp M(n, m); M.add_edge(u, v); int k = M.maximum_matching(); M.pairs();
-// Handles: unequal sides, isolated nodes, multi-edges, n or m = 0. Re-callable after more edges.
-// Time: O(E * sqrt(V))
-// Indexing: 1-based both sides: left 1..n, right 1..m. Inside, right v is stored as v + n.
-// Note: l[u] = v + n (0 = free), r[v + n] = u. dfs is recursive (depth = augmenting path length).
+// Use when: max bipartite matching, "assign workers to jobs" (CSES 1696 School Dance)
+// Usage: HopcroftKarp M(n, m); int k = M.maximum_matching(); M.pairs() · left 1..n, right 1..m
+//        M.l[u] = v + n (0 = free), M.r[v + n] = u
+// Time: O(E sqrt V)
 
 #include <bits/stdc++.h>
 using namespace std;

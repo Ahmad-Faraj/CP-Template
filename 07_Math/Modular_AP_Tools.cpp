@@ -1,18 +1,8 @@
-// Modular AP Tools: questions about the sequence (a*i + b) mod m: the first x with a*x mod m in
-// [l, r], how many i < n land in [l, r], and the sum of the residues, all in O(log m).
-// Use when: "smallest x >= 0 with l <= a*x mod m <= r", "first time a*x mod m falls in a
-//           window", "count i in [0, n) with (a*i + b) mod m in [l, r]", "sum of (a*i+b) mod m",
-//           recover a fraction p/q from p * q^-1 mod M (min_x with l = 1, r = bound).
-// Usage: using MA = Modular_AP_Tools;
-//        MA::min_x(a, m, l, r);             // smallest x >= 0, or -1 if none
-//        MA::count_in_range(n, m, a, b, l, r);  // #i in [0, n) with l <= (a*i+b) mod m <= r
-//        MA::sum_mod(n, m, a, b);           // sum_{i<n} (a*i + b) mod m
-//        MA::floor_sum_ap(n, m, a, b);      // sum_{i<n} floor((a*i + b) / m)
-// Handles: negative a and b (reduced mod m), l < 0 or r >= m (clamped), l > r (0 / -1), n = 0.
-// Time: O(log m) each
-// Indexing: i and x start at 0
-// Note: m >= 1. min_x needs m <= ~4e18 (uses __int128 inside). count / sum need n, m < 2^32
-//       like Floor_Sum.cpp; sum_mod's answer is < n * m, keep it under 9e18.
+// Use when: smallest x >= 0 with l <= a*x mod m <= r, #i < n with (a*i + b) mod m in [l, r],
+//           sum of (a*i + b) mod m.
+// Usage: Modular_AP_Tools::min_x(a, m, l, r) -> -1 if none;  count_in_range(n, m, a, b, l, r);
+//        sum_mod(n, m, a, b)
+// Note: count / sum need n, m < 2^32; min_x needs m <= ~4e18.
 
 #include <bits/stdc++.h>
 using namespace std;

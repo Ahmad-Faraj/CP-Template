@@ -1,19 +1,7 @@
-// MO With Updates: Mo's algorithm with a time axis, for offline range queries mixed with point
-// assignments ("a[p] = v").
-// Use when: "q operations: set a[p] = v, or ask f(a[l..r])" where f has O(1) add/remove but no
-//           merge: distinct count, mex-like counts, sum of cnt^2, "count values seen exactly k
-//           times" with updates (CF 940F, Coach Academy Mo with updates).
-// Usage: MO_With_Updates mo(a);               // a = initial values, 0-based
-//        mo.add_update(p, v);                  // a[p] = v, in input order
-//        mo.add_query(l, r);                   // sees every update added before it
-//        vector<ll> ans = mo.run(
-//            [&](ll x) { /* add value x to the window */ },
-//            [&](ll x) { /* remove value x from the window */ },
-//            [&]() -> ll { return /* current answer */; });
-// Handles: queries before any update, no updates at all (degrades to plain Mo), l == r.
-// Time: O(n^(5/3)) add/remove calls for n ~ q (block n^(2/3))
-// Indexing: 0-based positions, inclusive [l, r]; ans[i] = answer to the i-th add_query
-// Note: callbacks get VALUES (compress them first if you index cnt[] by value). run() once.
+// Use when: offline "set a[p] = v" mixed with "f(a[l..r])", f with O(1) add / remove (CF 940F).
+// Usage: MO_With_Updates mo(a); mo.add_update(p, v); mo.add_query(l, r);
+//        mo.run(add(value), remove(value), answer())  · 0-based [l, r]
+// Time: O(n^(5/3)) · Note: callbacks get VALUES, not positions. run() once.
 
 #include <bits/stdc++.h>
 using namespace std;

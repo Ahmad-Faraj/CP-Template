@@ -1,11 +1,5 @@
-// MEX: the smallest non-negative integer missing from an array.
-// Use when: "smallest number not present", Sprague-Grundy values, the mex of a set of reachable
-//           states.
+// Use when: "smallest number >= 0 not present", Grundy values of game states.
 // Usage: int m = mex(a);
-// Handles: negatives, duplicates, values of any size. See the MEX_* variants for ranges and
-//          updates.
-// Time: O(n)
-// Indexing: none
 
 #include <bits/stdc++.h>
 using namespace std;

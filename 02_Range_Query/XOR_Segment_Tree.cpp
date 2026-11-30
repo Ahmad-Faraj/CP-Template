@@ -1,21 +1,7 @@
-// XOR Segment Tree: array of size 2^k whose INDICES get xor-permuted (b[i] = a[i ^ x]): swap
-//                   halves / reverse blocks at a level, then point update and range sum.
-//                   Also Segment_Tree_Value_Xor: "a[i] ^= x on [l, r]" + range sum of values.
-// Use when: "swap every two adjacent blocks of size 2^j", "reverse every block of size 2^j"
-//           (CF 1401F Reverse and Swap), "sum of a[i ^ x] for i in [l, r]" per query;
-//           value version: "xor every a[i] in [l, r] with x, then sum of a[l..r]" (CF 242E).
-// Usage: XOR_Segment_Tree t(k);  or t(k, a) (a.size() == 2^k, 0-based)
-//        t.xor_index(x);         // view becomes b[i] = old_view[i ^ x]
-//        t.swap_blocks(j);       // swap blocks of size 2^j pairwise   (= xor_index(1 << j))
-//        t.reverse_blocks(j);    // reverse every block of size 2^j    (= xor_index(2^j - 1))
-//        t.set(i, v); t.add(i, v); t.get(i); t.sum(l, r);   // all on the current view
-//        t.sum(l, r, x);         // sum of view[i ^ x], i in [l, r], view unchanged
-//        Segment_Tree_Value_Xor v(a, B);  v.apply_xor(l, r, x); v.sum(l, r); v.get(i);
-// Handles: k = 0, x = 0, l > r (sum 0), composing any number of xor_index calls.
-// Time: XOR_Segment_Tree: xor_index O(1) | set, add, sum O(k) | memory 2 * 2^k
-//       Value_Xor: O(B log n) per op, B = number of bits (default 30)
-// Indexing: 0-based everywhere
-// Note: Value_Xor needs 0 <= a[i] < 2^B and x < 2^B; memory 4n * B ints.
+// Use when: view b[i] = a[i ^ x]: "swap / reverse every block of size 2^j" (CF 1401F);
+//           Segment_Tree_Value_Xor: "a[i] ^= x on [l, r]" + range sum (CF 242E).
+// Usage: XOR_Segment_Tree t(k, a);  // a.size() == 2^k; t.xor_index(x); t.sum(l, r) · 0-based
+//        Segment_Tree_Value_Xor v(a, B); v.apply_xor(l, r, x);  // values < 2^B
 
 #include <bits/stdc++.h>
 using namespace std;

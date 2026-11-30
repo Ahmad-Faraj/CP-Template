@@ -1,16 +1,6 @@
-// FWHT: XOR / AND / OR transforms and convolutions, mod a prime or exact over ll.
-// Use when: "count pairs with a[i] XOR a[j] = k", "number of ways the OR / AND of chosen items
-// equals x", subset sums (OR transform = sum over submasks), superset sums (AND transform).
-// Usage: vector<ll> c = fwht_convolution(a, b, '^', mod);  // c[k] = sum a[i]*b[j], i ^ j = k
-//        fwht_convolution(a, b, '|');  fwht_convolution(a, b, '&', mod);  // mod 0 = exact ll
-//        fwht(a, '^', false, mod);  ... pointwise ...  fwht(a, '^', true, mod);  // manual use
-//        // k-fold XOR power: transform, raise each entry to k (mod), inverse transform
-// Handles: different lengths (both padded to the next power of two), empty input, negative
-//          values, op '|' = OR subset-sum zeta, '&' = AND superset-sum zeta.
-// Time: O(n log n), n = padded length
-// Indexing: 0-based; fwht itself needs a.size() to be a power of two
-// Note: with mod, XOR inverse divides by n: mod must be ODD (prime). Exact mode: values must
-//       stay in ll (XOR transform grows by n * max|a|, product by n * max|a| * max|b|).
+// Use when: c[k] = sum a[i] * b[j] over i ^ j = k (or i | j = k, i & j = k): XOR pair counts.
+// Usage: fwht_convolution(a, b, '^', mod);   // or '|', '&'; mod 0 = exact ll
+// Note: XOR with mod divides by n: mod must be ODD. Exact mode grows by n * max|a| * max|b|.
 
 #include <bits/stdc++.h>
 using namespace std;

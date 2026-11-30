@@ -1,15 +1,6 @@
-// Pisano Period: the period of F(n) mod m for any m, and the entry point (smallest k > 0 with
-// m | F(k)), via factorizing m.
-// Use when: "F(F(n)) mod m" / "F(n) mod m with n given as a huge string or tower" (reduce n mod
-// the period), "first Fibonacci number divisible by m", Fibonacci of Fibonacci.
-// Usage: Pisano_Period::period(m);       // pi(m): F(n + pi(m)) == F(n) mod m for all n
-//        Pisano_Period::entry_point(m);  // alpha(m): m | F(k) iff alpha(m) | k
-//        Pisano_Period::fib(n, m);       // F(n) mod m, O(log n)
-// Handles: m = 1 (period 1), m = 2 (3), m = 5 (20), prime powers, m up to 1e12.
-// Time: O(sqrt(m) + sqrt(p) per prime factor p) for factoring, then O(log^2) fib checks
-// Indexing: F(0) = 0, F(1) = 1
-// Note: uses pi(p^e) = pi(p) * p^(e-1) (Wall's conjecture; true for every p tested, ~1e14).
-//       Periods can reach 6m, so for m ~ 1e12 they still fit in long long.
+// Use when: F(n) mod m with n huge / a tower (reduce n mod the period), first k with m | F(k).
+// Usage: Pisano_Period::period(m);  entry_point(m) = alpha(m): m | F(k) iff alpha(m) | k
+// Note: m up to 1e12; periods reach 6m.
 
 #include <bits/stdc++.h>
 using namespace std;

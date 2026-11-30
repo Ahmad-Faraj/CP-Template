@@ -1,15 +1,6 @@
-// Persistent Array: an array where every set() makes a new version and old versions stay readable.
-// Use when: "undo to version k", "operation applies to the array as it was after query v",
-//           branching histories, building persistent stacks / queues / DSU on top of an array.
-// Usage: Persistent_Array<ll> pa(a);          // version 0 = a  (or pa(n, init))
-//        ll x = pa.get(ver, i);
-//        int nv = pa.set(ver, i, x);            // new version = ver with a[i] = x, returns its id
-//        int nv = pa.copy(ver);                 // new version id that equals ver (O(1))
-//        pa.versions();
-// Handles: set on any old version (branching), many versions sharing nodes, n = 1.
-// Time: build O(n) | get, set O(log n); every set allocates O(log n) nodes
-// Indexing: positions 0-based; versions 0, 1, 2, ... in creation order
-// Note: memory ~ (2n + q log n) * (sizeof(T) + 8) bytes; reserve() if q log n is ~1e7.
+// Use when: "undo to version k", "apply to the array as it was after query v", branching history.
+// Usage: Persistent_Array<ll> pa(a); int nv = pa.set(ver, i, x);  // version 0 = a · 0-based
+// Note: memory ~ (2n + q log n) * (sizeof(T) + 8) bytes.
 
 #include <bits/stdc++.h>
 using namespace std;

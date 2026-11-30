@@ -1,12 +1,6 @@
-// Distinct Substrings Range: number of distinct substrings of s[l..r] for many queries, offline
-// (suffix automaton + link-cut "last occurrence" painting + range-add BIT).
-// Use when: "how many distinct substrings does s[l..r] have" (HackerRank How Many Substrings,
-//           gym 102129 I), q and n up to ~1e5 - 2e5.
-// Usage: vector<long long> ans = distinct_substrings_range(s, queries);
-//        // queries = vector<pair<int,int>> {l, r}; ans[i] answers queries[i]
-// Handles: l == r (1), repeated letters, any char values (transitions in a map).
-// Time: O(n log^2 n + q log n) amortised | memory O(n) (map transitions)
-// Indexing: 0-based, inclusive l <= r.
+// Use when: number of distinct substrings of s[l..r] for many queries (offline), n, q ~2e5.
+// Usage: auto ans = distinct_substrings_range(s, queries);   // {l, r}, 0-based inclusive
+// Time: O(n log^2 n + q log n)
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,21 +1,8 @@
-// Bit Tricks: closed forms over ranges of integers (bit counts, XOR / AND / OR of [L, R]), k-th
-// permutation and permutation rank, next number with the same popcount.
-// Use when: "how many numbers in [0, n] have bit k set", "total set bits from 1 to n",
-//           "XOR / AND / OR of all numbers from L to R", "the k-th permutation in lexicographic
-//           order", "position of this permutation", "next mask with the same number of ones".
-// Usage: count_bit_k(n, k); count_ones_upto(n); xor_upto(n); xor_range(L, R);
-//        and_range(L, R); or_range(L, R);
-//        vector<int> p = kth_permutation(n, k);   ll r = perm_rank(p);   // p of 1..n, n <= 20
-//        ll r = perm_rank_mod(p, MOD);           // any n, p a permutation of 1..n
-//        ll y = next_same_popcount(x);
-//        for (ll s = m; s; s = (s - 1) & m) {}   // every non-empty submask of m (EDIT inline)
-// Handles: n = 0, L = R, L = 0, k-th / rank both 0-based (k = 0 is 1 2 .. n).
-// Time: counts / range ops O(1) or O(log n) | kth_permutation, perm_rank O(n^2) |
-//       perm_rank_mod O(n log n) | next_same_popcount O(1)
-// Indexing: bits from 0 (least significant); permutations of 1..n
-// Note: needs 0 <= L <= R, n >= 0, count_bit_k k <= 61. kth_permutation needs k < n!
-//       (n <= 20 for long long). next_same_popcount(x) needs x > 0 and overflows past the top
-//       bit (stop at 1 << N yourself).
+// Use when: XOR / AND / OR of all of [L, R], set bits in 0..n, k-th permutation / its rank,
+// next mask with the same popcount.
+// Usage: count_bit_k(n, k) = #x in [0, n] with bit k; count_ones_upto(n); xor_range(L, R)
+//        kth_permutation(n, k) of 1..n, k 0-based, n <= 20; perm_rank(p); perm_rank_mod(p, MOD)
+//        next_same_popcount(x) (x > 0); submasks: for (s = m; s; s = (s - 1) & m)
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,19 +1,8 @@
-// Stern Brocot: continued fractions and convergents of p / q, the closest fraction to p / q with
-// denominator <= N, and binary search over fractions for a monotone predicate.
-// Use when: "closest fraction with denominator at most N", "smallest fraction a/b with b <= N
-// such that ...", "fraction strictly between two fractions with the smallest denominator",
-// continued-fraction expansions, Stern-Brocot tree paths (the expansion is the run lengths).
-// Usage: Stern_Brocot::continued_fraction(p, q);  // [a0; a1, ...], a0 = floor(p / q)
-//        Stern_Brocot::convergents(a);            // vector<Frac> of [a0; a1..ak] for every k
-//        Stern_Brocot::best_approx(p, q, N);      // Frac closest to p/q, 1 <= den <= N
-//        Stern_Brocot::search([&](Frac f) { return f.p * 3 >= f.q; }, N, true); // {1, 3}
-//        // search: smallest f in [0, 1] (true) or [0, N] (false) with f.p, f.q <= N and
-//        // pred(f) true; pred must be false...false true...true. Returns {-1, -1} if none.
-// Handles: p = 0, negative p (floor), p >= q, exact hits (den(p/q) <= N returns p/q reduced).
-// Time: all O(log max(p, q, N)) predicate calls / steps
-// Indexing: none
-// Note: q > 0, N >= 1. best_approx needs |p|, q, N <= 1e18 (compares with __int128). In search
-//       pred sees f.p, f.q up to N, so its own products must not overflow.
+// Use when: closest fraction to p / q with denominator <= N, smallest fraction with den <= N
+//           that passes a false...false true...true test, continued fraction of p / q.
+// Usage: Stern_Brocot::best_approx(p, q, N);  continued_fraction(p, q);  convergents(a)
+//        search(pred, N, true) = smallest f in [0, 1] (false: [0, N]), f.p, f.q <= N; {-1, -1}
+// Note: best_approx needs |p|, q, N <= 1e18; pred must not overflow on f.p, f.q up to N.
 
 #include <bits/stdc++.h>
 using namespace std;

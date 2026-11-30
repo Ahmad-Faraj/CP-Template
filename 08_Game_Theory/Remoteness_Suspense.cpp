@@ -1,13 +1,8 @@
-// Remoteness Suspense: on an acyclic move graph, who wins and how many moves the game lasts.
 // Use when: "win as fast as possible / lose as slowly as possible" (remoteness), the reverse
 //   (suspense), or sums where you move in EVERY component: game ends when ANY component ends ->
 //   mover wins iff min remoteness is odd; ends when ALL end -> mover wins iff max suspense is odd.
-// Usage: Remoteness_Suspense g(n); g.add_move(u, v); g.remoteness(u) (also suspense, is_winning)
-// Time: O(n + m) total, memoised
-// Indexing: 0-based positions; add_move(u, v): the player to move at u may move to v
-// Note: graph must be a DAG. A terminal position (no moves) is lost for the mover, length 0.
-//       remoteness: winner picks the shortest win, loser the longest loss; suspense: the opposite.
-//       Recursive, depth up to the longest path: big stack for long chains.
+// Usage: g.add_move(u, v); g.remoteness(u); g.suspense(u); g.is_winning(u) · 0-based
+// Note: DAG only. Recursive, depth up to the longest path: big stack for long chains.
 
 #include <bits/stdc++.h>
 using namespace std;

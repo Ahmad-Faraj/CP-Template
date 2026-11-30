@@ -1,12 +1,6 @@
-// LDE All Solutions: counts integer (x, y) with a*x + b*y = c inside a box of x and y bounds.
-// Use when: "how many pairs (x, y) in these ranges satisfy a*x + b*y = c", coin pairs with bounds.
-// Usage: ll cnt = find_all_solutions(a, b, c, minx, maxx, miny, maxy);
-//        find_any_solution(a, b, c, x0, y0, g);  shift_solution(x, y, a / g, b / g, k);
-// Handles: any signs of a, b, c; a = 0 or b = 0 or both; unsolvable equations; empty boxes.
-// Time: O(log min(|a|, |b|))
-// Indexing: not applicable (bounds are inclusive)
-// Note: all solutions are x0 + k*(b/g), y0 - k*(a/g). Safe in ll while |a|, |b|, |c| and bounds
-//       <= 1e9 (b*c / g^2 must fit). a = b = c = 0 returns the box area.
+// Use when: count integer (x, y) with a*x + b*y = c, minx <= x <= maxx, miny <= y <= maxy.
+// Usage: find_all_solutions(a, b, c, minx, maxx, miny, maxy);   // bounds inclusive
+// Note: safe while |a|, |b|, |c|, bounds <= 1e9. a = b = c = 0 returns the box area.
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,17 +1,8 @@
-// Nim Variants: win tests for classic Nim variants, plus a brute-force Grundy table for patterns.
-// Use when: "take any number from one pile", "last to take loses" (misere), coins on stairs moving
-//           down, "take from up to k piles at once", "take 1..k stones", "or split a pile in two".
-// Usage: nim(piles); misere_nim(piles); staircase_nim(a); moore_nim_k(piles, k);
-//        bachet(n, k); bachet_grundy(n, k); lasker_grundy(n); lasker_nim(piles);
-//        vector<int> g = grundy_table(N, [&](int x, const vector<int> &g) {
-//            vector<int> opts; /* push g[y] per move x->y, g[a]^g[b] per split */ return opts; });
-//        auto [pre, per] = find_period(g);   // g[i] == g[i + per] for all i >= pre in the table
-// Handles: empty piles, zero piles, misere with all piles <= 1, k >= number of piles.
-// Not: arithmetic-periodic tables (g[i + p] = g[i] + c, e.g. Lasker) are not found by find_period.
-// Time: every win test O(n) (moore_nim_k O(n * 62)); grundy_table O(N * options);
-//       find_period O(N^2)
-// Indexing: staircase a[0] = the ground (coins there are dead), a coin on step i goes to step i-1
-// Note: every function answers "does the player to move win", normal play unless named misere.
+// Use when: Nim, last-take-loses, staircase, "take from up to k piles", "take 1..k", split a pile
+// Usage: nim / misere_nim(piles); staircase_nim(a) (a[0] = ground, coin on i moves to i - 1);
+//        moore_nim_k(piles, k); bachet(n, k); lasker_nim(piles): true = the mover wins
+//        g = grundy_table(N, [&](int x, const vector<int> &g) { return opts; }); find_period(g)
+// Note: find_period misses tables with g[i + p] = g[i] + c, c != 0 (e.g. Lasker).
 
 #include <bits/stdc++.h>
 using namespace std;

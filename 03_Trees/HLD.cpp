@@ -1,12 +1,7 @@
-// HLD: path and subtree queries on a static tree.
-// Use when: "sum on the path u..v" / "sum over the subtree of u" with point updates.
-// Usage: HLD<int> h(n, adj, root); h.update(u, x); h.query(u, v); h.query_subtree(u);
-// Handles: values on nodes (default) or on edges via HLD<T, 1> (update(u, v, x) sets edge u-v).
-// Not: path / subtree range updates (needs a lazy segment tree); trees that change shape.
-// Time: build O(n) | query O(log^2 n) | query_subtree, update O(log n) | get_lca O(log n)
-// Indexing: 1-based nodes; adj: vector<vector<pair<nbr, weight>>> of size >= n + 1, weight unused
-// Note: operation() and query()'s accumulator are both sum - change the two together.
-// Note: update SETS a value (all start at 0). init/build recurse (depth = tree height): big stack.
+// Use when: sum on the path u..v / the subtree of u with point updates (CSES 2134).
+// Usage: HLD<int> h(n, adj, root);  // adj[u] = {nbr, weight}, weight unused; HLD<T, 1>: edges
+// Time: path query O(log^2 n) · Indexing: 1-based
+// Note: update SETS (all start at 0). Recursive: big stack for deep trees.
 
 #include <bits/stdc++.h>
 using namespace std;

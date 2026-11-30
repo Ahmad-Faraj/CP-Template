@@ -1,14 +1,8 @@
-// Aho All Pairs: for every ordered pair (i, j) of patterns, whether p_i occurs as a substring of
-// p_j, using Aho-Corasick + transitive closure on bitsets.
-// Use when: "no string may be a substring of another" (largest antichain = n - max matching on
-//           this relation, CF 590E), substring partial order / DAG between given strings.
-// Usage: Aho_All_Pairs<> A(patterns);       // MAXK >= number of patterns (template parameter)
-//        A.occurs(i, j);                    // true iff patterns[i] is a substring of patterns[j]
-//        A.in[j]                            // bitset of representatives occurring inside j
-// Handles: duplicate patterns (equal strings occur in each other), i == j (true), empty set.
-// Time: O(total length * K + n^3 / 64) | memory total length * K ints + n * MAXK bits
-// Indexing: 0-based pattern ids in input order.
-// Note: alphabet 'a'..'z' (EDIT K / BASE). Patterns must be non-empty.
+// Use when: for every pair (i, j) of patterns, is p_i a substring of p_j; e.g. keep the most
+// strings so none is inside another (CF 590E).
+// Usage: Aho_All_Pairs<MAXK> A(patterns) (MAXK >= n); A.occurs(i, j); A.in[j] = bitset · 0-based
+// Time: O(total length * 26 + n^3 / 64)
+// Note: 'a'..'z' (EDIT K / BASE), non-empty patterns. Equal patterns occur in each other.
 
 #include <bits/stdc++.h>
 using namespace std;

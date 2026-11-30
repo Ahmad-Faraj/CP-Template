@@ -1,10 +1,8 @@
-// Dynamic Connectivity: offline component count / "u, v connected?" while edges come and go.
-// Use when: every add / remove / query is known up front ("+ u v", "- u v", "?").
-// Usage: Dynamic_Connectivity D(n, T); D.add_edge(t, u, v); D.add_query(t, u, v); D.run();
-// Handles: remove_edge(t, u, v), multi-edges (a remove drops one copy), self loops.
+// Use when: offline "+ u v", "- u v", "? u v connected / component count", all ops known up front
+// Usage: D(n, T); D.add_edge(t, u, v); D.remove_edge(t, u, v); D.add_query(t, u, v); D.run()
+//        then D.comps[t], D.same[t]; add_query(t) = count only · 1-based nodes, times 1..T
 // Time: O(T log T log n)
-// Indexing: 1-based nodes and times 1..T; time t sees the edges after every op at time <= t
-// Note: remove only present edges, issue ops in nondecreasing t.
+// Note: time t sees every op at time <= t. Remove only present edges.
 
 #include <bits/stdc++.h>
 using namespace std;

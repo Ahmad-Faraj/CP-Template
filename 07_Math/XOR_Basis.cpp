@@ -1,12 +1,6 @@
-// XOR Basis: insert values, then ask which XORs of subsets are reachable, max, k-th, counts.
-// Use when: "largest XOR of a subset", "is x reachable", "k-th smallest XOR", distinct XORs.
-// Usage: XOR_Basis<> b; b.add(x); b.can_make(x); b.max_xor(); b.kth_smallest(k);
-//        b.distinct_count();
-// Handles: duplicate and zero inputs, the empty subset, counting how many subsets give a value.
-// Time: add O(BITS) | every query O(BITS)
-// Indexing: bit positions 0..BITS-1, most significant first
-// Note: values must be < 2^BITS (2^62 by default). subsets_making overflows once
-//       count - rank >= 63.
+// Use when: largest XOR of a subset, is x a subset XOR, k-th smallest subset XOR.
+// Usage: XOR_Basis<> b;  b.add(x);  b.kth_smallest(k), k from 0   // values < 2^BITS (2^62)
+// Note: subsets_making overflows once count - rank >= 63.
 
 #include <bits/stdc++.h>
 using namespace std;

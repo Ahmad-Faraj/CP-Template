@@ -1,10 +1,7 @@
-// 2-SAT: decide if 2-literal clauses over boolean variables can all hold, and give an assignment.
-// Use when: two states per item, pairwise rules: "at least one of", "not both", "if a then b".
-// Usage: Two_SAT s(vars); s.addOR(a, 1, b, 0); if (s.ok()) use s.res[a];
-// Handles: OR, XOR, implication (add), forcing x_a = f via addOR(a, f, a, f); ok() can be re-run.
-// Time: O(vars + clauses)
-// Indexing: 0-based variables; af / bf = the value the literal asks for (1 = x, 0 = !x)
-// Note: dfs1 / dfs2 are recursive over 2 * vars nodes, so long implication chains need a big stack.
+// Use when: two states per item, pairwise rules "a or b", "not both", "if a then b" (CSES 1684)
+// Usage: s.addOR(a, af, b, bf) = (x_a == af) OR (x_b == bf); also addXOR, add (if a then b)
+//        if (s.ok()) s.res[a]; force x_a = f: addOR(a, f, a, f) · 0-based vars, af / bf in {0, 1}
+// Note: recursive over 2 * vars nodes: long implication chains need a big stack.
 
 #include <bits/stdc++.h>
 using namespace std;

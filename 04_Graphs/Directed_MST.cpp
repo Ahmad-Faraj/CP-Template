@@ -1,15 +1,7 @@
-// Directed MST: minimum-cost arborescence (every node reachable from root by chosen edges, each
-//               non-root node gets exactly one incoming edge), Chu-Liu / Edmonds (Tarjan).
-// Use when: "one-way roads, connect everything from the capital as cheaply as possible",
-//           "minimum spanning tree of a directed graph rooted at r", "each node picks one parent".
-// Usage: Directed_MST d(n); d.add_edge(u, v, w, id = -1);
-//        ll cost = d.solve(root);     // -1 if some node is unreachable from root
-//        d.par[v] : parent of v in the arborescence (par[root] = root);  d.par_id[v] : its edge id
-// Handles: multi-edges, self loops, negative weights, n = 1.
-// Time: O(m log m)
-// Indexing: 1-based nodes 1..n (0-based input: pass u + 1, v + 1)
-// Note: weights must satisfy |w| * n < 1e18. Unrooted version: add a fake root 0 with an edge of
-//       weight BIG to every node and subtract BIG from the answer.
+// Use when: one-way roads, reach every node from root at least cost; "each node picks one parent"
+// Usage: d.add_edge(u, v, w, id = -1); ll cost = d.solve(root) (-1 = some node unreachable)
+//        d.par[v], d.par_id[v] (par[root] = root) · 1-based
+// Note: |w| * n < 1e18. No root given: add root 0 with weight BIG edges, subtract BIG.
 
 #include <bits/stdc++.h>
 using namespace std;

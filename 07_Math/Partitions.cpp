@@ -1,10 +1,6 @@
-// Partitions: p(0..n) = number of ways to write i as an unordered sum of positive integers, mod m.
-// Use when: "count multisets of positive integers summing to n", n up to ~5e5, generating
-//           function prod 1 / (1 - x^k).
-// Usage: vector<ll> p = partitions(n, 1000000007);
+// Use when: p(n) = #ways to write n as an unordered sum of positive integers, n up to ~5e5.
+// Usage: partitions(n, m)[i] = p(i) mod m, p[0] = 1 (any m >= 1)
 // Time: O(n sqrt n)
-// Indexing: p[i] for i in 0..n, p[0] = 1
-// Note: only + and - are used, so any modulus m <= 4e18 works (m = 0 is not allowed).
 
 #include <bits/stdc++.h>
 using namespace std;

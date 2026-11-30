@@ -1,13 +1,7 @@
-// Pick And Lattice: exact twice-area, lattice points on the boundary / inside a lattice polygon.
-// Use when: "how many integer points lie strictly inside / on the polygon", grid points on a
-//           segment, polygon area with integer vertices (exact, print area2 / 2).
-// Usage: ll A2 = area2(poly);          // twice the area, always >= 0
-//        ll B = boundary_points(poly); ll I = interior_points(poly); // Pick: A = I + B/2 - 1
-//        ll k = lattice_on_segment(a, b);   // includes both endpoints
-// Handles: either orientation, collinear vertices, degenerate segment a == b (k = 1).
-// Time: O(n log C)
-// Indexing: poly = vertices of a SIMPLE polygon in order, last != first
-// Note: |coordinates| <= 1e9 keeps area2 inside long long. Area = area2 / 2 (".5" when odd).
+// Use when: integer points inside / on a lattice polygon, A = I + B/2 - 1 (CSES 2193)
+// Usage: area2(poly) = 2 * area (>= 0); boundary_points(poly); interior_points(poly)
+//        lattice_on_segment(a, b) counts both ends · simple polygon, last != first
+// Note: |coordinates| <= 1e9.
 
 #include <bits/stdc++.h>
 using namespace std;

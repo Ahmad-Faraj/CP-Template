@@ -1,19 +1,8 @@
-// Factoradic: factorial number system for permutations of any size: permutation <-> digits,
-// k-th permutation, adding ranks, p advanced by k steps, all in O(n log n) with a Fenwick tree.
-// Use when: "the k-th permutation in lexicographic order" with n up to 2e5, "sum of two
-//           permutations' ranks" (CF 501D), "the permutation k positions after p", "rank of a
-//           permutation" for n <= 20.
-// Usage: Factoradic f;
-//        vector<int> d = f.perm_to_digits(p);     // d[i] = #unused values < p[i] (<= n-1-i)
-//        vector<int> p = f.digits_to_perm(d);
-//        vector<int> s = f.add_digits(a, b);      // (rank a + rank b) mod n!, as digits
-//        vector<int> d = f.number_to_digits(k, n);  // k mod n!, any n
-//        ll k = f.digits_to_number(d);            // n <= 20
-//        f.kth_perm(n, k);  f.advance(p, k);  f.rank(p) (n <= 20);
-// Handles: n = 0 and 1, k >= n! (taken mod n!), wrap-around past the last permutation.
-// Time: perm <-> digits O(n log n) | add, number_to_digits O(n)
-// Indexing: permutations of 0..n-1, 0-based ranks (rank 0 = 0 1 2 .. n-1)
-// Note: digits_to_number / rank overflow ll for n > 20. For a 1..n permutation subtract 1 first.
+// Use when: k-th permutation in lexicographic order, rank of p, p advanced by k, n up to 2e5
+//           (CF 501D: sum of two permutations).
+// Usage: digits d[i] = #unused values < p[i], rank = sum d[i] (n-1-i)!;  kth_perm(n, k);
+//        advance(p, k);  add_digits(a, b) = digits of (rank a + rank b) mod n!
+// Note: permutations of 0..n-1, rank 0 = 0 1 .. n-1. digits_to_number / rank overflow for n > 20.
 
 #include <bits/stdc++.h>
 using namespace std;

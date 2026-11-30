@@ -1,13 +1,7 @@
-// Manacher: longest palindrome around every center, so any range is checked for palindrome in O(1).
-// Use when: "longest palindromic substring", "is s[l..r] a palindrome" many times.
-// Usage: manacher m(s); m.getLongest(c, odd); m.checkPalindrome(l, r);
-// Handles: odd and even palindromes, any alphabet except '#'.
-// Time: build O(n) | getLongest O(1) | checkPalindrome O(1)
-// Indexing: 0-based over the original string. getLongest(c, true) = longest odd palindrome
-//           centred at c; getLongest(c, false) = longest even one between c and c + 1 (0 if none).
-// Note: after construction s is the '#'-padded string t ("#a#b#"), and p[i] - 1 is the length in
-//       the original string of the longest palindrome centred at t[i].
-//       Longest overall: max p[i] - 1, starting at (i - p[i] + 1) / 2 in the original string.
+// Use when: longest palindromic substring, is s[l..r] a palindrome in O(1).
+// Usage: manacher m(s); m.checkPalindrome(l, r); m.getLongest(c, odd): odd centred at c, even
+//        between c and c + 1 · 0-based · after build s = "#a#b#", p[i] - 1 = length there
+// Note: s must not contain '#'.
 
 #include <bits/stdc++.h>
 using namespace std;

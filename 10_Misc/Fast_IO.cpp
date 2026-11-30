@@ -1,14 +1,6 @@
-// Fast IO: buffered fread / fwrite reader and writer for integers, strings and doubles.
-// Use when: input or output of ~1e7 numbers, cin with sync off is still too slow, tight TL.
-// Usage: ll n; fast_io::read(n);  string s; fast_io::read(s);  double d; fast_io::read(d);
-//        while (fast_io::read(x)) {}      // false at end of input
-//        fast_io::write(x); fast_io::write(x, ' '); fast_io::write(s); fast_io::write_char('\n');
-//        fast_io::write_double(d, 9);
-// Handles: negative numbers, writing LLONG_MIN, __int128, any whitespace between tokens, EOF.
-// Time: O(input + output size)
-// Indexing: none
-// Note: do NOT mix with cin / cout / scanf / printf (separate buffers). Output is flushed at exit;
-//       for interactive problems call fast_io::flush() after every answer.
+// Use when: ~1e7 numbers in or out and cin is too slow.
+// Usage: fast_io::read(x) (false at EOF); fast_io::write(x, ' '); fast_io::write_double(d, 9)
+// Note: never mix with cin / cout / scanf / printf. Interactive: fast_io::flush() after answers.
 
 #include <bits/stdc++.h>
 using namespace std;

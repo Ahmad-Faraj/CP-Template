@@ -1,15 +1,7 @@
-// Hirschberg: optimal alignment / LCS of two sequences WITH reconstruction in O(n + m) memory.
-// Use when: "print the LCS" or "print the edit operations" and n * m cells do not fit in memory
-//           (n, m up to ~2e4..5e4, n * m time is fine but n * m memory is not).
-// Usage: auto [len, pairs] = Hirschberg::lcs(s, t);   // pairs (i, j): s[i] == t[j] in the LCS
-//        auto [cost, ops] = Hirschberg::align(s, t, ins, del, [&](auto x, auto y) { return sub; });
-//        // ops in order: (i, j) = s[i] aligned with t[j] (match / substitute),
-//        //               (i, -1) = delete s[i], (-1, j) = insert t[j]
-//        // edit distance: Hirschberg::align(s, t, 1, 1, [](auto x, auto y) { return x != y; })
-// Handles: empty s or t, any element type (string, vector<int>, ...), ties.
-// Time: O(n m) | memory O(n + m)
-// Indexing: 0-based positions into s and t
-// Note: costs are ll and minimised; recursion depth O(log n).
+// Use when: print the LCS / edit script but n m cells do not fit in memory (n, m ~2e4..5e4).
+// Usage: auto [len, pairs] = Hirschberg::lcs(s, t);   // (i, j): s[i] == t[j] used
+//        auto [cost, ops] = Hirschberg::align(s, t, ins, del, sub(x, y));   // min total cost
+//        ops: (i, j) aligned, (i, -1) delete s[i], (-1, j) insert t[j]; edit distance: 1, 1, x != y
 
 #include <bits/stdc++.h>
 using namespace std;

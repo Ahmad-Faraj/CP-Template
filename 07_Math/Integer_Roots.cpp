@@ -1,15 +1,7 @@
-// Integer Roots: exact floor square / cube / k-th roots of 64-bit integers (no floating error),
-// perfect square / cube / power tests.
-// Use when: "floor(sqrt(n))" for n up to 1e18 (sqrt() is off by one there), "is n a perfect
-//           square / cube", "how many perfect powers <= n", "write n = a^b with b maximal".
-// Usage: using IR = Integer_Roots;
-//        IR::sqrt_floor(n);  IR::cbrt_floor(n);  IR::root_floor(n, k);   // largest r, r^k <= n
-//        IR::root_ceil(n, k);                     // smallest r, r^k >= n
-//        IR::is_square(n);  IR::is_cube(n);  IR::is_kth_power(n, k);
-//        auto [a, b] = IR::perfect_power(n);      // n = a^b with b as large as possible
-// Handles: n = 0 and 1, n up to 2^64 - 1 (unsigned), k = 1, k >= 64 (root 1 for n >= 1).
-// Time: O(1) for sqrt / cbrt | root_floor O(k) | perfect_power O(64 * 64)
-// Indexing: none
+// Use when: exact floor(sqrt(n)) / cbrt / k-th root for n up to 1e18 (sqrt() is off by one),
+//           perfect square / power tests.
+// Usage: using IR = Integer_Roots;  IR::root_floor(n, k) = largest r with r^k <= n;  root_ceil
+//        IR::perfect_power(n) -> {a, b}, n = a^b with b maximal
 // Note: arguments are unsigned long long; pass non-negative values only.
 
 #include <bits/stdc++.h>
