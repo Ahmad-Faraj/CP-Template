@@ -1,9 +1,9 @@
-// Use when: points, lines, planes in 3D: distances, line-plane meet, 3D convex hull volume / area
-// Usage: Plane pl(a, b, c) (normal = cross(b - a, c - a)); pl.side(p) > 0 on the normal's side
-//        line_plane(ln, pl, x) false if parallel; line_line_dist(l1, l2); seg_point_dist(a, b, p)
-//        Hull_3D h(pts); h.faces = {a, b, c} indices, CCW from outside; h.volume(); h.contains(p)
-// Time: Hull_3D O(n^2), n x n table: n <= ~3000
+// Use when:
+//   - distance from a point to a plane / line / segment, or between two lines
+//   - where a line crosses a plane
+//   - volume or surface area of the smallest convex body around 3D points
 // Note: EPS_3D = 1e-9 absolute: keep |coordinates| <= ~1e4. < 4 points or coplanar: no faces.
+// Time: Hull_3D O(n^2), n x n table: n <= ~3000
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -20,14 +20,14 @@ struct P3 {
     P3 operator*(double k) const { return P3(x * k, y * k, z * k); }
     P3 operator/(double k) const { return P3(x / k, y / k, z / k); }
 };
-double dot(P3 a, P3 b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
-P3 cross(P3 a, P3 b) {
+double dot(P3 a, P3 b) { return a.x * b.x + a.y * b.y + a.z * b.z; } // dot product
+P3 cross(P3 a, P3 b) { // vector perpendicular to a and b
     return P3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
 }
 double triple(P3 a, P3 b, P3 c) { return dot(a, cross(b, c)); } // 6 * signed tetra volume (0,a,b,c)
-double norm(P3 a) { return sqrt(dot(a, a)); }
-double dist(P3 a, P3 b) { return norm(a - b); }
-P3 unit(P3 a) { return a / norm(a); }
+double norm(P3 a) { return sqrt(dot(a, a)); } // length
+double dist(P3 a, P3 b) { return norm(a - b); } // distance
+P3 unit(P3 a) { return a / norm(a); } // same direction, length 1
 // > 0 if s is on the side cross(q - p, r - p) points to
 double orient(P3 p, P3 q, P3 r, P3 s) { return triple(q - p, r - p, s - p); }
 
@@ -37,26 +37,28 @@ struct Plane {
     Plane(P3 n, double d) : n(n), d(d) {}
     Plane(P3 n, P3 p) : n(n), d(dot(n, p)) {}
     Plane(P3 a, P3 b, P3 c) : Plane(cross(b - a, c - a), a) {} // a, b, c not collinear
-    double side(P3 p) const { return dot(n, p) - d; }
-    double dist(P3 p) const { return fabs(side(p)) / norm(n); }
-    P3 proj(P3 p) const { return p - n * (side(p) / dot(n, n)); }
-    P3 refl(P3 p) const { return p - n * (2 * side(p) / dot(n, n)); }
+    double side(P3 p) const { return dot(n, p) - d; } // > 0 on the normal's side, 0 on the plane
+    double dist(P3 p) const { return fabs(side(p)) / norm(n); } // distance from p to the plane
+    P3 proj(P3 p) const { return p - n * (side(p) / dot(n, n)); } // closest point of the plane to p
+    P3 refl(P3 p) const { return p - n * (2 * side(p) / dot(n, n)); } // mirror image of p
 };
 
 struct Line3 {
     P3 o, d; // points o + t * d
     Line3(P3 a, P3 b) : o(a), d(b - a) {} // a != b
+    // distance from p to the line
     double dist(P3 p) const { return norm(cross(d, p - o)) / norm(d); }
+    // closest point of the line to p
     P3 proj(P3 p) const { return o + d * (dot(d, p - o) / dot(d, d)); }
 };
 
-bool line_plane(const Line3 &l, const Plane &p, P3 &out) {
+bool line_plane(const Line3 &l, const Plane &p, P3 &out) { // out = meet point; false if parallel
     double den = dot(l.d, p.n);
     if (fabs(den) < EPS_3D) return false; // parallel (or inside the plane)
     out = l.o - l.d * (p.side(l.o) / den);
     return true;
 }
-double line_line_dist(const Line3 &a, const Line3 &b) {
+double line_line_dist(const Line3 &a, const Line3 &b) { // returns the distance between two lines
     P3 n = cross(a.d, b.d);
     if (norm(n) < EPS_3D) return a.dist(b.o); // parallel
     return fabs(dot(b.o - a.o, n)) / norm(n);
@@ -65,7 +67,7 @@ P3 closest_on_first(const Line3 &a, const Line3 &b) { // point of a closest to b
     P3 n2 = cross(b.d, cross(a.d, b.d));
     return a.o + a.d * (dot(b.o - a.o, n2) / dot(a.d, n2));
 }
-double seg_point_dist(P3 a, P3 b, P3 p) {
+double seg_point_dist(P3 a, P3 b, P3 p) { // returns the distance from p to segment a-b
     P3 d = b - a;
     double L = dot(d, d);
     if (L < EPS_3D) return dist(a, p);
@@ -82,12 +84,12 @@ struct Hull_3D {
 
     Hull_3D(const vector<P3> &pts) : P(pts) { build(); }
 
-    double volume() const {
+    double volume() const { // returns the hull volume
         double v = 0;
         for (auto &f : faces) v += triple(P[f.a], P[f.b], P[f.c]);
         return fabs(v) / 6;
     }
-    double area() const {
+    double area() const { // returns the hull surface area
         double s = 0;
         for (auto &f : faces) s += norm(cross(P[f.b] - P[f.a], P[f.c] - P[f.a]));
         return s / 2;

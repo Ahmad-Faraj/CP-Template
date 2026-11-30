@@ -1,5 +1,7 @@
-// Use when: LCS(a, b[i..j]) for every substring of b, n, m ~2000-5000 (O(n m) total).
-// Usage: All_Substring_LCS A(a, b); A.query(i, j) O(j - i); A.table()[i][j] O(m^2) · 0-based
+// Use when:
+//   - many queries "LCS of a and b[i..j]"
+//   - sum / max of LCS(a, b[i..j]) over all substrings of b, n, m ~2000-5000
+// Time: build O(n m), query(i, j) O(j - i)
 
 #include <bits/stdc++.h>
 using namespace std;

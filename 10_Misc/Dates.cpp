@@ -1,15 +1,16 @@
-// Use when: weekday of a date, days between dates, the date k days later (Gregorian).
-// Usage: day_number(y, m, d) = days since 1970-01-01; from_day_number(n) = {y, m, d}
-//        day_of_week: 0 = Sunday; days_between(y1, m1, d1, y2, m2, d2) = 2nd minus 1st
-// Note: dates before 1582 also use Gregorian rules, not Julian.
+// Use when:
+//   - "what weekday is this date", "how many days between two dates"
+//   - "which date is k days after this one"
+// Note: day_of_week: 0 = Sunday. Dates before 1582 also use Gregorian rules, not Julian.
 
 #include <bits/stdc++.h>
 using namespace std;
 using ll = long long;
 
+// returns whether year y has Feb 29
 bool is_leap(ll y) { return (y % 4 == 0 && y % 100 != 0) || y % 400 == 0; }
 
-int days_in_month(ll y, int m) {
+int days_in_month(ll y, int m) { // returns 28..31, m = 1..12
     static const int D[13] = {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
     return m == 2 && is_leap(y) ? 29 : D[m];
 }
@@ -36,7 +37,7 @@ array<ll, 3> from_day_number(ll z) { // {year, month, day}
     return {y + (m <= 2), m, d};
 }
 
-ll days_between(ll y1, ll m1, ll d1, ll y2, ll m2, ll d2) {
+ll days_between(ll y1, ll m1, ll d1, ll y2, ll m2, ll d2) { // returns 2nd minus 1st
     return day_number(y2, m2, d2) - day_number(y1, m1, d1);
 }
 

@@ -1,6 +1,7 @@
-// Use when: longest path in an unweighted tree (CSES 1131), farthest pair, tree centre.
-// Usage: Tree_Diameter T(n); auto [len, a, b] = T.diameter(); T.path();  // len in edges · 1-based
-// Note: recursive: a 2e5 path needs a big stack. Only node 1's component is searched.
+// Use when:
+//   - longest path in a tree (CSES 1131), the two farthest nodes
+//   - tree centre: the middle node(s) of path()
+// Note: 1-based. Recursive: a 2e5 path needs a big stack. Only node 1's component is searched.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -17,7 +18,7 @@ struct Tree_Diameter {
         adj[v].push_back(u);
     }
 
-    void dfs(int u, int p = -1, int d = 0) {
+    void dfs(int u, int p = -1, int d = 0) { // internal
         dist[u] = d;
         parent[u] = p;
         for (int v : adj[u])

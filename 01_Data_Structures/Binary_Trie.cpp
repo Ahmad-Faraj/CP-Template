@@ -1,7 +1,9 @@
-// Use when: max XOR of a pair, max XOR subarray (insert prefix XORs, insert(0) first),
-//           count v in the set with x ^ v <= k.
-// Usage: Binary_Trie<ll> t(LOG);   // values in [0, 2^(LOG+1))
-// Note: max_xor / min_xor need a non-empty trie. erase() asserts the value is present.
+// Use when:
+//   - max XOR of two elements of the array
+//   - max XOR of a subarray: insert prefix XORs, insert(0) first (CSES 1655)
+//   - count pairs / subarrays whose XOR is <= k (or > k)
+// Note: Binary_Trie<T>(LOG) holds values in [0, 2^(LOG+1)). max_xor / min_xor need a non-empty
+//       trie.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -18,7 +20,7 @@ template <typename T = int> struct Binary_Trie {
 
     Binary_Trie(int log = 31) : root(new Node()), LOG(log) {}
 
-    bool get_bit(T x, int bit) const { return (x >> bit) & 1; }
+    bool get_bit(T x, int bit) const { return (x >> bit) & 1; } // internal: bit `bit` of x
 
     void insert(T x) { // add one copy of x
         ++cnt;
@@ -84,7 +86,7 @@ template <typename T = int> struct Binary_Trie {
     }
 
     int count_greater(T x, T k) const { return cnt - count(x, k); } // stored v with (x ^ v) > k
-    int size() const { return cnt; }
+    int size() const { return cnt; } // returns how many values are stored
 
   private:
     void erase(T x, int bit, Node *cur) {

@@ -1,8 +1,9 @@
-// Use when: count labelled trees (n^(n-2)), trees with degrees d_i, "add edges to connect k
-//           components" (s_1 * ... * s_k * n^(k-2)), tree <-> sequence, random tree.
-// Usage: prufer_encode(n, edges); prufer_decode(code);  // n = code.size() + 2 · labels 1..n
-//        count_labeled_trees(n, mod); count_with_degrees(deg, mod); count_connect(sizes, n, mod);
-// Note: mod must be prime for count_with_degrees.
+// Use when:
+//   - number of labelled trees on n nodes: $n^{n-2}$
+//   - number of trees where node i has degree $d_i$
+//   - ways to add edges joining k components of sizes $s_i$ into one tree
+//   - a uniformly random labelled tree: decode a random list
+// Note: labels 1..n. mod must be prime for count_with_degrees.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -62,7 +63,7 @@ vector<pair<int, int>> prufer_decode(const vector<int> &code) {
     return edges;
 }
 
-ll prufer_pow(ll b, ll e, ll mod) {
+ll prufer_pow(ll b, ll e, ll mod) { // internal: b^e % mod
     ll r = 1 % mod;
     b %= mod;
     if (b < 0) b += mod;
@@ -71,6 +72,7 @@ ll prufer_pow(ll b, ll e, ll mod) {
     return r;
 }
 
+// returns n^(n - 2) % mod
 ll count_labeled_trees(ll n, ll mod) { return n <= 2 ? 1 % mod : prufer_pow(n, n - 2, mod); }
 
 // trees on n = deg.size() - 1 labelled nodes where node i has degree deg[i] (0 if impossible)
@@ -91,6 +93,7 @@ ll count_with_degrees(const vector<int> &deg, ll mod) {
 }
 
 // ways to add k - 1 edges joining k components of sizes s_1..s_k (n nodes total) into one tree
+// = s_1 * ... * s_k * n^(k - 2)
 ll count_connect(const vector<ll> &sizes, ll n, ll mod) {
     int k = sizes.size();
     if (k == 1) return 1 % mod;

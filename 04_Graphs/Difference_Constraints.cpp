@@ -1,8 +1,9 @@
-// Use when: find x with x_a - x_b <= c for every constraint, "a happens at least c after b"
-// Usage: dc.add_le / add_ge / add_eq(a, b, c) on x_a - x_b; dc.upper / lower(a, c) on x_a
-//        bool ok = dc.solve(); dc.x[a] (x_0 = 0); dc.max_diff(s, t) = max x_t - x_s
-//        (INF unbounded, NEG none); min x_t - x_s = -max_diff(t, s) · 1-based
-// Time: O(n * m)
+// Use when:
+//   - "event a happens at least c after b", "at most c apart"
+//   - bounds on single values $x_a \le c$ / $x_a \ge c$ mixed with differences
+//   - "smallest / largest possible $x_t - x_s$" under the rules: max_diff
+// Note: 1-based. x_0 = 0 is the reference used by upper / lower; min $x_t - x_s$ = -max_diff(t, s).
+// Note: max_diff = INF when unbounded, NEG when a negative cycle is reachable.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -20,11 +21,11 @@ struct Difference_Constraints {
 
     Difference_Constraints(int n) : n(n) {}
 
-    void add_le(int a, int b, ll c) { edges.push_back({b, a, c}); }
-    void add_ge(int a, int b, ll c) { add_le(b, a, -c); }
-    void add_eq(int a, int b, ll c) { add_le(a, b, c), add_ge(a, b, c); }
-    void upper(int a, ll c) { add_le(a, 0, c); }
-    void lower(int a, ll c) { add_ge(a, 0, c); }
+    void add_le(int a, int b, ll c) { edges.push_back({b, a, c}); } // x_a - x_b <= c
+    void add_ge(int a, int b, ll c) { add_le(b, a, -c); } // x_a - x_b >= c
+    void add_eq(int a, int b, ll c) { add_le(a, b, c), add_ge(a, b, c); } // x_a - x_b == c
+    void upper(int a, ll c) { add_le(a, 0, c); } // x_a <= c
+    void lower(int a, ll c) { add_ge(a, 0, c); } // x_a >= c
 
     bool solve() { // all start at 0 = a virtual source joined to every variable by 0 edges
         x.assign(n + 1, 0);

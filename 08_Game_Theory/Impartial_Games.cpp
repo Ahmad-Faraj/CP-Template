@@ -1,9 +1,12 @@
-// Use when: "who wins", Nim, subtraction games, sums: mover wins iff g(G1) ^ ... ^ g(Gk) != 0,
-//           g(x) = mex of g over the moves of x
-// Usage: compute_grundy(h, moves, dp); normal_disjunctive_long(piles); nim_winning_move(piles)
-//        Grundy_Graph G(n); G.add_move(u, v); G.grundy(u) · no moves = Grundy 0
-// Note: last-move-loses is NOT "invert the answer" except plain Nim (misere_disjunctive_long).
-//       normal_selective_variant is proven only for Nim piles. Grundy_Graph recurses.
+// Use when:
+//   - one pile, remove any amount from a fixed list of allowed amounts (subtraction game)
+//   - several independent games, a move is made in one of them: XOR the Grundy values
+//   - Nim: who wins and which move wins
+//   - a game given as an explicit acyclic graph of positions (Grundy_Graph, 0-based)
+// Usage: compute_grundy(h, moves, dp): dp size > h, filled with -1
+// Note: "last move loses" (misere): flipping the normal answer is WRONG in general; only plain
+//       Nim has a simple rule: misere_disjunctive_long(piles).
+// Note: normal_selective_variant is for Nim piles only. Grundy_Graph recurses.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -42,9 +45,9 @@ struct Grundy_Graph {
 
     Grundy_Graph(int n) : moves(n), value(n, -1) {}
 
-    void add_move(int from, int to) { moves[from].push_back(to); }
+    void add_move(int from, int to) { moves[from].push_back(to); } // the mover at from may go to to
 
-    int grundy(int s) {
+    int grundy(int s) { // returns the Grundy value of position s
         if (value[s] != -1) return value[s];
         vector<int> reach;
         for (int t : moves[s]) reach.push_back(grundy(t));

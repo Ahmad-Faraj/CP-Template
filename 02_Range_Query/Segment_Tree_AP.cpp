@@ -1,5 +1,7 @@
-// Use when: a[i] += A + (i - l) * D for i in [l, r] ("add 1, 2, 3, ..."), and range sums.
-// Usage: Segment_Tree_AP st(n); st.add(l, r, A, D); st.sum(l, r); · 1-based [l, r]
+// Use when:
+//   - "add 1, 2, 3, ... to a[l..r]", or a[i] += A + (i - l) * D for i in [l, r]
+//   - plain range add + range sum (D = 0)
+// Note: 1-based [l, r].
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -14,11 +16,11 @@ struct Segment_Tree_AP {
         if (n) build(1, 1, n, a);
     }
 
-    void add(int l, int r, ll A, ll D = 0) {
+    void add(int l, int r, ll A, ll D = 0) { // a[l] += A, a[l + 1] += A + D, ...
         if (l <= r) upd(1, 1, n, l, r, A, D);
     }
-    ll sum(int l, int r) { return l > r ? 0 : qry(1, 1, n, l, r); }
-    ll get(int i) { return sum(i, i); }
+    ll sum(int l, int r) { return l > r ? 0 : qry(1, 1, n, l, r); } // returns a[l] + ... + a[r]
+    ll get(int i) { return sum(i, i); }                             // returns a[i]
 
   private:
     void build(int x, int b, int e, const vector<ll> &a) {

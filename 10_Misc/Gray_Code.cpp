@@ -1,10 +1,13 @@
-// Use when: list all 2^k bit strings changing one bit at a time.
-// Usage: gray(i) for i in [0, 2^k) (1LL << k for k >= 31); rev_gray(c) = i
+// Use when:
+//   - visit all subsets adding or removing one item per step
+//   - "print all k-bit strings so that consecutive ones differ in exactly one bit"
+// Note: k >= 31: write the loop bound as 1LL << k.
 
 #include <bits/stdc++.h>
 using namespace std;
 using ll = long long;
 
+// returns the n-th code
 ll gray(ll n) { return n ^ (ll)((unsigned long long)n >> 1); }
 
 // Given g, restore n

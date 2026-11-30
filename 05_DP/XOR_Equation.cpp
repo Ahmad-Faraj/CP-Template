@@ -1,13 +1,14 @@
-// Use when: count x in [L, R] with lo <= (x ^ a) <= hi, or tuples 0 <= x_i <= A_i with
-// x_0 ^ ... ^ x_{n-1} = X.
-// Usage: XOR_Equation::ranges(a, lo, hi) = x-intervals [first, last]; count(L, R, a, lo, hi)
-//        count_tuples(A, X, mod) · every value in [0, 2^62)
+// Use when:
+//   - count x in [L, R] with (x xor a) in [lo, hi], or list them as intervals
+//   - count arrays with 0 <= x_i <= A_i and xor of all x_i equal to X, mod p
+// Note: every value in [0, 2^62).
 
 #include <bits/stdc++.h>
 using namespace std;
 using ll = long long;
 
 struct XOR_Equation {
+    // returns sorted x-intervals [first, last] with lo <= (x ^ a) <= hi
     static vector<pair<ll, ll>> ranges(ll a, ll lo, ll hi) {
         vector<pair<ll, ll>> res;
         lo = max(lo, 0LL);
@@ -22,12 +23,14 @@ struct XOR_Equation {
         return res;
     }
 
+    // returns #x in [L, R] with lo <= (x ^ a) <= hi
     static ll count(ll L, ll R, ll a, ll lo, ll hi) {
         ll c = 0;
         for (auto [s, e] : ranges(a, lo, hi)) c += max(0LL, min(e, R) - max(s, L) + 1);
         return c;
     }
 
+    // returns #tuples 0 <= x_i <= A_i with xor X, mod mod
     static ll count_tuples(vector<ll> A, ll X, ll mod) {
         ll ans = 0;
         int n = A.size();

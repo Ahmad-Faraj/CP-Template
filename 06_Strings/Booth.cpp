@@ -1,5 +1,6 @@
-// Use when: smallest cyclic shift of a string.
-// Usage: string r = least_rotation(s);
+// Use when:
+//   - smallest cyclic shift (CSES 1110)
+//   - are two strings rotations of each other (compare their smallest rotations)
 // Note: compares plain (signed) char: bytes > 127 sort differently from std::string.
 
 #include <bits/stdc++.h>

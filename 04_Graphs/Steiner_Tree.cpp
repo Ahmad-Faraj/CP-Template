@@ -1,7 +1,8 @@
-// Use when: connect k <= ~10 special nodes at least cost, other nodes may be used
-// Usage: ll c = st.solve(terminals) (INF = disconnected); st.dp[mask][v] · 1-based, undirected
+// Use when:
+//   - connect k <= ~10 chosen cities at least cost, through any other cities
+//   - min-cost tree that spans a given subset of nodes
+// Note: 1-based. Weights >= 0, undirected. Returns INF if disconnected.
 // Time: O(3^k n + 2^k m log m); memory 2^k * n ll (k = 10, n = 1e4 -> 80 MB)
-// Note: weights >= 0.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -11,7 +12,7 @@ struct Steiner_Tree {
     static constexpr ll INF = LLONG_MAX / 4;
     int n;
     vector<vector<pair<int, ll>>> adj;
-    vector<vector<ll>> dp;
+    vector<vector<ll>> dp; // dp[mask][v] = cheapest tree joining the terminals in mask and v
 
     Steiner_Tree(int n) : n(n), adj(n + 1) {}
 

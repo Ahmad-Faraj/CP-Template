@@ -1,6 +1,7 @@
-// Use when: '?' in the pattern or the text matches any char, |p|, |t| up to ~5e5.
-// Usage: wildcard_match(t, p, '?') = 0-based starts, increasing
-// Note: random: a false match has probability ~1e-9 per position.
+// Use when:
+//   - a pattern with jokers, or a text with unknown characters, |p|, |t| up to ~5e5
+// Note: '?' in p or t matches any char; 0-based starts. Random: a false match has probability
+//       ~1e-9 per position.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -8,14 +9,14 @@ using ll = long long;
 
 namespace wildcard_ntt {
 const ll MOD = 998244353, G = 3;
-ll power(ll b, ll e) {
+ll power(ll b, ll e) { // internal: b^e mod MOD
     ll r = 1;
     b %= MOD;
     for (; e; e >>= 1, b = b * b % MOD)
         if (e & 1) r = r * b % MOD;
     return r;
 }
-void ntt(vector<ll>& a, bool invert) {
+void ntt(vector<ll>& a, bool invert) { // internal
     int n = a.size();
     for (int i = 1, j = 0; i < n; i++) {
         int bit = n >> 1;

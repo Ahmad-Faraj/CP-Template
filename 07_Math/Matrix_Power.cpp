@@ -1,6 +1,7 @@
-// Use when: f(n) = c_1 f(n-1) + ... + c_M f(n-M) with n up to 1e18, walks of length k; many
-//           v * A^k for one A (Matrix_Jumper: O(M^2 log k) each).
-// Usage: Matrix A(m, m); A.mat[i][j] = ..; A ^ k;  Matrix_Jumper J(A, 60); J.jump(v, k) = v * A^k
+// Use when:
+//   - f(n) = c_1 f(n-1) + ... + c_M f(n-M) with n up to 1e18 (put the c's in a matrix)
+//   - number of walks of length k between two vertices: (adjacency)^k
+//   - many queries v * A^k with one A: Matrix_Jumper, O(M^2 log k) per query
 // Note: set Matrix::mod first (shared, default 1e9+7, < 2^31). Keep mat[i][j] in [0, mod).
 
 #include <bits/stdc++.h>
@@ -11,12 +12,13 @@ struct Matrix {
     static inline ll mod = 1000000007;
     vector<vector<ll>> mat;
     int n, m;
+    // n x m zero matrix;  Matrix(a) copies a vector<vector<ll>> (reduced mod)
     Matrix(int n, int m) : mat(n, vector<ll>(m, 0)), n(n), m(m) {}
     Matrix(const vector<vector<ll>> &a) : Matrix(a.size(), a[0].size()) {
         for (int i = 0; i < n; i++)
             for (int j = 0; j < m; j++) mat[i][j] = ((a[i][j] % mod) + mod) % mod;
     }
-    static Matrix identity(int n) {
+    static Matrix identity(int n) { // n x n identity
         Matrix c(n, n);
         for (int i = 0; i < n; i++) c.mat[i][i] = 1;
         return c;

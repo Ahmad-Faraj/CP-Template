@@ -1,5 +1,6 @@
-// Use when: count subsets with sum exactly x, n <= ~40, values too big for a knapsack.
-// Usage: ll ways = count_subsets_with_sum(a, x);   // empty subset counts when x == 0
+// Use when:
+//   - count subsets with sum x, n <= ~40, values up to 1e9 (too big for a knapsack, CSES 1628)
+// Note: the empty subset counts when x == 0.
 // Time: O(2^(n/2) n), memory O(2^(n/2)) (n > ~44 does not fit)
 
 #include <bits/stdc++.h>
@@ -18,7 +19,7 @@ vector<ll> subset_sums(const vector<ll> &a, int l, int r) { // all 2^(r-l+1) sum
     return res;
 }
 
-ll count_subsets_with_sum(const vector<ll> &a, ll x) {
+ll count_subsets_with_sum(const vector<ll> &a, ll x) { // returns #subsets with sum x
     int n = a.size();
     vector<ll> left = subset_sums(a, 0, n / 2 - 1), right = subset_sums(a, n / 2, n - 1);
     sort(right.begin(), right.end());

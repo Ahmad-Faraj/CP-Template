@@ -1,8 +1,11 @@
-// Use when: tree DP f_v[d] = info about the nodes d levels below v, O(n) total (CF 1009F),
-//           "pairs at distance exactly k" (CF 161D); small-to-large is too slow.
-// Usage: T.build(root); T.run<ll>(init, merge, done) · 1-based. f[d + 1] starts as the deepest
-//        child's f[d]; init(v) = f_v[0]; merge(v, f, g, lg): add other child g[0..lg) into f[1..]
-//        done(v, f, lv): f_v final (size lv): answer v's queries now, it is overwritten later.
+// What: tree DP where each node v keeps an array f_v[d] = something about the nodes exactly d
+//       levels below v (e.g. how many there are), O(n) total.
+// Use when:
+//   - for each v, the depth d with the most nodes d levels below v (CF 1009F)
+//   - number of pairs at distance exactly k (CF 161D)
+//   - any DP indexed by depth where small-to-large is too slow
+// Usage: T.build(root) first, then T.run<ll>(init, merge, done); callbacks: comment above run()
+// Note: 1-based. f_v is overwritten after done(v, ...): answer v's queries inside done.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -47,6 +50,9 @@ struct Long_Path_Decomposition {
         }
     }
 
+    // f_v[d + 1] starts as the deepest child's f[d]; init(v) returns f_v[0];
+    // merge(v, f, g, lg): add another child's g[0..lg) into f[1..];
+    // done(v, f, lv): f = f_v final, size lv
     template <class T, class I, class Mg, class Dn> vector<T> run(I init, Mg merge, Dn done) {
         vector<T> buf(n);
         for (int i = n - 1; i >= 0; i--) {

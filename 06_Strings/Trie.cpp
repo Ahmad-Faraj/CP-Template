@@ -1,5 +1,6 @@
-// Use when: count stored words with a given prefix, dictionary lookups.
-// Usage: Trie<> t ('a'..'z'), Trie<1> ('A'..'Z'), Trie<2> ('0'..'9')
+// Use when:
+//   - count stored words with a given prefix
+//   - dictionary lookups with inserts and deletes
 // Note: count_prefix("") returns 0. erase removes one copy, only if present.
 
 #include <bits/stdc++.h>
@@ -29,7 +30,7 @@ template <int Mode = 0> struct Trie {
         DEFAULT = "aA0"[Mode];
     }
 
-    void insert(const string &word) {
+    void insert(const string &word) { // add one copy of word
         Node *curr = root;
         for (char c : word) {
             if (!curr->child[c - DEFAULT]) curr->child[c - DEFAULT] = new Node;

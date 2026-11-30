@@ -1,13 +1,14 @@
-// Use when: longest increasing / non-decreasing subsequence (CSES 1145), n - LIS removals to sort,
-// LIS ending at each i, number of LIS.
-// Usage: lis(a, strict = true) = indices of one LIS; lis_length(a, strict)
-//        lis_ending_at(a, strict)[i] = longest ending at i; count_lis(a, mod, strict)
-// Note: decreasing: negate the array.
+// Use when:
+//   - longest increasing subsequence (CSES 1145), n up to 2e5
+//   - fewest elements to remove so the rest is sorted: n - lis_length(a, false)
+//   - number of longest increasing subsequences mod p
+// Note: strict = false: non-decreasing. Indices 0-based. Decreasing: negate the array.
 
 #include <bits/stdc++.h>
 using namespace std;
 using ll = long long;
 
+// returns e[i] = length of the longest one ending at a[i]
 template <class T> vector<int> lis_ending_at(const vector<T>& a, bool strict = true) {
     vector<T> tails;
     vector<int> e(a.size());
@@ -21,11 +22,13 @@ template <class T> vector<int> lis_ending_at(const vector<T>& a, bool strict = t
     return e;
 }
 
+// returns the LIS length
 template <class T> int lis_length(const vector<T>& a, bool strict = true) {
     auto e = lis_ending_at(a, strict);
     return e.empty() ? 0 : *max_element(e.begin(), e.end());
 }
 
+// returns the indices of one LIS, increasing
 template <class T> vector<int> lis(const vector<T>& a, bool strict = true) {
     int n = a.size();
     vector<int> tail_idx, par(n, -1);   // tail_idx[l] = index of the smallest tail of length l+1
@@ -42,6 +45,7 @@ template <class T> vector<int> lis(const vector<T>& a, bool strict = true) {
     return res;
 }
 
+// returns the number of longest ones (as index sets) mod mod
 template <class T> ll count_lis(const vector<T>& a, ll mod = 1000000007, bool strict = true) {
     int n = a.size();
     vector<T> vals(a.begin(), a.end());

@@ -1,6 +1,6 @@
-// Use when: max LCS over all rotations of s and t (circular strings), n, m ~2000-5000.
-// Usage: int len = cyclic_lcs(s, t);   // strings or vectors
-// Time: O(n m)
+// Use when:
+//   - LCS of two circular strings / necklaces, n, m ~2000-5000
+// Time: O(n m), not O(n^2 m)
 
 #include <bits/stdc++.h>
 using namespace std;

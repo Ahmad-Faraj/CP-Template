@@ -1,6 +1,9 @@
-// Use when: dp[i][j] = a[i] + max(dp[i-k..i-1][j-1]), every k in a row has a pick (CF 1077F2).
-// Usage: max_pick_every_k(a, k, x) = best sum with exactly x picks, -1 if impossible (a[i] >= 0)
-// Time: O(n x)
+// What: the max sum of exactly x picked elements such that every k consecutive elements contain
+//       at least one pick (-1 if impossible).
+// Use when:
+//   - "repost x pictures, every k in a row has a repost, max beauty" (CF 1077F2)
+//   - $dp_{i,j} = a_i + \max(dp_{i-k..i-1, j-1})$
+// Note: needs a[i] >= 0.
 
 #include <bits/stdc++.h>
 using namespace std;

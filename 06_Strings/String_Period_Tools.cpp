@@ -1,7 +1,8 @@
-// Use when: smallest period, is s = t^k, period of every prefix (POJ 1961), distinct rotations.
-// Usage: String_Period_Tools P(s) (n >= 1); periods() = all p in [1, n] with s[i] == s[i + p]
-//        root() = smallest d with s = s[0..d)^(n/d); prefix_period(i), prefix_power(i) on s[0..i]
-//        is_repeated(k); distinct_rotations(); run_length(s) = {char, length}
+// Use when:
+//   - smallest period / all periods of s (CSES 1733)
+//   - is s = t repeated k times; number of distinct rotations
+//   - for each prefix, the largest k with prefix = t repeated k times (POJ 1961)
+// Note: 0-based i, needs n >= 1.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -19,23 +20,24 @@ struct String_Period_Tools {
         }
     }
 
-    vector<int> periods() {
+    vector<int> periods() { // all p in [1, n] with s[i] == s[i + p], increasing
         vector<int> res;
         for (int b = pi[n - 1]; b > 0; b = pi[b - 1]) res.push_back(n - b);
         res.push_back(n);
         return res;
     }
-    int min_period() { return n - pi[n - 1]; }
-    int prefix_period(int i) { return i + 1 - pi[i]; }
-    int prefix_power(int i) {
+    int min_period() { return n - pi[n - 1]; } // smallest period (may not divide n)
+    int prefix_period(int i) { return i + 1 - pi[i]; } // smallest period of s[0..i]
+    int prefix_power(int i) { // largest k with s[0..i] = t repeated k times
         int p = prefix_period(i);
         return (i + 1) % p == 0 ? (i + 1) / p : 1;
     }
-    int root() { int p = min_period(); return n % p == 0 ? p : n; }
-    bool is_repeated(int k) { return k >= 1 && (n / root()) % k == 0; }
-    int distinct_rotations() { return root(); }
+    int root() { int p = min_period(); return n % p == 0 ? p : n; } // shortest t, s = t^k
+    bool is_repeated(int k) { return k >= 1 && (n / root()) % k == 0; } // s = t^k for a t
+    int distinct_rotations() { return root(); } // number of different rotations
 };
 
+// returns {value, length} for each block of equal neighbours
 template <class S> vector<pair<typename S::value_type, int>> run_length(const S &s) {
     vector<pair<typename S::value_type, int>> res;
     for (auto &c : s) {

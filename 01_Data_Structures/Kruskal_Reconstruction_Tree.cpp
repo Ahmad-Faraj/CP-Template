@@ -1,9 +1,11 @@
-// Use when: count / k-th / max over the vertices u reaches using edges <= w, "minimise the
-//           largest edge on a path u..v", offline "after the roads with cost <= w are built".
-// Usage: Kruskal_Reconstruction_Tree krt(n, edges);   // edges: {w, u, v}
-//        int x = krt.component(u, w);  // all u reaches with edges <= w: krt.vertices(x)
-//        krt.max_edge(u, v);           // LLONG_MAX if disconnected · vertices 1..n
-// Note: for "edges >= w" pass {-w, u, v} and negate the answers.
+// What: from weighted edges: the vertices u reaches using only edges of weight <= w, and the
+//       smallest possible largest edge on a path u..v.
+// Use when:
+//   - "minimise the largest edge on a path from u to v" for many pairs
+//   - count / list / k-th of the vertices u reaches with edges <= w
+//   - offline "after the roads with cost <= w are built, how big is u's region"
+// Usage: edges are {w, u, v}, 1..n; x = krt.component(u, w), then krt.vertices(x) lists them
+// Note: max_edge = LLONG_MAX if disconnected. For "edges >= w" pass {-w, u, v} and negate.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -16,7 +18,7 @@ struct Kruskal_Reconstruction_Tree {
     vector<array<int, 2>> child;
     vector<vector<int>> up;
 
-    int find(int x) {
+    int find(int x) { // internal
         int r = x;
         while (dsu[r] != r) r = dsu[r];
         while (dsu[x] != r) {
@@ -73,7 +75,7 @@ struct Kruskal_Reconstruction_Tree {
         return u;
     }
 
-    int component_size(int u, ll w) {
+    int component_size(int u, ll w) { // returns how many vertices u reaches with edges <= w
         int x = component(u, w);
         return hi[x] - lo[x];
     }
@@ -82,6 +84,7 @@ struct Kruskal_Reconstruction_Tree {
         return vector<int>(leaf_order.begin() + lo[x], leaf_order.begin() + hi[x]);
     }
 
+    // returns whether u and v are connected at all
     bool connected(int u, int v) { return find(u) == find(v); }
 
     int lca(int u, int v) { // requires connected(u, v)

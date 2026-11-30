@@ -1,5 +1,8 @@
-// Use when: connect all nodes at least total cost (CSES 1675 Road Reparation)
-// Usage: ll c = k.build() once (build(true) = maximum); check k.is_spanning() · 1-based
+// Use when:
+//   - connect all cities with roads at least total cost (CSES 1675 Road Reparation)
+//   - the most expensive spanning tree: build(true)
+//   - minimise the largest edge on the path between two nodes (it lies on the MST)
+// Note: 1-based; call build once. Disconnected: is_spanning() = false, cost = forest cost.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -21,14 +24,15 @@ struct MST_Kruskal {
         iota(parent.begin(), parent.end(), 0);
     }
 
+    // undirected; edge id = order added, 0-based
     void add_edge(int u, int v, ll w) { edges.push_back({(int)edges.size(), u, v, w}); }
 
-    int find(int u) {
+    int find(int u) { // internal DSU
         while (parent[u] != u) u = parent[u] = parent[parent[u]];
         return u;
     }
 
-    bool join(int u, int v) {
+    bool join(int u, int v) { // internal DSU
         u = find(u), v = find(v);
         if (u == v) return false;
         if (rnk[u] < rnk[v]) swap(u, v);
@@ -53,8 +57,8 @@ struct MST_Kruskal {
     }
 
     bool is_spanning() { return joined == n - 1; }        // false when the graph was disconnected
-    int component_count() { return n - joined; }
-    ll cost() { return total; }
+    int component_count() { return n - joined; }          // number of components after build
+    ll cost() { return total; }                           // returns the last build() total
     vector<int> edge_ids() { return chosen; }             // the ids of the edges taken
 
     vector<vector<pair<int, ll>>> tree() {                // the chosen edges as an adjacency list

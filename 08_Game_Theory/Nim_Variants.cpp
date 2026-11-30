@@ -1,6 +1,10 @@
-// Use when: Nim, last-take-loses, staircase, "take from up to k piles", "take 1..k", split a pile
-// Usage: nim / misere_nim(piles); staircase_nim(a) (a[0] = ground, coin on i moves to i - 1);
-//        moore_nim_k(piles, k); bachet(n, k); lasker_nim(piles): true = the mover wins
+// Use when:
+//   - Nim, or Nim where taking the last stone loses
+//   - coins on stairs, a move pushes coins one step down (staircase)
+//   - take from up to k piles at once: moore_nim_k(piles, k); one pile, take 1..k: bachet
+//   - take from a pile or split it in two: lasker_nim
+//   - an unknown game on numbers: brute force small Grundy values and look for a period
+// Usage: staircase_nim(a): a[0] = ground
 //        g = grundy_table(N, [&](int x, const vector<int> &g) { return opts; }); find_period(g)
 // Note: find_period misses tables with g[i + p] = g[i] + c, c != 0 (e.g. Lasker).
 

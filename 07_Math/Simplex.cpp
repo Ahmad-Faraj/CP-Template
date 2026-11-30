@@ -1,6 +1,8 @@
-// Use when: maximize c . x subject to A x <= b, x >= 0, x real; n, m up to a few hundred.
-// Usage: Simplex lp(A, b, c);  v = lp.solve(x);   // -Simplex::INF infeasible, INF unbounded
-// Note: min c . x = -max (-c) . x; a.x == v: add <= and >=; x >= l: x = y + l. EPS = 1e-8.
+// Use when:
+//   - "maximize profit / minimize cost" with linear limits on real amounts (diet, mixing, flow)
+//   - n, m up to a few hundred
+// Usage: Simplex lp(A, b, c); v = lp.solve(x);   // max c . x, A x <= b, x >= 0; A: m rows of n
+// Note: min c . x = -max (-c) . x; a . x == v: add <= and >=; x >= l: x = y + l. EPS = 1e-8.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -21,6 +23,7 @@ struct Simplex {
         N[n] = -1, D[m + 1][n] = 1;
     }
 
+    // internals: pivot / run are the simplex steps; solve is the entry point
     void pivot(int r, int s) {
         T *a = D[r].data(), inv = 1 / a[s];
         for (int i = 0; i < m + 2; i++)
@@ -57,7 +60,7 @@ struct Simplex {
         }
     }
 
-    T solve(vector<T> &x) {
+    T solve(vector<T> &x) { // max value, x = optimum; -INF infeasible, INF unbounded
         int r = 0;
         for (int i = 1; i < m; i++)
             if (D[i][n + 1] < D[r][n + 1]) r = i;

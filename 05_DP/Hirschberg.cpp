@@ -1,13 +1,14 @@
-// Use when: print the LCS / edit script but n m cells do not fit in memory (n, m ~2e4..5e4).
-// Usage: auto [len, pairs] = Hirschberg::lcs(s, t);   // (i, j): s[i] == t[j] used
-//        auto [cost, ops] = Hirschberg::align(s, t, ins, del, sub(x, y));   // min total cost
-//        ops: (i, j) aligned, (i, -1) delete s[i], (-1, j) insert t[j]; edit distance: 1, 1, x != y
+// Use when:
+//   - print the LCS / edit steps but n m cells do not fit in memory (n, m ~2e4..5e4)
+//   - edit distance with custom insert / delete / replace costs, and you need the steps
 
 #include <bits/stdc++.h>
 using namespace std;
 using ll = long long;
 
 struct Hirschberg {
+    // returns {min cost, ops} with costs ins, del, sub(x, y); ops: (i, j) aligned,
+    // (i, -1) delete s[i], (-1, j) insert t[j]. Edit distance: 1, 1, x != y
     template <class S, class F>
     static pair<ll, vector<pair<int, int>>> align(const S &s, const S &t, ll ins, ll del, F sub) {
         vector<pair<int, int>> ops;
@@ -65,6 +66,7 @@ struct Hirschberg {
         return {cost, ops};
     }
 
+    // returns {LCS length, pairs (i, j) with s[i] == t[j] used}
     template <class S> static pair<int, vector<pair<int, int>>> lcs(const S &s, const S &t) {
         const ll BIG = 1 << 20; // mismatches never chosen over delete + insert
         auto [cost, ops] = align(s, t, 1, 1, [&](const auto &x, const auto &y) -> ll {

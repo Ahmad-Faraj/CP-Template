@@ -1,9 +1,14 @@
-// Use when: count permutations by placing 1..n in order into blocks that later join: zigzag
-//           with fixed ends (CEOI 2016 Kangaroo), sum |p[i] - p[i+1]| <= L; n <= ~2000.
-// Usage: cc(n, X, mod); per value cc.step([&](ll j, ll x, auto go) {...}); answer cc.get(1, x)
-//        j = blocks, x < X your state; go(j2, x2, w): dp[j2][x2] += dp[j][x] * w. New block
-//        go(j+1, x, j+1), stick to a block end go(j, x, 2j), join two go(j-1, x, j-1).
-// Note: fixed first / last element: fewer free ends, see kangaroo(n, s, t, mod).
+// What: counts permutations with a rule about neighbours (zigzag, sum of |p_i - p_{i+1}|).
+// Use when:
+//   - count permutations where each p[i] is bigger / smaller than both neighbours, fixed ends
+//     (CEOI 2016 Kangaroo: kangaroo(n, s, t, mod))
+//   - count permutations with sum |p[i] - p[i+1]| <= L, n <= ~2000
+// Usage: Connected_Component_DP cc(n, X, mod); cc.step(F) once per value; answer cc.get(1, x)
+//        dp[j][x] = ways with j blocks so far and extra state x in [0, X) (e.g. a running sum)
+// Note: F(j, x, go) is called per state; go(j2, x2, w) adds dp[j][x] * w to dp[j2][x2].
+//       Value as a new block: go(j+1, x, j+1); stuck to a block end: go(j, x, 2j);
+//       joining two blocks: go(j-1, x, j-1).
+//       Fixed first / last element: fewer free ends, see kangaroo.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -18,6 +23,7 @@ struct Connected_Component_DP {
         dp[0][0] = 1 % mod;
     }
 
+    // moves to the next value: trans(j, x, go) is called for every non-zero dp[j][x]
     template <class F> void step(F trans) {
         vector<vector<ll>> nd(n + 2, vector<ll>(X, 0));
         for (ll j = 0; j <= n; j++)
@@ -36,6 +42,7 @@ struct Connected_Component_DP {
         dp.swap(nd);
     }
 
+    // returns dp[j][x] (0 if out of range)
     ll get(ll j, ll x = 0) const { return (j < 0 || j > n || x < 0 || x >= X) ? 0 : dp[j][x]; }
 
     // permutations of 1..n with p[1] = s, p[n] = t, every inner p[i] a local max or local min

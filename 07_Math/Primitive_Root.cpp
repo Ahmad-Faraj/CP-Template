@@ -1,14 +1,15 @@
-// Use when: g whose powers give every residue coprime to m, order of a (smallest k > 0 with
-//           a^k = 1 mod m), all x with x^k = a (mod p).
-// Usage: primitive_root(m) -> -1 if none (m not 1, 2, 4, p^k, 2p^k);  multiplicative_order(a, m)
-//        -> -1 if gcd(a, m) > 1;  kth_roots(k, a, p) -> sorted
-// Note: m up to ~1e12; kth_roots needs p PRIME.
+// Use when:
+//   - "all x with x^k = a (mod p)", p prime: kth_roots(k, a, p)
+//   - "after how many multiplications by a do you come back to 1": multiplicative_order(a, m)
+//   - turn products mod p into sums of exponents (needs a generator g)
+// Note: a generator exists only for m = 1, 2, 4, p^k, 2p^k (else -1). order -1 if gcd(a, m) > 1.
+//       m up to ~1e12; kth_roots needs p PRIME.
 
 #include <bits/stdc++.h>
 using namespace std;
 using ll = long long;
 
-namespace primitive_root_impl {
+namespace primitive_root_impl { // helpers: a * b mod m, b^e mod m, distinct primes of n, phi
 inline ll mul(ll a, ll b, ll m) { return (ll)((__int128)a * b % m); }
 inline ll power(ll b, ll e, ll m) {
     ll r = 1 % m;
@@ -48,6 +49,7 @@ inline ll bsgs(ll a, ll b, ll m) {
 }
 } // namespace primitive_root_impl
 
+// smallest k > 0 with a^k = 1 (mod m), -1 if gcd(a, m) > 1
 ll multiplicative_order(ll a, ll m) {
     using namespace primitive_root_impl;
     a %= m;
@@ -60,6 +62,7 @@ ll multiplicative_order(ll a, ll m) {
     return ord;
 }
 
+// true if the powers of g hit every residue coprime to m
 bool is_primitive_root(ll g, ll m) {
     using namespace primitive_root_impl;
     g %= m;
@@ -72,6 +75,7 @@ bool is_primitive_root(ll g, ll m) {
     return true;
 }
 
+// smallest generator mod m, -1 if none
 ll primitive_root(ll m) {
     using namespace primitive_root_impl;
     if (m == 1) return 0;
@@ -96,6 +100,7 @@ ll primitive_root(ll m) {
     return -1;
 }
 
+// every x with x^k = a (mod p), sorted; p PRIME
 vector<ll> kth_roots(ll k, ll a, ll p) {
     using namespace primitive_root_impl;
     a %= p;

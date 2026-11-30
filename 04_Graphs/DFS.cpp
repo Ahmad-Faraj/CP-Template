@@ -1,8 +1,11 @@
-// Use when: root a tree / forest: par, depth, subtree size, in / out times, bipartite check
-// Usage: D.add_edge(u, v, true); bool bip = D.dfs(); D.par / depth / in / out
-//        u ancestor of v iff in[u] <= in[v] && out[v] <= out[u] · 1-based, root par 0
-// Note: bip is meaningful only with two-way edges.
-//       Recursive (depth = tree height): a 2e5 path needs a big stack.
+// Use when:
+//   - root a tree: par, depth, subtree size
+//   - "is u an ancestor of v": in[u] <= in[v] && out[v] <= out[u]
+//   - flatten a subtree into a range of entry times
+// Note: 1-based. add_edge is DIRECTED unless the 3rd arg is true; dfs() returns "bipartite",
+//       meaningful only with two-way edges.
+// Note: the timer ticks on entry AND exit (times go up to 2n); root par = 0.
+// Note: recursive (depth = tree height): a 2e5 path needs a big stack.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -36,7 +39,7 @@ struct DFS {
         if (bidirectional) adj[v].push_back(u);
     }
 
-    bool dfs() {
+    bool dfs() { // runs from every unvisited node; returns true if 2-colorable
         for (int i = 1; i <= n; ++i) {
             vis[i] = 0;
         }
@@ -50,7 +53,7 @@ struct DFS {
         return ok;
     }
 
-    bool dfs_visit(int u) {
+    bool dfs_visit(int u) { // DFS from u only (call dfs() normally)
         timer += 1;
         in[u] = timer;
         vis[u] = 1;

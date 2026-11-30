@@ -1,7 +1,14 @@
-// Use when: dp[l][r] = min_{l<m<r} dp[l][m] + dp[m][r] + C(l, r), C(a,c) + C(b,d) <= C(a,d) +
-// C(b,c) and C(b,c) <= C(a,d) for a <= b <= c <= d (stick cutting UVA 10003, merging piles).
-// Usage: ll best = knuth(n, C);   // dp[0][n] over points 0..n, dp[l][l+1] = 0
-// Time: O(n^2), memory O(n^2)
+// What: the min total cost to cut 0..n into unit pieces, one cut at a time, when cutting a
+//       piece [l, r] costs C(l, r).
+// Use when:
+//   - cut a stick at given points, each cut costs the current piece length (UVA 10003)
+//   - merge adjacent piles into one, each merge costs the merged size
+//   - $dp_{l,r} = \min_{l<m<r} dp_{l,m} + dp_{m,r} + C(l, r)$ with n up to ~4000
+// Usage: ll best = knuth(n, C);   // C(l, r) for 0 <= l < r <= n; pieces [l, l+1] cost 0
+// Example: stick 10 cut at 2, 4, 7: p = {0, 2, 4, 7, 10}, C = p[r] - p[l] -> knuth(4, C) = 20
+// Note: memory (n+1)^2 ll + int: n = 4000 ~190 MB.
+// Note: only works if C is "sum-like": the sum or length of the piece [l, r] is fine. Check:
+//       for a <= b <= c <= d, C(a,c) + C(b,d) <= C(a,d) + C(b,c) and C(b,c) <= C(a,d).
 
 #include <bits/stdc++.h>
 using namespace std;

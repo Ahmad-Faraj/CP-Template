@@ -1,10 +1,15 @@
-// Use when: x = r_i (mod m_i) for every i; moduli need not be coprime, up to 9e18.
-// Usage: bool ok; auto [r, m] = crt(rems, mods, ok);   // if ok: all solutions are x = r mod m
+// Use when:
+//   - "x % 3 == 2, x % 5 == 3, x % 7 == 2, find the smallest x" (moduli need not be coprime)
+//   - combine answers computed mod small primes / prime powers into one answer mod their product
+//   - events repeating with periods m_i and offsets r_i: first time they all happen together
+// Usage: bool ok; auto [r, m] = crt(rems, mods, ok);   // all answers x = r (mod m = lcm)
+// Note: the lcm must fit in ll (up to 9e18). ok = false if the conditions contradict.
 
 #include <bits/stdc++.h>
 using namespace std;
 using ll = long long;
 
+// returns g = gcd(a, b) and sets a*x + b*y = g
 ll extended_gcd(ll a, ll b, ll &x, ll &y) {
     if (b == 0) {
         x = 1, y = 0;

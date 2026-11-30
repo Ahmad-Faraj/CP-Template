@@ -1,7 +1,7 @@
-// Use when: a[i] x[i-1] + b[i] x[i] + c[i] x[i+1] = d[i], e.g. random walk on a line
-//           E[i] = p E[i-1] + q E[i+1] + 1.
-// Usage: Thomas_Algorithm::solve(a, b, c, d) (long double) | solve_mod(a, b, c, d, p); all size
-//        n, a[0] and c[n-1] ignored;  {} when a pivot is 0 (use Gaussian)
+// Use when:
+//   - a[i] x[i-1] + b[i] x[i] + c[i] x[i+1] = d[i] (a "tridiagonal" system)
+//   - random walk on a line: E[i] = 1 + p E[i-1] + q E[i+1], n up to 1e6 (Gauss is O(n^3))
+// Note: all of size n, a[0] and c[n-1] ignored;  {} when a pivot is 0 (use Gaussian).
 // Note: reals are stable when |b[i]| >= |a[i]| + |c[i]|. solve_mod needs p prime < 2^31.
 
 #include <bits/stdc++.h>
@@ -28,7 +28,7 @@ struct Thomas_Algorithm {
         return x;
     }
 
-    static ll power_mod(ll b, ll e, ll p) {
+    static ll power_mod(ll b, ll e, ll p) { // b^e mod p
         ll r = 1 % p;
         for (b %= p; e; e >>= 1, b = b * b % p)
             if (e & 1) r = r * b % p;

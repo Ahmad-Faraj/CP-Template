@@ -1,6 +1,7 @@
-// Use when: a[i] = min(a[i], x) / max(a[i], x) / += x on a range, with range sum / min / max.
-// Usage: SGTBeats t(a); t.update_min(l, r, x); t.query_sum(l, r); · 0-based [l, r)
-// Time: O(log^2 n) per update on average
+// Use when:
+//   - "for i in [l, r]: a[i] = min(a[i], x)" (chmin) with range sum queries
+//   - chmin / chmax mixed with range add / assign and sum / max / min
+// Note: 0-based [l, r): r is EXCLUSIVE.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -165,7 +166,7 @@ struct SGTBeats {
     void update_max(int a, int b, ll x) { _update_max(x, a, b, 0, 0, n0); } // a[i] = max(a[i], x)
     void add_val(int a, int b, ll x) { _add_val(x, a, b, 0, 0, n0); }       // a[i] += x
     void update_val(int a, int b, ll x) { _update_val(x, a, b, 0, 0, n0); } // a[i] = x
-    ll query_max(int a, int b) { return _query_max(a, b, 0, 0, n0); }
-    ll query_min(int a, int b) { return _query_min(a, b, 0, 0, n0); }
-    ll query_sum(int a, int b) { return _query_sum(a, b, 0, 0, n0); }
+    ll query_max(int a, int b) { return _query_max(a, b, 0, 0, n0); } // returns max of a[a..b)
+    ll query_min(int a, int b) { return _query_min(a, b, 0, 0, n0); } // returns min of a[a..b)
+    ll query_sum(int a, int b) { return _query_sum(a, b, 0, 0, n0); } // returns sum of a[a..b)
 };

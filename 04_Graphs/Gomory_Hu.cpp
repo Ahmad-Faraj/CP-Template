@@ -1,8 +1,8 @@
-// Use when: min cut between every pair of an undirected graph, "sum of max flow over all pairs"
-// Usage: auto tree = G.build();  // {u, par, cut} edges; then G.min_cut(u, v), G.all_pairs()
-//        1-based
+// Use when:
+//   - min cut / max flow between many or all pairs of an undirected graph
+//   - "sum of max flow over all pairs", "the k-th smallest pairwise cut"
+// Note: 1-based, undirected only. Call build() before min_cut / all_pairs. Recursion V deep.
 // Time: n - 1 max flows, fine for n <= ~3000
-// Note: recursion up to V deep.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -21,14 +21,14 @@ struct Gomory_Hu {
 
     Gomory_Hu(int n) : n(n), g(n + 1) {}
 
-    void add_edge(int u, int v, ll c) {
+    void add_edge(int u, int v, ll c) { // undirected, capacity c
         if (u == v) return;
         int a = g[u].size(), b = g[v].size();
         g[u].push_back({v, b, 0, c});
         g[v].push_back({u, a, 0, c});
     }
 
-    bool bfs() {
+    bool bfs() { // internal
         d.assign(n + 1, -1);
         d[s] = 0;
         queue<int> q;
@@ -41,7 +41,7 @@ struct Gomory_Hu {
         }
         return d[t] != -1;
     }
-    ll dfs(int u, ll f) {
+    ll dfs(int u, ll f) { // internal
         if (u == t) return f;
         for (int &i = done[u]; i < (int)g[u].size(); i++) {
             edge &e = g[u][i];
@@ -54,7 +54,7 @@ struct Gomory_Hu {
         }
         return 0;
     }
-    ll flow(int _s, int _t) {
+    ll flow(int _s, int _t) { // returns the max flow s -> t (one Dinic run)
         for (auto &v : g)
             for (auto &e : v) e.flow = 0;
         s = _s, t = _t;
@@ -66,7 +66,7 @@ struct Gomory_Hu {
         return f; // afterwards d[v] != -1 <=> v is on s's side of the min cut
     }
 
-    vector<array<ll, 3>> build() {
+    vector<array<ll, 3>> build() { // returns tree edges {v, par[v], cut}
         par.assign(n + 1, 1), up.assign(n + 1, 0);
         vector<array<ll, 3>> tree;
         for (int i = 2; i <= n; i++) {
@@ -97,7 +97,7 @@ struct Gomory_Hu {
         return best;
     }
 
-    vector<vector<ll>> all_pairs() {
+    vector<vector<ll>> all_pairs() { // returns [u][v] = min_cut(u, v), O(n^2)
         vector<vector<ll>> res(n + 1, vector<ll>(n + 1, inf));
         vector<vector<pair<int, ll>>> adj(n + 1);
         for (int v = 2; v <= n; v++)

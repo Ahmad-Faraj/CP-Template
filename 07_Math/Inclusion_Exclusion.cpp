@@ -1,15 +1,17 @@
-// Use when: #x in [1, n] coprime to m / divisible by none of a1..ak, "none / at least one of k
-//           conditions" = sum over subsets S of (-1)^|S| f(S), #pairs with gcd exactly d.
-// Usage: pie_none(k, f) / pie_any(k, f), f(mask) = #items with EVERY property in mask, f(0) = all
-//        Gcd_Pairs g(maxV);  g.count(A, B, d) = #ordered (x, y), x <= A, y <= B, gcd = d
-//        exact_gcd_pairs(a, maxV)[g] = #pairs i < j with gcd(a_i, a_j) = g
+// Use when:
+//   - how many x in [1, n] are coprime to m: count_coprime(n, m)
+//   - how many x <= n are divisible by none / some of a1..ak (k <= ~20)
+//   - ordered pairs x <= A, y <= B with gcd(x, y) = d, A, B up to 1e7: Gcd_Pairs
+//   - for every g: pairs i < j in an array with gcd(a_i, a_j) = g: exact_gcd_pairs
+// Usage: pie_none(k, f) / pie_any(k, f), f(mask) = #items having EVERY property in mask (f(0) =
+//        all)
 // Note: Gcd_Pairs needs maxV >= min(A, B) / d.
 
 #include <bits/stdc++.h>
 using namespace std;
 using ll = long long;
 
-ll count_coprime(ll n, ll m) {
+ll count_coprime(ll n, ll m) { // #x in [1, n] with gcd(x, m) = 1
     if (n <= 0) return 0;
     vector<ll> pr;
     for (ll p = 2; p * p <= m; p++)
@@ -30,6 +32,7 @@ ll count_coprime(ll n, ll m) {
     return res;
 }
 
+// #items with none of the k properties
 template <class F> ll pie_none(int k, F f) {
     ll res = 0;
     for (ll mask = 0; mask < (1LL << k); mask++)
@@ -37,6 +40,7 @@ template <class F> ll pie_none(int k, F f) {
     return res;
 }
 
+// #items with at least one property
 template <class F> ll pie_any(int k, F f) { return (ll)f(0) - pie_none(k, f); }
 
 struct Gcd_Pairs {
@@ -59,7 +63,7 @@ struct Gcd_Pairs {
         for (ll i = 1; i <= n; i++) mu_pre[i] = mu_pre[i - 1] + mu[i];
     }
 
-    ll count(ll A, ll B, ll d) const { // sum_g mu(g) * (A / dg) * (B / dg)
+    ll count(ll A, ll B, ll d) const { // #ordered (x, y), x <= A, y <= B, gcd = d
         if (d <= 0 || A <= 0 || B <= 0) return 0;
         A /= d, B /= d;
         ll res = 0;
@@ -71,6 +75,7 @@ struct Gcd_Pairs {
     }
 };
 
+// [g] = #pairs i < j with gcd(a_i, a_j) = g, values in [1, maxV]
 vector<ll> exact_gcd_pairs(const vector<ll> &a, ll maxV) {
     vector<ll> cnt(maxV + 1, 0), e(maxV + 1, 0);
     for (ll x : a)

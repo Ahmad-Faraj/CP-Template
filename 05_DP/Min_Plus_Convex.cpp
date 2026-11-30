@@ -1,13 +1,16 @@
-// Use when: c[k] = min_{i+j=k} a[i] + b[j] with b[j+1] - b[j] non-decreasing (merging DP rows).
-// Usage: Min_Plus_Convex::convex_convex(a, b) O(n + m), both convex; convex_any(a, b) b convex,
-//        O((n + m) log n); naive(a, b) O(n m). Max with b[j+1] - b[j] non-increasing: negate.
-// Note: use INF = 1e18 (not LLONG_MAX) for impossible. Result size n + m - 1.
+// Use when:
+//   - merge two DP rows: best cost when k items are split between two groups
+//   - tree / group knapsack where one side's cost-by-count array is convex
+//   - $c_k = \min_{i+j=k} a_i + b_j$ with n, m up to ~2e5
+// Note: use INF = 1e18 (not LLONG_MAX) for impossible. Max: b steps never increase, negate.
+// Note: only works if b's steps never decrease (b = {0, 2, 5}: steps 2, 3; k^2 works).
 
 #include <bits/stdc++.h>
 using namespace std;
 using ll = long long;
 
 struct Min_Plus_Convex {
+    // returns c, a and b both convex, O(n + m)
     static vector<ll> convex_convex(const vector<ll> &a, const vector<ll> &b) {
         int n = a.size(), m = b.size();
         if (!n || !m) return {};
@@ -26,6 +29,7 @@ struct Min_Plus_Convex {
         return c;
     }
 
+    // returns c, b convex, a anything, O((n + m) log n)
     static vector<ll> convex_any(const vector<ll> &a, const vector<ll> &b) {
         int n = a.size(), m = b.size();
         if (!n || !m) return {};
@@ -55,6 +59,7 @@ struct Min_Plus_Convex {
         return c;
     }
 
+    // returns c, any a and b, O(n m) (for checking)
     static vector<ll> naive(const vector<ll> &a, const vector<ll> &b) {
         int n = a.size(), m = b.size();
         if (!n || !m) return {};

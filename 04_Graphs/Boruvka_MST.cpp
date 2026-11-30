@@ -1,10 +1,11 @@
-// Use when: MST of an implicit / complete graph where each component's cheapest edge out is fast
-//           to find (XOR-MST with a trie, cost a_i + a_j, |x_i - x_j|)
-// Usage: b.add_edge(u, v, w); ll c = b.build();                       // explicit edges
-//        ll c = b.run([&](const vector<int> &comp) { return cand; });  // cand = {(w, u, v)}
-//        comp[v] = root id of v's component; b.is_spanning(); b.chosen · 1-based
-// Time: O(log n) rounds × your candidate search
-// Note: run() must return every component's cheapest edge to another one, else it stops early.
+// Use when:
+//   - complete graph with cost $a_i \oplus a_j$ (XOR-MST, search a trie)
+//   - complete graph with cost $|x_i - x_j|$, $a_i + a_j$, or another formula on two vertices
+//   - plain MST of given edges also works: add_edge + build()
+// Usage: ll c = b.run([&](const vector<int> &comp) { return cand; }) · 1-based
+//        comp[v] = id of v's component; cand = vector<tuple<ll, int, int>> of edges (w, u, v)
+// Note: cand must contain every component's cheapest edge out, else the MST is wrong / stops.
+// Time: O(log n) rounds x your candidate search
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -22,7 +23,7 @@ struct Boruvka_MST {
 
     void add_edge(int u, int v, ll w) { edges.push_back({w, u, v}); }
 
-    int comp_of(int v) {
+    int comp_of(int v) { // current component id of v
         while (parent[v] != v) v = parent[v] = parent[parent[v]];
         return v;
     }
@@ -81,6 +82,6 @@ struct Boruvka_MST {
         });
     }
 
-    bool is_spanning() { return comps <= 1; }
-    int component_count() { return comps; }
+    bool is_spanning() { return comps <= 1; } // true if the graph was connected
+    int component_count() { return comps; } // components left after run / build
 };

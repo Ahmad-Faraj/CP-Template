@@ -1,6 +1,7 @@
-// Use when: two piles, take any amount from one or the same from both (queen to the corner)
-// Usage: is_wythoff_losing(a, b) = the mover loses; get_kth_wythoff_pair(k), k from 0
-//        losing pairs (floor(k * phi), floor(k * phi) + k)
+// Use when:
+//   - two piles, take from one or the same from both
+//   - a queen moves left, down or diagonally toward the corner, who reaches it wins
+// Note: get_kth_wythoff_pair(k) counts k from 0.
 // Note: int(k * phi) in double is wrong from k = 102334155; floor_k_phi corrects it.
 
 #include <bits/stdc++.h>
@@ -17,7 +18,7 @@ ll floor_k_phi(ll k) {
     return a;
 }
 
-pair<ll, ll> get_kth_wythoff_pair(ll k) {
+pair<ll, ll> get_kth_wythoff_pair(ll k) { // returns the k-th losing pair (a, b), a <= b
     ll a = floor_k_phi(k);
     return {a, a + k};
 }

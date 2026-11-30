@@ -1,6 +1,8 @@
-// Use when: convex hull of integer points, exact
-// Usage: vector<Point> h = convexHull(pts); // CCW from the lowest (then leftmost), no repeat
-// Note: collinear points on hull edges are dropped. |coordinates| <= 1e9.
+// Use when:
+//   - the outer boundary / fence around integer points, its perimeter or area
+//   - input for Convex_Polygon_Tools (inside queries, diameter, width)
+// Note: CCW from the lowest (then leftmost) point, no repeated vertex, points on hull edges
+//       dropped. |coordinates| <= 1e9.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -19,13 +21,14 @@ ll cross(const Point &O, const Point &A, const Point &B) {
     return (A.x - O.x) * (B.y - O.y) - (A.y - O.y) * (B.x - O.x);
 }
 
+// true if p -> q -> r turns left
 bool ccw(const Point &p, const Point &q, const Point &r) { return cross(p, q, r) > 0; }
 
-long double dist(const Point &p1, const Point &p2) {
+long double dist(const Point &p1, const Point &p2) { // returns the distance
     return hypotl((long double)(p1.x - p2.x), (long double)(p1.y - p2.y));
 }
 
-ll dist2(const Point &p1, const Point &p2) {
+ll dist2(const Point &p1, const Point &p2) { // returns the squared distance
     return (p1.x - p2.x) * (p1.x - p2.x) + (p1.y - p2.y) * (p1.y - p2.y);
 }
 

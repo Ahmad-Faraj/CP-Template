@@ -1,8 +1,7 @@
-// Use when: f(a[l..r]) in O(1), no updates, f with (x*y)*z = x*(y*z) but f(x, x) != x:
-//           range product mod p, product of matrices / functions, hash of a range.
-// Usage: Disjoint_Sparse_Table<ll> st(a, [](ll x, ll y) { return x * y % MOD; });
-// Indexing: 0-based [l, r]
-// Note: memory n * ceil(log2 n) values. For min / max / gcd, Sparse_Table.cpp is enough.
+// Use when:
+//   - range product mod p, no updates
+//   - product of matrices / composition of functions on a range, range hash
+// Note: 0-based. Memory n * ceil(log2 n) values.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -29,7 +28,7 @@ template <typename T, typename Op = function<T(T, T)>> struct Disjoint_Sparse_Ta
         }
     }
 
-    T query(int l, int r) {
+    T query(int l, int r) { // returns op over a[l..r], inclusive
         if (l == r) return a[l];
         int h = __lg(l ^ r);
         if (h == 0) return op(a[l], a[r]);

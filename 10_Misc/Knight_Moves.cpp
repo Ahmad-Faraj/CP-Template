@@ -1,6 +1,7 @@
-// Use when: minimum knight moves between two squares.
-// Usage: Knight_Moves::infinite(x1, y1, x2, y2) O(1), no border; Knight_Moves::bfs(n, m, r, c)
-//        or bfs(n, m, r, c, grid) with '#' blocked: 0-based, -1 unreachable
+// Use when:
+//   - min knight moves between two squares, coordinates up to 1e9 and no border
+//   - min knight moves on a small board, or from one square to every square
+// Note: bfs is 0-based, -1 = unreachable.
 // Note: infinite() is wrong near a border (corner to its diagonal neighbour: 4 real, 2 infinite).
 
 #include <bits/stdc++.h>
@@ -8,7 +9,7 @@ using namespace std;
 using ll = long long;
 
 struct Knight_Moves {
-    static ll infinite(ll x1, ll y1, ll x2, ll y2) {
+    static ll infinite(ll x1, ll y1, ll x2, ll y2) { // returns min moves, no border
         ll x = llabs(x1 - x2), y = llabs(y1 - y2);
         if (x < y) swap(x, y);
         if (x == 1 && y == 0) return 3;
@@ -18,6 +19,7 @@ struct Knight_Moves {
         return cnt;
     }
 
+    // returns d[i][j] = min moves from (r, c), -1 if unreachable; grid '#' = blocked
     static vector<vector<int>> bfs(int n, int m, int r, int c, const vector<string> &grid = {}) {
         vector<vector<int>> d(n, vector<int>(m, -1));
         auto blocked = [&](int i, int j) { return !grid.empty() && grid[i][j] == '#'; };

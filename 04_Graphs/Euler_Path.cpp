@@ -1,6 +1,8 @@
-// Use when: walk using every edge exactly once (CSES 1691 Mail Delivery, 1693 Teleporters Path)
-// Usage: Euler_Path E(n, directed); if (E.run(src)) E.path (v0..vm), E.edge_path (e0..e(m-1))
-//        run(-1) picks the start · nodes 0..n (0- or 1-based); edge ids 0-based in order added
+// Use when:
+//   - visit every street exactly once (CSES 1691 Mail Delivery, 1693 Teleporters Path)
+//   - draw the figure without lifting the pen; build a string from overlapping pieces (De Bruijn)
+// Usage: run(-1) picks the start itself · nodes 0..n (0- or 1-based), edge ids 0-based
+// Note: run returns false if no such walk exists (or none starts at src).
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -14,7 +16,7 @@ struct Euler_Path {
     Euler_Path(int n, bool directed = false)
         : n(n), directed(directed), adj(n + 1), in_deg(n + 1) {}
 
-    int add_edge(int u, int v) {
+    int add_edge(int u, int v) { // returns the edge id
         adj[u].push_back({v, m});
         in_deg[v]++;
         if (!directed) adj[v].push_back({u, m});

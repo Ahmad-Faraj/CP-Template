@@ -1,5 +1,8 @@
-// Use when: h[S] = sum_{T submask of S} f[T] * g[S ^ T] for every S, mod a prime < 2^30.
-// Usage: Subset_Convolution sc(998244353); auto h = sc.convolve(f, g);   // sizes 2^B
+// Use when:
+//   - count pairs of disjoint sets (A, B) with A | B = S, weighted f(A) * g(B), B <= 20
+//   - combine two "per subset" counts into "per union" counts
+//   - $h_S = \sum_{T \subseteq S} f_T \, g_{S \setminus T}$
+// Note: mod must be a prime < 2^30.
 // Time: O(B^2 2^B): B = 20 ~1 s · memory ~200 MB at B = 20
 
 #include <bits/stdc++.h>
@@ -10,7 +13,7 @@ struct Subset_Convolution {
     uint32_t mod;
     Subset_Convolution(ll mod_ = 998244353) : mod((uint32_t)mod_) {}
 
-    // a[mask * (B + 1) + k] = f[mask] if popcount(mask) == k, then zeta over each rank k
+    // internal: a[mask * (B + 1) + k] = f[mask] if popcount(mask) == k, then zeta over each rank k
     vector<uint32_t> ranked_zeta(const vector<ll> &f, int B) const {
         size_t n = (size_t)1 << B, R = B + 1;
         vector<uint32_t> a(n * R, 0);
@@ -28,6 +31,7 @@ struct Subset_Convolution {
         return a;
     }
 
+    // returns h, f and g of equal size 2^B
     vector<ll> convolve(const vector<ll> &f, const vector<ll> &g) const {
         size_t n = f.size();
         assert(n == g.size() && n > 0 && (n & (n - 1)) == 0);

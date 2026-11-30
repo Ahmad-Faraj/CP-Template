@@ -1,7 +1,8 @@
-// Use when: "paint [l, r] with colour c" on random data (CF 896C), count runs / colours,
-//           a set of disjoint covered segments.
-// Usage: Interval_Set s(n, init); s.kth(l, r, k);  // k 1-based · 1-based [l, r]
-// Note: fast only when assigns keep the run count small; only adds give O(n) per query.
+// Use when:
+//   - "paint [l, r] with colour c", count runs or colours (CF 896C, random data)
+//   - a set of disjoint covered segments: "cover [l, r]", "how much is covered"
+// Note: 1-based [l, r]. Fast only while assigns keep the number of runs small; adds alone
+//       make every query O(n).
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -22,20 +23,20 @@ struct Interval_Set {
         return runs.emplace(pos, it->second).first;
     }
 
-    void assign(ll l, ll r, ll v) {
+    void assign(ll l, ll r, ll v) { // sets a[l..r] = v
         if (l > r) return;
         auto hi = split(r + 1), lo = split(l); // split r + 1 first: split(l) cannot move hi
         runs.erase(lo, hi);
         runs[l] = v;
     }
 
-    void add(ll l, ll r, ll d) {
+    void add(ll l, ll r, ll d) { // adds d to a[l..r]
         if (l > r) return;
         auto hi = split(r + 1);
         for (auto it = split(l); it != hi; ++it) it->second += d;
     }
 
-    ll get(ll pos) { return prev(runs.upper_bound(pos))->second; }
+    ll get(ll pos) { return prev(runs.upper_bound(pos))->second; } // returns a[pos]
 
     template <typename F> void for_each_run(ll l, ll r, F visit) { // visit(from, to, value)
         if (l > r) return;
@@ -45,7 +46,7 @@ struct Interval_Set {
         }
     }
 
-    ll sum(ll l, ll r) {
+    ll sum(ll l, ll r) { // returns a[l] + ... + a[r]
         ll s = 0;
         for_each_run(l, r, [&](ll a, ll b, ll v) { s += (b - a + 1) * v; });
         return s;
@@ -68,5 +69,5 @@ struct Interval_Set {
         return LLONG_MAX; // k too large
     }
 
-    int run_count() { return (int)(runs.size()) - 1; }
+    int run_count() { return (int)(runs.size()) - 1; } // returns the number of runs of equal values
 };

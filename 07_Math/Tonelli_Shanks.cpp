@@ -1,10 +1,13 @@
-// Use when: x with x^2 = a (mod p), p prime: quadratic mod p, "is a a square mod p".
-// Usage: sqrt_mod(a, p) -> one root r, the other is (p - r) % p; -1 if none
+// Use when:
+//   - solve x^2 = a (mod p), or a quadratic a x^2 + b x + c = 0 mod p (root of b^2 - 4ac)
+//   - "is a a perfect square mod p": is_quadratic_residue(a, p)
+// Note: sqrt_mod gives one root r, the other is (p - r) % p; -1 if none.
 
 #include <bits/stdc++.h>
 using namespace std;
 using ll = long long;
 
+// returns b^e mod p
 ll sqrt_mod_pow(ll b, ll e, ll p) {
     ll r = 1 % p;
     b %= p;
@@ -14,6 +17,7 @@ ll sqrt_mod_pow(ll b, ll e, ll p) {
     return r;
 }
 
+// returns true if x^2 = a (mod p) has a solution
 bool is_quadratic_residue(ll a, ll p) {
     a %= p;
     if (a < 0) a += p;

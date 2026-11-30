@@ -1,6 +1,9 @@
-// Use when: offline connectivity with edge deletions, divide and conquer over time.
-// Usage: DSU dsu(n); int cp = dsu.stk.size(); ... dsu.rollback(dsu.stk.size() - cp); · 1-based
-// Note: every join() pushes one entry (even a no-op), so rollback(k) undoes exactly k joins.
+// Use when:
+//   - edges are added and removed, "components after each change", solved offline with divide
+//     and conquer over time (CSES 2133)
+//   - DFS over a tree of states: join on the way down, undo on the way back
+// Usage: int cp = d.stk.size(); ...joins...; d.rollback(d.stk.size() - cp);  // back to cp
+// Note: 1-based. No path compression: do not add it.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -15,12 +18,12 @@ struct DSU {
         for (int i = 1; i <= n; i++) parent[i] = i;
     }
 
-    int find(int u) {
+    int find(int u) { // returns the root of u
         while (u != parent[u]) u = parent[u];
         return u;
     }
 
-    void join(int u, int v) {
+    void join(int u, int v) { // merges the groups of u and v (always pushes one undo entry)
         u = find(u), v = find(v);
         if (u == v) {
             stk.push({-1, -1});

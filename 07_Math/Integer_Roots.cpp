@@ -1,7 +1,7 @@
-// Use when: exact floor(sqrt(n)) / cbrt / k-th root for n up to 1e18 (sqrt() is off by one),
-//           perfect square / power tests.
-// Usage: using IR = Integer_Roots;  IR::root_floor(n, k) = largest r with r^k <= n;  root_ceil
-//        IR::perfect_power(n) -> {a, b}, n = a^b with b maximal
+// Use when:
+//   - floor(sqrt(n)) for n near 1e18: (ll)sqrt(n) can be off by one
+//   - "is n a perfect square / cube / power", count k-th powers <= n (= root_floor(n, k))
+//   - write n = a^b with b as large as possible
 // Note: arguments are unsigned long long; pass non-negative values only.
 
 #include <bits/stdc++.h>
@@ -36,16 +36,17 @@ struct Integer_Roots {
         while (pow_le(r + 1, k, n)) r++;
         return r;
     }
-    static ull root_ceil(ull n, ll k) {
+    static ull root_ceil(ull n, ll k) { // smallest r with r^k >= n
         ull r = root_floor(n, k);
         return pow_sat(r, k) == n ? r : r + 1;
     }
-    static ull sqrt_floor(ull n) {
+    static ull sqrt_floor(ull n) { // floor(sqrt(n)), exact
         ull r = (ull)sqrtl((long double)n);
         while (r > 0 && (r > 4294967295ULL || r * r > n)) r--;
         while (r + 1 <= 4294967295ULL && (r + 1) * (r + 1) <= n) r++;
         return r;
     }
+    // is_kth_power / is_square / is_cube: n == r^k for some integer r
     static ull cbrt_floor(ull n) { return root_floor(n, 3); }
     static bool is_kth_power(ull n, ll k) {
         ull r = root_floor(n, k);

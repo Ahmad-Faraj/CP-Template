@@ -1,11 +1,13 @@
-// Use when: one integer solution of a[0]*x[0] + ... + a[n-1]*x[n-1] = c, x[i] any sign.
-// Usage: vector<ll> x = find_any_solution(a, c);  // empty = none (solvable iff gcd(a) | c)
-// Note: safe in ll for |a[i]|, |c| <= 1e9. n = 0 returns {}.
+// Use when:
+//   - "can you reach exactly c using steps a[i] forward or backward", and you need the counts
+//   - a linear equation in n integer unknowns, no bounds on them
+// Note: empty result = no solution. Safe in ll for |a[i]|, |c| <= 1e9. n = 0 returns {}.
 
 #include <bits/stdc++.h>
 using namespace std;
 using ll = long long;
 
+// returns g = gcd(a, b) and sets a*x + b*y = g
 ll extended_euclid(ll a, ll b, ll &x, ll &y) {
     ll xx = y = 0;
     ll yy = x = 1;

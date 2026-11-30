@@ -1,6 +1,8 @@
-// Use when: range add / range sum, each add makes a new version, query any version (SPOJ TTM).
-// Usage: PersistentSegTree<ll> t(n, a); t.update(ver, l, r, v);  // version 0 = a · 1-based
-//        go back to version k: t.roots.resize(k + 1)
+// Use when:
+//   - "what was the sum of a[l..r] after the k-th update" (SPOJ TTM)
+//   - "go back in time to version k" then continue updating from there
+// Note: 1-based. Version 0 = a; each update adds a version at the end. Go back to k:
+//       t.roots.resize(k + 1). Memory O(log n) nodes per update and per query (query copies).
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -67,6 +69,7 @@ template <typename T = ll> struct PersistentSegTree {
         return node;
     }
 
+    // new version = version ver with a[l..r] += v
     void update(int ver, int l, int r, T v) { roots.push_back(update(roots[ver], 1, N, l, r, v)); }
 
     T query(Node *node, int L, int R, int i, int j) {
@@ -77,6 +80,7 @@ template <typename T = ll> struct PersistentSegTree {
         return query(node->l, L, M, i, j) + query(node->r, M + 1, R, i, j);
     }
 
+    // returns sum of a[l..r] in version ver
     T query(int ver, int l, int r) { return query(roots[ver], 1, N, l, r); }
 };
 

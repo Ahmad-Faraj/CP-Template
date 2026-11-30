@@ -1,4 +1,7 @@
-// Use when: c[k] = sum a[i] * b[j] over i ^ j = k (or i | j = k, i & j = k): XOR pair counts.
+// Use when:
+//   - count pairs (x, y) from two lists with x ^ y = k, for every k: a, b = value counts
+//   - $c_k = \sum_{i \oplus j = k} a_i b_j$, or the same with i | j = k, i & j = k
+//   - XOR of values chosen from several groups: multiply the count arrays one by one
 // Usage: fwht_convolution(a, b, '^', mod);   // or '|', '&'; mod 0 = exact ll
 // Note: XOR with mod divides by n: mod must be ODD. Exact mode grows by n * max|a| * max|b|.
 
@@ -6,6 +9,7 @@
 using namespace std;
 using ll = long long;
 
+// in-place transform (inverse = true undoes it); fwht_convolution is all you normally need
 void fwht(vector<ll> &a, char op, bool inverse, ll mod = 0) {
     size_t n = a.size();
     auto fix = [&](ll x) { return mod ? ((x % mod) + mod) % mod : x; };

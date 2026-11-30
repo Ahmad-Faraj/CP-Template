@@ -1,8 +1,10 @@
-// Use when: for every vertex, a question over the values in its subtree: most frequent colour
-//           (CF 600E), k-th smallest, count in [x, y], number of distinct values.
-// Usage: Segment_Tree_Merging st(V, 20 * n); int root = 0;  // 0 = empty, values 1..V
-//        root = st.update(root, val, +1); rp = st.merge(rp, rc);  // rc is destroyed
-// Note: answer each vertex right after merging its children (post-order).
+// Use when:
+//   - for every vertex, the most frequent colour in its subtree (CF 600E)
+//   - for every vertex, the k-th smallest / number of distinct values / count in [x, y] in its
+//     subtree
+// Usage: Segment_Tree_Merging st(V, 20 * n); root[v] = 0 is an empty bag, values in 1..V
+// Note: merge destroys the second bag: answer each vertex right after merging its children
+//       (post-order), before the parent absorbs it.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -36,9 +38,10 @@ struct Segment_Tree_Merging {
         else t[x].best = b.best, t[x].best_sum = b.best_sum;
     }
 
+    // returns the new root of bag x after cnt[value] += delta
     int update(int x, int value, int delta) { return upd(x, value, delta, 1, V); }
-    int merge(int a, int b) { return mrg(a, b, 1, V); }
-    int count(int x, int l, int r) { return cnt(x, l, r, 1, V); }
+    int merge(int a, int b) { return mrg(a, b, 1, V); }         // returns root of a + b, b dies
+    int count(int x, int l, int r) { return cnt(x, l, r, 1, V); } // returns # values in [l, r]
 
     int kth(int x, int k) { // k-th smallest value (1-based), -1 if k > size
         if (k < 1 || k > t[x].cnt) return -1;
@@ -50,10 +53,10 @@ struct Segment_Tree_Merging {
         }
         return b;
     }
-    int size(int x) { return t[x].cnt; }
-    int distinct(int x) { return t[x].distinct; }
-    int max_frequency(int x) { return t[x].best; }
-    ll frequent_sum(int x) { return t[x].best_sum; }
+    int size(int x) { return t[x].cnt; }               // returns # values in the bag
+    int distinct(int x) { return t[x].distinct; }      // returns # different values
+    int max_frequency(int x) { return t[x].best; }     // returns the largest count
+    ll frequent_sum(int x) { return t[x].best_sum; }   // returns sum of the most frequent
 
   private:
     int new_node() {

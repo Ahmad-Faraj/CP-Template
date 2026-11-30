@@ -1,8 +1,8 @@
-// Use when: "version k of the text", "undo", "copy [l, r) and paste it at p" (the string can
-//           grow exponentially).
-// Usage: Persistent_Treap<ll> pt; int r0 = pt.build(a);  // 0 = empty · 0-based [l, r)
-//        int r1 = pt.paste(r0, l, r, pos);  // copy [l, r) and insert it before pos
-// Note: nodes are never freed: past ~1e7, rebuild() the live root and start a new treap.
+// Use when:
+//   - "version k of the text", "undo"
+//   - "copy [l, r) and paste it at p", even when the text grows exponentially
+// Note: 0-based [l, r); root 0 = empty. Nodes are never freed: past ~1e7 nodes, copy
+//       to_vector(root) into a NEW Persistent_Treap (rebuild() stays in the same pool).
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -16,17 +16,17 @@ template <typename T = ll> struct Persistent_Treap {
     vector<Node> t{Node{0, 0, 0, T(), T()}};
     mt19937_64 rng{20261130};
 
-    int size(int x) { return t[x].sz; }
-    int new_node(T v) {
+    int size(int x) { return t[x].sz; } // returns the length of version x
+    int new_node(T v) { // internal
         t.push_back({0, 0, 1, v, v});
         return (int)t.size() - 1;
     }
-    int clone(int x) {
+    int clone(int x) { // internal
         Node c = t[x]; // copy first: push_back may reallocate
         t.push_back(c);
         return (int)t.size() - 1;
     }
-    void pull(int x) {
+    void pull(int x) { // internal
         Node &n = t[x];
         n.sz = t[n.l].sz + 1 + t[n.r].sz;
         n.sum = t[n.l].sum + n.val + t[n.r].sum;
@@ -66,9 +66,10 @@ template <typename T = ll> struct Persistent_Treap {
         t[x].l = l, t[x].r = r, pull(x);
         return x;
     }
+    // returns the root of an array equal to a
     int build(const vector<T> &a) { return build(a, 0, (int)a.size()); }
 
-    int insert(int root, int pos, T x) {
+    int insert(int root, int pos, T x) { // returns a new root: x inserted before pos
         auto [a, b] = split(root, pos);
         return merge(merge(a, new_node(x)), b);
     }
@@ -92,7 +93,7 @@ template <typename T = ll> struct Persistent_Treap {
         return res + sum_rec(t[u].r, m + 1, hi, l, r);
     }
     T sum(int root, int l, int r) { return sum_rec(root, 0, t[root].sz, l, r); } // [l, r)
-    T get(int root, int i) {
+    T get(int root, int i) { // returns element i of version root
         int x = root;
         while (true) {
             int ls = t[t[x].l].sz;
@@ -101,7 +102,7 @@ template <typename T = ll> struct Persistent_Treap {
             else i -= ls + 1, x = t[x].r;
         }
     }
-    vector<T> to_vector(int root) {
+    vector<T> to_vector(int root) { // returns the whole array of version root
         vector<T> out;
         vector<int> st;
         int x = root;
@@ -113,5 +114,6 @@ template <typename T = ll> struct Persistent_Treap {
         }
         return out;
     }
+    // returns a fresh copy of root (to drop dead nodes)
     int rebuild(int root) { return build(to_vector(root)); }
 };

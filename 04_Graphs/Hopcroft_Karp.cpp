@@ -1,7 +1,7 @@
-// Use when: max bipartite matching, "assign workers to jobs" (CSES 1696 School Dance)
-// Usage: HopcroftKarp M(n, m); int k = M.maximum_matching(); M.pairs() · left 1..n, right 1..m
-//        M.l[u] = v + n (0 = free), M.r[v + n] = u
-// Time: O(E sqrt V)
+// Use when:
+//   - assign workers to jobs / boys to girls, max number of pairs (CSES 1696 School Dance)
+//   - bipartite: min vertex cover = matching size, max independent set = n + m - matching
+// Note: left 1..n, right 1..m. M.l[u] = v + n, not v (0 = free); M.r[v + n] = u.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -17,7 +17,7 @@ struct HopcroftKarp {
 
     void add_edge(int u, int v) { g[u].push_back(v + n); } // left u, right v
 
-    bool bfs() {
+    bool bfs() { // internal
         queue<int> q;
         for (int u = 1; u <= n; u++) {
             if (!l[u]) d[u] = 0, q.push(u);
@@ -35,7 +35,7 @@ struct HopcroftKarp {
         }
         return d[0] != inf;
     }
-    bool dfs(int u) {
+    bool dfs(int u) { // internal
         if (!u) return true;
         for (int v : g[u])
             if (d[r[v]] == d[u] + 1 && dfs(r[v])) {
@@ -46,7 +46,7 @@ struct HopcroftKarp {
         d[u] = inf;
         return false;
     }
-    int maximum_matching() {
+    int maximum_matching() { // returns the number of pairs, fills l, r
         fill(l.begin(), l.end(), 0);
         fill(r.begin(), r.end(), 0);
         int ans = 0;

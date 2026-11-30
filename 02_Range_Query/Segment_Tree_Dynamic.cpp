@@ -1,5 +1,6 @@
-// Use when: point add + range sum at indices up to 1e9 (or negative), online.
-// Usage: Dynamic_Segment_Tree st(Lx, Rx);  // update() ADDS · positions in [Lx, Rx]
+// Use when:
+//   - point add + range sum, indices up to 1e9, queries online (no compression possible)
+//   - "count values in [x, y]" with insertions/deletions of huge values: update(v, +-1)
 // Note: update outside [Lx, Rx] corrupts the tree. Memory O(q log C) nodes, ~60 bytes each.
 
 #include <bits/stdc++.h>

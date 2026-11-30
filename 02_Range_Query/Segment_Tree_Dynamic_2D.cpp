@@ -1,6 +1,8 @@
-// Use when: point assign + rectangle sum at coordinates up to 1e9, online.
-// Usage: SegTree2D st(0, 1e9, 0, 1e9); st.query(x1, y1, x2, y2);  // update ASSIGNS
-// Note: heavy: 1e5 points on [0, 1e9]^2 ~2 s, ~300 MB. Spans must fit in int.
+// Use when:
+//   - point assign + rectangle sum, coordinates up to 1e9, queries online
+//   - "how many points in rectangle" with points added/removed online: update(x, y, 1 or 0)
+// Usage: SegTree2D st(x_min, x_max, y_min, y_max)
+// Note: update SETS. Heavy: 1e5 points on [0, 1e9]^2 ~2 s, ~300 MB. Spans must fit in int.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -95,6 +97,7 @@ struct SegTree2D {
                      query_x(node->right, m + 1, e, p, q, u, v));
     }
 
+    // a[x][y] = val (assign, not add)
     void update(int x, int y, ll val) { update_x(root, R_min_dim, R_max_dim, x, y, val); }
 
     ll query(int x1, int y1, int x2, int y2) { // rows [x1, x2] x cols [y1, y2]

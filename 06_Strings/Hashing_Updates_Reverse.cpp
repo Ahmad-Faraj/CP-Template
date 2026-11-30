@@ -1,5 +1,7 @@
-// Use when: "set s[i] = c" mixed with "is s[l..r] a palindrome" or "is s[a..b] == s[c..d]".
-// Usage: Hashing_Updates_Reverse H(s); rev_hash(l, r) = hash of s[l..r] reversed · 0-based [l, r]
+// Use when:
+//   - "set s[i] = c" mixed with "is s[l..r] a palindrome"
+//   - "set s[i] = c" mixed with "is s[a..b] == s[c..d]"
+// Note: 0-based [l, r].
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -7,6 +9,7 @@ using namespace std;
 struct Hashing_Updates_Reverse {
     using u64 = uint64_t;
     static const u64 MD = (1ULL << 61) - 1;
+    // internal: arithmetic mod 2^61 - 1
     static u64 mul(u64 a, u64 b) {
         __uint128_t c = (__uint128_t)a * b;
         u64 r = (u64)(c & MD) + (u64)(c >> 61);
@@ -40,8 +43,8 @@ struct Hashing_Updates_Reverse {
         }
     }
 
-    static u64 val(char c) { return (u64)(unsigned char)c + 1; }
-    void bit_add(vector<u64> &t, int i, u64 v) {
+    static u64 val(char c) { return (u64)(unsigned char)c + 1; } // internal
+    void bit_add(vector<u64> &t, int i, u64 v) { // internal
         for (i++; i <= n; i += i & -i) t[i] = add(t[i], v);
     }
     u64 bit_sum(const vector<u64> &t, int i) { // sum over [0, i)
@@ -50,7 +53,7 @@ struct Hashing_Updates_Reverse {
         return r;
     }
 
-    void update(int i, char c) {
+    void update(int i, char c) { // s[i] = c
         u64 o = val(s[i]), w = val(c);
         s[i] = c;
         bit_add(fw, i, mul(sub(w, o), pw[i]));
@@ -62,8 +65,8 @@ struct Hashing_Updates_Reverse {
     u64 rev_hash(int l, int r) { // sum s[i] * B^(r - i) = hash of the reversed substring
         return mul(sub(bit_sum(rv, r + 1), bit_sum(rv, l)), ipw[n - 1 - r]);
     }
-    bool is_palindrome(int l, int r) { return get_hash(l, r) == rev_hash(l, r); }
-    bool equal(int l1, int r1, int l2, int r2) {
+    bool is_palindrome(int l, int r) { return get_hash(l, r) == rev_hash(l, r); } // s[l..r]
+    bool equal(int l1, int r1, int l2, int r2) { // is s[l1..r1] == s[l2..r2]
         return r1 - l1 == r2 - l2 && get_hash(l1, r1) == get_hash(l2, r2);
     }
 };

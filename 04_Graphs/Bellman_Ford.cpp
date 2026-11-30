@@ -1,8 +1,9 @@
-// Use when: shortest paths with negative weights, negative cycles, longest path (negate w,
-//           CSES 1673 High Score)
-// Usage: Bellman_Ford<ll> g(n); auto d = g.shortest_path(src); g.path(s, t) · 1-based
-// Time: O(n * m)
-// Note: on a negative cycle d = NEG, unreachable INF: test with is_neg / is_inf, never ==.
+// Use when:
+//   - edge weights can be negative (refunds, gains)
+//   - "is there a cycle that makes the answer arbitrarily good?"
+//   - longest path with cycles: negate the weights (CSES 1673 High Score)
+// Note: 1-based. add_edge is DIRECTED by default (unlike Dijkstra).
+// Note: unreachable = INF, on a negative cycle = NEG: test with is_inf / is_neg, never ==.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -30,8 +31,8 @@ template <typename T = ll> struct Bellman_Ford {
         if (bidirectional) edges.push_back({v, u, w});
     }
 
-    static bool is_inf(T d) { return d >= INF; }
-    static bool is_neg(T d) { return d <= NEG; }
+    static bool is_inf(T d) { return d >= INF; } // unreachable
+    static bool is_neg(T d) { return d <= NEG; } // pushed down by a negative cycle
 
     // INF if unreachable, NEG if a negative cycle drives it down forever
     vector<T> shortest_path(int src) {
@@ -68,7 +69,7 @@ template <typename T = ll> struct Bellman_Ford {
         return dist;
     }
 
-    T shortest_path(int src, int dest) { return shortest_path(src)[dest]; }
+    T shortest_path(int src, int dest) { return shortest_path(src)[dest]; } // dist[dest]
 
     bool has_negative_cycle(int src) { // one reachable from src
         shortest_path(src);

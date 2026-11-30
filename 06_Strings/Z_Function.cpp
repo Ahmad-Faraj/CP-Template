@@ -1,7 +1,8 @@
-// Use when: z[i] = LCP(s, s[i..]), occurrences of p in s, periods.
-// Usage: Zfunctions z; z.build(s); z[i]; z.match(text, pattern) = 0-based starts (overwrites z)
-//        minString(a, b) = shortest string starting with b and containing a
-// Note: no '#' in text or pattern; pattern non-empty.
+// Use when:
+//   - all occurrences of p in s
+//   - periods / borders of s, is s some t repeated
+//   - shortest string that starts with b and contains a
+// Note: z[0] = 0. match overwrites z. No '#' in text or pattern; pattern non-empty.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -9,7 +10,7 @@ using namespace std;
 struct Zfunctions {
     vector<int> z;
 
-    void build(const string &s) {
+    void build(const string &s) { // fills z for s
         int n = s.size();
         z.assign(n, 0);
         for (int i = 1, l = 0, r = 0; i < n; i++) {
@@ -19,9 +20,9 @@ struct Zfunctions {
         }
     }
 
-    int operator[](int i) { return z[i]; }
+    int operator[](int i) { return z[i]; } // z[i]
 
-    vector<int> match(const string &s, const string &pattern) {
+    vector<int> match(const string &s, const string &pattern) { // starts of pattern in s
         vector<int> ans;
         int m = pattern.size();
         string t = pattern + "#" + s;
@@ -31,6 +32,7 @@ struct Zfunctions {
         return ans;
     }
 
+    // shortest string that starts with b and contains a
     string minString(const string &a, const string &b) {
         string s = a + b;
         int n = s.size(), na = a.size(), maxMatch = 0;
@@ -46,7 +48,7 @@ struct Zfunctions {
         return b + a.substr(maxMatch);
     }
 
-    void print() {
+    void print() { // debug: prints z
         for (int x : z) cout << x << ' ';
         cout << '\n';
     }

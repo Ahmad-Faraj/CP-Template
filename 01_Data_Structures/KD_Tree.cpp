@@ -1,8 +1,9 @@
-// KD Tree: 2D weighted points, online inserts.
-// Use when: "closest point to (x, y)", "k nearest", count / weight of points in a rectangle.
-// Usage: KD_Tree kd; kd.nearest(x, y, skip_id = -1) -> {dist^2, id}; kd.rect(x1, x2, y1, y2)
-// Time: rect O(sqrt n) | nearest O(log^2 n) typical, O(sqrt n) worst
+// Use when:
+//   - "closest point to (x, y)", "k nearest points"
+//   - "how many points (total weight) in [x1, x2] x [y1, y2]", inserts between queries
 // Note: squared distances in ll: |x|, |y| <= ~1e9. No delete. Empty tree: {LLONG_MAX, -1}.
+//       ids are 0, 1, ... in insert order.
+// Time: rect O(sqrt n); nearest O(log^2 n) typical, O(sqrt n) worst
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -18,7 +19,7 @@ struct KD_Tree {
         int l, r;
         Pt p;
     };
-    struct Static {
+    struct Static { // internal
         vector<Node> t;
         vector<Pt> v;
         int root = -1;
@@ -59,9 +60,9 @@ struct KD_Tree {
         lv[k].make(pts);
     }
 
-    int size() { return (int)pts.size(); }
+    int size() { return (int)pts.size(); } // returns the number of points
 
-    int insert(ll x, ll y, ll w = 1) {
+    int insert(ll x, ll y, ll w = 1) { // adds a point; returns its id
         Pt p{x, y, w, (int)pts.size()};
         pts.push_back(p);
         vector<Pt> carry{p};
@@ -76,8 +77,8 @@ struct KD_Tree {
         return p.id;
     }
 
-    static ll sq(ll a) { return a * a; }
-    static ll box_dist(const Node &n, ll x, ll y) {
+    static ll sq(ll a) { return a * a; } // internal
+    static ll box_dist(const Node &n, ll x, ll y) { // internal
         ll dx = x < n.x0 ? n.x0 - x : (x > n.x1 ? x - n.x1 : 0);
         ll dy = y < n.y0 ? n.y0 - y : (y > n.y1 ? y - n.y1 : 0);
         return dx * dx + dy * dy;
@@ -101,6 +102,7 @@ struct KD_Tree {
         knn(t, a, x, y, k, skip, pq), knn(t, b, x, y, k, skip, pq);
     }
 
+    // returns the k closest {dist^2, id}, closest first
     vector<pair<ll, int>> k_nearest(ll x, ll y, int k, int skip = -1) {
         priority_queue<pair<ll, int>> pq;
         if (k > 0)
@@ -111,11 +113,12 @@ struct KD_Tree {
         return res;
     }
 
-    pair<ll, int> nearest(ll x, ll y, int skip = -1) {
+    pair<ll, int> nearest(ll x, ll y, int skip = -1) { // returns {dist^2, id} of the closest point
         auto r = k_nearest(x, y, 1, skip);
         return r.empty() ? pair<ll, int>{LLONG_MAX, -1} : r[0];
     }
 
+    // internal
     void rect_rec(const vector<Node> &t, int u, ll x1, ll x2, ll y1, ll y2, pair<ll, ll> &res) {
         if (u == -1) return;
         const Node &n = t[u];

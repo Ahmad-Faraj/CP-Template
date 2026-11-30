@@ -1,5 +1,7 @@
-// Use when: check A * B == C (n up to ~2000) in O(n^2) per round instead of O(n^3).
-// Usage: Freivalds::check(A, B, C [, p [, rounds = 3]]);  // no p: exact, entries of A*B < 2^61
+// Use when:
+//   - "is C the product of A and B?" with n up to ~2000
+//   - verify a guessed matrix answer faster than computing it
+// Note: no p: exact only while entries of A*B < 2^61.
 // Note: "false" is always right; "true" is wrong with prob <= (1/p)^rounds.
 
 #include <bits/stdc++.h>
@@ -9,6 +11,7 @@ using ll = long long;
 struct Freivalds {
     using M = vector<vector<ll>>;
 
+    // returns a * v mod p
     static vector<ll> mul(const M &a, const vector<ll> &v, ll p) {
         vector<ll> r(a.size(), 0);
         for (int i = 0; i < (int)a.size(); i++) {

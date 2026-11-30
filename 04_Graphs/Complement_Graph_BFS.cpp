@@ -1,7 +1,7 @@
-// Use when: "a road between every pair except the m listed": BFS / components of that graph
-// Usage: g.add_edge(u, v) = a MISSING edge; auto d = g.bfs({s1, ...}) (-1 = unreachable)
-//        auto [cnt, comp] = g.components(); comp[v] in 1..cnt; g.sizes(comp, cnt) · 1-based
-// Time: O(n + m)
+// Use when:
+//   - "there is a road between every pair of cities except these m"
+//   - n up to 2e5, so the n^2 real edges cannot be built
+// Note: 1-based. add_edge adds a MISSING edge; d[v] = -1 = unreachable; comp[v] in 1..cnt.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -29,7 +29,7 @@ struct Complement_Graph_BFS {
         }
     }
 
-    vector<int> bfs(const vector<int> &srcs) {
+    vector<int> bfs(const vector<int> &srcs) { // returns d[v] = distance to the nearest source
         vector<int> d(n + 1, -1), mark(n + 1, 0), rest, q;
         int stamp = 0;
         for (int s : srcs)
@@ -40,7 +40,7 @@ struct Complement_Graph_BFS {
         return d;
     }
 
-    pair<int, vector<int>> components() {
+    pair<int, vector<int>> components() { // returns {cnt, comp}
         vector<int> comp(n + 1, 0), mark(n + 1, 0), rest;
         int stamp = 0, cnt = 0;
         for (int v = n; v >= 1; v--) rest.push_back(v);
@@ -53,7 +53,7 @@ struct Complement_Graph_BFS {
         return {cnt, comp};
     }
 
-    vector<int> sizes(const vector<int> &comp, int cnt) {
+    vector<int> sizes(const vector<int> &comp, int cnt) { // returns s[c] = size of component c
         vector<int> s(cnt + 1, 0);
         for (int v = 1; v <= n; v++) s[comp[v]]++;
         return s;

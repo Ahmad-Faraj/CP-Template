@@ -1,7 +1,8 @@
-// Use when: knapsack where item i has at most c[i] copies (CSES 1159 Book Shop II), n W <= ~1e8.
-// Usage: bounded_knapsack(v, w, c, W) O(n W) (bounded_knapsack_split: simpler, slower)
-//        dp[j] = best value with weight <= j; exact = true: weight == j, BK_NEG if impossible
-// Note: needs w[i] >= 1, v[i] >= 0. Counts c[i] up to 1e9 are fine.
+// Use when:
+//   - "each book has c[i] copies", max value within budget W (CSES 1159 Book Shop II)
+//   - counts are huge (up to 1e9) and n W <= ~1e8
+// Usage: dp = bounded_knapsack(v, w, c, W); dp[j] = best value with weight <= j, j = 0..W
+// Note: needs w[i] >= 1, v[i] >= 0. exact = true: weight == j exactly, BK_NEG if impossible.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -31,6 +32,7 @@ vector<ll> bounded_knapsack(const vector<ll>& v, const vector<ll>& w, const vect
     return dp;
 }
 
+// same dp via binary splitting of c[i], O(n W log c): simpler, slower
 vector<ll> bounded_knapsack_split(const vector<ll>& v, const vector<ll>& w, const vector<ll>& c,
                                   ll W, bool exact = false) {
     vector<ll> dp(W + 1, exact ? BK_NEG : 0);

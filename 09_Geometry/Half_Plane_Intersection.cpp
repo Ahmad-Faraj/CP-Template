@@ -1,7 +1,7 @@
-// Use when: region with a*x + b*y <= c for every constraint, feasible area, "is it empty",
-//           where one guard sees every wall (add(p[i], p[i + 1]) for each edge of a CCW polygon)
-// Usage: H.add(a, b) keeps LEFT of a -> b; H.add_abc(A, B, C) keeps A*x + B*y <= C
-//        auto poly = H.solve() (CCW, empty if none); H.area(poly)
+// Use when:
+//   - feasible region of linear constraints a*x + b*y <= c, its area, "is it empty"
+//   - where a guard sees every wall of a polygon (add(p[i], p[i + 1]) for each CCW edge)
+//   - binary search on a distance, then check whether shifted half-planes still meet
 // Note: EPS = 1e-9, box |x|, |y| <= 1e9 added: keep coordinates <= ~1e6. A zero-area answer may
 //       repeat vertices or come back empty.
 
@@ -32,18 +32,18 @@ struct Half_Plane_Intersection {
     };
     vector<HP> h;
 
-    void add(P a, P b) { h.push_back(HP(a, b)); }
+    void add(P a, P b) { h.push_back(HP(a, b)); } // keeps the LEFT of the directed line a -> b
     void add_abc(T A, T B, T C) { // A*x + B*y <= C, needs (A, B) != (0, 0)
         P p = fabsl(A) > fabsl(B) ? P(C / A, 0) : P(0, C / B);
         add(p, p + P(-B, A));
     }
 
-    static P inter(const HP &a, const HP &b) {
+    static P inter(const HP &a, const HP &b) { // internal
         T alpha = cross(b.s - a.s, b.pq) / cross(a.pq, b.pq);
         return a.s + a.pq * alpha;
     }
 
-    vector<P> solve() {
+    vector<P> solve() { // returns the region, CCW, empty if none
         vector<HP> H = h;
         P box[4] = {P(INF, INF), P(-INF, INF), P(-INF, -INF), P(INF, -INF)};
         for (int i = 0; i < 4; i++) H.push_back(HP(box[i], box[(i + 1) % 4]));
@@ -68,7 +68,7 @@ struct Half_Plane_Intersection {
         return res;
     }
 
-    static T area(const vector<P> &poly) {
+    static T area(const vector<P> &poly) { // returns the area of poly
         T s = 0;
         for (size_t i = 0; i < poly.size(); i++) s += cross(poly[i], poly[(i + 1) % poly.size()]);
         return fabsl(s) / 2;

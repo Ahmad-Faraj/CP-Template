@@ -1,6 +1,9 @@
-// Use when: largest XOR of a subset, is x a subset XOR, k-th smallest subset XOR.
-// Usage: XOR_Basis<> b;  b.add(x);  b.kth_smallest(k), k from 0   // values < 2^BITS (2^62)
-// Note: subsets_making overflows once count - rank >= 63.
+// Use when:
+//   - maximum XOR of any subset of an array (or of a path in a graph with cycle XORs added)
+//   - "can x be written as a XOR of some elements", k-th smallest distinct subset XOR
+//   - number of subsets with XOR equal to x: 2^(count - rank) if reachable
+// Note: values < 2^BITS (2^62). kth_smallest k from 0. subsets_making overflows once
+//       count - rank >= 63.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -33,7 +36,7 @@ template <typename T = ll, int BITS = 62> struct XOR_Basis {
         return x;
     }
 
-    bool can_make(T x) const { return reduce(x) == 0; }
+    bool can_make(T x) const { return reduce(x) == 0; } // x is a subset XOR (empty = 0)
 
     // reachable by a NON-EMPTY subset: 0 needs a dependent value (count > rank)
     bool can_make(T x, bool exclude_empty) const {
@@ -48,13 +51,14 @@ template <typename T = ll, int BITS = 62> struct XOR_Basis {
         return res;
     }
 
-    T min_xor(T start = 0) const {
+    T min_xor(T start = 0) const { // smallest start ^ (some subset XOR)
         T res = start;
         for (int i = BITS - 1; i >= 0; i--)
             if (basis[i] && (res ^ basis[i]) < res) res ^= basis[i];
         return res;
     }
 
+    // number of distinct subset XORs (0 included)
     ll distinct_count() const { return 1LL << rank; }
 
     // how many SUBSETS of the added values XOR to x; 0 when x is unreachable
@@ -109,6 +113,7 @@ template <typename T = ll, int BITS = 62> struct XOR_Basis {
         return ans;
     }
 
+    // forget everything
     void clear() { basis.fill(0), rank = 0, count = 0; }
 
     void merge(const XOR_Basis &other) { // the basis of the union

@@ -1,6 +1,8 @@
-// Use when: every pattern occurrence in a text as [start, end] intervals (cover / delete / DP).
-// Usage: Aho ac(patterns); auto iv = ac.search(text, patterns);   // 0-based inclusive, by end
-// Note: search is O(|text| max |p|): fine for |p| <= ~100. Equal patterns give one interval.
+// Use when:
+//   - cover / delete / mark the parts of a text matched by dictionary words
+//   - dp over the text where a piece [start, end] must be a dictionary word
+// Note: intervals 0-based inclusive, sorted by end; equal patterns give one interval.
+//       search is O(|text| max |p|): fine for |p| <= ~100.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -28,7 +30,7 @@ struct Aho {
     Aho &operator=(const Aho &) = delete;
     ~Aho() { delete root; }
 
-    void insert(const string &s, int idx) {
+    void insert(const string &s, int idx) { // add pattern s with id idx
         Node *cur = root;
         for (int i = 0; i < (int)s.size(); i++) {
             int c = s[i] - 'a';
@@ -41,7 +43,7 @@ struct Aho {
         cur->patIdx = idx;
     }
 
-    void build() {
+    void build() { // call once after the last insert
         queue<Node *> q;
         for (int i = 0; i < 26; i++) {
             if (root->child[i]) {

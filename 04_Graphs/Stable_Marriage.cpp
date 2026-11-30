@@ -1,15 +1,16 @@
-// Use when: match two sides by preference lists so no pair both prefer each other
-// Usage: sm(n, m); sm.pref_p[i] / sm.pref_r[j] = lists, best first; sm.solve();
-//        sm.match_p[i], sm.match_r[j] (0 = single) · 1-based; unlisted pairs never match
-// Note: proposers get their best stable partner, receivers their worst. Memory n * m ints.
+// Use when:
+//   - "students rank schools, schools rank students, no pair wants to swap"
+//   - stable marriage, residents and hospitals with one seat each
+// Note: 1-based. Proposers get their best stable partner, receivers their worst.
+// Note: memory n * m ints.
 
 #include <bits/stdc++.h>
 using namespace std;
 
 struct Stable_Marriage {
     int n, m;
-    vector<vector<int>> pref_p, pref_r;
-    vector<int> match_p, match_r;
+    vector<vector<int>> pref_p, pref_r; // best first; a pair not listed never matches
+    vector<int> match_p, match_r;       // partner, 0 = single
     Stable_Marriage(int n, int m) : n(n), m(m), pref_p(n + 1), pref_r(m + 1) {}
 
     void solve() {

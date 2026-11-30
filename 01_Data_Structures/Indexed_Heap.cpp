@@ -1,8 +1,9 @@
-// Use when: Dijkstra / Prim with decrease-key, "remove item x from the heap", "key of task i
-//           changes"; merging heaps in O(1) (PB_Heap join).
-// Usage: Indexed_Heap<ll> h(n); h.push(id, key);  // insert or change key · ids 0..n-1
-//        PB_Heap<ll> q;  // MAX-heap by default; auto it = q.push(x); q.modify(it, y); q.join(q2)
-// Note: top / pop on an empty heap is undefined.
+// Use when:
+//   - Dijkstra / Prim with decrease-key
+//   - "remove task x", "priority of task i changes", then take the best task
+//   - merging many heaps: PB_Heap, q.join(q2) in O(1)
+// Usage: PB_Heap: auto it = q.push(x); q.modify(it, y); q.join(q2);
+// Note: Indexed_Heap: ids 0..n-1, SMALLEST key on top. PB_Heap: MAX-heap by default.
 
 #include <bits/stdc++.h>
 #pragma push_macro("int") // pb_ds breaks under #define int long long
@@ -19,14 +20,14 @@ template <class T, class Cmp = less<T>> struct Indexed_Heap {
 
     Indexed_Heap(int n) : pos(n, -1), k(n) {}
 
-    bool empty() const { return h.empty(); }
-    int size() const { return (int)h.size(); }
-    bool contains(int id) const { return pos[id] != -1; }
-    T key(int id) const { return k[id]; }
-    int top() const { return h[0]; }
-    T top_key() const { return k[h[0]]; }
+    bool empty() const { return h.empty(); } // returns whether the heap is empty
+    int size() const { return (int)h.size(); } // returns how many ids are in the heap
+    bool contains(int id) const { return pos[id] != -1; } // returns whether id is in the heap
+    T key(int id) const { return k[id]; } // returns the last key given to id
+    int top() const { return h[0]; } // returns the id with the best key
+    T top_key() const { return k[h[0]]; } // returns the best key
 
-    void push(int id, T key) {
+    void push(int id, T key) { // inserts id, or changes its key if present
         if (pos[id] == -1) {
             pos[id] = (int)h.size(), h.push_back(id), k[id] = key;
             up(pos[id]);
@@ -35,8 +36,8 @@ template <class T, class Cmp = less<T>> struct Indexed_Heap {
             up(pos[id]), down(pos[id]);
         }
     }
-    void pop() { erase(h[0]); }
-    void erase(int id) {
+    void pop() { erase(h[0]); } // removes the top id
+    void erase(int id) { // removes id (no-op if absent)
         int i = pos[id];
         if (i == -1) return;
         swap_at(i, (int)h.size() - 1);

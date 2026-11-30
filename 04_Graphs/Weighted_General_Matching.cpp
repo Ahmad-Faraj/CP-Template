@@ -1,8 +1,10 @@
-// Use when: pair up items (not bipartite), each pair has a profit, maximize total profit
-// Usage: auto [weight, cnt] = M.solve(); M.match[v] (0 = unmatched); M.pairs() · 1-based
+// Use when:
+//   - pair up people, each pair has a profit, maximize the total profit
+//   - min-cost perfect matching on a general graph (see Note)
+// Note: 1-based; match[v] = 0 = unmatched. w <= 0 = no edge.
+// Note: min-cost perfect: w' = BIG - w (BIG > n * max w), check cnt == n / 2,
+//       cost = cnt * BIG - weight.
 // Time: O(n^3), memory 16 MB at n = 400 (n <= ~500)
-// Note: w <= 0 = no edge. Min-cost perfect: w' = BIG - w (BIG > n * max w), check
-//       cnt == n / 2, cost = cnt * BIG - weight.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -40,6 +42,7 @@ struct Weighted_General_Matching {
         g[v][u].w = max(g[v][u].w, w);
     }
 
+    // internals (blossom algorithm) down to solve(): not called directly
     ll delta(const Edge &e) { return lab[e.u] + lab[e.v] - g[e.u][e.v].w * 2; }
 
     void update_slack(int u, int x) {
@@ -218,7 +221,7 @@ struct Weighted_General_Matching {
         return {ans, cnt};
     }
 
-    vector<pair<int, int>> pairs() {
+    vector<pair<int, int>> pairs() { // matched pairs {u, v}, u < v
         vector<pair<int, int>> res;
         for (int u = 1; u <= n; u++)
             if (match[u] > u) res.push_back({u, match[u]});

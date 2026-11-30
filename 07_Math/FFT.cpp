@@ -1,6 +1,8 @@
-// Use when: exact integer polynomial product (no modulus): pair-sum counts, big-number multiply.
-// Usage: multiply(a, b)[k] = sum a[i] b[j] over i + j = k | poly_pow(a, e) | mul_big_int("12", "3")
-// Time: O(n log n), long double: 2^20 padded ~1.4 s · Note: exact while true |c[k]| <= ~1e17.
+// Use when:
+//   - count pairs (x, y) with x + y = k, for every k: a, b = counts of each value
+//   - multiply two huge decimal numbers: mul_big_int
+//   - all subset / dice sum counts where values are small
+// Note: exact while the true |c[k]| <= ~1e17. Long double: 2^20 padded ~1.4 s; mod p: use NTT.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -8,6 +10,7 @@ using ll = long long;
 
 using cplx = complex<long double>;
 
+// in-place transform (invert = true undoes it); multiply is all you normally need
 void fft(vector<cplx> &a, bool invert) {
     int n = a.size();
     for (int i = 1, j = 0; i < n; i++) {

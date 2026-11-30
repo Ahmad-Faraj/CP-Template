@@ -1,6 +1,9 @@
-// Use when: n linear equations in m unknowns over doubles, or over bits with XOR.
-// Usage: Gauss g(aug, n, m), aug = n rows of m coeffs + rhs;  g.kind, g.answer
-//        Gauss_XOR gx(rows, m), rows[i] = {mask of variables, rhs bit}, m <= 64;  gx.solvable
+// Use when:
+//   - a system like "2x + y = 5, x - y = 1" with real coefficients, n, m up to a few hundred
+//   - expected values on a general graph: E[v] = 1 + average of E[neighbours]
+//   - lights-out / switch puzzles: each switch flips a set of bits (Gauss_XOR, m <= 64)
+// Usage: aug = n rows of m coeffs + rhs; g.kind = 0 none, 1 one, 2 infinitely many
+//        Gauss_XOR gx(rows, m), rows[i] = {mask of variables, rhs bit};  gx.solvable, gx.answer
 // Note: |v| < EPS counts as zero; scale EPS with the input. Free variables come back as 0.
 
 #include <bits/stdc++.h>

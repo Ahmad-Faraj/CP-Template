@@ -1,8 +1,9 @@
-// Use when: S_k(n) = sum_{i=1..n} i^k for EVERY k <= K at one huge n, sum_{i<=n} P(i) for P of
-//           degree K, Bernoulli numbers mod p.
-// Usage: Faulhaber fh(K, mod);  fh.B[j] (B_1 = -1/2);  fh.all_power_sums(n)[k];  fh.poly(k)[j] =
-//        coeff of n^j in S_k(n);  fh.poly_sum(P, n), P[j] = coeff of i^j
-// Time: build O(K^2) · Note: mod PRIME > K + 1; K <= ~5000.
+// Use when:
+//   - $\sum_{i=1}^{n} i^k$ for all k <= K at once (K up to ~5000), n up to 1e18
+//   - $\sum_{i=1}^{n} P(i)$ for a polynomial P with coefficients P[j] (of i^j)
+//   - Bernoulli numbers mod p: fh.B[j] (B_1 = -1/2)
+// Example: poly(1) = 0 1/2 1/2 (n/2 + n^2/2), printed 0 500000004 500000004
+// Note: mod PRIME > K + 1. Build O(K^2).
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -13,7 +14,7 @@ struct Faulhaber {
     ll mod;
     vector<ll> fact, ifact, inv, B;
 
-    ll power(ll b, ll e) const {
+    ll power(ll b, ll e) const { // b^e mod mod
         ll r = 1 % mod;
         b %= mod;
         if (b < 0) b += mod;
@@ -21,7 +22,7 @@ struct Faulhaber {
             if (e & 1) r = r * b % mod;
         return r;
     }
-    ll C(int n, int r) const {
+    ll C(int n, int r) const { // C(n, r) mod mod, n <= K + 2
         if (r < 0 || r > n) return 0;
         return fact[n] * ifact[r] % mod * ifact[n - r] % mod;
     }
@@ -40,7 +41,7 @@ struct Faulhaber {
             B[m] = (mod - s) % mod * inv[m + 1] % mod;
         }
     }
-    // S_k(n) = 1/(k+1) sum_{j=0..k} C(k+1, j) B+_j n^(k+1-j), B+_1 = +1/2
+    // [j] = coefficient of n^j in 1^k + ... + n^k
     vector<ll> poly(int k) const {
         vector<ll> c(k + 2, 0);
         for (int j = 0; j <= k; j++) {
@@ -50,13 +51,13 @@ struct Faulhaber {
         }
         return c;
     }
-    ll power_sum(ll n, int k) const {
+    ll power_sum(ll n, int k) const { // 1^k + ... + n^k mod mod, O(k)
         vector<ll> c = poly(k);
         ll x = (n % mod + mod) % mod, r = 0;
         for (int j = k + 1; j >= 0; j--) r = (r * x + c[j]) % mod;
         return r;
     }
-    vector<ll> all_power_sums(ll n) const {
+    vector<ll> all_power_sums(ll n) const { // [k] = 1^k + ... + n^k for k = 0..K
         ll x = (n % mod + mod) % mod;
         vector<ll> xp(K + 2, 1);
         for (int i = 1; i <= K + 1; i++) xp[i] = xp[i - 1] * x % mod;

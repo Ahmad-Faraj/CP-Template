@@ -1,8 +1,11 @@
-// Use when: find / count a pattern, distinct substrings, longest repeated / common substring,
-// k-th substring, O(1) LCP of two suffixes.
-// Usage: SuffixArray sa(s); p[r] = start of the r-th smallest suffix, c[i] = rank of suffix i,
-//        lcp[r] = LCP(p[r-1], p[r]) · the empty suffix is included: p[0] = |s|
-// Note: no '\0', no bytes >= 128 (no '#' / '$' for two-string queries). ~85 MB at n = 1e6.
+// Use when:
+//   - count / find a pattern in s
+//   - number of distinct substrings, longest repeated substring
+//   - longest common substring of two strings, k-th smallest substring
+// Usage: sa.p[r] = start of the r-th smallest suffix, sa.c[i] = rank of suffix i,
+//        sa.lcp[r] = LCP(p[r-1], p[r])
+// Note: the empty suffix is included: p[0] = |s|. No '\0', no bytes >= 128 (no '#' / '$'
+//       for two-string queries). ~85 MB at n = 1e6.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -22,6 +25,7 @@ struct SuffixArray {
         build_sparse_table();
     }
 
+    // internal: the constructor calls the four builders below
     void count_sort() {
         vector<int> cnt(n, 0), pos(n, 0), p_new(n);
         for (auto x : c) cnt[x]++;

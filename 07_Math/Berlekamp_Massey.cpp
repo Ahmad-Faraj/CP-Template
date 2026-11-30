@@ -1,7 +1,8 @@
-// Use when: n up to 1e18 and s[i] = sum_j c[j] s[i-1-j] for some unknown c: brute force the
-//           first 2L + 10 terms, then ask for s[k].
-// Usage: Berlekamp_Massey bm(mod);  bm.find(s) -> c;  bm.kth(s, k) -> s[k] (0-based)
-// Time: find O(|s|^2) | kth O(L^2 log k), L = |c| · Note: mod must be PRIME.
+// Use when:
+//   - the answer f(n) follows some fixed recurrence you cannot derive (DP on a small state, mod p):
+//     brute force the first 2L + 10 terms (L = guessed state count), then ask for f(k)
+//   - $s_i = \sum_j c_j\, s_{i-1-j}$ with unknown c
+// Note: mod must be PRIME. kth(s, k) = s[k], 0-based.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -11,7 +12,7 @@ struct Berlekamp_Massey {
     ll mod;
     Berlekamp_Massey(ll m = 1000000007) : mod(m) {}
 
-    ll power(ll b, ll e) const {
+    ll power(ll b, ll e) const { // b^e mod mod
         ll r = 1;
         b %= mod;
         if (b < 0) b += mod;
@@ -43,6 +44,7 @@ struct Berlekamp_Massey {
         return C;
     }
 
+    // s[k] when the recurrence c is already known: s[i] = sum c[j] s[i-1-j]
     ll kth_with(vector<ll> s, vector<ll> c, ll k) const {
         for (ll &x : s) x = ((x % mod) + mod) % mod;
         for (ll &x : c) x = ((x % mod) + mod) % mod;

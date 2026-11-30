@@ -1,7 +1,7 @@
-// Use when: polynomial product modulo any m (e.g. 1e9+7) with no precision loss.
-// Usage: NTT_Any_Mod::multiply(a, b [, m = 1e9+7]);   // c[k] = sum a[i] b[j] over i + j = k
-// Time: about 3x NTT.cpp
-// Note: |a| + |b| - 1 <= 2^24; exact while min(|a|, |b|) * (m - 1)^2 < ~5.9e25.
+// Use when:
+//   - convolution / generating function product, but the answer is mod 1e9+7 (not 998244353)
+//   - pair-sum counts mod a composite m
+// Note: |a| + |b| - 1 <= 2^24; exact while min(|a|, |b|) * (m - 1)^2 < ~5.9e25. ~3x NTT.cpp.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -12,7 +12,7 @@ struct NTT_Any_Mod {
     static constexpr ll mod2 = 469762049, root2 = 3;
     static constexpr ll mod3 = 754974721, root3 = 11;
 
-    static ll power(ll a, ll b, ll mod) {
+    static ll power(ll a, ll b, ll mod) { // a^b mod mod
         ll res = 1;
         a %= mod;
         while (b) {
@@ -23,6 +23,7 @@ struct NTT_Any_Mod {
         return res;
     }
 
+    // internals: ntt / multiply_mod for one NTT prime, crt joins the three results mod m
     static void ntt(vector<ll> &a, ll mod, ll root, bool invert) {
         int n = a.size();
         for (int i = 1, j = 0; i < n; i++) {

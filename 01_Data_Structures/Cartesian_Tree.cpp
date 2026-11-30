@@ -1,8 +1,13 @@
-// Use when: lca(i, j) = position of max(a[i..j]), divide and conquer on the max / min,
-//           "sum over all subarrays of their max".
-// Usage: Cartesian_Tree<int> ct(a); ct.root, ct.l[i], ct.r[i]; min version: ct(a, false)
-// Indexing: node i is a[i - 1], nodes 1..n; l, r, parent, root are 0 when absent
-// Handles: duplicates (the earlier equal element is the ancestor).
+// What: a binary tree on positions 1..n: the root is the position of the maximum, its left /
+//       right subtrees are the same tree built on the parts left / right of it.
+// Use when:
+//   - for each a[i], the widest range where a[i] is the maximum
+//   - sum of max over all subarrays
+//   - largest rectangle in a histogram (min version)
+//   - recursion "split at the maximum" in O(n)
+// Usage: ct.root, ct.l[v], ct.r[v], ct.parent[v] (0 = none), node v = a[v - 1]; ct(a, false): min
+// Example: a = {3, 1, 4, 2} -> root = 3 (the 4), l[3] = 1, r[3] = 4, r[1] = 2
+// Note: equal values: the earlier one is the ancestor.
 
 #include <bits/stdc++.h>
 using namespace std;

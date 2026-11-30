@@ -1,5 +1,7 @@
-// Use when: k-th smallest / rank of x in a changing multiset.
-// Usage: Treap<int> t;   // t.kth(k) 0-based; t.lower_bound(x) returns a rank, not an iterator
+// Use when:
+//   - k-th smallest / rank of x in a changing multiset
+// Note: kth is 0-based. lower_bound / upper_bound return COUNTS (< x, <= x), not iterators;
+//       upper_bound uses val + 1: integer values only.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -27,7 +29,7 @@ template <typename DataType> struct Treap {
 
     Treap() {}
 
-    void link(node *p, node *c, int dir) {
+    void link(node *p, node *c, int dir) { // internal
         if (c != EMPTY) c->par = p;
         if (p != EMPTY) {
             p->ch[dir] = c;
@@ -35,9 +37,9 @@ template <typename DataType> struct Treap {
         }
     }
 
-    int getDir(node *p, node *c) { return p->ch[R] == c; }
+    int getDir(node *p, node *c) { return p->ch[R] == c; } // internal
 
-    void rotate(node *q) {
+    void rotate(node *q) { // internal
         node *p = q->par;
         int d = getDir(p, q);
         node *gp = p->par;
@@ -48,7 +50,7 @@ template <typename DataType> struct Treap {
         link(gp, q, gd);
     }
 
-    node *balance(node *root, int d) {
+    node *balance(node *root, int d) { // internal
         if (root->ch[d]->pri > root->pri) {
             node *tmp = root->ch[d];
             rotate(tmp);
@@ -57,7 +59,7 @@ template <typename DataType> struct Treap {
         return root;
     }
 
-    node *insert(node *root, const DataType &val) {
+    node *insert(node *root, const DataType &val) { // internal
         if (root == EMPTY) return new node(val);
         if (root->val == val) {
             root->frq++;
@@ -71,7 +73,7 @@ template <typename DataType> struct Treap {
 
     void insert(const DataType &val) { root = insert(root, val); } // add one copy of val
 
-    node *erase(node *root, const DataType &val) {
+    node *erase(node *root, const DataType &val) { // internal
         if (root == EMPTY) return root;
         if (root->val == val) {
             if (root->frq > 1) {
@@ -101,7 +103,7 @@ template <typename DataType> struct Treap {
     // remove one copy of val, if present
     void erase(const DataType &val) { root = erase(root, val); }
 
-    DataType kth(node *root, int k) {
+    DataType kth(node *root, int k) { // internal
         if (root == EMPTY) return DataType();
         if (k < root->ch[L]->size) return kth(root->ch[L], k);
         if (k < root->ch[L]->size + root->frq) return root->val;
@@ -111,7 +113,7 @@ template <typename DataType> struct Treap {
     // 0-based k-th smallest, duplicates counted separately
     DataType kth(int k) { return kth(root, k); }
 
-    int lower_bound(node *root, const DataType &val) {
+    int lower_bound(node *root, const DataType &val) { // internal
         if (root == EMPTY) return 0;
         if (val <= root->val) return lower_bound(root->ch[L], val);
         return root->ch[L]->size + root->frq + lower_bound(root->ch[R], val);
@@ -123,12 +125,12 @@ template <typename DataType> struct Treap {
     // how many elements are <= val
     int upper_bound(const DataType &val) { return lower_bound(val + 1); }
 
-    int size() { return root->size; }
+    int size() { return root->size; } // returns the number of elements, copies included
 
     // copies of val stored
     int count(const DataType &val) { return upper_bound(val) - lower_bound(val); }
 
-    void print(node *root, int d = 0) {
+    void print(node *root, int d = 0) { // internal
         if (root == EMPTY) return;
         print(root->ch[L], d + 1);
         cout << root->val << ' ' << root->frq << ' ' << d << '\n';
@@ -137,14 +139,14 @@ template <typename DataType> struct Treap {
 
     void print() { print(root); } // in-order dump: value, count, depth
 
-    void clear(node *root) {
+    void clear(node *root) { // internal
         if (root == EMPTY) return;
         clear(root->ch[L]);
         clear(root->ch[R]);
         delete root;
     }
 
-    void clear() {
+    void clear() { // removes everything
         clear(root);
         root = EMPTY;
     }

@@ -1,5 +1,8 @@
-// Use when: "split into two teams so no two friends share a team", "is the graph bipartite"
-// Usage: vector<int> c = B.run(); c[1..n] in {1, 2}; empty = impossible (odd cycle / self loop)
+// Use when:
+//   - "split into two teams so no two friends share a team" (CSES 1668)
+//   - "is the graph bipartite", "is there an odd cycle"
+// Note: 1-based, c[v] in {1, 2}. run() returns an EMPTY vector when impossible (odd cycle or
+//       self loop): check before c[v].
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -16,7 +19,7 @@ struct Bipartite_Check {
         adj[v].push_back(u);
     }
 
-    bool bfs(int s) {
+    bool bfs(int s) { // colors the component of s; false on a conflict
         queue<int> q;
         color[s] = 1;
         q.push(s);
@@ -34,7 +37,7 @@ struct Bipartite_Check {
         return true;
     }
 
-    vector<int> run() {
+    vector<int> run() { // returns color[0..n] (c[0] unused), empty if impossible
         color.assign(n + 1, 0);
         for (int i = 1; i <= n; i++)
             if (!color[i] && !bfs(i)) return {};

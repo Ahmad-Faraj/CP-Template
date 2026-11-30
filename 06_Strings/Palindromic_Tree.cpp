@@ -1,7 +1,10 @@
-// Use when: count distinct palindromic substrings, occurrences of each, palindromic suffixes.
-// Usage: PalindromicTree pt(n, 26, 'a'); pt.build(s); pt.distinctCount(); pt.tree[v].occ
-//        (or addChar(s[i], i + 1) per i, then propagateOccurrences() once before reading occ)
-// Note: nodes 0, 1 are roots (len -1, 0); firstPos is the 1-based END. ~100 MB at n = 1e6.
+// Use when:
+//   - count distinct palindromic substrings
+//   - occurrences of each palindrome, total palindromic substrings
+//   - palindromic suffixes while characters are appended online
+// Usage: PalindromicTree pt(n, 26, 'a'); pt.build(s)
+// Note: online addChar() per char: call propagateOccurrences() once before reading occ.
+//       Nodes 0, 1 are roots (len -1, 0); firstPos is the 1-based END. ~100 MB at n = 1e6.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -69,7 +72,7 @@ struct PalindromicTree {
         propagateOccurrences();
     }
 
-    void propagateOccurrences() {
+    void propagateOccurrences() { // makes occ final; call once, after the last addChar
         int k = tree.size();
         vector<int> order(k);
         iota(order.begin(), order.end(), 0);

@@ -1,5 +1,9 @@
-// Use when: largest XOR of a subset of a[l..r] (offline, queries sorted by r).
+// Use when:
+//   - queries (l, r): max XOR of any subset of a[l..r] (CF 1100F): sort queries by r, add a[i]
+//     in order, answer each query whose r = i
+//   - "can x be made as a XOR of some of a[l..r]"
 // Usage: b.add(a[i], i) for i = 0..r in order, then b.max_xor_from(l), b.can_make_from(x, l)
+// Note: values < 2^BITS (2^62).
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -41,18 +45,19 @@ template <typename T = ll, int BITS = 62> struct XOR_Basis_Range {
         return total;
     }
 
-    T max_xor_from(int l) const {
+    T max_xor_from(int l) const { // largest subset XOR of a[l..last added]
         T res = 0;
         for (int i = BITS - 1; i >= 0; i--)
             if (basis[i] && newest[i] >= l && (res ^ basis[i]) > res) res ^= basis[i];
         return res;
     }
 
-    bool can_make_from(T x, int l) const {
+    bool can_make_from(T x, int l) const { // true if some subset of a[l..] XORs to x
         for (int i = BITS - 1; i >= 0; i--)
             if (((x >> i) & 1) && basis[i] && newest[i] >= l) x ^= basis[i];
         return x == 0;
     }
 
+    // number of distinct subset XORs of a[l..] (0 included)
     ll distinct_count_from(int l) const { return 1LL << rank_from(l); }
 };

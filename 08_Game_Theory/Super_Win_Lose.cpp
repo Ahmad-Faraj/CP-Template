@@ -1,7 +1,7 @@
-// Use when: sum of games where finishing ANY one ends all: "whoever empties a pile wins"
-//           (misere = false) or loses (misere = true); plain Grundy XOR is wrong there
-// Usage: Super_Win_Lose g(get_moves); g.first_player_wins(states, misere)
-//        get_moves(s) = states reachable from s (empty = terminal)
+// Use when:
+//   - several piles, "whoever empties a pile first wins" (or loses: misere = true)
+//   - any sum of games stopped by the first finished component; plain Grundy XOR is wrong there
+// Usage: get_moves(s) = states reachable from s (empty = finished)
 // Note: moves must be acyclic. Recursive: depth up to the longest chain.
 
 #include <bits/stdc++.h>
@@ -16,12 +16,12 @@ struct Super_Win_Lose {
 
     Super_Win_Lose(function<vector<int>(int)> f) : get_moves(f) {}
 
-    static int mex(const unordered_set<int> &s) {
+    static int mex(const unordered_set<int> &s) { // internal
         for (int i = 0;; ++i)
             if (!s.count(i)) return i;
     }
 
-    int grundy_normal(int state) {
+    int grundy_normal(int state) { // internal (SL / SW = finishing loses / wins at once)
         if (memo_normal.count(state)) return memo_normal[state];
         auto moves = get_moves(state);
         if (moves.empty()) return memo_normal[state] = SL;
@@ -34,7 +34,7 @@ struct Super_Win_Lose {
         return memo_normal[state] = mex(next);
     }
 
-    int grundy_misere(int state) {
+    int grundy_misere(int state) { // internal
         if (memo_misere.count(state)) return memo_misere[state];
         auto moves = get_moves(state);
         if (moves.empty()) return memo_misere[state] = SW;
@@ -46,6 +46,7 @@ struct Super_Win_Lose {
         return memo_misere[state] = mex(next);
     }
 
+    // returns true if the mover wins
     bool first_player_wins(const vector<int> &states, bool misere = false) {
         bool sl = false, sw = false;
         int xor_sum = 0;

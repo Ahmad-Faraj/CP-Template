@@ -1,6 +1,7 @@
-// Use when: up to ~1e6 LCA / weighted distance queries, LCA inside a hot loop.
-// Usage: LCA_O1 g(n); g.add_edge(u, v, w = 1); g.build(root); g.lca(u, v); · 1-based
-// Note: only root's component is built. No k-th ancestor (use LCA.cpp).
+// Use when:
+//   - up to ~1e6 LCA / distance queries, or LCA inside a hot loop
+//   - weighted tree: total weight of the path u..v
+// Note: 1-based. Only root's component is built.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -20,6 +21,7 @@ struct LCA_O1 {
         adj[v].push_back({u, w});
     }
 
+    // internal
     int shallow(int a, int b) const { return dep[a] < dep[b] ? a : b; }
 
     void build(int root = 1) {
@@ -60,8 +62,11 @@ struct LCA_O1 {
         return par[shallow(st[k][a], st[k][b - (1 << k) + 1])];
     }
 
+    // returns edges from the root to u
     int depth(int u) const { return dep[u]; }
     bool is_anc(int u, int v) const { return tin[u] <= tin[v] && tout[v] <= tout[u]; } // u above v
+    // returns the total weight of the path u..v
     ll dist(int u, int v) const { return wdep[u] + wdep[v] - 2 * wdep[lca(u, v)]; }
+    // returns the number of edges on the path u..v
     int edges_between(int u, int v) const { return dep[u] + dep[v] - 2 * dep[lca(u, v)]; }
 };

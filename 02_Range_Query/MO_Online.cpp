@@ -1,11 +1,9 @@
-// MO Online: Mo-style queries that are forced online ("l = (l' + last) mod n").
-// Use when: distinct count, mode, mex, sum of cnt^2 on [l, r], online, optional point updates.
-// Usage: struct S { vector<ll> &a; vector<int> cnt; ll cur = 0;
-//            S(vector<ll> &a, int mx) : a(a), cnt(mx + 1) {}
-//            void add(int i); void remove(int i); ll get(); };   // remove must undo add
-//        MO_Online<S> mo(n, B, S(a, mx)); mo.query(l, r); mo.update(i, [&] { a[i] = v; });
-// Time: query O(B) | update O((n / B)^2) · Indexing: 0-based [l, r]
-// Note: keeps C (C + 1) / 2 copies of S, C = n / B: n = 1e5, B = 4500 -> 276 copies.
+// Use when:
+//   - distinct count, mode, mex, sum of cnt^2 on [l, r], queries forced online
+//   - same, with point assignments a[i] = v between queries
+// Usage: MO_Online<S> mo(n, B, S(a, mx)); S has add(i), remove(i) (undoes add), ll get()
+// Note: 0-based. Keeps C (C + 1) / 2 copies of S, C = n / B: n = 1e5, B = 4500 -> 276 copies.
+// Time: query O(B) | update O((n / B)^2)
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -30,7 +28,7 @@ template <class S> struct MO_Online {
             }
     }
 
-    ll query(int l, int r) {
+    ll query(int l, int r) { // returns S::get() over a[l..r]
         int L = (l + B - 1) / B, R = (r + 1) / B - 1; // full blocks L..R
         if (L > R) {
             for (int p = l; p <= r; p++) scratch.add(p);
@@ -47,6 +45,7 @@ template <class S> struct MO_Online {
         return res;
     }
 
+    // assign() must change a[pos]; every stored window is fixed around it
     template <class F> void update(int pos, F assign) {
         int b = pos / B;
         for (int i = 0; i <= b; i++)

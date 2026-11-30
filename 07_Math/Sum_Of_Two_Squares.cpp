@@ -1,14 +1,16 @@
-// Use when: n = a^2 + b^2 (count / construct), lattice points on x^2 + y^2 = n, min #squares
-//           summing to n (1..4; four always works).
-// Usage: using S = Sum_Of_Two_Squares;  S::r2(n) counts ordered signed (a, b): r2(5) = 8
-//        S::two_squares(n) -> {-1, -1} if none;  three_squares_possible: false iff n = 4^a (8b + 7)
+// Use when:
+//   - lattice points on the circle x^2 + y^2 = n: r2(n) (ordered, signs included)
+//   - "write n as a sum of two squares", or list every way
+//   - "minimum number of perfect squares summing to n" (n up to 1e13)
 // Note: r2 / two_squares / min_squares need n <= ~1e13 (O(sqrt n)); the rest work to 1e18.
+//       three_squares_possible(n) is false iff n = 4^a (8b + 7).
 
 #include <bits/stdc++.h>
 using namespace std;
 using ll = long long;
 
 struct Sum_Of_Two_Squares {
+    // a * b mod m;  powm: b^e mod m
     static ll mulm(ll a, ll b, ll m) { return (ll)((__int128)a * b % m); }
     static ll powm(ll b, ll e, ll m) {
         ll r = 1 % m;
@@ -42,7 +44,7 @@ struct Sum_Of_Two_Squares {
         }
         return true;
     }
-    static vector<pair<ll, int>> factor(ll n) {
+    static vector<pair<ll, int>> factor(ll n) { // {prime, exponent}, O(sqrt n)
         vector<pair<ll, int>> f;
         for (ll p = 2; p * p <= n; p += (p == 2 ? 1 : 2))
             if (n % p == 0) {
@@ -54,7 +56,7 @@ struct Sum_Of_Two_Squares {
         return f;
     }
 
-    static ll r2(ll n) {
+    static ll r2(ll n) { // #(a, b) integers, any signs, order matters, with a^2 + b^2 = n
         if (n == 0) return 1;
         ll res = 4;
         for (auto [p, e] : factor(n)) {
@@ -63,7 +65,7 @@ struct Sum_Of_Two_Squares {
         }
         return res;
     }
-    static pair<ll, ll> prime_two_squares(ll p) {
+    static pair<ll, ll> prime_two_squares(ll p) { // p = a^2 + b^2 for a prime p, fast
         if (p == 2) return {1, 1};
         if (p % 4 != 1) return {-1, -1};
         ll x = 0;
@@ -77,7 +79,7 @@ struct Sum_Of_Two_Squares {
         ll c = isq(p - b * b);
         return {max(b, c), min(b, c)};
     }
-    static pair<ll, ll> two_squares(ll n) {
+    static pair<ll, ll> two_squares(ll n) { // one {a, b}, a >= b >= 0; {-1, -1} if none
         if (n == 0) return {0, 0};
         ll a = 1, b = 0; // a + bi
         auto mul = [&](ll c, ll d) {
@@ -96,6 +98,7 @@ struct Sum_Of_Two_Squares {
         a = llabs(a), b = llabs(b);
         return {max(a, b), min(a, b)};
     }
+    // every {a, b} with a >= b >= 0, O(sqrt n)
     static vector<pair<ll, ll>> all_two_squares(ll n) {
         vector<pair<ll, ll>> res;
         for (ll b = 0; 2 * b * b <= n; b++) {
@@ -104,19 +107,19 @@ struct Sum_Of_Two_Squares {
         }
         return res;
     }
-    static bool three_squares_possible(ll n) {
+    static bool three_squares_possible(ll n) { // n = a^2 + b^2 + c^2 possible
         if (n == 0) return true;
         while (n % 4 == 0) n /= 4;
         return n % 8 != 7;
     }
-    static int min_squares(ll n) {
+    static int min_squares(ll n) { // fewest squares summing to n
         if (n == 0) return 0;
         ll r = isq(n);
         if (r * r == n) return 1;
         if (r2(n) > 0) return 2;
         return three_squares_possible(n) ? 3 : 4;
     }
-    static array<ll, 4> four_squares(ll n) {
+    static array<ll, 4> four_squares(ll n) { // a, b, c, d with a^2 + b^2 + c^2 + d^2 = n
         if (n == 0) return {0, 0, 0, 0};
         ll scale = 1;
         while (n % 4 == 0) n /= 4, scale *= 2;

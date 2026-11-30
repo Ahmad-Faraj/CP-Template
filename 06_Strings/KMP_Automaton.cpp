@@ -1,7 +1,8 @@
-// Use when: dp[i][state] over strings that avoid / contain / count a pattern p ("length-n
-// strings without p").
-// Usage: KMP_Automaton<> A(p); st = A.next(st, ch); st == m: p just ended; states 0..m
-//        A.count_avoiding(n, mod) · 'a'..'z' (EDIT K / BASE, e.g. K = 2, BASE = '0')
+// Use when:
+//   - count strings of length n that do not contain p (dp[i][state])
+//   - dp over a string being built that must contain / avoid / count p
+// Usage: st = A.next(st, ch) from st = 0; st = chars of p matched now, st = |p|: p just appeared
+// Note: 'a'..'z' by default (EDIT K / BASE, e.g. K = 2, BASE = '0').
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -27,9 +28,9 @@ template <int K = 26, char BASE = 'a'> struct KMP_Automaton {
                 else aut[st][c] = aut[pi[st - 1]][c];
             }
     }
-    int next(int st, char ch) const { return aut[st][ch - BASE]; }
+    int next(int st, char ch) const { return aut[st][ch - BASE]; } // state after ch
 
-    ll count_avoiding(int n, ll mod = 1000000007) const {
+    ll count_avoiding(int n, ll mod = 1000000007) const { // length-n strings without p
         vector<ll> dp(m + 1, 0), nd(m + 1);
         dp[0] = 1 % mod;
         for (int i = 0; i < n; i++) {

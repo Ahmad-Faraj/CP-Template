@@ -1,7 +1,8 @@
-// Use when: "max of a[i] xor x for l <= i <= r", "count i in [l, r] with a[i] xor x < k",
-//           k-th smallest in a range.
-// Usage: Persistent_Trie<30> t; t.push(a[i]) for i = 1..n; t.max_xor(l - 1, r, x);  // pass l - 1
-// Note: max_xor / min_xor / kth need a non-empty range.
+// Use when:
+//   - "max of a[i] xor x for l <= i <= r"
+//   - "count i in [l, r] with a[i] xor x < k", k-th smallest value of a range
+// Usage: t.push(a[i]) for i = 1..n; the range l..r is passed as (l - 1, r)
+// Note: max_xor / min_xor / kth need a non-empty range. Values must be < 2^B.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -26,9 +27,12 @@ template <int B = 30> struct Persistent_Trie {
         roots.push_back(root);
         return (int)(roots.size()) - 1;
     }
+    // appends x after the latest version; returns the new version
     int push(ll x) { return insert((int)(roots.size()) - 1, x); }
 
+    // returns max of v ^ x over values v in (vl, vr]
     ll max_xor(int vl, int vr, ll x) { return walk(vl, vr, x, true); }
+    // returns min of v ^ x over values v in (vl, vr]
     ll min_xor(int vl, int vr, ll x) { return walk(vl, vr, x, false); }
 
     int count_less(int vl, int vr, ll x, ll k) { // #values v in (vl, vr] with (v ^ x) < k

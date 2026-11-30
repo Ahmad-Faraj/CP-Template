@@ -1,11 +1,13 @@
-// Use when: f[x] = sum of f[y] over submasks y of x (or supermasks), "count y with y & x == y".
-// Usage: vector<ll> f(1 << B); f[a[i]]++; sum_over_subsets(f);   // also sum_over_supersets
-//        CSES 1654: x|y == x -> sub[x]; x&y == x -> sup[x]; x&y != 0 -> n - sub[~x & (2^B - 1)]
-// Time: O(B 2^B)
+// Use when:
+//   - for each x, count values y with y | x == x, or with y & x == x (CSES 1654)
+//   - for each x, count values y with y & x != 0: n - sub[~x & (2^B - 1)]
+//   - "sum over all subsets of S" for every S at once, B <= ~23
+// Note: f.size() must be a power of 2.
 
 #include <bits/stdc++.h>
 using namespace std;
 
+// f[x] becomes the sum of f[y] over submasks y of x
 template <class T> void sum_over_subsets(vector<T> &f) {
     int n = f.size();
     for (int bit = 1; bit < n; bit <<= 1)
@@ -13,6 +15,7 @@ template <class T> void sum_over_subsets(vector<T> &f) {
             if (mask & bit) f[mask] += f[mask ^ bit];
 }
 
+// f[x] becomes the sum of f[y] over supermasks y of x
 template <class T> void sum_over_supersets(vector<T> &f) {
     int n = f.size();
     for (int bit = 1; bit < n; bit <<= 1)

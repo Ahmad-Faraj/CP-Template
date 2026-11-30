@@ -1,5 +1,5 @@
-// Use when: "set a[i] = x, then print the mex of the whole array", many times.
-// Usage: Mex m(a); m.update(idx, val); m.mex(); · 0-based
+// Use when:
+//   - "set a[i] = x, then print the mex of the array", many times
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,6 +1,8 @@
-// Use when: exact p/q answers, ratios as map keys, comparing ratios without doubles.
-// Usage: Fraction a(1, 3), b(2); + - * / < ==; c.num, c.den (reduced, den > 0); cout << c
-// Note: the reduced value must fit in ll (silent wrap). Den 0 is not checked.
+// Use when:
+//   - the answer must be printed as an exact fraction p/q
+//   - slopes / ratios as map or set keys (no floating error)
+//   - comparing ratios exactly
+// Note: the reduced value must fit in ll (silent wrap); den 0 is not checked.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -9,13 +11,13 @@ using ll = long long;
 struct Fraction {
     ll num = 0, den = 1;
 
-    static __int128 gcd128(__int128 a, __int128 b) {
+    static __int128 gcd128(__int128 a, __int128 b) { // internal
         if (a < 0) a = -a;
         if (b < 0) b = -b;
         while (b) a %= b, swap(a, b);
         return a;
     }
-    static Fraction make(__int128 n, __int128 d) {
+    static Fraction make(__int128 n, __int128 d) { // returns n/d reduced, den > 0
         if (d < 0) n = -n, d = -d;
         __int128 g = gcd128(n, d);
         if (g > 1) n /= g, d /= g;
@@ -55,6 +57,7 @@ struct Fraction {
     bool operator<=(const Fraction &o) const { return !(o < *this); }
     bool operator>=(const Fraction &o) const { return !(*this < o); }
 
+    // returns num / den as a double
     double to_double() const { return (double)num / den; }
     friend ostream &operator<<(ostream &os, const Fraction &f) {
         if (f.den == 1) return os << f.num;

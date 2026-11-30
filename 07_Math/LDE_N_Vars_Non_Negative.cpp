@@ -1,6 +1,8 @@
-// Use when: which k = sum a[i] * x[i] with x[i] >= 0 are reachable (exact pay, unlimited coins).
-// Usage: LDE t(a);  t.can(k);  t.count(l, r) = #reachable k in [l, r]
-// Time: build O(min(a) n log(min a)) · Note: every a[i] > 0; min(a) <= ~1e6 (table size).
+// Use when:
+//   - "can you pay exactly k with coins a" for k up to 1e18
+//   - count reachable sums / stairs heights / building heights in a range
+//   - largest unreachable k (Frobenius number) = max(t.d) - min(a), if gcd of all a[i] is 1
+// Note: every a[i] > 0; min(a) <= ~1e6 (table size). Build O(min(a) n log(min a)).
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -9,7 +11,7 @@ using ll = long long;
 struct LDE {
     static constexpr ll inf = LLONG_MAX;
     int n, x;
-    vector<ll> d;
+    vector<ll> d; // d[i] = smallest reachable k with k % min(a) == i (inf if none)
     LDE() {}
     template <class T> LDE(const vector<T> &a) {
         n = a.size();

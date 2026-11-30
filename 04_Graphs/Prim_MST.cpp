@@ -1,7 +1,8 @@
-// Use when: MST of a complete graph with cost from a formula (n <= ~5000), or a sparse graph
-// Usage: ll c = p.build();                                       // add_edge edges, O(m log n)
-//        ll c = p.build_dense([&](int u, int v) { return cost; }); // O(n^2), ignores add_edge
-//        Prim_MST::INF = no edge; p.is_spanning(); p.par[v] (0 = root), p.par_w[v] · 1-based
+// Use when:
+//   - MST of a complete graph whose cost is a formula of (u, v), n <= ~5000 (build_dense)
+//   - "connect all cities at least cost" on an ordinary edge list (build)
+// Usage: ll c = p.build_dense([&](int u, int v) { return cost; }); · 1-based
+// Note: build_dense ignores add_edge; its cost returns Prim_MST::INF for "no edge".
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -71,8 +72,8 @@ struct Prim_MST {
         return total;
     }
 
-    bool is_spanning() { return comps <= 1; }
-    int component_count() { return comps; }
+    bool is_spanning() { return comps <= 1; }   // true if the result is one tree
+    int component_count() { return comps; }     // number of trees
 
     vector<array<ll, 3>> edges() { // the chosen edges {par[v], v, w}
         vector<array<ll, 3>> res;

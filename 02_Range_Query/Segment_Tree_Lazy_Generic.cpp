@@ -1,12 +1,15 @@
-// Use when: range update + range query beyond add / sum: a[i] = b*a[i] + c, assign, max subarray.
-// Usage: struct M { // range a[i] = a*a[i] + b, range sum (mod 998244353)
+// Use when:
+//   - "a[i] = b * a[i] + c on [l, r]" + "sum of a[l..r] mod p" (the M below)
+//   - range assign / range add with range min, max, sum, or max subarray sum
+//   - "first index where the prefix sum exceeds x" under range updates (max_right)
+// Usage: LazySeg<M> t(v) · 0-based [l, r)  where M is e.g.:
+//        struct M { // range a[i] = a*a[i] + b, range sum (mod 998244353)
 //            struct S { ll sum, len; };  struct F { ll a, b; };
 //            static S op(S x, S y) { return {(x.sum + y.sum) % MOD, x.len + y.len}; }
 //            static S e() { return {0, 0}; }
 //            static S mapping(F f, S x) { return {(f.a * x.sum + f.b * x.len) % MOD, x.len}; }
 //            static F composition(F f, F g) { return {f.a * g.a % MOD, (f.a * g.b + f.b) % MOD}; }
 //            static F id() { return {1, 0}; } };   // leaves start as S{a[i], 1}
-//        LazySeg<M> t(v); t.apply(l, r, F{a, b}); t.prod(l, r).sum; · 0-based [l, r)
 // Note: composition(f, g) = "g first, then f". Keep len (or whatever mapping needs) inside S.
 
 #include <bits/stdc++.h>
@@ -35,12 +38,12 @@ template <class M> struct LazySeg {
     void push(int k) { all_apply(2 * k, lz[k]), all_apply(2 * k + 1, lz[k]), lz[k] = M::id(); }
     void push_to(int p) { for (int i = lg; i >= 1; i--) push(p >> i); }
 
-    void set(int p, const S &x) {
+    void set(int p, const S &x) { // a[p] = x
         push_to(p += sz), d[p] = x;
         for (int i = 1; i <= lg; i++) pull(p >> i);
     }
-    S get(int p) { return push_to(p += sz), d[p]; }
-    void apply(int p, const F &f) {
+    S get(int p) { return push_to(p += sz), d[p]; } // returns a[p]
+    void apply(int p, const F &f) { // a[p] = f(a[p])
         push_to(p += sz), d[p] = M::mapping(f, d[p]);
         for (int i = 1; i <= lg; i++) pull(p >> i);
     }
@@ -50,7 +53,7 @@ template <class M> struct LazySeg {
             if (((r >> i) << i) != r) push((r - 1) >> i);
         }
     }
-    S prod(int l, int r) {
+    S prod(int l, int r) { // returns op of a[l..r), e() if empty
         if (l == r) return M::e();
         push_range(l += sz, r += sz);
         S sl = M::e(), sr = M::e();
@@ -60,8 +63,8 @@ template <class M> struct LazySeg {
         }
         return M::op(sl, sr);
     }
-    S all_prod() { return d[1]; }
-    void apply(int l, int r, const F &f) {
+    S all_prod() { return d[1]; } // returns op of the whole array
+    void apply(int l, int r, const F &f) { // a[i] = f(a[i]) for i in [l, r)
         if (l == r) return;
         push_range(l += sz, r += sz);
         for (int a = l, b = r; a < b; a >>= 1, b >>= 1) {

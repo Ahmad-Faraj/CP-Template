@@ -1,6 +1,8 @@
-// Use when: "are these two trees the same shape", rooted or unrooted.
-// Usage: canonical_rooted(adj, r) == canonical_rooted(adj2, r2); canonical_unrooted(adj, n);
-// Time: O(n * height) time AND memory: a 5e4 path: 5.6 s / 2.5 GB - deep trees need hashing.
+// Use when:
+//   - "are these two trees the same up to renumbering", rooted or not
+//   - group subtrees by shape
+// Note: canonical_unrooted needs nodes 1..n. O(n * height) time AND memory: a 5e4 path takes
+//       5.6 s / 2.5 GB - deep trees need hashing.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -15,7 +17,7 @@ string canonical_rooted(const vector<vector<int>> &adj, int node, int par = -1) 
     return ret + ")";
 }
 
-string node_rep(vector<vector<string>> &rep, int node) {
+string node_rep(vector<vector<string>> &rep, int node) { // internal
     sort(rep[node].begin(), rep[node].end());
     string ret = "(";
     for (auto &c : rep[node]) ret += c;

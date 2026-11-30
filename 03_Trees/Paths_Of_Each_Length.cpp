@@ -1,7 +1,7 @@
-// Use when: for every k the number of pairs at distance k; pairs with dist in [L, R]
-//           (CSES 2080 / 2081), sum of f(dist(u, v)) over all pairs.
-// Usage: Paths_Of_Each_Length T(n); auto c = T.solve();  // c[k] pairs u != v at dist k, c[0] = n
-// Time: O(n log^2 n) · Indexing: 1-based nodes
+// Use when:
+//   - number of paths of length exactly k (CSES 2080), of length in [k1, k2] (CSES 2081)
+//   - sum of f(dist(u, v)) over all pairs: $\sum_k f(k) c_k$
+// Note: 1-based. c has size n and c[0] = n.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -13,7 +13,7 @@ struct Paths_Of_Each_Length {
     Paths_Of_Each_Length(int n) : n(n), adj(n + 1) {}
     void add_edge(int u, int v) { adj[u].push_back(v), adj[v].push_back(u); }
 
-    static void dft(vector<complex<double>> &a) {
+    static void dft(vector<complex<double>> &a) { // internal: FFT
         int m = a.size(), L = __builtin_ctz(m);
         static vector<complex<long double>> R(2, 1);
         static vector<complex<double>> rt(2, 1);
@@ -55,7 +55,7 @@ struct Paths_Of_Each_Length {
         return r;
     }
 
-    vector<ll> solve() {
+    vector<ll> solve() { // returns c[k] = pairs u < v at distance k, c[0] = n
         vector<ll> ans(n > 1 ? n : 1, 0);
         vector<int> done(n + 1, 0), sz(n + 1), par(n + 1), dep(n + 1), comp;
         // collect the nodes of the current component reachable from s (not done), with depths

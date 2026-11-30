@@ -1,8 +1,7 @@
-// Use when: undirected edges added one by one, number of bridges after each add (no deletions)
-// Usage: ob.count_bridges(); ob.is_bridge(u, v) (u-v already added)
-//        0-based; OnlineBridges(n + 1) for 1-based
-// Time: O(n log n + m) total
-// Note: recursive, depth up to n.
+// Use when:
+//   - edges arrive one at a time, print the number of bridges after each (no deletions)
+//   - "is this road still critical, given the roads built so far"
+// Note: 0-based; 1-based input: OnlineBridges(n + 1). Recursive, depth up to n.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -27,17 +26,17 @@ struct OnlineBridges {
         }
     }
 
-    int find_2ecc(int v) {
+    int find_2ecc(int v) { // internal
         if (v == -1) return -1;
         return dsu_2ecc[v] == v ? v : dsu_2ecc[v] = find_2ecc(dsu_2ecc[v]);
     }
 
-    int find_cc(int v) {
+    int find_cc(int v) { // internal
         v = find_2ecc(v);
         return dsu_cc[v] == v ? v : dsu_cc[v] = find_cc(dsu_cc[v]);
     }
 
-    void make_root(int v) {
+    void make_root(int v) { // internal
         v = find_2ecc(v);
         int root = v, child = -1;
         int comp_size = dsu_cc_size[find_cc(v)];
@@ -51,7 +50,7 @@ struct OnlineBridges {
         dsu_cc_size[root] = comp_size;
     }
 
-    void merge_path(int a, int b) {
+    void merge_path(int a, int b) { // internal
         lca_iter++;
         vector<int> path_a, path_b;
         int lca = -1;
@@ -112,7 +111,7 @@ struct OnlineBridges {
 
     int count_bridges() const { return bridges; }
 
-    bool is_bridge(int u, int v) {
+    bool is_bridge(int u, int v) { // u-v must be an added edge
         u = find_2ecc(u);
         v = find_2ecc(v);
         return u != v;

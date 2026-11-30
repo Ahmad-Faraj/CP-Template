@@ -1,6 +1,8 @@
-// Use when: max subarray sum inside a[l..r] with point updates (SPOJ GSS1 / GSS3, CSES 1190).
-// Usage: Segment_Tree_Max_Subarray st(a); st.query(l, r).best;  // .sum .pre .suf · 0-based [l, r]
-// Note: pieces are NON-empty; for "empty allowed" take max(0, answer).
+// Use when:
+//   - "max subarray sum in a[l..r]" with point changes (SPOJ GSS1 / GSS3)
+//   - "max subarray sum of the whole array after each update" (CSES 1190)
+// Note: 0-based [l, r]. The run is NON-empty (all negative -> the largest element); if empty
+//       is allowed take max(0, answer).
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -33,10 +35,10 @@ struct Segment_Tree_Max_Subarray {
         for (int i = n - 1; i >= 1; i--) t[i] = merge(t[2 * i], t[2 * i + 1]);
     }
 
-    void set(int i, ll v) {
+    void set(int i, ll v) { // a[i] = v
         for (t[i += n] = leaf(v), i >>= 1; i >= 1; i >>= 1) t[i] = merge(t[2 * i], t[2 * i + 1]);
     }
-    Node query(int l, int r) { // left-to-right order is kept
+    Node query(int l, int r) { // returns {sum, pre, suf, best} of a[l..r]
         Node L, R;
         for (l += n, r += n + 1; l < r; l >>= 1, r >>= 1) {
             if (l & 1) L = merge(L, t[l++]);
@@ -44,8 +46,8 @@ struct Segment_Tree_Max_Subarray {
         }
         return merge(L, R);
     }
-    ll max_subarray(int l, int r) { return query(l, r).best; }
-    ll max_prefix(int l, int r) { return query(l, r).pre; }
-    ll max_suffix(int l, int r) { return query(l, r).suf; }
-    ll sum(int l, int r) { return query(l, r).sum; }
+    ll max_subarray(int l, int r) { return query(l, r).best; } // returns max run sum
+    ll max_prefix(int l, int r) { return query(l, r).pre; }    // returns max a[l..x] sum
+    ll max_suffix(int l, int r) { return query(l, r).suf; }    // returns max a[x..r] sum
+    ll sum(int l, int r) { return query(l, r).sum; }           // returns a[l] + ... + a[r]
 };

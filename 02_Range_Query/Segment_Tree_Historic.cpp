@@ -1,8 +1,10 @@
-// Use when: range add on a[], plus questions about a's PAST values: tick() does hist[i] += a[i]
-//           for all i (sum with hist_sum), hist_max(l, r) = largest a[i] ever. Classic: sum of
-//           f(x..y) over subarrays inside [l, r]: sweep y, a[x] = f(x..y), tick(); at y = r
-//           read hist_sum(l, r).
-// Usage: Segment_Tree_Historic st(a) · 1-based [l, r] · Note: hist_sum ~ ticks * value: overflow
+// What: range add array that also gives hist_sum (a[i] summed over all tick() moments) and
+//       hist_max (the largest value a[i] ever had).
+// Use when:
+//   - sum of f(x..y) over ALL subarrays inside [l, r] (offline): sweep y, keep a[x] = f(x..y)
+//     with range adds, tick() after each y; at y = r answer hist_sum(l, r)
+//   - "largest value position i ever had" under range adds
+// Note: 1-based. hist_sum grows like ticks * value: watch overflow.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -31,12 +33,15 @@ struct Segment_Tree_Historic {
         if (n) build(1, 1, n, &a);
     }
 
+    // a[l..r] += x
     void add(int l, int r, ll x) { if (l <= r) upd(1, 1, n, l, r, Tag{x, 0, 0, x > 0 ? x : 0}); }
+    // hist[i] += a[i], i in [l, r]
     void tick(int l, int r) { if (l <= r) upd(1, 1, n, l, r, Tag{0, 1, 0, 0}); }
-    void tick() { tick(1, n); }
-    ll sum(int l, int r) { return l > r ? 0 : qs(1, 1, n, l, r, 0); }
-    ll hist_sum(int l, int r) { return l > r ? 0 : qs(1, 1, n, l, r, 1); }
-    ll max(int l, int r) { return l > r ? NEG : qm(1, 1, n, l, r, 0); }
+    void tick() { tick(1, n); } // hist[i] += a[i] for all i
+    ll sum(int l, int r) { return l > r ? 0 : qs(1, 1, n, l, r, 0); } // returns sum a[l..r]
+    ll hist_sum(int l, int r) { return l > r ? 0 : qs(1, 1, n, l, r, 1); } // returns sum hist[l..r]
+    ll max(int l, int r) { return l > r ? NEG : qm(1, 1, n, l, r, 0); } // returns max a[l..r]
+    // returns max value ever in [l, r]
     ll hist_max(int l, int r) { return l > r ? NEG : qm(1, 1, n, l, r, 1); }
 
   private:

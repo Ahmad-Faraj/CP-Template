@@ -1,5 +1,7 @@
-// Use when: definite integral of f over [a, b] (area under a curve).
-// Usage: simpson_integration(f, a, b [, n = 1e6]);   // f = [](double x) { ... }
+// Use when:
+//   - area of a region bounded by curves: integrate top(x) - bottom(x)
+//   - volume of a solid of revolution: integrate pi * f(x)^2
+//   - probability / expected value with a continuous density
 // Note: f must be finite on all of [a, b] (both ends are used). n ~ 1e4 is enough for smooth f.
 
 #include <bits/stdc++.h>

@@ -1,7 +1,10 @@
-// Use when: two states per item, pairwise rules "a or b", "not both", "if a then b" (CSES 1684)
-// Usage: s.addOR(a, af, b, bf) = (x_a == af) OR (x_b == bf); also addXOR, add (if a then b)
-//        if (s.ok()) s.res[a]; force x_a = f: addOR(a, f, a, f) · 0-based vars, af / bf in {0, 1}
-// Note: recursive over 2 * vars nodes: long implication chains need a big stack.
+// Use when:
+//   - each item has two states (on/off, left/right, team A/B) and rules involve two items
+//   - rules like "a or b", "not both a and b", "if a then b", "exactly one of a, b"
+//     (CSES 1684 Giant Pizza)
+//   - binary search on an answer + check "can every item pick a side?"
+// Usage: force x_a = f with addOR(a, f, a, f) · 0-based
+// Note: recursive over 2 * n nodes: long implication chains need a big stack.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -49,7 +52,7 @@ struct Two_SAT {
         for (int v : gt[u])
             if (comp[v] == -1) dfs2(v, c);
     }
-    bool ok() {
+    bool ok() { // returns true if all rules can hold; then res[v] = value of x_v
         vis.assign(n, false);
         comp.assign(n, -1);
         for (int i = 0; i < n; ++i)

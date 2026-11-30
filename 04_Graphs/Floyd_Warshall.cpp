@@ -1,6 +1,9 @@
-// Use when: all-pairs shortest paths, n up to ~500
-// Usage: Floyd<ll> f(n); f.build() once after edges; f.get(u, v); f.path(u, v) · 1-based
-//        f.add_edge_after_build(u, v, w) O(n^2); unreachable = INF: test with is_inf
+// Use when:
+//   - many "distance from a to b" queries on a small graph, n up to ~500
+//   - negative edges allowed; detect negative cycles and which pairs they spoil
+//   - a new edge is added later and all distances must be updated (add_edge_after_build)
+// Note: 1-based; build() first. add_edge is one-way unless bidirectional = true.
+// Note: test unreachable with is_inf(d).
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -18,14 +21,14 @@ template <typename T = ll> struct Floyd {
         for (int i = 1; i <= n; i++) dist[i][i] = 0, nxt[i][i] = i;
     }
 
-    static bool is_inf(T d) { return d >= INF; }
+    static bool is_inf(T d) { return d >= INF; } // true = unreachable
 
     void add_edge(int u, int v, T w, bool bidirectional = false) { // before build()
         if (w < dist[u][v]) dist[u][v] = w, nxt[u][v] = v;
         if (bidirectional && w < dist[v][u]) dist[v][u] = w, nxt[v][u] = u;
     }
 
-    void build() {
+    void build() { // all pairs, O(n^3); call once after the edges
         for (int k = 1; k <= n; k++)
             for (int u = 1; u <= n; u++) {
                 if (is_inf(dist[u][k])) continue;
@@ -40,7 +43,7 @@ template <typename T = ll> struct Floyd {
             }
     }
 
-    T get(int u, int v) { return dist[u][v]; }
+    T get(int u, int v) { return dist[u][v]; } // returns the u..v distance
 
     bool has_negative_cycle() { // a node reachable back to itself at negative cost
         for (int i = 1; i <= n; i++)
@@ -67,6 +70,7 @@ template <typename T = ll> struct Floyd {
         return p;
     }
 
+    // adds an edge and updates every distance, O(n^2)
     void add_edge_after_build(int u, int v, T w, bool bidirectional = false) {
         auto relax = [&](int a, int b, T weight) {
             if (weight >= dist[a][b]) return;

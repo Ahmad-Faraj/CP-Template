@@ -1,5 +1,7 @@
-// Use when: rank of a value, k-th element of a changing set, count smaller elements so far.
-// Usage: ordered_set<int> s; *s.find_by_order(k); s.order_of_key(x);   // k-th (0-based), #< x
+// Use when:
+//   - rank of a value, k-th element of a changing set
+//   - "how many earlier elements are smaller / larger" (count inversions online)
+// Usage: *s.find_by_order(k) = k-th smallest (0-based); s.order_of_key(x) = #elements < x
 // Note: ordered_multiset: find / erase(value) fail and lower / upper_bound are swapped;
 //       erase one copy with multiset_erase(m, x).
 

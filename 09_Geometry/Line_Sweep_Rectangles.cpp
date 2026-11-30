@@ -1,5 +1,6 @@
-// Use when: area of the union of n axis-aligned rectangles (CSES 1741 Area of Rectangles)
-// Usage: Rect_Union ru; ll a = ru.area(rects); // Rectangle{x1, y1, x2, y2}, x1 <= x2, y1 <= y2
+// Use when:
+//   - area of the union of rectangles (CSES 1741 Area of Rectangles)
+// Usage: Rectangle(x1, y1, x2, y2) with x1 <= x2, y1 <= y2
 // Note: intersect() returns Rectangle() (all 0) when two rectangles only touch.
 
 #include <bits/stdc++.h>
@@ -23,7 +24,7 @@ struct Rect_Union {
     vector<Node> tree;
     vector<ll> sorted, interval;
 
-    void build(int x, int a, int b) {
+    void build(int x, int a, int b) { // internal
         tree[x] = Node();
         if (a == b) {
             tree[x].sum = interval[a];
@@ -33,8 +34,8 @@ struct Rect_Union {
         build(x * 2 + 1, (a + b) / 2 + 1, b);
         tree[x].sum = tree[x * 2].sum + tree[x * 2 + 1].sum;
     }
-    ll ask(int x) { return tree[x].prob ? tree[x].sum : tree[x].ans; }
-    void update(int x, int a, int b, int st, int en, int v) {
+    ll ask(int x) { return tree[x].prob ? tree[x].sum : tree[x].ans; } // internal
+    void update(int x, int a, int b, int st, int en, int v) { // internal
         if (st > b || en < a) return;
         if (a >= st && b <= en) {
             tree[x].prob += v;
@@ -45,7 +46,7 @@ struct Rect_Union {
         tree[x].ans = ask(x * 2) + ask(x * 2 + 1);
     }
 
-    ll area(const vector<Rectangle> &rects) {
+    ll area(const vector<Rectangle> &rects) { // returns the union area
         sorted.clear();
         for (auto &R : rects) sorted.push_back(R.y1), sorted.push_back(R.y2);
         sort(sorted.begin(), sorted.end());

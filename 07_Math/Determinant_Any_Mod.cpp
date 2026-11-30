@@ -1,6 +1,8 @@
-// Use when: det(A) mod a composite m (spanning trees mod m), or a real determinant.
-// Usage: Determinant_Any_Mod::det_mod(a, m) (m up to ~4e18) | det_real(a) (long double)
-// Time: det_mod O(n^3 log m) · Note: det_real treats |pivot| < 1e-12 as zero.
+// Use when:
+//   - number of spanning trees of a graph mod a composite m: det of (degree - adjacency)
+//     with row and column 0 removed
+//   - determinant of an integer matrix mod m, or a real matrix (volume, solvability)
+// Note: det_mod: m up to ~4e18. det_real treats |pivot| < 1e-12 as zero.
 
 #include <bits/stdc++.h>
 using namespace std;

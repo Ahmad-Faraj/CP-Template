@@ -1,7 +1,9 @@
-// Use when: "sum on [l, r] with point updates", counting inversions, k-th smallest by prefix sum.
-// Usage: FenwickTree<> ft(n);  ft.lower_bound(x) = first i with sum(1..i) >= x · 1-based
-//        FenwickTree<false> for 0-based
-// Note: after update_range() read a point with sum(idx); never call sum(l, r).
+// Use when:
+//   - sum on [l, r] with point updates
+//   - counting inversions (count earlier values greater than a[i])
+//   - k-th smallest of a multiset of small values: cnt[v]++, then lower_bound(k)
+// Note: 1-based (FenwickTree<false>: 0-based). After update_range() read a point with sum(idx);
+//       never call sum(l, r).
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,7 +1,9 @@
-// Use when: "which roads, if closed, disconnect the network", tree of the parts between bridges
-// Usage: b.run(); b.bridge_list; b.component_of(u) (1..component_count); b.bridge_tree()
-//        1-based
-// Note: run() is recursive: big stack near 2e5.
+// Use when:
+//   - "which roads, if closed, disconnect the network" (CSES 2076 Necessary Roads)
+//   - "add the fewest edges so no single edge removal disconnects": use leaves of bridge_tree()
+//   - questions about u, v that only depend on the bridges between them
+// Usage: b.run() first · 1-based
+// Note: run() is recursive: big stack near 2e5. Parallel edges are handled.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -38,7 +40,7 @@ struct Bridges {
         }
     }
 
-    void label_components() {
+    void label_components() { // internal, called by run()
         for (int s = 1; s <= n; s++) {
             if (comp[s]) continue;
             comp[s] = ++comp_count;
@@ -62,9 +64,9 @@ struct Bridges {
         label_components();
     }
 
-    int bridge_count() { return (int)bridge_list.size(); }
-    int component_count() { return comp_count; }
-    int component_of(int u) { return comp[u]; }
+    int bridge_count() { return (int)bridge_list.size(); } // number of bridges
+    int component_count() { return comp_count; } // pieces after cutting all bridges
+    int component_of(int u) { return comp[u]; } // piece id of u, 1..component_count()
     bool is_bridge(int u, int v) { return comp[u] != comp[v]; } // for an edge u-v that exists
 
     vector<vector<int>> bridge_tree() { // the tree over two-edge-connected components

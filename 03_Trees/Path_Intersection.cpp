@@ -1,8 +1,9 @@
-// Use when: is x on path u-v, common part of paths a-b and c-d, "do these nodes lie on one path",
-//           how many of k paths use each node / edge.
-// Usage: T.build(root); T.intersect(a, b, c, d) -> {-1, -1} if empty; T.merge(p, q) = one path
-//        through all 4 ends, {-1, -1} if none; "one path?": fold merge from {0, 0} over {v, v}
-//        T.edge_cover(paths)[v] = #paths using edge (v, parent v) · 1-based
+// Use when:
+//   - "is node x on the route from u to v"
+//   - common part of paths a-b and c-d
+//   - "do all these k nodes lie on one simple path"
+//   - for each node, how many of m paths pass through it (CSES 1136)
+// Note: 1-based; build(root) before the methods.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -39,7 +40,7 @@ struct Path_Intersection {
 
     bool is_anc(int a, int u) { return tin[a] <= tin[u] && tout[u] <= tout[a]; } // a above u
 
-    int lca(int u, int v) {
+    int lca(int u, int v) { // returns the lowest common ancestor
         if (is_anc(u, v)) return u;
         if (is_anc(v, u)) return v;
         for (int k = LOG - 1; k >= 0; k--)
@@ -47,13 +48,15 @@ struct Path_Intersection {
         return up[0][u];
     }
 
+    // returns the number of edges on the path u..v
     int dist(int u, int v) { return dep[u] + dep[v] - 2 * dep[lca(u, v)]; }
 
-    bool on_path(int x, int u, int v) {
+    bool on_path(int x, int u, int v) { // returns true if x lies on the path u-v
         int l = lca(u, v);
         return is_anc(l, x) && (is_anc(x, u) || is_anc(x, v));
     }
 
+    // returns the common part of paths a-b and c-d as a path {x, y}, {-1, -1} if empty
     pair<int, int> intersect(int a, int b, int c, int d) {
         int cand[4] = {lca(a, c), lca(a, d), lca(b, c), lca(b, d)};
         sort(cand, cand + 4, [&](int x, int y) { return dep[x] > dep[y]; });
@@ -62,6 +65,8 @@ struct Path_Intersection {
         return {x, y};
     }
 
+    // returns one path through all 4 ends of p and q, {-1, -1} if none; {0, 0} = nothing yet
+    // "one path?": m = {0, 0}; for each v: m = merge(m, {v, v}); yes iff m.first != -1
     pair<int, int> merge(pair<int, int> p, pair<int, int> q) {
         if (p.first == 0) return q;
         if (q.first == 0) return p;
@@ -76,6 +81,7 @@ struct Path_Intersection {
         return {-1, -1};
     }
 
+    // returns cnt[v] = number of paths using the edge (v, parent of v)
     vector<int> edge_cover(const vector<pair<int, int>> &paths) {
         vector<int> cnt(n + 1, 0);
         for (auto [u, v] : paths) cnt[u]++, cnt[v]++, cnt[lca(u, v)] -= 2;
@@ -84,6 +90,7 @@ struct Path_Intersection {
         return cnt;
     }
 
+    // returns cnt[v] = number of paths through node v
     vector<int> node_cover(const vector<pair<int, int>> &paths) {
         vector<int> cnt(n + 1, 0);
         int root = order[0];
@@ -96,6 +103,7 @@ struct Path_Intersection {
         return cnt;
     }
 
+    // returns the number of edges used by at least one path
     int union_edges(const vector<pair<int, int>> &paths) {
         auto cnt = edge_cover(paths);
         int r = 0;

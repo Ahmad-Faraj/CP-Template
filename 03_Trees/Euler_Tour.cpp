@@ -1,6 +1,7 @@
-// Use when: update a node, query the subtree of u (CSES 1137), "is u an ancestor of v".
-// Usage: Euler_Tour E(n); E.build(root);  // subtree of u = positions [start[u], finish[u]]
-// Indexing: 1-based nodes and positions · Note: recursive: big stack for a 2e5 path.
+// Use when:
+//   - change a node's value, sum of u's subtree (CSES 1137): Fenwick over positions
+//   - "is u an ancestor of v"
+// Note: 1-based nodes and positions. Recursive: big stack for a 2e5 path.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -17,7 +18,7 @@ struct Euler_Tour {
         adj[v].push_back(u);
     }
 
-    void euler_tour(int src, int par) {
+    void euler_tour(int src, int par) { // internal
         start[src] = ++timer;
         order[timer] = src;
         for (int child : adj[src])
@@ -33,6 +34,7 @@ struct Euler_Tour {
             if (!start[v]) euler_tour(v, 0);
     }
 
+    // returns true if u is above v (or u == v)
     bool is_ancestor(int u, int v) { return start[u] <= start[v] && finish[v] <= finish[u]; }
 
     template <class T> vector<T> flatten(const vector<T> &val) { // val[u] -> out[start[u]]

@@ -1,5 +1,7 @@
-// Use when: number of palindromic substrings in s[l..r] (CF 245H, offline) or the longest one.
-// Usage: pq.count_offline(queries) with {l, r}; auto [st, ln] = pq.longest(l, r) · 0-based [l, r]
+// Use when:
+//   - many queries "how many palindromic substrings in s[l..r]" (CF 245H)
+//   - many queries "longest palindrome inside s[l..r]"
+// Note: 0-based [l, r].
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -26,7 +28,7 @@ struct Palindrome_Range_Queries {
         build(sp1, d1), build(sp2, d2);
     }
 
-    void build(vector<vector<int>> &sp, const vector<int> &d) {
+    void build(vector<vector<int>> &sp, const vector<int> &d) { // internal
         int LOG = 1;
         while ((1 << LOG) <= n) LOG++;
         sp.assign(LOG, vector<int>(n));
@@ -37,6 +39,7 @@ struct Palindrome_Range_Queries {
                 sp[k][i] = d[a] >= d[b] ? a : b;
             }
     }
+    // internal: index of the max d[] in [l, r]
     int arg_max(const vector<vector<int>> &sp, const vector<int> &d, int l, int r) {
         int k = 31 - __builtin_clz((unsigned)(r - l + 1));
         int a = sp[k][l], b = sp[k][r - (1 << k) + 1];

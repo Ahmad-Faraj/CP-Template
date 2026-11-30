@@ -1,9 +1,10 @@
-// Use when: many "is q inside the convex polygon" queries, farthest pair, narrowest width,
-//           A + B = {a + b} (A - B contains the origin <=> they touch), cut a polygon by a line
-// Usage: in_convex(h, q) (2 in, 1 border, 0 out); diameter2(h) squared; min_width(h)
-//        minkowski_sum(A, B); cut_polygon(poly, a, b) keeps LEFT of a -> b
-//        h, A, B: convex, CCW, no three collinear (Convex_Hull_2 output)
-// Note: |coordinates| <= 1e9 (minkowski_sum: <= 5e8).
+// Use when:
+//   - many "is q inside the convex polygon" queries (O(log n) each)
+//   - farthest pair of points (run on the hull), narrowest width of a polygon
+//   - do two convex polygons touch: A + (-B) contains the origin (minkowski_sum)
+//   - keep the part of a polygon on one side of a line
+// Note: h must be convex, CCW, no 3 collinear (Convex_Hull_2).
+// Note: |coordinates| <= 1e9 (minkowski_sum: <= 5e8). cut_polygon returns long double points.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -31,9 +32,9 @@ struct PTD {
     long double x, y;
 };
 
-int sgn_ll(ll v) { return (v > 0) - (v < 0); }
+int sgn_ll(ll v) { return (v > 0) - (v < 0); } // returns -1, 0 or 1
 
-bool on_segment_ll(PT a, PT b, PT q) {
+bool on_segment_ll(PT a, PT b, PT q) { // true if q lies on segment a-b
     return cross(a, b, q) == 0 && min(a.x, b.x) <= q.x && q.x <= max(a.x, b.x) &&
            min(a.y, b.y) <= q.y && q.y <= max(a.y, b.y);
 }
@@ -60,7 +61,7 @@ int in_convex(const vector<PT> &h, PT q) {
     return 2;
 }
 
-ll diameter2(const vector<PT> &h) {
+ll diameter2(const vector<PT> &h) { // returns the SQUARED largest distance between vertices
     int n = h.size();
     if (n <= 1) return 0;
     if (n == 2) return norm2(h[0] - h[1]);
@@ -128,7 +129,7 @@ vector<PTD> cut_polygon(const vector<PT> &p, PT a, PT b) {
     return res;
 }
 
-long double area(const vector<PTD> &p) {
+long double area(const vector<PTD> &p) { // returns the area (for cut_polygon output)
     long double s = 0;
     for (size_t i = 0; i < p.size(); i++) {
         const PTD &u = p[i], &v = p[(i + 1) % p.size()];

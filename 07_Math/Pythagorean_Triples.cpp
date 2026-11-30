@@ -1,30 +1,33 @@
-// Use when: integer right triangles a^2 + b^2 = c^2 with c <= N: list them, or count up to 1e12.
-// Usage: Pythagorean_Triples::for_each_primitive(N, f) / for_each_triple(N, f), f(a, b, c);
-//        count_primitive(N), count_all(N) count unordered {a, b}
-// Time: count_all O(N^(3/4)), ~2 s at 1e10 · Note: a = m^2 - n^2 is odd, so a may be > b.
+// Use when:
+//   - list / loop over all right triangles with integer sides and hypotenuse <= N
+//   - count them for N up to 1e10 (count_all) without listing
+//   - "primitive" = gcd(a, b, c) = 1: for_each_primitive / count_primitive
+// Note: a may be > b (15, 8, 17); each unordered {a, b} once. count_all O(N^(3/4)), ~2 s at 1e10.
 
 #include <bits/stdc++.h>
 using namespace std;
 using ll = long long;
 
 struct Pythagorean_Triples {
+    // f(a, b, c) for every triple with gcd 1 and c <= N
     template <class F> static void for_each_primitive(ll N, F f) {
         for (ll m = 2; m * m + 1 <= N; m++)
             for (ll n = 1 + (m & 1); n < m && m * m + n * n <= N; n += 2)
                 if (__gcd(m, n) == 1) f(m * m - n * n, 2 * m * n, m * m + n * n);
     }
+    // f(a, b, c) for every triple with c <= N (multiples included)
     template <class F> static void for_each_triple(ll N, F f) {
         for_each_primitive(N, [&](ll a, ll b, ll c) {
             for (ll k = 1; k * c <= N; k++) f(k * a, k * b, k * c);
         });
     }
-    static ll isq(ll n) {
+    static ll isq(ll n) { // floor(sqrt(n))
         ll r = (ll)sqrtl((long double)n);
         while (r > 0 && r * r > n) r--;
         while ((r + 1) * (r + 1) <= n) r++;
         return r;
     }
-    static ll count_primitive(ll N) {
+    static ll count_primitive(ll N) { // #primitive triples with c <= N
         if (N < 5) return 0;
         ll M = isq(N);
         vector<int> spf(M + 1, 0);
@@ -55,7 +58,7 @@ struct Pythagorean_Triples {
         }
         return total;
     }
-    static ll count_all(ll N) { // sum over k of count_primitive(N / k), grouped by N / k
+    static ll count_all(ll N) { // #all triples with c <= N
         ll total = 0;
         for (ll k = 1; k <= N;) {
             ll v = N / k, k2 = N / v;

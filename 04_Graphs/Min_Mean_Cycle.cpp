@@ -1,8 +1,8 @@
-// Use when: min over directed cycles of (sum of w) / (length), "least average cost per step"
-// Usage: auto [num, den] = g.solve(); g.has_cycle; g.cycle = c0 -> c1 -> ... (c0 not repeated)
-//        1-based; max mean: negate weights, then negate num
+// Use when:
+//   - "least average cost per step" on a loop that is repeated forever
+//   - largest average: negate the weights, then negate num
+// Note: 1-based. Check g.has_cycle (false = DAG). |w| * n must fit in long long.
 // Time: O(n m), memory O(n^2) (n <= ~2000)
-// Note: |w| * n must fit in long long.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -15,7 +15,7 @@ struct Min_Mean_Cycle {
     int n;
     vector<array<ll, 3>> edges; // {u, v, w}
     bool has_cycle = false;
-    vector<int> cycle;
+    vector<int> cycle; // c0 -> c1 -> ... -> c0, c0 not repeated
 
     Min_Mean_Cycle(int n) : n(n) {}
 

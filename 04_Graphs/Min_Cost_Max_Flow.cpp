@@ -1,8 +1,10 @@
-// Use when: send the max (or goal) flow at least cost, assignment with costs
-// Usage: MCMF F(n); F.add_edge(u, v, cap, cost, id); auto [flow, cost] = F.solve(s, t, goal) once
-//        F.flow_through[id]; nodes 0..n+9 valid; max cost: add -cost, negate
-// Time: O(F * E log V), F = total flow sent
+// Use when:
+//   - assign workers to jobs with costs, each worker / job used at most cap times
+//   - send k units through a network as cheaply as possible (goal = k)
+//   - max total profit: add edges with -profit, negate the cost
+// Note: call solve once. Nodes 0..n+9; F.flow_through[id] = flow on edge id.
 // Note: no negative cycles, no negative cost on undirected edges. Recursion path-length deep.
+// Time: O(F * E log V), F = total flow sent
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -45,7 +47,7 @@ struct MCMF {
         mxid = max(mxid, id);
         if (!directed) add_edge(v, u, cap, cost, -1, true);
     }
-    bool dijkstra() {
+    bool dijkstra() { // internal
         par.assign(n, -1);
         d.assign(n, inf);
         priority_queue<pair<T, T>, vector<pair<T, T>>, greater<pair<T, T>>> q;
@@ -75,7 +77,7 @@ struct MCMF {
         return d[t] != inf;
     }
 
-    T send_flow(int v, T cur) {
+    T send_flow(int v, T cur) { // internal
         if (par[v] == -1) return cur;
         int id = par[v];
         int u = e[id].u;

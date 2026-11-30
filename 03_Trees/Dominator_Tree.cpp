@@ -1,7 +1,10 @@
-// Use when: "nodes that every path from the source to v visits", "removing which single node
-//           disconnects v from the source".
-// Usage: Dominator_Tree d(n); auto idom = d.build(root); d.dominates(a, b); · 1-based
-// Handles: unreachable nodes (idom = -1), idom[root] = root.
+// What: directed graph + source s: idom[v] = the nearest node (other than v) that EVERY path from
+//       s to v must pass through. Following idom from v up to s lists all such nodes.
+// Use when:
+//   - "nodes that every path from s to v visits"
+//   - "removing which single node cuts v off from s"
+//   - cities that every route 1 -> n must pass (CSES 1703)
+// Note: 1-based, directed. idom[s] = s; v unreachable from s: idom[v] = -1.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -77,8 +80,9 @@ struct Dominator_Tree {
         return idom;
     }
 
+    // returns true if v is reachable from s
     bool reachable(int v) const { return idom[v] != -1; }
-    bool dominates(int a, int b) const {
+    bool dominates(int a, int b) const { // returns true if every path s -> b passes a
         if (!reachable(a) || !reachable(b)) return false;
         return tin[a] <= tin[b] && tout[b] <= tout[a];
     }

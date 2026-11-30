@@ -1,8 +1,9 @@
-// Use when: the answer is a degree-d polynomial in n, n up to 1e18: brute force d + 1 values,
-//           then evaluate; sum_{i<=n} i^k.
-// Usage: Lagrange_Interpolation L(mod);  L.eval_consecutive(y, x), y[i] = P(i), i = 0..d;
-//        L.eval(xs, ys, x) O(n^2);  L.power_sum(n, k)
-// Note: mod PRIME > #points. A sum of a degree-d polynomial has degree d + 1: give d + 2 samples.
+// Use when:
+//   - the answer is a polynomial in n of degree d: brute force f(0..d), then evaluate at n
+//   - $\sum_{i=1}^{n} i^k$ with n up to 1e18, k up to ~1e6: power_sum(n, k)
+//   - the sum of a degree-d polynomial is degree d + 1: give d + 2 samples
+// Usage: L.eval_consecutive(y, x), y[i] = P(i) for i = 0..d
+// Note: mod PRIME > #points. eval (any xs) is O(n^2); eval_consecutive is O(n).
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -12,6 +13,7 @@ struct Lagrange_Interpolation {
     ll mod;
     Lagrange_Interpolation(ll m = 1000000007) : mod(m) {}
 
+    // helpers: a mod p in [0, p), a * b, b^e
     ll norm(ll a) const { return ((a % mod) + mod) % mod; }
     ll mul(ll a, ll b) const { return (ll)((__int128)a * b % mod); }
     ll power(ll b, ll e) const {
@@ -45,6 +47,7 @@ struct Lagrange_Interpolation {
         return res;
     }
 
+    // P(x) for the polynomial through (xs[i], ys[i]), xs distinct
     ll eval(const vector<ll> &xs, const vector<ll> &ys, ll x) const {
         int n = (int)xs.size();
         x = norm(x);

@@ -1,5 +1,7 @@
-// Use when: LCA, distance, k-th ancestor (CSES 1687, 1688).
-// Usage: LCA g(n); g.add_edge(u, v); g.build(root);  // build once, after all edges · 1-based
+// Use when:
+//   - "boss k levels above employee x" (CSES 1687), "lowest common boss of a and b" (CSES 1688)
+//   - distance in edges between two nodes (CSES 1135)
+// Note: 1-based; node 0 is used as "above the root". build() after all edges.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -22,7 +24,7 @@ struct LCA {
         adj[v].push_back(u);
     }
 
-    void dfs(int root, int p = 0) {
+    void dfs(int root, int p = 0) { // internal
         vector<pair<int, int>> stack_{{root, p}};
         while (!stack_.empty()) {
             auto [u, parent] = stack_.back();

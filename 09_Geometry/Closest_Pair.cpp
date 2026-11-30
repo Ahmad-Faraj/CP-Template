@@ -1,6 +1,6 @@
-// Use when: minimum distance between any two of n integer points (CSES 2194)
-// Usage: auto [d2, i, j] = closest_pair(pts); // d2 SQUARED; i < j original 0-based; n < 2: -1
-// Note: |coordinates| <= 1e9.
+// Use when:
+//   - minimum distance between any two of n points (CSES 2194)
+// Note: d2 is SQUARED; i < j, 0-based; n < 2: i = -1. |coordinates| <= 1e9.
 
 #include <bits/stdc++.h>
 using namespace std;

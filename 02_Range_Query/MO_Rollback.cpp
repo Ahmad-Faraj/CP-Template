@@ -1,8 +1,9 @@
-// Use when: offline "[l, r]" queries where add is easy but remove is hard: max distance between
-//           equal values, components of edges l..r, "max cnt[x] * x" (JOI Historical Research).
-// Usage: MO_Rollback mo(n); mo.add_query(l, r);
-//        mo.run(add(i), snapshot() -> int, undo_to(s), answer())  · 0-based [l, r]
-// Time: O(n sqrt q) adds · Note: your structure must start empty.
+// Use when:
+//   - "max over x of cnt[x] * x on [l, r]" (JOI Historical Research)
+//   - max distance between two equal values inside [l, r]
+//   - components / bipartiteness using only edges l..r (DSU with undo)
+// Usage: mo.run(add(i), snapshot() -> int, undo_to(int s), answer() -> ll) · 0-based [l, r]
+// Note: your structure must start empty; run() leaves it empty again.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -15,8 +16,9 @@ struct MO_Rollback {
 
     MO_Rollback(int n) : n(n) {}
 
-    void add_query(int l, int r) { qs.push_back({l, r, (int)(qs.size())}); }
+    void add_query(int l, int r) { qs.push_back({l, r, (int)(qs.size())}); } // ask a[l..r]
 
+    // returns answers in the order add_query() was called
     template <typename Add, typename Snap, typename Roll, typename Get>
     vector<ll> run(Add add, Snap snapshot, Roll rollback, Get get) {
         vector<ll> ans(qs.size());

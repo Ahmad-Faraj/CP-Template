@@ -1,7 +1,9 @@
-// Use when: closest fraction to p / q with denominator <= N; binary search over fractions:
-//           smallest a / b (a, b <= N) with pred true, pred false...false true...true as it grows;
-//           continued fraction of p / q.
-// Usage: Stern_Brocot::search(pred, N, true) searches [0, 1] (false: [0, N]); {-1, -1} if none
+// Use when:
+//   - "closest fraction to x with denominator at most N"
+//   - smallest fraction a / b (a, b <= N) where a yes/no test turns from false to true
+//   - continued fraction / convergents of p / q
+// Usage: search = smallest f = p/q (p, q <= N) with pred(f) true; pred must be false then true
+//        as f grows; upto_one = true looks in [0, 1], false in [0, N]; {-1, -1} if never true
 // Note: best_approx needs |p|, q, N <= 1e18; pred must not overflow on f.p, f.q up to N.
 
 #include <bits/stdc++.h>
@@ -13,9 +15,10 @@ struct Stern_Brocot {
         ll p, q;
     };
 
+    // floor(a / b), true floor for negatives
     static ll floor_div(ll a, ll b) { return a / b - ((a % b != 0) && ((a < 0) != (b < 0))); }
 
-    static vector<ll> continued_fraction(ll p, ll q) {
+    static vector<ll> continued_fraction(ll p, ll q) { // p / q = a0 + 1 / (a1 + 1 / ...)
         vector<ll> a;
         while (q) {
             ll t = floor_div(p, q);
@@ -26,7 +29,7 @@ struct Stern_Brocot {
         return a;
     }
 
-    static vector<Frac> convergents(const vector<ll> &a) {
+    static vector<Frac> convergents(const vector<ll> &a) { // prefixes of the CF as fractions
         vector<Frac> res;
         ll h0 = 0, k0 = 1, h1 = 1, k1 = 0;
         for (ll x : a) {
@@ -37,7 +40,7 @@ struct Stern_Brocot {
         return res;
     }
 
-    static Frac best_approx(ll p, ll q, ll N) {
+    static Frac best_approx(ll p, ll q, ll N) { // closest to p / q with denominator <= N
         ll h0 = 0, k0 = 1, h1 = 1, k1 = 0;
         for (ll x : continued_fraction(p, q)) {
             ll h = x * h1 + h0, k = x * k1 + k0;
@@ -56,6 +59,7 @@ struct Stern_Brocot {
         return {h1, k1};
     }
 
+    // smallest f with pred(f) true (pred monotone), |f.p|, f.q <= N
     template <class F> static Frac search(F pred, ll N, bool upto_one = true) {
         bool dir = 1, A = 1, B = 1;
         Frac lo{0, 1}, hi{1, upto_one ? 1 : 0};

@@ -1,8 +1,10 @@
-// Use when: dp[i][x] = min_y dp[i-1][y] + |x - a_i| over all integer x, "make the array
-// non-decreasing with min total |change|" (CSES 2132, CF 713C).
-// Usage: add_const(c); add_abs(a); add_x_minus_a(a): += max(0, x - a); add_a_minus_x(a)
-//        prefix_min(): f(x) = min_{y<=x} f(y); suffix_min(); shift(a): f(x) = f(x - a)
-//        shift(a, b): f(x) = min_{x-b <= y <= x-a} f(y); get_min(); eval(x) O(n)
+// What: a convex function f(x) of integer x: add |x - a| pieces, prefix / suffix min, shift,
+//       get_min() = the minimum of f.
+// Use when:
+//   - make the array non-decreasing with min total |change| (CSES 2132)
+//   - strictly increasing with min total |change| (CF 713C): use a_i - i
+//   - $dp_{i,x} = \min_{y \le x} dp_{i-1,y} + |x - a_i|$ over all integer x
+// Usage: Slope_Trick st; per a_i: st.prefix_min(); st.add_abs(a_i); answer st.get_min()
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -14,6 +16,7 @@ struct Slope_Trick {
     priority_queue<ll> L;                            // breakpoints left of the minimum
     priority_queue<ll, vector<ll>, greater<ll>> R;   // breakpoints right of the minimum
 
+    // internal heap helpers
     void push_l(ll a) { L.push(a - add_l); }
     void push_r(ll a) { R.push(a - add_r); }
     ll top_l() const { return L.empty() ? -INF : L.top() + add_l; }
@@ -22,26 +25,27 @@ struct Slope_Trick {
     ll pop_r() { ll v = top_r(); if (!R.empty()) R.pop(); return v; }
 
     // ---- public API ----
-    ll get_min() const { return min_f; }
+    ll get_min() const { return min_f; }       // returns min over x of f(x)
     ll argmin_lo() const { return top_l(); }   // min is attained on [argmin_lo, argmin_hi]
-    ll argmin_hi() const { return top_r(); }
-    void add_const(ll c) { min_f += c; }
-    void add_x_minus_a(ll a) {
+    ll argmin_hi() const { return top_r(); }   // (+-INF when unbounded)
+    void add_const(ll c) { min_f += c; }       // f += c
+    void add_x_minus_a(ll a) {   // f += max(0, x - a)
         min_f += max(0LL, top_l() - a);
         push_l(a);
         push_r(pop_l());
     }
-    void add_a_minus_x(ll a) {
+    void add_a_minus_x(ll a) {   // f += max(0, a - x)
         min_f += max(0LL, a - top_r());
         push_r(a);
         push_l(pop_r());
     }
-    void add_abs(ll a) { add_x_minus_a(a), add_a_minus_x(a); }
-    void prefix_min() { R = decltype(R)(); }
-    void suffix_min() { L = decltype(L)(); }
+    void add_abs(ll a) { add_x_minus_a(a), add_a_minus_x(a); }   // f += |x - a|
+    void prefix_min() { R = decltype(R)(); }   // f(x) = min_{y <= x} f(y)
+    void suffix_min() { L = decltype(L)(); }   // f(x) = min_{y >= x} f(y)
+    // f(x) = min_{x-b <= y <= x-a} f(y)
     void shift(ll a, ll b) { assert(a <= b); add_l += a, add_r += b; }
-    void shift(ll a) { shift(a, a); }
-    ll eval(ll x) const {
+    void shift(ll a) { shift(a, a); }   // f(x) = f(x - a)
+    ll eval(ll x) const {   // returns f(x), O(n)
         ll res = min_f;
         auto l = L;
         auto r = R;

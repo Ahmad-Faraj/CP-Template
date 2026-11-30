@@ -1,5 +1,7 @@
-// Use when: f falls then rises (or the reverse) on [lo, hi]: best meeting point / time / speed.
-// Usage: ternary_min(lo, hi, f) (also _max, _real, golden_* when f is slow) · inclusive [lo, hi]
+// Use when:
+//   - best meeting point / time / speed where the cost falls and then rises
+//   - minimize a convex function of one variable, integer or real
+// Note: ternary_min returns the leftmost best x in inclusive [lo, hi].
 // Note: a flat stretch away from the optimum or two dips give a wrong answer silently.
 
 #include <bits/stdc++.h>
@@ -16,6 +18,7 @@ template <class F> ll ternary_min(ll lo, ll hi, F f) {
     return lo;
 }
 
+// first x in [lo, hi] with f(x) >= f(x + 1), i.e. the leftmost maximum of a unimodal f
 template <class F> ll ternary_max(ll lo, ll hi, F f) {
     while (lo < hi) {
         ll m = lo + (hi - lo) / 2;
@@ -25,6 +28,7 @@ template <class F> ll ternary_max(ll lo, ll hi, F f) {
     return lo;
 }
 
+// returns x in [lo, hi] (reals) where f is smallest
 template <class F> double ternary_min_real(double lo, double hi, F f, int iters = 200) {
     for (int i = 0; i < iters; i++) {
         double m1 = lo + (hi - lo) / 3, m2 = hi - (hi - lo) / 3;
@@ -34,6 +38,7 @@ template <class F> double ternary_min_real(double lo, double hi, F f, int iters 
     return (lo + hi) / 2;
 }
 
+// returns x in [lo, hi] (reals) where f is largest
 template <class F> double ternary_max_real(double lo, double hi, F f, int iters = 200) {
     for (int i = 0; i < iters; i++) {
         double m1 = lo + (hi - lo) / 3, m2 = hi - (hi - lo) / 3;
@@ -43,7 +48,7 @@ template <class F> double ternary_max_real(double lo, double hi, F f, int iters 
     return (lo + hi) / 2;
 }
 
-// golden section search: one new evaluation per step
+// returns x where f is smallest, golden section: one f call per step (use when f is slow)
 template <class F> double golden_min(double lo, double hi, F f, int iters = 100) {
     const double r = (sqrt(5.0) - 1) / 2;
     double x1 = hi - r * (hi - lo), x2 = lo + r * (hi - lo);
@@ -60,6 +65,7 @@ template <class F> double golden_min(double lo, double hi, F f, int iters = 100)
     return (lo + hi) / 2;
 }
 
+// golden_min for the largest f
 template <class F> double golden_max(double lo, double hi, F f, int iters = 100) {
     return golden_min(lo, hi, [&](double x) { return -f(x); }, iters);
 }

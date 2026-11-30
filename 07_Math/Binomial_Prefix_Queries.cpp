@@ -1,6 +1,8 @@
-// Use when: q offline queries sum_{i<=k} C(n, i) mod p, n, k, q up to ~2e5 (HDU 6333).
-// Usage: bq(N, mod), N >= every n, mod PRIME > N;  add_query(n, k) ...;  solve()[j] = j-th query
-// Time: O(N + (N + q) sqrt q)
+// Use when:
+//   - q queries of $\sum_{i \le k} \binom{n}{i}$, with n, k, q up to ~2e5 (HDU 6333)
+//   - "ways to pick at most k of n items" for many (n, k)
+// Usage: bq.add_query(n, k) for every query, then bq.solve()[j] = answer of query j
+// Note: N >= every n, mod PRIME > N. Time O(N + (N + q) sqrt q).
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -12,7 +14,7 @@ struct Binomial_Prefix_Queries {
     vector<ll> fact, ifact;
     vector<array<ll, 3>> qs; // n, k, id
 
-    ll power(ll b, ll e) const {
+    ll power(ll b, ll e) const { // b^e mod mod
         ll r = 1 % mod;
         for (b %= mod; e > 0; e >>= 1, b = b * b % mod)
             if (e & 1) r = r * b % mod;
@@ -24,7 +26,7 @@ struct Binomial_Prefix_Queries {
         ifact[N + 1] = power(fact[N + 1], mod - 2);
         for (int i = N + 1; i > 0; i--) ifact[i - 1] = ifact[i] * i % mod;
     }
-    ll ncr(ll n, ll r) const {
+    ll ncr(ll n, ll r) const { // C(n, r) mod mod, n <= N + 1
         if (r < 0 || r > n || n < 0) return 0;
         return fact[n] * ifact[r] % mod * ifact[n - r] % mod;
     }

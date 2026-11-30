@@ -1,6 +1,9 @@
-// Use when: #primes <= n or sum of primes <= n for n up to 1e11 (1e12 in a few seconds).
-// Usage: Prime_Counting pc(n [, true, mod]);  pc.pi(x), pc.prime_sum(x) for x = n / k only
-// Time: O(n^(3/4) / log n): 1e11 ~0.3 s · Note: an x not of the form n / k gives a wrong value.
+// Use when:
+//   - "count the primes up to 1e11" (a sieve cannot go that far)
+//   - sum of all primes up to n, mod a number
+//   - a formula that needs pi(n / k) for many k
+// Usage: Prime_Counting pc(n [, with_sum = false, mod = 1e9 + 7]);  prime_sum needs with_sum
+// Note: x must be of the form n / k (otherwise wrong value). Time 1e11 ~0.3 s, 1e12 a few s.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -12,6 +15,7 @@ struct Prime_Counting {
     vector<ll> vals, cnt, sum; // vals[k] = k-th distinct n / i (decreasing)
     vector<int32_t> id_small, id_large;
 
+    // index of v in vals; v must be of the form n / k
     int idx(ll v) const { return v <= sq ? id_small[v] : id_large[n / v]; }
 
     Prime_Counting(ll n_, bool with_sum_ = false, ll mod_ = 1000000007)

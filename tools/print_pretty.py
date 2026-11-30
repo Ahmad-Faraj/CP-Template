@@ -2,9 +2,9 @@
 """Build the colour team notebook (PDF): syntax-highlighted code in rounded boxes, numbered sections,
 clickable contents and PDF bookmarks.
 
-usage: uv run --with reportlab --with pygments python tools/print_pretty.py \
+usage: uv run --with reportlab --with pygments --with matplotlib python tools/print_pretty.py \
            [-o notebook.pdf] [--team "Team name"] [--examples]
-  A4 landscape, two columns, DejaVu Sans Mono 7pt. The repeated `#include <bits/stdc++.h>` /
+  A4 landscape, two columns, DejaVu Sans Mono 7pt. $...$ in headers and notes is typeset maths. The repeated `#include <bits/stdc++.h>` /
   `using namespace std;` lines are left out (every file assumes them). Each title shows its README
   status (verified / tested) and the 6-character hash used by `tools/print.py --hash`.
 """
@@ -51,7 +51,7 @@ CARD_LN = Color(0.70, 0.76, 0.92)
 TRAP = Color(0.75, 0.12, 0.10)
 CFS, CLEAD, CMFS = 7.6, 9.4, 6.9      # card: text size, line height, mono size
 LABW = 50                            # card label column
-LABELS = {"Use when", "Usage", "Handles", "Not", "Time", "Indexing", "Note", "Memory", "Input",
+LABELS = {"What", "Use when", "Usage", "Handles", "Not", "Time", "Indexing", "Note", "Memory", "Input",
           "Output", "Returns", "Example", "Limits"}
 SKIP = {"#include <bits/stdc++.h>", "using namespace std;"}
 
@@ -213,7 +213,7 @@ def header_card(hlines, stem):
     width = COL_W - 2 * PAD - LABW
     out = []
     for label, parts in fields:
-        if label == "Usage":
+        if label in ("Usage", "Example"):
             base = min((len(p) - len(p.lstrip()) for p in parts[1:] if p.strip()), default=0)
             rows = [parts[0]] + [p[base:] for p in parts[1:]]
             first = True
@@ -224,14 +224,38 @@ def header_card(hlines, stem):
                     out.append((label if first else "", LABW, [(w, INK, "Mono", CMFS)]))
                     first = False
             continue
+        bullets = []
+        for part in parts:
+            ps = part.strip()
+            if ps.startswith(("- ", "* ", "• ")):
+                bullets.append(ps[2:].strip())
+            elif bullets and ps:
+                bullets[-1] += " " + ps
+        if label and bullets:
+            col = TRAP if label == "Note" else INK
+            first = True
+            pre = [q for q in [parts[0].strip()] if q and not q.startswith(("- ", "* ", "• "))]
+            for q in pre:
+                for segs in rich_wrap(q, "Sans", CFS, col, width):
+                    out.append((label if first else "", LABW, segs))
+                    first = False
+            bw = pdfmetrics.stringWidth("• ", "SansB", CFS)
+            for b in bullets:
+                for i, segs in enumerate(rich_wrap(b, "Sans", CFS, col, width - bw)):
+                    if i == 0:
+                        out.append((label if first else "", LABW, [("• ", BLUE, "SansB", CFS)] + segs))
+                    else:
+                        out.append(("", LABW + bw, segs))
+                    first = False
+            continue
         text = " ".join(p.strip() for p in parts if p.strip())
         if not label:
-            for w in wrap(text, "SansB", CFS, COL_W - 2 * PAD):
-                out.append(("", 0, [(w, INK, "SansB", CFS)]))
+            for segs in rich_wrap(text, "SansB", CFS, INK, COL_W - 2 * PAD):
+                out.append(("", 0, segs))
             continue
         col = TRAP if label == "Note" else INK
-        for i, w in enumerate(wrap(text, "Sans", CFS, width)):
-            out.append((label if i == 0 else "", LABW, [(w, col, "Sans", CFS)]))
+        for i, segs in enumerate(rich_wrap(text, "Sans", CFS, col, width)):
+            out.append((label if i == 0 else "", LABW, segs))
     return out
 
 
@@ -317,8 +341,158 @@ def tex(s):
     return re.sub(r"  +", " ", "".join(out))
 
 
-def md_inline(t):
-    t = re.sub(r"\$\$?(.+?)\$\$?", lambda m: tex(m.group(1)), t)
+# ---------- $...$ maths: typeset with matplotlib mathtext (falls back to unicode if unavailable) ----
+try:
+    import matplotlib
+    matplotlib.use("Agg")
+    matplotlib.rcParams["mathtext.fontset"] = "dejavusans"
+    from matplotlib.font_manager import FontProperties
+    from matplotlib.mathtext import MathTextParser
+    from PIL import Image
+    from reportlab.lib.utils import ImageReader
+    _MT = MathTextParser("agg")
+except Exception:  # pragma: no cover
+    _MT = None
+MATH_DPI = 720
+MATH_SCALE = 1.12  # maths a little larger than the text around it
+_math_cache = {}
+
+
+def mt_clean(e):
+    arg = r"\s*(\{[^{}]*\}|\\[A-Za-z]+|[^\s{}\\])"
+    brace = lambda a: a if a.startswith("{") else "{" + a + "}"
+    for cmd in ("binom", "frac", "dfrac", "tfrac", "dbinom"):
+        e = re.sub(r"\\" + cmd + arg + arg, lambda m: "\\" + cmd + brace(m.group(1)) + brace(m.group(2)), e)
+    e = re.sub(r"\\sqrt" + arg, lambda m: r"\sqrt" + brace(m.group(1)), e)
+    e = re.sub(r"\\pmod" + arg, lambda m: r"\ (\mathrm{mod}\ " + brace(m.group(1)) + ")", e)
+    e = re.sub(r"\\mod(?![a-zA-Z])", r"\\ \\mathrm{mod}\\ ", e)
+    e = e.replace(r"\bmod", r"\ \mathrm{mod}\ ").replace(r"\dfrac", r"\frac")
+    e = e.replace(r"\tfrac", r"\frac").replace(r"\dbinom", r"\binom")
+    e = re.sub(r"\\(boxed|textbf)\{", "{", e)
+    e = re.sub(r"\\(bigl|bigr|Bigl|Bigr|bf|displaystyle)\b", "", e)
+    e = re.sub(r"\\text(rm)?\{([^}]*)\}", lambda m: r"\mathrm{" + m.group(2).replace(" ", r"\ ") + "}", e)
+    e = re.sub(r"\\(le|ge|ne)(?![a-zA-Z])", r"\\\1q", e)
+    e = re.sub(r"\\(sum|prod|min|max|bigcup|bigcap|bigoplus)(?=\s*[_^])", r"{\\\1}", e)
+    return e
+
+
+def math_img(expr, size, colour):
+    """-> (ImageReader, width_pt, height_pt, depth_pt) or None when mathtext cannot parse it."""
+    key = (expr, size, tuple(colour.rgb()))
+    if key in _math_cache:
+        return _math_cache[key]
+    res = None
+    if _MT is not None:
+        try:
+            r = _MT.parse("$" + mt_clean(expr) + "$", dpi=MATH_DPI,
+                          prop=FontProperties(size=size * MATH_SCALE))
+            import numpy as np
+            a = np.asarray(r.image)
+            rgba = np.zeros(a.shape + (4,), dtype=np.uint8)
+            rgba[..., 0], rgba[..., 1], rgba[..., 2] = (int(v * 255) for v in colour.rgb())
+            rgba[..., 3] = a
+            k = 72.0 / MATH_DPI
+            res = (ImageReader(Image.fromarray(rgba, "RGBA")), a.shape[1] * k, a.shape[0] * k,
+                   r.depth * k)
+        except Exception:
+            res = None
+    _math_cache[key] = res
+    return res
+
+
+def seg_width(seg):
+    text, colour, font, size = seg[:4]
+    if font == "MATH":
+        m = math_img(text, size, colour)
+        return (m[1] + 1.2 if m else pdfmetrics.stringWidth(tex(text), "Sans", size)) * seg_scale(seg)
+    return pdfmetrics.stringWidth(text, font, size)
+
+
+def seg_scale(seg):
+    return seg[4] if len(seg) > 4 else 1.0
+
+
+def rich_wrap(text, font, size, colour, width):
+    """Wrap text containing $...$ maths -> list of lines, each a list of segments."""
+    items = []  # (text, kind) ; kind "t" word (may end with spaces) or "m" maths
+    for i, piece in enumerate(re.split(r"\$([^$]+)\$", text)):
+        if i % 2:  # mathtext cannot draw '&': split there and print it as text
+            parts = [re.sub(r"^(?:\s|\\[,;:!])+|(?:\s|\\[,;:!])+$", "", q) for q in re.split(r"\\&", piece)]
+            for j, q in enumerate(parts):
+                if j:
+                    items.append((" & ", "t"))
+                if q:
+                    items.append((q, "m"))
+            continue
+        if piece[:1].isspace() and items:
+            items.append((" ", "t"))
+        items += [(w, "t") for w in re.findall(r"\S+\s*", piece)]
+    lines, cur, cw = [], [], 0.0
+    for t, kind in items:
+        seg = (t, colour, "MATH" if kind == "m" else font, size)
+        w = seg_width(seg)
+        if kind == "m" and w > width:
+            seg = seg + (width / w,)
+            w = width
+        if cur and cw + w > width + 0.01 and t.strip():
+            lines.append(cur)
+            cur, cw = [], 0.0
+        if not cur and not t.strip():
+            continue
+        if cur and kind == "t" and cur[-1][2] == font and len(cur[-1]) == 4:
+            cur[-1] = (cur[-1][0] + t,) + cur[-1][1:]
+        else:
+            cur.append(seg)
+        cw += w
+    if cur:
+        lines.append(cur)
+    for ln in lines:
+        if ln and ln[-1][2] != "MATH":
+            ln[-1] = (ln[-1][0].rstrip(),) + ln[-1][1:]
+    return lines or [[]]
+
+
+def card_extra(line):
+    """-> (extra space above, extra below) a card line needs for tall maths."""
+    up = down = 0.0
+    for seg in line[2]:
+        if seg[2] == "MATH":
+            m = math_img(seg[0], seg[3], seg[1])
+            if m:
+                k = seg_scale(seg)
+                up = max(up, (m[2] - m[3]) * k - seg[3] * 0.85)
+                down = max(down, m[3] * k - seg[3] * 0.32)
+    return max(up, 0.0), max(down, 0.0)
+
+
+def line_h(kind, line, lead):
+    if kind != "card":
+        return lead
+    a, b = card_extra(line)
+    return lead + a + b
+
+
+def draw_segs(c, tx, ty, segs):
+    for seg in segs:
+        text, colour, font, size = seg[:4]
+        if font == "MATH":
+            m = math_img(text, size, colour)
+            if m:
+                k = seg_scale(seg)
+                c.drawImage(m[0], tx + 0.6 * k, ty - m[3] * k, m[1] * k, m[2] * k, mask="auto")
+                tx += (m[1] + 1.2) * k
+                continue
+            text, font = tex(text), "Sans"
+        c.setFillColor(colour)
+        c.setFont(font, size)
+        c.drawString(tx, ty, text)
+        tx += pdfmetrics.stringWidth(text, font, size)
+    return tx
+
+
+def md_inline(t, keep_math=False):
+    if not keep_math:
+        t = re.sub(r"\$\$?(.+?)\$\$?", lambda m: tex(m.group(1)), t)
     t = re.sub(r"\*\*(.+?)\*\*", r"\1", t)
     t = re.sub(r"`([^`]*)`", r"\1", t)
     t = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", t)
@@ -327,7 +501,7 @@ def md_inline(t):
 
 def md_join(text):
     """Join soft-wrapped paragraph/bullet continuation lines (outside fences and tables)."""
-    text = re.sub(r"\$\$(.+?)\$\$", lambda m: "\n" + tex(" ".join(m.group(1).split())) + "\n", text,
+    text = re.sub(r"\$\$(.+?)\$\$", lambda m: "\n$" + " ".join(m.group(1).split()) + "$\n", text,
                   flags=re.S)
     text = re.sub(r"(?m)^\s*(---+|\*\*\*+)\s*$", "", text)
     out, fence = [], False
@@ -366,16 +540,16 @@ def md_card(text):
                 continue  # file title is already shown
             if out:
                 out.append(("", 0, []))
-            for w in wrap(md_inline(m.group(2)), "SansB", 8.4, width):
-                out.append(("", 0, [(w, BLUE, "SansB", 8.4)]))
+            for segs in rich_wrap(md_inline(m.group(2), True), "SansB", 8.4, BLUE, width):
+                out.append(("", 0, segs))
             continue
         m = re.match(r"(\s*)([-*]|\d+\.)\s+(.*)", raw)
         ind, bullet, body = (len(m.group(1)), m.group(2), m.group(3)) if m else (0, "", raw.strip())
         bullet = "•" if bullet in ("-", "*") else bullet
         x = 4 + ind * 3 if bullet else 0
         bw = pdfmetrics.stringWidth(bullet + " ", "SansB", CFS) if bullet else 0
-        for i, w in enumerate(wrap(md_inline(body), "Sans", CFS, width - x - bw - 2)):
-            segs = [(w, INK, "Sans", CFS)]
+        for i, segs in enumerate(rich_wrap(md_inline(body, True), "Sans", CFS, INK,
+                                           width - x - bw - 2)):
             if i == 0 and bullet:
                 out.append(("", x, [(bullet + " ", BLUE, "SansB", CFS)] + segs))
             else:
@@ -449,14 +623,20 @@ def layout(files, status):
         for bi, (kind, lines, lead) in enumerate(blocks):
             i = 0
             while i < len(lines):
-                room = int((y - BOT - 2 * PAD) / lead)
-                if room < 3:
+                room, used = 0, 0.0
+                while i + room < len(lines):
+                    h = line_h(kind, lines[i + room], lead)
+                    if y - used - h - 2 * PAD < BOT:
+                        break
+                    used += h
+                    room += 1
+                if room < 3 and room < len(lines) - i:
                     next_col()
                     continue
                 chunk = lines[i:i + room]
                 page["items"].append((kind, col, y, chunk, i > 0, i + room < len(lines)))
                 gap = 4 if kind == "card" and bi + 1 < len(blocks) else 9
-                y -= len(chunk) * lead + 2 * PAD + gap
+                y -= used + 2 * PAD + gap
                 i += room
     return pages, toc
 
@@ -515,7 +695,7 @@ def draw_page(c, page, team, n, total):
                 c.drawCentredString(px + tw / 2, y - 9.5, label)
         elif kind == "card":
             _, _, _, chunk, cont_top, cont_bot = it
-            hgt = len(chunk) * CLEAD + 2 * PAD - 2
+            hgt = sum(line_h("card", ln, CLEAD) for ln in chunk) + 2 * PAD - 2
             by = y - hgt
             c.setFillColor(CARD_BG)
             c.setStrokeColor(CARD_LN)
@@ -523,19 +703,17 @@ def draw_page(c, page, team, n, total):
             c.roundRect(x, by, COL_W, hgt, 4, stroke=1, fill=1)
             c.setFillColor(BLUE)
             c.rect(x, by + 2, 2.2, hgt - 4, stroke=0, fill=1)
-            ty = y - PAD - CFS + 0.5
-            for label, xoff, segs in chunk:
+            top = y - PAD + 0.5
+            for ln in chunk:
+                label, xoff, segs = ln
+                up, down = card_extra(ln)
+                ty = top - CFS - up
                 if label:
                     c.setFillColor(TRAP if label == "Note" else BLUE)
                     c.setFont("SansB", 7)
                     c.drawString(x + PAD + 2, ty, label)
-                tx = x + PAD + 2 + xoff
-                for text, colour, font, size in segs:
-                    c.setFillColor(colour)
-                    c.setFont(font, size)
-                    c.drawString(tx, ty, text)
-                    tx += pdfmetrics.stringWidth(text, font, size)
-                ty -= CLEAD
+                draw_segs(c, x + PAD + 2 + xoff, ty, segs)
+                top -= CLEAD + up + down
         else:
             _, _, _, chunk, cont_top, cont_bot = it
             hgt = len(chunk) * LEAD + 2 * PAD

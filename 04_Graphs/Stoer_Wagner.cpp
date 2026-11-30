@@ -1,7 +1,8 @@
-// Use when: cheapest cut splitting the graph into two non-empty parts, no s / t given
-// Usage: auto [cut, side] = sw.min_cut();  // side = nodes of one part · 1-based
+// Use when:
+//   - "remove edges of least total weight so the graph falls apart", no s / t given
+//   - fewest edges to delete to disconnect the graph (all weights 1)
+// Note: 1-based. n >= 2. Weights >= 0. side = the nodes of one part.
 // Time: O(n^3), n <= ~500
-// Note: n >= 2. Weights >= 0.
 
 #include <bits/stdc++.h>
 using namespace std;

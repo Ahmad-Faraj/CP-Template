@@ -1,9 +1,9 @@
-// Use when: "do task a before task b", any / smallest order or IMPOSSIBLE (CSES 1679),
-//           longest path (CSES 1680), path counts (CSES 1681)
-// Usage: g.add_edge(u, v, w = 1) = u before v; g.order() / g.lex_order() (empty = cycle)
-//        g.longest_path(src) (NEG = unreachable) or longest_path() from anywhere
-//        g.count_paths(src, mod); g.find_cycle() = v1..vk · 1-based
-// Note: largest lex order: change greater<int> to less<int> in lex_order.
+// Use when:
+//   - "do task a before task b", any order or IMPOSSIBLE (CSES 1679)
+//   - smallest such order in lexicographic order (lex_order; largest: greater<int> -> less<int>)
+//   - longest path (CSES 1680), number of paths mod p (CSES 1681)
+//   - print a cycle if there is one (find_cycle)
+// Note: 1-based. order() is EMPTY if there is a cycle.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -17,16 +17,16 @@ struct Topological_Sort {
 
     Topological_Sort(int n) : n(n), adj(n + 1) {}
 
-    void add_edge(int u, int v, ll w = 1) { adj[u].push_back({v, w}); }
+    void add_edge(int u, int v, ll w = 1) { adj[u].push_back({v, w}); } // u before v
 
-    vector<int> indeg() const {
+    vector<int> indeg() const { // in-degree of each node
         vector<int> d(n + 1, 0);
         for (int u = 1; u <= n; u++)
             for (auto [v, w] : adj[u]) d[v]++;
         return d;
     }
 
-    vector<int> order() {
+    vector<int> order() { // any order, empty = cycle
         vector<int> d = indeg(), ord;
         for (int u = 1; u <= n; u++)
             if (!d[u]) ord.push_back(u);
@@ -38,7 +38,7 @@ struct Topological_Sort {
         return ord;
     }
 
-    vector<int> lex_order() {
+    vector<int> lex_order() { // smallest order, empty = cycle
         vector<int> d = indeg(), ord;
         priority_queue<int, vector<int>, greater<int>> pq;
         for (int u = 1; u <= n; u++)
@@ -55,7 +55,7 @@ struct Topological_Sort {
         return ord;
     }
 
-    // src = 0: a path may start anywhere (value 0 at every node)
+    // longest path into each node (NEG = unreachable); src = 0: a path may start anywhere
     vector<ll> longest_path(int src = 0) {
         vector<int> ord = order();
         if (has_cycle) return {};

@@ -1,8 +1,13 @@
-// Use when: dp[j] = min_{i<j} dp[i] + w(i, j) with w(a,c) + w(b,d) <= w(a,d) + w(b,c) for
-// a <= b <= c <= d, e.g. w = (sum of a(i..j])^2; or row minima whose best column moves right.
-// Usage: Monge_DP::one_d(n, dp0, w) -> dp[0..n], w(i, j) with 0 <= i < j <= n, O(n log n)
-//        Monge_DP::smawk(n, m, A) -> leftmost best column per row, O(n + m). Max: negate.
-// Note: INF for forbidden (i, j) breaks the inequality: add C * max(0, j - i - L) instead.
+// What: dp[j] = min over i < j of dp[i] + w(i, j) for every j in 0..n, in O(n log n), when w
+//       behaves like "(group sum)^2".
+// Use when:
+//   - split an array into consecutive groups (any number), group (i, j] costs w(i, j)
+//   - $dp_j = \min_{i<j} dp_i + (s_j - s_i)^2 + C$ with s = prefix sums, C = fee per group
+//   - matrix whose best column moves right row by row: smawk(n, m, A)
+// Usage: Monge_DP::one_d(n, dp0, w) -> dp[0..n]   // w(i, j) for 0 <= i < j <= n
+// Note: INF for forbidden (i, j) breaks it: add C * max(0, j - i - L) instead. Max: negate.
+// Note: only works if a longer group never gets cheaper per split, like (sum)^2 or
+//       sum * length. Check: for a <= b <= c <= d, w(a,c) + w(b,d) <= w(a,d) + w(b,c).
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -69,6 +74,7 @@ struct Monge_DP {
         return dp;
     }
 
+    // returns the same dp as one_d, O(n log^2 n)
     // divide and conquer on j: left half finished, then relax the right half by monotone argmin
     template <class W> static vector<ll> one_d_dc(int n, ll dp0, W w) {
         const ll INF = LLONG_MAX;

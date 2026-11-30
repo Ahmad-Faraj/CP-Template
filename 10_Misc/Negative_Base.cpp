@@ -1,6 +1,7 @@
-// Use when: write n in base -2 (or -b), add / subtract long base -b digit strings.
-// Usage: to_neg_base(6, 2) = "11010"; from_neg_base(s, 2); neg_base_add / negate / sub(a, b, 2)
-//        most significant digit first, b <= 36
+// Use when:
+//   - "write n in base -2" (every integer, also negative, gets digits 0/1 and no sign)
+//   - add or subtract long base -b numbers given as strings
+// Note: strings are most significant digit first, 2 <= b <= 36.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -18,7 +19,7 @@ string to_neg_base(ll n, int b) { // base -b
     reverse(s.begin(), s.end());
     return s;
 }
-ll from_neg_base(const string &s, int b) {
+ll from_neg_base(const string &s, int b) { // returns the value of base -b string s
     __int128 n = 0; // intermediate values can leave the ll range
     for (char c : s) {
         int d = isdigit(c) ? c - '0' : toupper(c) - 'A' + 10;
@@ -49,17 +50,17 @@ vector<ll> neg_base_digits(const string &s) { // least significant first
         d.push_back(isdigit(s[i]) ? s[i] - '0' : toupper(s[i]) - 'A' + 10);
     return d;
 }
-string neg_base_add(const string &a, const string &c, int b) {
+string neg_base_add(const string &a, const string &c, int b) { // returns a + c in base -b
     vector<ll> x = neg_base_digits(a), y = neg_base_digits(c);
     if (x.size() < y.size()) swap(x, y);
     for (size_t i = 0; i < y.size(); i++) x[i] += y[i];
     return neg_base_normalize(x, b);
 }
-string neg_base_negate(const string &a, int b) {
+string neg_base_negate(const string &a, int b) { // returns -a in base -b
     vector<ll> x = neg_base_digits(a);
     for (auto &v : x) v = -v;
     return neg_base_normalize(x, b);
 }
-string neg_base_sub(const string &a, const string &c, int b) {
+string neg_base_sub(const string &a, const string &c, int b) { // returns a - c in base -b
     return neg_base_add(a, neg_base_negate(c, b), b);
 }

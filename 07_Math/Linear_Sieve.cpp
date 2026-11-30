@@ -1,7 +1,8 @@
-// Use when: phi / mu / spf / d(i) / sigma(i) for every i <= n (~1e7), or any f with f(ab) =
-//           f(a) f(b) for coprime a, b, given f(p^e).
-// Usage: Linear_Sieve s(n);  s.factorize(x) -> {p, e} pairs;  divisor_count(), divisor_sum()
-//        s.multiplicative([](ll p, ll e, ll pe) { return e + 1; } [, mod]);  // f(p^e), pe = p^e
+// Use when:
+//   - need phi / mu / spf / d(i) / sigma(i) for all i up to ~1e7
+//   - f(ab) = f(a) f(b) when gcd(a, b) = 1, and f(p^e) has a formula: multiplicative(g)
+//   - factorize many x <= n quickly: s.factorize(x)
+// Usage: g = [](ll p, ll e, ll pe) { return e + 1; } gives f(p^e), pe = p^e
 // Note: memory ~9 bytes per i (+24 during multiplicative): n = 1e7 is fine.
 
 #include <bits/stdc++.h>
@@ -30,6 +31,7 @@ struct Linear_Sieve {
         }
     }
 
+    // true if x is prime, x <= n
     bool is_prime(ll x) const { return x >= 2 && x <= n && spf[x] == x; }
 
     vector<pair<ll, ll>> factorize(ll x) const {
@@ -61,11 +63,11 @@ struct Linear_Sieve {
         return f;
     }
 
-    vector<ll> divisor_count() const {
+    vector<ll> divisor_count() const { // [i] = number of divisors of i
         return multiplicative([](ll, ll e, ll) { return e + 1; });
     }
 
-    vector<ll> divisor_sum() const {
+    vector<ll> divisor_sum() const { // [i] = sum of divisors of i
         return multiplicative([](ll p, ll, ll pe) { return (pe * p - 1) / (p - 1); });
     }
 };

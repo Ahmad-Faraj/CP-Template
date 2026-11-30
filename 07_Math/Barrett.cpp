@@ -1,7 +1,9 @@
-// Use when: TLE from millions of `% m` with m read at runtime (matrix power, DP, Miller-Rabin).
-// Usage: Barrett br(m) (m < 2^32, x < m^2) | Fast_Mod fm(m) (any x, m < 2^64)
-//        Montgomery mg(m): mg.from(mg.mul(mg.to(a), mg.to(b))) == a * b % m;  mg.pow(a, e)
-// Note: Montgomery needs m ODD and < 2^62; mul() takes to()-converted values, pow() plain ones.
+// Use when:
+//   - TLE from millions of `% m` with m read from input (matrix power, DP, Miller-Rabin)
+//   - m up to 2^32: Barrett;  any 64-bit x: Fast_Mod;  odd m up to 2^62: Montgomery
+// Note: Barrett: a, b < m < 2^32.
+// Note: Montgomery needs m ODD and < 2^62; mul() takes to()-converted values, pow() plain ones:
+//       mg.from(mg.mul(mg.to(a), mg.to(b))) == a * b % m.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -12,7 +14,8 @@ struct Barrett { // AtCoder Library internal barrett
     unsigned m;
     ull im;
     explicit Barrett(unsigned m) : m(m), im((ull)(-1) / m + 1) {}
-    unsigned umod() const { return m; }
+    unsigned umod() const { return m; } // the modulus
+    // a * b mod m, a, b < m
     unsigned mul(unsigned a, unsigned b) const { return reduce((ull)a * b); }
     unsigned reduce(ull z) const { // z mod m, exact for z < m^2
         if (m == 1) return 0;
@@ -26,7 +29,7 @@ struct Fast_Mod { // KACTL FastMod: x mod b for any 64-bit x
     using ull = unsigned long long;
     ull b, m;
     explicit Fast_Mod(ull b) : b(b), m(~0ULL / b) {}
-    ull reduce(ull a) const {
+    ull reduce(ull a) const { // a mod b
         ull q = (ull)(((unsigned __int128)m * a) >> 64);
         ull r = a - q * b;
         return r >= b ? r - b : r;
@@ -48,6 +51,7 @@ struct Montgomery {
         ull res = (ull)((t + (u128)q * m) >> 64);
         return res >= m ? res - m : res;
     }
+    // to: plain -> Montgomery form; from: back to plain; mul: product of two to() values
     ull to(ull a) const { return redc((u128)(a % m) * r2); }
     ull from(ull a) const { return redc(a); }
     ull mul(ull a, ull b) const { return redc((u128)a * b); }

@@ -1,5 +1,7 @@
-// Use when: "pair up items, each at most once, max pairs" and the graph is not bipartite
-// Usage: int k = M.solve(); M.match[v] (0 = unmatched); M.pairs() = (u, v), u < v · 1-based
+// Use when:
+//   - "pair up people who are friends, as many pairs as possible", graph has odd cycles
+//   - max matching when the graph is not bipartite (else use Hopcroft_Karp)
+// Note: 1-based; match[v] = 0 means v is unmatched.
 // Time: O(n^3) worst, fine for n <= ~2000
 
 #include <bits/stdc++.h>
@@ -14,12 +16,12 @@ struct General_Matching {
     General_Matching(int n)
         : n(n), g(n + 1), vis(n + 1), par(n + 1), orig(n + 1), match(n + 1), aux(n + 1) {}
 
-    void add_edge(int u, int v) {
+    void add_edge(int u, int v) { // undirected
         if (u == v) return;
         g[u].push_back(v), g[v].push_back(u);
     }
 
-    void augment(int u, int v) {
+    void augment(int u, int v) { // internal
         int pv, nv;
         do {
             pv = par[v], nv = match[pv];
@@ -27,7 +29,7 @@ struct General_Matching {
             v = nv;
         } while (u != pv);
     }
-    int lca(int v, int w) {
+    int lca(int v, int w) { // internal
         ++t;
         while (true) {
             if (v) {
@@ -38,7 +40,7 @@ struct General_Matching {
             swap(v, w);
         }
     }
-    void blossom(int v, int w, int a) {
+    void blossom(int v, int w, int a) { // internal
         while (orig[v] != a) {
             par[v] = w, w = match[v];
             if (vis[w] == 1) Q.push(w), vis[w] = 0;
@@ -68,7 +70,7 @@ struct General_Matching {
         return false;
     }
 
-    int solve() {
+    int solve() { // returns the number of pairs, fills match
         mt19937 rnd(712367);
         int ans = 0;
         vector<int> p(n);
@@ -87,7 +89,7 @@ struct General_Matching {
         return ans;
     }
 
-    vector<pair<int, int>> pairs() const {
+    vector<pair<int, int>> pairs() const { // returns the pairs (u, v), u < v
         vector<pair<int, int>> r;
         for (int v = 1; v <= n; v++)
             if (match[v] > v) r.push_back({v, match[v]});

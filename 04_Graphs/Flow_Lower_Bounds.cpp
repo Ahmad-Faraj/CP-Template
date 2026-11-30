@@ -1,9 +1,8 @@
-// Use when: every edge needs lo <= flow <= hi: "use each road at least once" (min flow, lo = 1)
-// Usage: F.add_edge(u, v, lo, hi, id = -1); F.feasible() (no s / t, in = out at every node)
-//        F.max_flow(s, t) / F.min_flow(s, t) (-1 = no valid flow); F.flow_of(id) after any of them
-//        nodes 0..n+9 valid
-// Time: O(V^2 E)
-// Note: recursion up to V deep.
+// Use when:
+//   - "each road must be used at least once", fewest walkers / paths (min flow, lo = 1)
+//   - every pipe / shift has a minimum and a maximum amount
+// Note: nodes 0..n. Give an id >= 0 to the edges you want flow_of(id) for.
+// Note: Dinic dfs recursion up to V deep.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -76,6 +75,7 @@ struct Flow_Lower_Bounds {
 
     Flow_Lower_Bounds(int n) : n(n + 10), S(n + 10), T(n + 11) {}
 
+    // edge u -> v carrying between lo and hi units
     void add_edge(int u, int v, ll lo, ll hi, int id = -1) { edges.push_back({u, v, lo, hi, id}); }
 
     // builds the network; s >= 0 adds t -> s with infinite capacity. true if feasible.
@@ -97,18 +97,18 @@ struct Flow_Lower_Bounds {
         return D.max_flow(S, T) == need;
     }
 
-    bool feasible() {
+    bool feasible() { // true if a circulation (in = out at every node) exists
         pair<int, int> x;
         return run_feasible(-1, -1, x);
     }
 
-    ll max_flow(int s, int t) {
+    ll max_flow(int s, int t) { // returns the max s -> t flow, -1 if none is valid
         pair<int, int> ts;
         if (!run_feasible(s, t, ts)) return -1;
         return D.max_flow(s, t); // residual s -> t flow = the full answer (cancels t -> s too)
     }
 
-    ll min_flow(int s, int t) {
+    ll min_flow(int s, int t) { // returns the min s -> t flow, -1 if none is valid
         pair<int, int> ts;
         if (!run_feasible(s, t, ts)) return -1;
         auto &e = D.g[ts.first][ts.second];
@@ -117,7 +117,7 @@ struct Flow_Lower_Bounds {
         return f - D.max_flow(t, s);
     }
 
-    ll flow_of(int id) {
+    ll flow_of(int id) { // returns the flow on edge id after the last call
         auto [u, i] = where[id];
         return low[id] + D.g[u][i].flow;
     }

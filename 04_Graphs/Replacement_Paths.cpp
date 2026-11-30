@@ -1,7 +1,7 @@
-// Use when: for each edge, shortest s-t if that edge is removed / reweighted (CF 1163F)
-// Usage: int id = g.add_edge(u, v, w);  // undirected, ids 0, 1, ...
-//        auto r = g.solve(s, t) (-1 = disconnected); g.with_weight(id, x) after solve · 1-based
-// Note: weights > 0 (zero-weight edges break it).
+// Use when:
+//   - "for each road, how long is the trip if this road is closed"
+//   - queries "edge id now weighs x: new shortest s-t?" (CF 1163F)
+// Note: 1-based. Weights > 0 (zero-weight edges break it). Undirected; ids 0, 1, ... in add order.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -26,7 +26,7 @@ struct Replacement_Paths {
         return id;
     }
 
-    vector<ll> dijkstra(int s, vector<int> &pe) {
+    vector<ll> dijkstra(int s, vector<int> &pe) { // internal
         vector<ll> d(n + 1, INF);
         pe.assign(n + 1, -1);
         priority_queue<pair<ll, int>, vector<pair<ll, int>>, greater<>> pq;
@@ -41,7 +41,7 @@ struct Replacement_Paths {
         return d;
     }
 
-    vector<ll> solve(int s, int t) {
+    vector<ll> solve(int s, int t) { // r[id] = shortest s-t without edge id, -1 = none
         int m = es.size();
         vector<int> pe, tmp;
         ds = dijkstra(s, pe), dt = dijkstra(t, tmp);

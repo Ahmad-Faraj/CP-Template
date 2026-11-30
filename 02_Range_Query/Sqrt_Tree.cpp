@@ -1,8 +1,9 @@
-// Sqrt Tree: f(a[l..r]) in O(1) for any f with (x*y)*z = x*(y*z), O(sqrt n) point update.
-// Use when: 1e6..1e7 queries with + mod p, matrix product, hash concat, too many for O(log n).
-// Usage: auto op = [](ll a, ll b) { return a * b % MOD; };
-//        Sqrt_Tree<ll, decltype(op)> st(a, op); · 0-based [l, r]
-// Note: memory ~ n * (3 log log n + 3) values of T.
+// Use when:
+//   - 1e6..1e7 queries "product of a[l..r] mod p": too many for O(log n), no inverses exist
+//   - range composition of functions / matrices, order matters
+// Usage: Sqrt_Tree<ll, decltype(op)> st(a, op) · 0-based [l, r]
+// Note: op must give the same result however you bracket it (product, matrix product: yes;
+//       a - b: no). Memory ~ n (3 log log n + 3) values.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -100,7 +101,7 @@ template <class T, class Op> struct Sqrt_Tree {
     }
 
     T query(int l, int r) { return query(l, r, 0, 0); } // op(a[l], ..., a[r])
-    void update(int i, const T &x) {
+    void update(int i, const T &x) { // a[i] = x
         v[i] = x;
         update(0, 0, n, 0, i);
     }

@@ -1,12 +1,9 @@
-// Use when: tree DP for every root: sum of distances from every node (CSES 1133), farthest
-//           node from every vertex (CSES 1132).
-// Usage: Rerooting<T> r(n); auto ans = r.solve(id, merge, edge, add_root);
-//        dp[v] = add_root(merge over children c of edge(dp[c], w(v, c)), v); · 1-based
-// Example (sum of distances): T = pair<ll, ll> {size, sum}; id = {0, 0};
-//        merge = [](T a, T b) { return T{a.first + b.first, a.second + b.second}; };
-//        edge = [](T x, ll w) { return T{x.first, x.second + x.first * w}; };
-//        add_root = [](T x, int v) { return T{x.first + 1, x.second}; }; // ans[v].second
-// Note: merge must not depend on child order.
+// What: a tree DP answer computed with EVERY node as the root, O(n) total.
+// Use when:
+//   - sum of distances from each node to all others (CSES 1133)
+//   - for each node, the distance to the farthest node (CSES 1132)
+// Usage: callbacks and a ready sum-of-distances recipe: see the comment above solve()
+// Note: 1-based. merge must not depend on child order.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -23,6 +20,12 @@ template <typename T> struct Rerooting {
         adj[v].push_back({u, w});
     }
 
+    // returns ans[v] = dp of v when v is the root, where
+    // dp[v] = add_root(merge over children c of edge(dp[c], w(v, c)), v)
+    // sum of distances: T = pair<ll, ll> {size, sum}; id = {0, 0}; answer = ans[v].second
+    //   merge = [](T a, T b) { return T{a.first + b.first, a.second + b.second}; };
+    //   edge = [](T x, ll w) { return T{x.first, x.second + x.first * w}; };
+    //   add_root = [](T x, int v) { return T{x.first + 1, x.second}; };
     template <typename M, typename E, typename R>
     vector<T> solve(T id, M merge, E edge, R add_root) {
         vector<int> par(n + 1, -1), order;

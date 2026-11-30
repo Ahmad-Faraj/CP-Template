@@ -1,7 +1,9 @@
-// Use when: "how many ways to choose / arrange" mod a prime: nCr, nPr, Catalan, balls in boxes.
-// Usage: CountLib C(N), N = largest factorial index used (catalan(n): 2n, stars_bars: n + k - 1)
-//        C.stars_bars(n, k) = C(n + k - 1, k - 1): n equal balls into k boxes
-// Note: mod must be PRIME and > N; asking past N reads out of bounds. r < 0 or r > n gives 0.
+// Use when:
+//   - "how many ways to choose r of n" / "arrange r of n in order" mod 1e9+7
+//   - n equal balls into k boxes (empty allowed): stars_bars(n, k) = C(n + k - 1, k - 1)
+//   - balanced bracket sequences of length 2n, binary trees with n nodes: catalan(n)
+// Note: CountLib C(N): N = largest n used (catalan(n): 2n); asking past N reads out of bounds.
+//       mod must be PRIME and > N. r < 0 or r > n gives 0.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -24,16 +26,19 @@ struct CountLib {
         for (int i = 1; i <= n; i++) inv_fact[i] = (inv_fact[i - 1] * inv[i]) % MOD;
     }
 
+    // C(n, r), 0 if r < 0 or r > n
     ll nCr(int n, int r) {
         if (r < 0 || r > n) return 0;
         return (fact[n] * inv_fact[r] % MOD) * inv_fact[n - r] % MOD;
     }
 
+    // ordered picks: n! / (n - r)!
     ll nPr(int n, int r) {
         if (r < 0 || r > n) return 0;
         return (fact[n] * inv_fact[n - r]) % MOD;
     }
 
+    // C(2n, n) / (n + 1); needs N >= 2n
     ll catalan(int n) { return nCr(2 * n, n) * inv[n + 1] % MOD; }
 
     // n indistinguishable balls into k distinguishable boxes (empty boxes allowed)

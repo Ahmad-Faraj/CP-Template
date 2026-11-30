@@ -1,7 +1,8 @@
-// Use when: prime factors / divisors / divisor count of a few n up to ~1e13.
-// Usage: prime_factorization(n) -> {2,2,3} | get_factors(n) -> {{2,2},{3,1}} | get_divisors(n)
-//        get_sum_div(n) = sum_{i<=n} sigma(i), overflows past n ~ 3e9
-// Time: O(sqrt(n)) · Note: n >= 1.
+// Use when:
+//   - factor a few numbers up to ~1e13 (for many n <= 1e7, use Sieve / Linear_Sieve)
+//   - list every divisor d of n (loop over divisors for gcd / lcm counting)
+//   - sum of sigma(i) for i <= n: get_sum_div(n)
+// Note: n >= 1; get_sum_div overflows past n ~ 3e9.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -38,14 +39,14 @@ vector<ll> get_divisors(ll n) { // ascending
     return divs;
 }
 
-ll count_divisors(ll n) {
+ll count_divisors(ll n) { // number of divisors of n
     ll cnt = 0;
     for (ll i = 1; i <= n / i; i++)
         if (n % i == 0) cnt += (n / i == i) ? 1 : 2;
     return cnt;
 }
 
-ll get_sum_div(ll x) {
+ll get_sum_div(ll x) { // sum of sigma(i) over i = 1..x
     ll ans = 0;
     for (ll left = 1, right; left <= x; left = right + 1) {
         right = x / (x / left);

@@ -1,8 +1,10 @@
-// Use when: every node v has one next node nxt[v] (CSES 1750 Planets Queries I): where after k
-//           (<= 1e18) moves, fewest moves from u to v, cycle questions, sums over k moves.
-// Usage: Binary_Lifting f(nxt, val);  f.jump(v, k); f.reach(u, v);  // -1 if never · 0-based
-//        f.tail[v] (moves to reach a cycle), f.entry[v], f.cyc[v], f.cyc_len[id], f.pos[v]
-// Note: memory ~12 n log n bytes (2e5: ~45 MB). sum overflows when k * max|val| >= 9e18.
+// What: every node v has one next node nxt[v]: the node after k moves (k up to 1e18), the sum of
+//       values over those moves, and the fewest moves from u to v.
+// Use when:
+//   - "planet i teleports to nxt[i]": where after k teleports (CSES 1750)
+//   - fewest teleports from u to v, or -1 if never (CSES 1160)
+//   - sum of values collected over k moves when each node has one outgoing edge
+// Note: 0-based. Memory ~12 n log n bytes (2e5: ~45 MB). sum overflows when k * max|val| >= 9e18.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -12,6 +14,8 @@ struct Binary_Lifting {
     int n, LOG;
     vector<vector<int>> up;
     vector<vector<ll>> sm; // sm[j][v] = sum of val over the 2^j nodes starting at v
+    // tail[v] = moves until v reaches a cycle, entering it at entry[v]; cyc[v] = that cycle's id,
+    // pos[v] = place on the cycle (cycle nodes only), cyc_len[id] = its length
     vector<int> tail, entry, cyc, pos, cyc_len;
     vector<ll> cyc_sum;
 
@@ -56,25 +60,25 @@ struct Binary_Lifting {
             if (k >> j & 1) v = up[j][v];
         return v;
     }
-    ll sum_small(int v, ll k) const {
+    ll sum_small(int v, ll k) const { // k < 2^LOG
         ll s = 0;
         for (int j = 0; j < LOG; j++)
             if (k >> j & 1) s += sm[j][v], v = up[j][v];
         return s;
     }
 
-    int jump(int v, ll k) const {
+    int jump(int v, ll k) const { // returns the node after k moves from v
         if (k <= tail[v]) return jump_small(v, k);
         return jump_small(entry[v], (k - tail[v]) % cyc_len[cyc[v]]);
     }
 
-    ll sum(int v, ll k) const {
+    ll sum(int v, ll k) const { // returns val summed over the k nodes starting at v
         if (k <= tail[v]) return sum_small(v, k);
         ll rem = k - tail[v], len = cyc_len[cyc[v]];
         return sum_small(v, tail[v]) + rem / len * cyc_sum[cyc[v]] + sum_small(entry[v], rem % len);
     }
 
-    ll reach(int u, int v) const {
+    ll reach(int u, int v) const { // returns fewest moves from u to v, -1 if never
         if (cyc[u] != cyc[v]) return -1;
         if (tail[v] == 0) { // v on the cycle
             ll len = cyc_len[cyc[v]];

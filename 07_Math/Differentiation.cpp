@@ -1,6 +1,7 @@
-// Use when: f'(x) or f''(x) of a function you can only evaluate (Newton steps, flat points).
-// Usage: first_derivative(f, x);  second_derivative(f, x);   // f = [](double x) { ... }
-// Note: h = 1e-6 (1st), 1e-4 (2nd): error ~1e-7 |f'| + 1e-9 |f| (1st), ~1e-5 |f''| (2nd).
+// Use when:
+//   - Newton's method needs f'(x) and the formula is too messy to differentiate by hand
+//   - find where a curve is flat (f'(x) = 0), or check if it bends up or down (sign of f'')
+// Note: error ~1e-7 |f'| (1st), ~1e-5 |f''| (2nd): too rough for answers needing 1e-9.
 
 #include <bits/stdc++.h>
 using namespace std;

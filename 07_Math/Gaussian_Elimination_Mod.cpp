@@ -1,8 +1,9 @@
-// Use when: solve / rank / det / inverse mod a prime; #solutions = p^(m - rank); spanning trees
-//           = det of (degree - adjacency) without row/col 0.
-// Usage: Gauss_Mod g(p);  g.inverse(a, inv) -> false if singular;  g.solve(A, b, x, basis) ->
-//        false if none, else every solution = x + any combination of basis
-// Note: p prime < 2^31.
+// Use when:
+//   - equations mod p, or "how many solutions": p^(m - rank)
+//   - spanning trees of a graph mod p: det of (degree - adjacency) without row/col 0
+//   - inverse matrix mod p
+// Usage: g.solve(A, b, x, basis): false if none, else every solution = x + any combo of basis
+// Note: p prime < 2^31 (default 998244353).
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -12,13 +13,14 @@ struct Gauss_Mod {
     ll mod;
     explicit Gauss_Mod(ll p = 998244353) : mod(p) {}
 
-    ll power(ll b, ll e) const {
+    ll power(ll b, ll e) const { // b^e mod p
         ll r = 1 % mod;
         for (b %= mod; e; e >>= 1, b = b * b % mod)
             if (e & 1) r = r * b % mod;
         return r;
     }
 
+    // reduces a in place over its first lim columns; returns pivot columns, sets det
     vector<int> rref(vector<vector<ll>> &a, int lim, ll &det) const {
         int n = a.size(), row = 0;
         vector<int> piv;
@@ -50,17 +52,18 @@ struct Gauss_Mod {
         return piv;
     }
 
-    int rank(vector<vector<ll>> a) const {
+    int rank(vector<vector<ll>> a) const { // rank mod p
         ll d;
         return rref(a, a.empty() ? 0 : a[0].size(), d).size();
     }
 
-    ll det(vector<vector<ll>> a) const { // a must be square
+    ll det(vector<vector<ll>> a) const { // determinant mod p, a square
         ll d;
         rref(a, a.size(), d);
         return d;
     }
 
+    // inv = a^-1 mod p; false if a is singular
     bool inverse(vector<vector<ll>> a, vector<vector<ll>> &inv) const {
         int n = a.size();
         for (int i = 0; i < n; i++) a[i].resize(2 * n, 0), a[i][n + i] = 1;

@@ -1,5 +1,6 @@
-// Use when: find every occurrence of many patterns in one text.
-// Usage: AhoCorasick ac(patterns); auto res = ac.search(text);   // res[i] = ids ENDING at i
+// Use when:
+//   - many patterns, one text: which patterns occur and where
+//   - count the occurrences of each pattern in a text
 // Note: 'a'..'z', non-empty patterns. Output can reach |text| sqrt(2 sum |p|) (memory too).
 
 #include <bits/stdc++.h>
@@ -26,7 +27,7 @@ struct AhoCorasick {
         build();
     }
 
-    void insert(const string &s, int idx) {
+    void insert(const string &s, int idx) { // add pattern s with id idx
         Node *cur = root;
         for (char ch : s) {
             int c = ch - 'a';
@@ -39,7 +40,7 @@ struct AhoCorasick {
         cur->patIdx.push_back(idx);
     }
 
-    void build() {
+    void build() { // call once after the last insert
         queue<Node *> q;
         for (int i = 0; i < 26; i++) {
             if (root->child[i]) root->child[i]->fail = root, q.push(root->child[i]);
@@ -58,7 +59,7 @@ struct AhoCorasick {
         }
     }
 
-    vector<vector<int>> search(const string &s) {
+    vector<vector<int>> search(const string &s) { // res[i] = ids of patterns ending at i
         vector<vector<int>> res(s.size());
         Node *cur = root;
         for (int i = 0; i < (int)s.size(); i++) {

@@ -1,7 +1,9 @@
-// Use when: max s-t flow, min cut, disjoint paths, matching as flow (CSES 1694 Download Speed)
-// Usage: Dinic F(n); F.add_edge(u, v, cap, id); F.max_flow(s, t); F.get_min_cut(); flow_through[id]
-//        nodes 0..n+9 valid; undirected: add both ways; get_paths() eats the flow (call last)
-// Note: s != t. A second max_flow only adds the extra flow. Recursion up to V deep.
+// Use when:
+//   - max s-t flow, bandwidth through pipes (CSES 1694 Download Speed)
+//   - cheapest edges to delete so t is unreachable from s (min cut)
+//   - max number of edge-disjoint paths, bipartite matching as flow
+// Note: nodes 0..n+9, s != t. Undirected edge: add it both ways. Recursion up to V deep.
+// Note: get_paths() eats the flow (call it last). A second max_flow only adds the extra flow.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -32,7 +34,7 @@ struct Dinic {
         mxid = max(mxid, id);
     }
 
-    bool bfs() {
+    bool bfs() { // internal
         d.assign(n, -1);
         d[s] = 0;
         queue<int> q;
@@ -48,7 +50,7 @@ struct Dinic {
         return d[t] != -1;
     }
 
-    long long dfs(int u, long long flow) {
+    long long dfs(int u, long long flow) { // internal
         if (u == t) return flow;
         for (int &i = done[u]; i < (int)g[u].size(); i++) {
             edge &e = g[u][i];
@@ -66,7 +68,7 @@ struct Dinic {
         return 0;
     }
 
-    long long max_flow(int _s, int _t) {
+    long long max_flow(int _s, int _t) { // returns the max flow s -> t
         s = _s;
         t = _t;
         long long flow = 0;
@@ -82,7 +84,7 @@ struct Dinic {
     }
 
     vector<bool> vis;
-    void mark_reachable(int u) {
+    void mark_reachable(int u) { // internal
         vis[u] = true;
         for (auto &e : g[u])
             if (!vis[e.to] && e.flow < e.w) mark_reachable(e.to);

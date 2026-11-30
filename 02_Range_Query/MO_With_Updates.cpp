@@ -1,7 +1,9 @@
-// Use when: offline "set a[p] = v" mixed with "f(a[l..r])", f with O(1) add / remove (CF 940F).
-// Usage: MO_With_Updates mo(a); mo.add_update(p, v); mo.add_query(l, r);
-//        mo.run(add(value), remove(value), answer())  · 0-based [l, r]
-// Time: O(n^(5/3)) · Note: callbacks get VALUES, not positions. run() once.
+// Use when:
+//   - "set a[p] = v" mixed with "how many distinct values in a[l..r]"
+//   - "set a[p] = v" mixed with mex of the counts on [l, r] (CF 940F)
+//   - any f(a[l..r]) that is cheap to fix when one value enters or leaves, with updates
+// Usage: mo.run(add(value), remove(value), answer() -> ll) · 0-based [l, r]
+// Note: callbacks get VALUES, not positions. run() once.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -15,9 +17,11 @@ struct MO_With_Updates {
 
     MO_With_Updates(const vector<ll> &a) : a(a) {}
 
-    void add_update(int p, ll v) { ups.push_back({p, v}); }
+    void add_update(int p, ll v) { ups.push_back({p, v}); } // a[p] = v from now on
+    // ask about a[l..r] with every update added so far applied
     void add_query(int l, int r) { qs.push_back({l, r, (int)(ups.size()), (int)(qs.size())}); }
 
+    // returns answers in the order add_query() was called
     template <typename Add, typename Remove, typename Get>
     vector<ll> run(Add add, Remove remove, Get get) {
         int n = (int)(a.size());

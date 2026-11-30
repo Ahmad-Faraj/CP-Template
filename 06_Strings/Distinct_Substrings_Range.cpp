@@ -1,6 +1,6 @@
-// Use when: number of distinct substrings of s[l..r] for many queries (offline), n, q ~2e5.
-// Usage: auto ans = distinct_substrings_range(s, queries);   // {l, r}, 0-based inclusive
-// Time: O(n log^2 n + q log n)
+// Use when:
+//   - "how many distinct substrings does s[l..r] have", many queries, n, q ~2e5
+// Note: queries {l, r} 0-based inclusive.
 
 #include <bits/stdc++.h>
 using namespace std;

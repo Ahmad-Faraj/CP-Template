@@ -1,8 +1,8 @@
-// Use when: "were u and v connected after the first t unions", "earliest time u, v joined"
-//           -> DSU_Partially_Persistent; "start from version k and add an edge" -> Fully.
-// Usage: DSU_Partially_Persistent d(n); int t = d.unite(u, v); d.same(u, v, t); // 0 = no unions
-//        DSU_Fully_Persistent f(n); int nv = f.unite(ver, u, v);  // version 0 = all singletons
-// Time: partial O(log n) | full O(log^2 n), memory O((n + q) log n) · Indexing: nodes 1..n
+// Use when:
+//   - "were u and v connected after the first t roads?", "earliest day u, v were joined"
+//   - "start from version k and add an edge", versions form a tree -> Fully
+// Note: 1..n. Time 0 / version 0 = no unions yet.
+// Time: partial O(log n), full O(log^2 n) per call; memory O((n + q) log n)
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -18,6 +18,7 @@ struct DSU_Partially_Persistent {
         return u;
     }
 
+    // returns whether u, v were connected at time t
     bool same(int u, int v, int t) { return find(u, t) == find(v, t); }
 
     int size(int u, int t) { // size of u's group at time t
@@ -51,17 +52,17 @@ struct DSU_Fully_Persistent {
         comps.push_back(n);
     }
 
-    int node(int l, int r, int v) {
+    int node(int l, int r, int v) { // internal
         L.push_back(l), R.push_back(r), V.push_back(v);
         return (int)(V.size()) - 1;
     }
-    int build(int b, int e) {
+    int build(int b, int e) { // internal
         if (b == e) return node(0, 0, -1);
         int m = (b + e) / 2;
         int lc = build(b, m), rc = build(m + 1, e);
         return node(lc, rc, 0);
     }
-    int get(int x, int i) {
+    int get(int x, int i) { // internal
         int b = 1, e = n;
         while (b < e) {
             int m = (b + e) / 2;
@@ -70,7 +71,7 @@ struct DSU_Fully_Persistent {
         }
         return V[x];
     }
-    int set(int x, int i, int v, int b, int e) {
+    int set(int x, int i, int v, int b, int e) { // internal
         if (b == e) return node(0, 0, v);
         int m = (b + e) / 2;
         if (i <= m) {
@@ -81,14 +82,16 @@ struct DSU_Fully_Persistent {
         return node(L[x], c, 0);
     }
 
-    int find(int ver, int u) {
+    int find(int ver, int u) { // returns the root of u in version ver
         int r = roots[ver];
         for (int p; (p = get(r, u)) >= 0;) u = p;
         return u;
     }
+    // returns whether u, v are connected in version ver
     bool same(int ver, int u, int v) { return find(ver, u) == find(ver, v); }
+    // returns the size of u's group in version ver
     int size(int ver, int u) { return -get(roots[ver], find(ver, u)); }
-    int components(int ver) { return comps[ver]; }
+    int components(int ver) { return comps[ver]; } // returns the number of groups in version ver
 
     int unite(int ver, int u, int v) { // returns the id of the new version
         int r = roots[ver];

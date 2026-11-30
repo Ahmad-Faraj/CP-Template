@@ -1,5 +1,6 @@
-// Use when: C(n, r) mod a small prime p with n up to 1e18, or mod a non-prime m (1e6, 142857).
-// Usage: Lucas L(p);  L.ncr(n, r);   Binom_Mod B(m);  B.ncr(n, r);   // any m >= 1
+// Use when:
+//   - nCr mod a small prime p (p <= n), n up to 1e18
+//   - nCr mod a non-prime like 1e6 or 142857 (no inverses of factorials exist): Binom_Mod
 // Note: memory O(p) / O(m): keep p, m <= ~1e7. Lucas needs p PRIME.
 
 #include <bits/stdc++.h>
@@ -17,7 +18,7 @@ struct Lucas {
         for (ll i = p - 1; i > 0; i--) inv_fact[i - 1] = inv_fact[i] * i % p;
     }
 
-    ll power(ll b, ll e) const {
+    ll power(ll b, ll e) const { // b^e mod p
         ll r = 1 % p;
         b %= p;
         for (; e; e >>= 1, b = b * b % p)
@@ -25,7 +26,7 @@ struct Lucas {
         return r;
     }
 
-    ll small(ll n, ll r) const { // n, r < p
+    ll small(ll n, ll r) const { // C(n, r) mod p for n, r < p
         if (r < 0 || r > n) return 0;
         return fact[n] * inv_fact[r] % p * inv_fact[n - r] % p;
     }
@@ -66,7 +67,7 @@ struct Binom_Mod {
         }
     }
 
-    static ll power(ll b, ll e, ll md) {
+    static ll power(ll b, ll e, ll md) { // b^e mod md
         ll r = 1 % md;
         b %= md;
         if (b < 0) b += md;
@@ -75,7 +76,7 @@ struct Binom_Mod {
         return r;
     }
 
-    static ll inverse(ll a, ll md) { // a coprime to md
+    static ll inverse(ll a, ll md) { // 1 / a mod md, a coprime to md
         ll g = md, x = 0, x1 = 1, a1 = ((a % md) + md) % md;
         while (a1) {
             ll q = g / a1, t = g - q * a1;
@@ -111,7 +112,7 @@ struct Binom_Mod {
         return (ll)((__int128)res * power(pt.p, t, pt.pe) % pt.pe);
     }
 
-    ll ncr(ll n, ll r) const {
+    ll ncr(ll n, ll r) const { // C(n, r) mod m
         if (r < 0 || r > n || m == 1) return 0;
         ll x = 0, md = 1; // CRT over coprime prime powers, x stays in [0, md)
         for (auto &pt : parts) {

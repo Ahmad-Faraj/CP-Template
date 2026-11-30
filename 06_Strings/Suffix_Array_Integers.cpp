@@ -1,6 +1,9 @@
-// Use when: suffix array of an integer sequence or a huge alphabet.
-// Usage: SuffixArray sa(v); values >= 1 (compress), a 0 sentinel is appended: p[0] = n - 1
-// Note: same struct name as Suffix_Array.cpp: paste only one.
+// Use when:
+//   - suffix array of an integer sequence or a huge alphabet
+//   - longest repeated / common part of arrays (join them with distinct separator values)
+// Usage: sa.p[r] = start of the r-th smallest suffix, sa.c[i] = rank, sa.lcp[r] = LCP(r-1, r)
+// Note: values >= 1 (compress): a 0 sentinel is appended, p[0] = |v|. Same struct name as
+//       Suffix_Array.cpp: paste one.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -19,6 +22,7 @@ struct SuffixArray {
         build_lcp();
     }
 
+    // internal: the constructor calls the three builders below
     void count_sort() {
         vector<int> cnt(n, 0), pos(n, 0), p_new(n);
         for (auto &x : c) cnt[x]++;

@@ -1,8 +1,12 @@
-// Use when: XOR / AND / OR of all of [L, R], set bits in 0..n, k-th permutation / its rank,
-// next mask with the same popcount.
-// Usage: count_bit_k(n, k) = #x in [0, n] with bit k; count_ones_upto(n); xor_range(L, R)
-//        kth_permutation(n, k) of 1..n, k 0-based, n <= 20; perm_rank(p); perm_rank_mod(p, MOD)
-//        next_same_popcount(x) (x > 0); submasks: for (s = m; s; s = (s - 1) & m)
+// Use when:
+//   - XOR / AND / OR of every number in [L, R] (L, R up to 1e18)
+//   - total count of 1 bits written from 0 to n; how many x in [0, n] have bit k set
+//   - "print the k-th permutation" / "at which position is this permutation in sorted order"
+//   - next larger number with the same count of 1 bits (all masks with k ones in order)
+//   - loop over all submasks of m: for (s = m; s; s = (s - 1) & m) (s = 0 not visited)
+// Note: permutations of 1..n, k and rank 0-based.
+// Note: kth_permutation / perm_rank need n <= 20; bigger n: perm_rank_mod(p, MOD).
+//       next_same_popcount needs x > 0.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -26,6 +30,7 @@ ll xor_upto(ll n) { // 0 ^ 1 ^ ... ^ n
     return r == 0 ? n : r == 1 ? 1 : r == 2 ? n + 1 : 0;
 }
 
+// returns L ^ (L+1) ^ ... ^ R
 ll xor_range(ll L, ll R) { return xor_upto(R) ^ (L ? xor_upto(L - 1) : 0); }
 
 ll and_range(ll L, ll R) { // common binary prefix of L and R
@@ -33,7 +38,7 @@ ll and_range(ll L, ll R) { // common binary prefix of L and R
     return R;
 }
 
-ll or_range(ll L, ll R) {
+ll or_range(ll L, ll R) { // L | (L+1) | ... | R
     if (L == R) return L;
     int h = 63 - __builtin_clzll((unsigned long long)(L ^ R)); // highest differing bit
     return R | ((1LL << h) - 1);

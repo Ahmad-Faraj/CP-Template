@@ -1,7 +1,8 @@
-// Use when: evaluate a formula string with + - * / % ^, brackets and unary minus.
-// Usage: Expression_Parsing<ll>::evaluate("2*(3+-4)^2"); Expression_Parsing<double> for reals
-//        2^3^2 = 2^9, -2^2 = -4. EDIT apply() / precedence() for new operators.
-// Note: x / 0 and x % 0 crash, overflow and syntax are not checked.
+// Use when:
+//   - the input is an arithmetic expression with + - * / % ^, brackets and unary minus
+//   - new operators: EDIT apply() and precedence()
+// Example: "2^3^2" -> 512, "-2^2" -> -4, "7/2" -> 3 (ll) or 3.5 (double)
+// Note: x / 0 and x % 0 crash; overflow and bad syntax are not checked.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -15,9 +16,10 @@ template <class T> struct Expression_Parsing {
         if (op == '^') return 4;
         return 0;
     }
+    // internal: 'u' = unary minus, 'p' = unary plus
     static bool unary(char op) { return op == 'u' || op == 'p'; }
 
-    static T apply(char op, T a, T b) {
+    static T apply(char op, T a, T b) { // returns a op b; EDIT to add operators
         if (op == '+') return a + b;
         if (op == '-') return a - b;
         if (op == '*') return a * b;
@@ -37,7 +39,7 @@ template <class T> struct Expression_Parsing {
         return 0;
     }
 
-    static void collapse(vector<T> &vals, vector<char> &ops) {
+    static void collapse(vector<T> &vals, vector<char> &ops) { // internal: applies the top op
         char op = ops.back();
         ops.pop_back();
         if (unary(op)) {
@@ -49,7 +51,7 @@ template <class T> struct Expression_Parsing {
         vals.back() = apply(op, vals.back(), b);
     }
 
-    static T evaluate(const string &s) {
+    static T evaluate(const string &s) { // returns the value of s (0 if empty)
         vector<T> vals;
         vector<char> ops;
         bool expect_operand = true; // a '-' here is unary

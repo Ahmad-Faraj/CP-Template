@@ -1,6 +1,7 @@
-// Use when: "fewest rounds, each person at most once per round": rounds = max degree D
-// Usage: Edge_Coloring_Bipartite ec(nl, nr); int D = ec.solve(); ec.color[id] in 0..D-1
-//        left 1..nl, right 1..nr; edge ids 0-based in order added
+// Use when:
+//   - "fewest rounds, each person in at most one meeting per round": rounds = max degree
+//   - schedule teacher-class lessons into the fewest time slots
+// Note: left 1..nl, right 1..nr; color[id] in 0..D-1, edge ids 0-based in add order.
 // Time: O(m * (n + D)), memory O((nl + nr) * D)
 
 #include <bits/stdc++.h>
@@ -13,9 +14,9 @@ struct Edge_Coloring_Bipartite {
 
     Edge_Coloring_Bipartite(int nl, int nr) : nl(nl), nr(nr) {}
 
-    void add_edge(int l, int r) { edges.push_back({l, r}); }
+    void add_edge(int l, int r) { edges.push_back({l, r}); } // left l, right r; id = add order
 
-    int solve() {
+    int solve() { // returns D = max degree, fills color
         int m = (int)edges.size(), D = 0;
         vector<int> deg(nl + nr + 1, 0);
         for (auto [l, r] : edges) D = max({D, ++deg[l], ++deg[nl + r]});

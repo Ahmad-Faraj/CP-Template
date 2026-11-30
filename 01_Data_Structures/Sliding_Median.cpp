@@ -1,7 +1,8 @@
-// Use when: median of every window of size k (CSES 1076), min cost to make the window equal
-//           (CSES 1077), running median.
-// Usage: sliding_medians(a, k), sliding_costs(a, k);  // result[i] is for a[i..i+k-1]
-// Note: median() is the LOWER median.
+// Use when:
+//   - median of every window of size k (CSES 1076)
+//   - min cost to make each window's values equal (CSES 1077)
+//   - running median of a multiset with insert / erase (struct Sliding_Median)
+// Note: result [i] is for a[i..i+k-1]. median() is the LOWER median.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -11,12 +12,12 @@ struct Sliding_Median {
     multiset<ll> lo, hi; // lo holds the smaller half, |lo| = |hi| or |hi| + 1
     ll slo = 0, shi = 0;
 
-    void insert(ll x) {
+    void insert(ll x) { // adds one copy of x
         if (lo.empty() || x <= *lo.rbegin()) lo.insert(x), slo += x;
         else hi.insert(x), shi += x;
         fix();
     }
-    bool erase(ll x) {
+    bool erase(ll x) { // removes one copy of x; false if absent
         auto it = lo.find(x);
         if (it != lo.end()) lo.erase(it), slo -= x;
         else {
@@ -27,15 +28,15 @@ struct Sliding_Median {
         fix();
         return true;
     }
-    ll median() const { return *lo.rbegin(); }
+    ll median() const { return *lo.rbegin(); } // returns the lower median; needs a non-empty set
     ll cost() const { // sum over elements of |x - median|
         if (lo.empty()) return 0;
         ll m = median();
         return m * (ll)lo.size() - slo + shi - m * (ll)hi.size();
     }
-    int size() const { return (int)(lo.size() + hi.size()); }
-    ll sum_low() const { return slo; }
-    ll sum_high() const { return shi; }
+    int size() const { return (int)(lo.size() + hi.size()); } // returns the number of elements
+    ll sum_low() const { return slo; } // returns the sum of the smaller half (median included)
+    ll sum_high() const { return shi; } // returns the sum of the larger half
 
   private:
     void fix() {

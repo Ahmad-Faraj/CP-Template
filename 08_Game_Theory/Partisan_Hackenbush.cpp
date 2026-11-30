@@ -1,9 +1,10 @@
-// Use when: edge cutting on rooted trees, Blue cuts only blue edges, Red only red
-//           ("Chef deletes black edges, Ksen white"), sums of such games
-// Usage: h.add_edge(u, v, c) (0 Blue, 1 Red); auto v = h.value(root) (root = ground);
-//        v += Partisan_Hackenbush::stalk({0, 0, 1}) (colours from the ground up);
-//        v.sign(): > 0 Blue wins, < 0 Red wins, 0 second player wins · 1-based
-// Time: O(n log^2 n)
+// What: the exact value of Red-Blue Hackenbush on trees: > 0 Blue wins, < 0 Red wins,
+//       0 the second player wins.
+// Use when:
+//   - edge cutting on rooted trees, each player may cut only edges of their colour
+//     ("Chef deletes black edges, Ksen white")
+//   - a sum of such trees: add their values
+// Usage: h.add_edge(u, v, c): c = 0 Blue, 1 Red; v.sign() decides · 1-based
 // Note: trees only (no cycles).
 
 #include <bits/stdc++.h>
@@ -16,7 +17,7 @@ struct Partisan_Hackenbush {
         ll ip = 0, w = 0;
         map<ll, ll> frac;
         Surreal(ll v = 0) : ip(v) {}
-        void add_bit(ll x) {
+        void add_bit(ll x) { // internal: value += 2^(x + w)
             frac[x]++;
             auto it = frac.find(x);
             while (it != frac.end() && it->second != 1) {
@@ -36,7 +37,7 @@ struct Partisan_Hackenbush {
             }
             w -= x;
         }
-        Surreal &operator+=(const Surreal &o) {
+        Surreal &operator+=(const Surreal &o) { // sum of games
             ip += o.ip;
             for (auto [k, c] : o.frac)
                 if (c) add_bit(k + o.w - w);
@@ -58,8 +59,9 @@ struct Partisan_Hackenbush {
             ip -= p;
             divide(p - 1);
         }
+        // returns 1 Blue wins, -1 Red wins, 0 second player wins
         int sign() const { return ip > 0 ? 1 : ip < 0 ? -1 : frac.empty() ? 0 : 1; }
-        long double to_double() const {
+        long double to_double() const { // returns the value as a number
             long double r = ip;
             for (auto [k, c] : frac)
                 if (c) r += ldexpl(1.0L, (int)(k + w));
@@ -70,9 +72,10 @@ struct Partisan_Hackenbush {
     int n;
     vector<vector<pair<int, int>>> adj;
     Partisan_Hackenbush(int n) : n(n), adj(n + 1) {}
+    // c = 0 Blue, 1 Red
     void add_edge(int u, int v, int c) { adj[u].push_back({v, c}), adj[v].push_back({u, c}); }
 
-    Surreal value(int root = 1) {
+    Surreal value(int root = 1) { // returns the value of the tree hanging from root (the ground)
         vector<int> par(n + 1, 0), pc(n + 1, 0), order, id(n + 1);
         vector<char> seen(n + 1, 0);
         vector<Surreal> val(n + 1);

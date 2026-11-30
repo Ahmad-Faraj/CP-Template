@@ -1,8 +1,8 @@
-// Use when: count paths s -> t visiting every vertex once, n <= 20 (CSES 1690 Hamiltonian Flights).
-// Usage: Hamiltonian_Paths h(n); add_edge(u, v) directed; count(s = 0, t = n-1, mod = 1e9+7)
-//        find_path(s, t) = one path, empty if none · 0-based
-// Handles: multi-edges (counted with multiplicity), self-loops (ignored).
-// Time: O(2^n n^2) · memory 2^n n ints (80 MB at n = 20) · mod < 2^31
+// Use when:
+//   - count flight routes 1 -> n visiting every city once, n <= 20 (CSES 1690)
+//   - find any Hamiltonian path in a small graph
+// Note: 0-based, directed. Multi-edges count with multiplicity, self-loops ignored. mod < 2^31.
+// Time: O(2^n n^2) · memory 2^n n ints (80 MB at n = 20)
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -12,10 +12,11 @@ struct Hamiltonian_Paths {
     int n;
     vector<vector<ll>> mult;   // mult[u][v] = number of edges u -> v
     Hamiltonian_Paths(int n) : n(n), mult(n, vector<ll>(n, 0)) {}
-    void add_edge(int u, int v) {
+    void add_edge(int u, int v) {   // directed u -> v
         if (u != v) mult[u][v]++;
     }
 
+    // returns #paths s -> t visiting every vertex once, mod (t = -1: n - 1)
     ll count(int s = 0, int t = -1, ll mod = 1000000007) {
         if (t < 0) t = n - 1;
         if (s == t) return n == 1 ? 1 % mod : 0;
@@ -41,6 +42,7 @@ struct Hamiltonian_Paths {
         return dp[(size_t)full * n + t];
     }
 
+    // returns one such path s .. t, empty if none
     vector<int> find_path(int s = 0, int t = -1) {
         if (t < 0) t = n - 1;
         if (s == t) return n == 1 ? vector<int>{s} : vector<int>{};

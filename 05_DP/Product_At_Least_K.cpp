@@ -1,5 +1,7 @@
-// Use when: count subsets with product >= K or <= M (up to ~1e13), all a_i >= 1, mod m.
-// Usage: Product_At_Least_K::at_most(a, M, mod); at_least(a, K, mod); empty subset counted
+// Use when:
+//   - count subsets with product at most M / at least K (M, K up to ~1e13), every a_i >= 1
+//   - "ways to pick items so the product stays under a limit"
+// Note: the empty subset counts (product 1). Needs every a_i >= 1.
 // Time: O(n sqrt M)
 
 #include <bits/stdc++.h>
@@ -7,6 +9,7 @@ using namespace std;
 using ll = long long;
 
 struct Product_At_Least_K {
+    // returns #subsets with product <= M, mod mod
     static ll at_most(const vector<ll> &a, ll M, ll mod) {
         if (M < 1) return 0;
         ll sq = sqrtl((long double)M);
@@ -43,6 +46,7 @@ struct Product_At_Least_K {
         return r * ones % mod;
     }
 
+    // returns #subsets with product >= K, mod mod
     static ll at_least(const vector<ll> &a, ll K, ll mod) {
         ll total = 1 % mod;
         for (size_t i = 0; i < a.size(); i++) total = total * 2 % mod;

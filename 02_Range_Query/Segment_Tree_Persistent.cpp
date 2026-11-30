@@ -1,7 +1,10 @@
-// Use when: "the array as it was after the k-th update", k-th smallest in a[l..r]
-//           (counts over values, version r minus version l - 1).
-// Usage: PST<ll> t(1, n); t.build(a);  // version 1 = a, version 0 = zeros
-//        t.update(i, v) -> new version; t.query(l, r, ver)
+// Use when:
+//   - "what was sum a[l..r] after the k-th update"
+//   - k-th smallest in a[l..r]: version i = counts of the values in a[1..i], use version r minus
+//     version l - 1
+//   - "count of values <= x in a[l..r]", online
+// Note: PST<ll> t(1, n) = position range. Version 0 = all zeros, build(a) adds version 1;
+//       update ASSIGNS a[i] = v.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -27,6 +30,7 @@ template <typename T = ll> struct PST {
         return new Node(L->val + R->val, L, R);
     }
 
+    // adds a new version holding nums (nums[0] at position 1)
     void build(const vector<T> &nums) { roots.push_back(build(nums, Lx, Rx)); }
 
     Node *update(Node *root, ll idx, T val, ll lx, ll rx) {
@@ -38,6 +42,7 @@ template <typename T = ll> struct PST {
         return new Node(L->val + R->val, L, R);
     }
 
+    // new version = newest version with a[idx] = val
     void update(ll idx, T val) { roots.push_back(update(roots.back(), idx, val, Lx, Rx)); }
 
     // replaces version `version` in place instead of adding a new one
@@ -52,9 +57,10 @@ template <typename T = ll> struct PST {
         return query(root->left, l, r, lx, mx) + query(root->right, l, r, mx + 1, rx);
     }
 
+    // returns a[l] + ... + a[r] in that version
     T query(ll l, ll r, int version) { return query(roots[version], l, r, Lx, Rx); }
 
     void copy(int version) { roots.push_back(roots[version]); } // clone a version as the newest
 
-    T get(int version, ll idx) { return query(idx, idx, version); }
+    T get(int version, ll idx) { return query(idx, idx, version); } // returns a[idx] in version
 };

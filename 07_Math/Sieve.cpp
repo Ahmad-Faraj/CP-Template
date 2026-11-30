@@ -1,11 +1,14 @@
-// Use when: all primes up to n, factorizing many x <= n, divisors of x.
-// Usage: Sieve s(1e7);  s.factorize(x), s.divisors(x) for x <= limit;  is_prime(x) for any x
+// Use when:
+//   - list every prime up to ~1e7, or test many x <= n for primality
+//   - factorize or list divisors of many numbers <= n
+//   - primes in a window [lo, hi] with hi up to 1e12 and hi - lo up to ~1e7: segmented_sieve
+// Note: is_prime(x) works for any x but is trial division, O(sqrt x).
 
 #include <bits/stdc++.h>
 using namespace std;
 using ll = long long;
 
-bool is_prime(ll x) { // safe for any x up to about 1e18
+bool is_prime(ll x) { // trial division, any x up to ~1e18, O(sqrt x)
     if (x < 2) return false;
     if (x % 2 == 0) return x == 2;
     if (x % 3 == 0) return x == 3;
@@ -14,7 +17,7 @@ bool is_prime(ll x) { // safe for any x up to about 1e18
     return true;
 }
 
-vector<int> primes_up_to(int n) {
+vector<int> primes_up_to(int n) { // every prime <= n, ascending
     if (n < 2) return {};
     vector<char> composite(n + 1, 0);
     vector<int> primes;
@@ -60,6 +63,7 @@ struct Sieve {
         }
     }
 
+    // true if x is prime, x <= n
     bool prime(int x) { return x >= 2 && x <= n && spf[x] == x; }
 
     vector<pair<int, int>> factorize(int x) { // (prime, exponent), ascending; empty for x <= 1

@@ -1,11 +1,14 @@
-// Use when: a^n mod m with huge n, inverse mod a prime, "where is each item after k shuffles".
-// Usage: permute_k_times(a, p, k) · 0-based, apply_permutation(a, p)[i] = a[p[i]]
+// Use when:
+//   - a^n mod m with n up to 1e18: pow_mod(a, n, m)
+//   - division mod a prime p: mod_inv(a, p)
+//   - "the same shuffle is done k times, where does each item end up": permute_k_times
 // Note: bin_pow has no modulus and overflows past 2^63. mod_inv needs PRIME p and a % p != 0.
 
 #include <bits/stdc++.h>
 using namespace std;
 using ll = long long;
 
+// returns x^n, no modulus
 ll bin_pow(ll x, ll n) {
     ll res = 1;
     while (n) {
@@ -28,8 +31,10 @@ ll pow_mod(ll x, ll n, ll mod) {
     return res;
 }
 
+// returns 1 / x mod a PRIME mod
 ll mod_inv(ll x, ll mod) { return pow_mod(x, mod - 2, mod); }
 
+// returns res with res[i] = a[p[i]] (one shuffle)
 vector<int> apply_permutation(vector<int> a, vector<int> p) {
     int n = (int)a.size();
     vector<int> res(n);

@@ -1,6 +1,7 @@
-// Use when: first n terms of 1 / a(x) modulo 998244353 (dividing generating functions).
-// Usage: poly_inverse(a, n) -> b with a * b == 1 (mod x^n);  {} if a[0] % MOD == 0
-// Note: paste NTT.cpp first and drop the #include line below.
+// Use when:
+//   - a generating function is a fraction P(x) / Q(x): multiply P by poly_inverse(Q, n)
+//   - first n terms of a linear recurrence: 1 / (1 - c_1 x - c_2 x^2 - ...)
+// Note: returns {} if a[0] % MOD == 0. Paste NTT.cpp first and drop the #include line below.
 
 #include <bits/stdc++.h>
 using namespace std;

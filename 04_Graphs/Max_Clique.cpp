@@ -1,8 +1,9 @@
-// Use when: n <= ~150, "largest group where everyone knows everyone", max independent set
-//           (min vertex cover = n - max independent set)
-// Usage: vector<int> c = mc.solve(); mc.max_independent_set() · 1-based
+// Use when:
+//   - "largest group where everyone knows everyone", n <= ~150
+//   - largest set of items with no two in conflict (max independent set)
+//   - min vertex cover = n - max independent set
+// Note: 1-based, result sorted. n <= MAXN (EDIT MAXN, the bitset size).
 // Time: exponential; ~1 s at n = 155 dense
-// Note: n <= MAXN (EDIT MAXN, the bitset size).
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -20,7 +21,7 @@ struct Max_Clique {
         adj[u - 1][v - 1] = adj[v - 1][u - 1] = 1;
     }
 
-    struct Solver { // KACTL MaxCliqueDyn
+    struct Solver { // internal, KACTL MaxCliqueDyn
         double limit = 0.025, pk = 0;
         struct Vertex {
             int i, d = 0;
@@ -77,7 +78,7 @@ struct Max_Clique {
         }
     };
 
-    static vector<int> clique_of(const vector<B> &g) {
+    static vector<int> clique_of(const vector<B> &g) { // internal
         Solver s(g);
         vector<int> r = s.run();
         if (r.empty() && !g.empty()) r = {0};
@@ -86,9 +87,9 @@ struct Max_Clique {
         return r;
     }
 
-    vector<int> solve() const { return clique_of(adj); }
+    vector<int> solve() const { return clique_of(adj); } // returns the largest clique
 
-    vector<int> max_independent_set() const {
+    vector<int> max_independent_set() const { // returns the largest set with no edge inside
         vector<B> comp(n);
         for (int i = 0; i < n; i++)
             for (int j = 0; j < n; j++)

@@ -1,7 +1,8 @@
-// Use when: split s into the fewest palindromes / count the ways, n up to ~1e6.
-// Usage: Palindrome_Factorization pf(s); pf.min_parts[i], pf.ways[i] for prefix length i;
-//        pf.split(i) = one optimal split · min cuts = min_parts[n] - 1
-// Note: 'a'..'z' (EDIT K / BASE), MOD = 1e9 + 7 (EDIT).
+// Use when:
+//   - minimum cuts so that every piece is a palindrome, n up to ~1e6
+//   - count the ways to split s into palindromes (mod p)
+// Note: min_parts[i], ways[i]: i = prefix length; min cuts = min_parts[n] - 1.
+//       'a'..'z' (EDIT K / BASE), MOD = 1e9 + 7 (EDIT).
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -46,7 +47,7 @@ struct Palindrome_Factorization {
         }
     }
 
-    void extend(int pos) {
+    void extend(int pos) { // internal
         int c = s[pos] - BASE, cur = last;
         auto ok = [&](int v) { return pos - 1 - len[v] >= 0 && s[pos - 1 - len[v]] == s[pos]; };
         while (!ok(cur)) cur = link[cur];

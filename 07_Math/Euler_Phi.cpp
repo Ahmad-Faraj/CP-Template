@@ -1,6 +1,7 @@
-// Use when: phi(n) = #i in [1, n] with gcd(i, n) = 1, for one n up to 9e18 or every n <= MAX.
-// Usage: phi(n);  phi_sieve(MAX)[i] = phi(i), i = 0..MAX
-// Note: a^k = a^(k mod phi(m)) (mod m) only when gcd(a, m) = 1.
+// Use when:
+//   - count i <= n with gcd(i, n) = 1, or fractions i / n already in lowest terms
+//   - sum of gcd(i, n) over i = 1..n: $\sum_{d | n} d\, \varphi(n / d)$
+//   - huge exponent: a^k = a^(k mod phi(m)) (mod m), only when gcd(a, m) = 1
 
 #include <bits/stdc++.h>
 using namespace std;

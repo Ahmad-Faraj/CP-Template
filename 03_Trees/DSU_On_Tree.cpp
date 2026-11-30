@@ -1,6 +1,11 @@
-// Use when: for each subtree: distinct colours / most frequent value / count of c (CF 600E).
-// Usage: DSU_On_Tree D(n); D.col[u] = c; auto ans = D.run(root);  // edit add() · 1-based
-// Note: colours index cnt directly - compress big ones. Recursive: big stack for a 2e5 path.
+// What: for every node u, one statistic of the colours in u's subtree (here: how many distinct
+//       colours), O(n log n) total.
+// Use when:
+//   - for each subtree: number of distinct colours, how many nodes have colour c
+//   - for each subtree: sum of the most frequent colours (CF 600E)
+// Usage: other statistic: edit add() and the line ans[u] = cur
+// Note: 1-based. Colours index cnt directly - compress big ones. Recursive: big stack for a 2e5
+//       path.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -18,7 +23,7 @@ struct DSU_On_Tree {
         g[v].push_back(u);
     }
 
-    void dfs(int u, int p) {
+    void dfs(int u, int p) { // internal: subtree sizes
         sz[u] = 1;
         for (auto v : g[u]) {
             if (v == p) continue;
@@ -39,7 +44,7 @@ struct DSU_On_Tree {
         }
     }
 
-    void dsu(int u, int p, bool keep) {
+    void dsu(int u, int p, bool keep) { // internal
         int bigchild = -1, mx = -1;
         for (auto v : g[u]) {
             if (v == p) continue;

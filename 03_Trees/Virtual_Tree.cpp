@@ -1,8 +1,10 @@
-// Use when: many queries, each on k marked nodes, sum of k <= 2e5: DP over the marked nodes
-//           and their LCAs only (<= 2k - 1 nodes).
-// Usage: Virtual_Tree vt(n); vt.build(root); auto nodes = vt.make(keys);  // nodes[0] = root
-//        vt.vpar[x] (-1 for root), vt.ch[x], vt.len(x) · 1-based
-// Note: nodes are in dfs order: go in reverse for a bottom-up DP.
+// What: from k marked nodes, a small tree of the marked nodes plus their pairwise LCAs (at most
+//       2k - 1 nodes, ancestor order kept), so a tree DP per query costs O(k log k), not O(n).
+// Use when:
+//   - many queries, each gives k nodes (sum of k <= 2e5), and each needs a tree DP over them
+//   - "min total weight of edges to cut so no marked node reaches the root", per query
+// Note: 1-based. nodes come in dfs order, nodes[0] = top (vpar -1): go in reverse for a
+//       bottom-up DP.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -11,9 +13,9 @@ using ll = long long;
 struct Virtual_Tree {
     int n;
     vector<vector<pair<int, ll>>> adj;
-    vector<int> par, dep, tin, order, vpar;
+    vector<int> par, dep, tin, order, vpar; // vpar[x] = parent in the virtual tree, -1 at top
     vector<ll> wdep;
-    vector<vector<int>> st, ch;
+    vector<vector<int>> st, ch;             // ch[x] = children in the virtual tree
     vector<int> last; // nodes of the previous make()
 
     Virtual_Tree(int n) : n(n), adj(n + 1) {}
@@ -23,6 +25,7 @@ struct Virtual_Tree {
         adj[v].push_back({u, w});
     }
 
+    // internal
     int shallow(int a, int b) const { return dep[a] < dep[b] ? a : b; }
 
     void build(int root = 1) {
@@ -50,7 +53,7 @@ struct Virtual_Tree {
                 st[k][i] = shallow(st[k - 1][i], st[k - 1][i + (1 << (k - 1))]);
     }
 
-    int lca(int u, int v) const {
+    int lca(int u, int v) const { // returns the lowest common ancestor
         if (u == v) return u;
         int a = tin[u], b = tin[v];
         if (a > b) swap(a, b);
@@ -59,10 +62,12 @@ struct Virtual_Tree {
         return par[shallow(st[k][a], st[k][b - (1 << k) + 1])];
     }
 
+    // returns the total weight of the path u..v
     ll dist(int u, int v) const { return wdep[u] + wdep[v] - 2 * wdep[lca(u, v)]; }
+    // returns the weight of the path x .. vpar[x] (0 at top)
     ll len(int x) const { return vpar[x] == -1 ? 0 : wdep[x] - wdep[vpar[x]]; }
 
-    vector<int> make(vector<int> keys) {
+    vector<int> make(vector<int> keys) { // returns the virtual tree nodes; fills vpar, ch
         for (int x : last) ch[x].clear(), vpar[x] = -1;
         auto by_tin = [&](int a, int b) { return tin[a] < tin[b]; };
         sort(keys.begin(), keys.end(), by_tin);

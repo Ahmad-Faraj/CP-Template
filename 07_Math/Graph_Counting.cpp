@@ -1,8 +1,7 @@
-// Use when: count labelled graphs on n vertices mod a prime: connected, DAG, bipartite, forests,
-//           all degrees even, trees n^(n-2), rooted forests with k trees C(n-1,k-1) n^(n-k).
-// Usage: Graph_Counting gc(N, mod);  gc.connected[n], dag, bipartite, connected_bipartite,
-//        two_colored, even_graphs, forests (n <= N);  gc.rooted_forests_k(n, k)
-// Time: build O(N^2 log mod), N = 3000 ~0.8 s · Note: mod PRIME > N; connected[0] = 0.
+// Use when:
+//   - "count connected graphs on n labelled vertices" (or DAGs, bipartite graphs, forests)
+//   - labelled trees n^(n-2), rooted forests with k trees: rooted_forests_k(n, k)
+// Note: mod PRIME > N; connected[0] = 0. Build O(N^2 log mod), N = 3000 ~0.8 s.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -15,7 +14,7 @@ struct Graph_Counting {
     vector<ll> graphs, connected, even_graphs, dag, two_colored, bipartite, connected_bipartite,
         forests;
 
-    ll power(ll b, ll e) const {
+    ll power(ll b, ll e) const { // b^e mod mod
         ll r = 1 % mod;
         b %= mod;
         if (b < 0) b += mod;
@@ -23,7 +22,7 @@ struct Graph_Counting {
             if (e & 1) r = r * b % mod;
         return r;
     }
-    ll ncr(ll n, ll r) const {
+    ll ncr(ll n, ll r) const { // C(n, r) mod mod, n <= N
         if (r < 0 || r > n || n < 0) return 0;
         return fact[n] * ifact[r] % mod * ifact[n - r] % mod;
     }
@@ -96,6 +95,7 @@ struct Graph_Counting {
         }
     }
 
+    // labelled trees n^(n-2); rooted trees n^(n-1); rooted forests (any #trees) (n+1)^(n-1)
     ll trees(ll n) const { return n <= 1 ? 1 % mod : power(n, n - 2); }
     ll rooted_trees(ll n) const { return n == 0 ? 0 : power(n, n - 1); }
     ll rooted_forests(ll n) const { return n == 0 ? 1 % mod : power(n + 1, n - 1); }

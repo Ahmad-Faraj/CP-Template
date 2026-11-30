@@ -1,6 +1,8 @@
-// Use when: hash a string while pushing / popping at both ends (deque window, build char by char).
-// Usage: Dynamic_Hashing h("abc"); h.get_Hash() = pair to compare; merge(a, b) = hash of a + b
-// Note: 'a'..'z' only. Fixed bases (31, 313): can be hacked.
+// Use when:
+//   - a sliding window or deque of characters compared with a target string
+//   - build a string char by char and compare it with other strings
+// Note: pass a std::string: Dynamic_Hashing h("abc") also hashes the hidden '\0' (WA).
+//       'a'..'z' only. Fixed bases (31, 313): can be hacked.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -13,25 +15,25 @@ struct Dynamic_Hashing {
     ll h1 = 0, h2 = 0, len = 0;
     deque<char> hash;
 
-    static ll pw(int k, ll i) {
+    static ll pw(int k, ll i) { // internal: P[k]^i
         static vector<ll> p[2] = {{1}, {1}};
         while ((ll)p[k].size() <= i) p[k].push_back(p[k].back() * P[k] % M[k]);
         return p[k][i];
     }
-    static ll get(char c) { return c - 'a' + 1; }
+    static ll get(char c) { return c - 'a' + 1; } // internal: letter value
 
     Dynamic_Hashing() {}
     template <typename T> Dynamic_Hashing(const T &v) { // a string or any char container
         for (char c : v) push_back(c);
     }
 
-    void push_back(char c) {
+    void push_back(char c) { // append c at the end
         len++, hash.push_back(c);
         h1 = (h1 * P[0] + get(c)) % M[0];
         h2 = (h2 * P[1] + get(c)) % M[1];
     }
 
-    void pop_back() {
+    void pop_back() { // remove the last char (no-op if empty)
         if (len == 0) return;
         ll c = get(hash.back());
         h1 = (h1 - c + M[0]) % M[0] * INV[0] % M[0];
@@ -39,14 +41,14 @@ struct Dynamic_Hashing {
         len--, hash.pop_back();
     }
 
-    void push_front(char c) {
+    void push_front(char c) { // put c in front
         hash.push_front(c);
         h1 = (h1 + get(c) * pw(0, len)) % M[0];
         h2 = (h2 + get(c) * pw(1, len)) % M[1];
         len++;
     }
 
-    void pop_front() {
+    void pop_front() { // remove the first char (no-op if empty)
         if (len == 0) return;
         len--;
         ll c = get(hash.front());
@@ -55,8 +57,9 @@ struct Dynamic_Hashing {
         hash.pop_front();
     }
 
-    pair<ll, ll> get_Hash() const { return {h1, h2}; }
+    pair<ll, ll> get_Hash() const { return {h1, h2}; } // hash of the current string
 
+    // returns the hash of prefix's string followed by suffix's string
     static pair<ll, ll> merge(const Dynamic_Hashing &prefix, const Dynamic_Hashing &suffix) {
         return {(prefix.h1 * pw(0, suffix.len) + suffix.h1) % M[0],
                 (prefix.h2 * pw(1, suffix.len) + suffix.h2) % M[1]};

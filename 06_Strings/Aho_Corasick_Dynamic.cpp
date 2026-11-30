@@ -1,6 +1,5 @@
-// Use when: patterns are added and removed online; count pattern occurrences in a text.
-// Usage: aho_corasick ac; insert(p); delete_word(p); count(t); get_occ(t)[id] = 0-based ends
-//        (ids 0, 1, ... in insert order)
+// Use when:
+//   - queries "add pattern p", "remove pattern p", "how many occurrences in t" (CF 710F)
 // Note: one delete can cost ~50 ms: for many deletes put them in a second `del` and answer
 //       ac.count(t) - del.count(t). Many short repeated patterns blow up time and memory.
 
@@ -37,7 +36,7 @@ public:
         build_links();
     }
 
-    void build_links() {
+    void build_links() { // internal: suffix links
         queue<int> q;
         q.push(0);
         while (!q.empty()) {
@@ -57,7 +56,7 @@ public:
         }
     }
 
-    ll count_occurrences(const string &s) {
+    ll count_occurrences(const string &s) { // occurrences of this block's patterns in s
         ll ans = 0;
         int cur = 0;
         for (char c : s) {
@@ -69,7 +68,7 @@ public:
         return ans;
     }
 
-    void get_occ(const string &s, vector<vector<int>> &ret) {
+    void get_occ(const string &s, vector<vector<int>> &ret) { // appends ends to ret[id]
         int cur = 0;
         for (int i = 0; i < (int)s.size(); i++) {
             int to = s[i] - 'a';
@@ -93,7 +92,7 @@ class aho_corasick {
     }
 
 public:
-    void insert(const string &s) {
+    void insert(const string &s) { // add pattern s, its id = number of earlier inserts
         int idx = get_nxt();
         for (int bef = 0; bef < idx; bef++) {
             for (auto &it : list[bef]) list[idx].push_back(it);

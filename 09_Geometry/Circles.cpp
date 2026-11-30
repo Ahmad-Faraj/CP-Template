@@ -1,8 +1,8 @@
-// Use when: circle-line / circle-circle meet points, tangents, circumcircle, incircle,
-//           smallest circle covering all points, overlap area of two circles
-// Usage: Circle o(pt(x, y), r); point_in_circle(o, p) (0 out, 1 on rim, 2 in); circle_line(o, a, b)
-//        circle_circle(o1, o2, same); tangents(o1, o2, inner) -> (touch on o1, touch on o2)
-//        min_enclosing_circle(pts) O(n) expected
+// Use when:
+//   - "smallest radius that covers all the points" (min_enclosing_circle, O(n) expected)
+//   - intersection points of a line / segment / circle with a circle
+//   - tangent lines from a point, or common tangents of two circles
+//   - area of the common part of two circles
 // Note: EPS = 1e-9 absolute: keep coordinates within ~1e4. Angles in radians.
 
 #include <bits/stdc++.h>
@@ -22,7 +22,7 @@ double dot(pt a, pt b) { return (conj(a) * b).real(); }
 double cross(pt a, pt b) { return (conj(a) * b).imag(); }
 } // namespace circles_detail
 
-int point_in_circle(const Circle &o, pt p) {
+int point_in_circle(const Circle &o, pt p) { // returns 0 outside, 1 on the rim, 2 inside
     double d = abs(p - o.c);
     if (fabs(d - o.r) < circles_detail::EPS) return 1;
     return d < o.r ? 2 : 0;
@@ -41,7 +41,7 @@ vector<pt> circle_line(const Circle &o, pt a, pt b) {
     return {a + d * ((-B - det) / A), a + d * ((-B + det) / A)};
 }
 
-vector<pt> circle_segment(const Circle &o, pt a, pt b) {
+vector<pt> circle_segment(const Circle &o, pt a, pt b) { // returns meet points on segment a-b
     using namespace circles_detail;
     vector<pt> out;
     double L = dot(b - a, b - a);
@@ -52,6 +52,7 @@ vector<pt> circle_segment(const Circle &o, pt a, pt b) {
     return out;
 }
 
+// returns meet points; same = true if identical circles
 vector<pt> circle_circle(const Circle &o1, const Circle &o2, bool &same) {
     using namespace circles_detail;
     same = false;
@@ -71,7 +72,7 @@ vector<pt> circle_circle(const Circle &o1, const Circle &o2, bool &same) {
     return {mid - off, mid + off};
 }
 
-double circle_circle_area(const Circle &o1, const Circle &o2) {
+double circle_circle_area(const Circle &o1, const Circle &o2) { // returns the overlap area
     using namespace circles_detail;
     double d = abs(o2.c - o1.c);
     if (d >= o1.r + o2.r - EPS) return 0;
@@ -134,7 +135,7 @@ Circle incircle(pt a, pt b, pt c) {
     return Circle(cen, fabs(cross(b - a, c - a)) / s);
 }
 
-Circle min_enclosing_circle(vector<pt> p) {
+Circle min_enclosing_circle(vector<pt> p) { // returns the smallest circle containing all p
     static mt19937 rng(20260817);
     shuffle(p.begin(), p.end(), rng);
     int n = p.size();

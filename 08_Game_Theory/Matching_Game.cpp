@@ -1,7 +1,8 @@
-// Use when: token on s, move along an edge to an unvisited vertex, stuck loses: who wins?
-// Usage: g.solve() once after edges; g.first_wins(s) = the player to move from s wins · 1-based
+// Use when:
+//   - undirected graph, move to an unvisited neighbour, stuck loses
+//   - for which start vertices the first player wins
+// Usage: g.solve() before g.first_wins(s) · 1-based
 // Time: O(n^3) worst, n <= ~2000
-// Note: undirected graphs only.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -17,12 +18,12 @@ struct Matching_Game {
         : n(n), g(n + 1), vis(n + 1), par(n + 1), orig(n + 1), match(n + 1), aux(n + 1),
           free_somewhere(n + 1, 0) {}
 
-    void add_edge(int u, int v) {
+    void add_edge(int u, int v) { // undirected edge
         if (u == v) return;
         g[u].push_back(v), g[v].push_back(u);
     }
 
-    void augment(int u, int v) {
+    void augment(int u, int v) { // internal
         int pv, nv;
         do {
             pv = par[v], nv = match[pv];
@@ -30,7 +31,7 @@ struct Matching_Game {
             v = nv;
         } while (u != pv);
     }
-    int lca(int v, int w) {
+    int lca(int v, int w) { // internal
         ++t;
         while (true) {
             if (v) {
@@ -41,7 +42,7 @@ struct Matching_Game {
             swap(v, w);
         }
     }
-    void blossom(int v, int w, int a, bool mark) {
+    void blossom(int v, int w, int a, bool mark) { // internal
         while (orig[v] != a) {
             par[v] = w, w = match[v];
             if (mark) free_somewhere[v] = 1;
@@ -50,7 +51,7 @@ struct Matching_Game {
             v = par[w];
         }
     }
-    bool bfs(int u, bool mark) {
+    bool bfs(int u, bool mark) { // internal
         fill(vis.begin(), vis.end(), -1);
         iota(orig.begin(), orig.end(), 0);
         Q = queue<int>();
@@ -73,7 +74,7 @@ struct Matching_Game {
         return false;
     }
 
-    void solve() {
+    void solve() { // call once after all edges
         mt19937 rnd(712367);
         vector<int> p(n);
         iota(p.begin(), p.end(), 1);
@@ -91,5 +92,6 @@ struct Matching_Game {
             if (!match[i]) bfs(i, true);
     }
 
+    // returns true if the player to move from s wins
     bool first_wins(int s) const { return !free_somewhere[s]; }
 };

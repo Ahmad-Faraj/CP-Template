@@ -1,8 +1,11 @@
-// Use when: offline a[i] += P(i - l) on [l, r], P a polynomial: "add C(i - l + k, k)" (CF 407C),
-//           "add 1, 2, 3, ... / 1, 4, 9, ... on [l, r]", only the final array is asked.
-// Usage: Higher_Order_Difference h(n, K, MOD);  h.add_binom(l, r, k, c); h.add_poly(l, r, P);
-//        vector<ll> a = h.build();  // a[1..n] · 1-based [l, r]
-// Time: build O(n K), memory O(n K) · Note: MOD must be PRIME.
+// What: the final array a[1..n] mod a prime after many offline "add a polynomial in (i - l)
+//       to a[i], i in [l, r]".
+// Use when:
+//   - "add 1, 2, 3, ... to a[l..r]" or "add 1, 4, 9, ..." and only the final array is asked
+//   - "add $\binom{i - l + k}{k}$ to a[i] for i in [l, r]" (CF 407C)
+//   - many range additions of a polynomial of small degree K, no queries in between
+// Usage: Higher_Order_Difference h(n, K, MOD), K = largest degree / k you use; adds, then build()
+// Note: MOD must be PRIME. 1-based. Memory O(n K).
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -23,12 +26,12 @@ struct Higher_Order_Difference {
         for (int i = m; i > 0; i--) ifact[i - 1] = ifact[i] * i % MOD;
     }
 
-    ll C(ll a, ll b) {
+    ll C(ll a, ll b) { // returns binomial(a, b) mod MOD
         if (b < 0 || a < b || a < 0) return 0;
         return fact[a] * ifact[b] % MOD * ifact[a - b] % MOD;
     }
 
-    void add_binom(int l, int r, int k, ll c) {
+    void add_binom(int l, int r, int k, ll c) { // a[i] += c * C(i - l + k, k), i in [l, r]
         if (l > r) return;
         c = (c % MOD + MOD) % MOD;
         d[k][l] = (d[k][l] + c) % MOD;
@@ -36,7 +39,8 @@ struct Higher_Order_Difference {
             d[j][r + 1] = (d[j][r + 1] - c * C(r - l + k - j, k - j) % MOD + MOD) % MOD;
     }
 
-    // Q(j) = v[j] for j = 0..deg; Q(x) = sum_j (Delta^j Q)(0) * C(x, j)
+    // a[i] += Q(i - l) on [l, r], Q the polynomial with Q(j) = v[j] for j = 0..deg
+    // Q(x) = sum_j (Delta^j Q)(0) * C(x, j)
     void add_values(int l, int r, vector<ll> v) {
         int deg = (int)v.size() - 1;
         for (auto &x : v) x = (x % MOD + MOD) % MOD;
@@ -47,6 +51,7 @@ struct Higher_Order_Difference {
             v.pop_back();
         }
     }
+    // a[i] += P[0] + P[1] x + P[2] x^2 + ..., x = i - l, for i in [l, r]
     void add_poly(int l, int r, const vector<ll> &P) {
         vector<ll> v(P.size());
         for (int x = 0; x < (int)P.size(); x++) {
@@ -57,7 +62,7 @@ struct Higher_Order_Difference {
         add_values(l, r, v);
     }
 
-    vector<ll> build() { // level j = prefix sums of (d[j] + level j+1)
+    vector<ll> build() { // returns a[0..n] (a[0] = 0); level j = prefix sums of (d[j] + level j+1)
         vector<ll> cur(n + 2, 0);
         for (int j = K; j >= 0; j--) {
             vector<ll> nxt(n + 2, 0);

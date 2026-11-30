@@ -1,5 +1,7 @@
-// Use when: after how many shuffles is the deck back, apply p k times (k up to 1e18 or negative).
-// Usage: decompose(p) = cycles; order(p); restore(n, power(p, k)) · 0-based, p^k(x) = p[p[..x]]
+// Use when:
+//   - "after how many shuffles is the deck back" (lcm of cycle lengths)
+//   - apply the same shuffle k times, k up to 1e18 or negative
+// Usage: restore(n, power(p, k)) = p applied k times · 0-based
 // Note: order() overflows ll for n > 347.
 
 #include <bits/stdc++.h>

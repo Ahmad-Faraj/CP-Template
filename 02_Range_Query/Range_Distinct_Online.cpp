@@ -1,6 +1,6 @@
-// Use when: "how many different values in a[l..r]", queries forced online.
-// Usage: Range_Distinct_Online rd(a); rd.count(l, r);  // a 0-based, query 1-based [l, r]
-// Note: static array. Memory ~ 2 n (log2 n + 2) nodes.
+// Use when:
+//   - "how many distinct values in a[l..r]", queries forced online ("l = l' xor last")
+// Note: l, r 1-based (a[0] = position 1). No updates. Memory ~ 2 n (log2 n + 2) nodes.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -25,7 +25,7 @@ struct Range_Distinct_Online {
         }
     }
 
-    int count(int l, int r) {
+    int count(int l, int r) { // returns #distinct in a[l..r], 0 if l > r
         if (l > r) return 0;
         return qry(root[r], 1, n, l, r);
     }

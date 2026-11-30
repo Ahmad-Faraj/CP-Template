@@ -1,6 +1,6 @@
-// Use when: "change the weight of edge i, then print the diameter" (CEOI 2019 Diameter / CF 1192B).
-// Usage: Dynamic_Diameter dd(n, edges);  // edges[i] = {u, v, w}; set_weight(i, w); diameter()
-// Indexing: vertices and edges 0-based · Note: weights must be >= 0.
+// Use when:
+//   - "change the weight of edge i, then print the diameter" (CEOI 2019 Diameter / CF 1192B)
+// Note: 0-based, edges[i] = {u, v, w}. Weights must be >= 0.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -12,11 +12,11 @@ struct Dynamic_Diameter {
     struct Info {
         ll a, b, c, d, e;
     };
-    static Info combine(const Info &L, const Info &R) {
+    static Info combine(const Info &L, const Info &R) { // internal
         return {max(L.a, R.a), max(L.b, R.b), max({L.c, R.c, L.a + R.b}),
                 max({L.d, R.d, L.b + R.a}), max({L.e, R.e, L.c + R.a, L.a + R.d})};
     }
-    static void shift(Info &x, ll v) { x.a += v, x.b -= 2 * v, x.c -= v, x.d -= v; }
+    static void shift(Info &x, ll v) { x.a += v, x.b -= 2 * v, x.c -= v, x.d -= v; } // internal
 
     int n, m;
     vector<ll> weight;
@@ -24,7 +24,7 @@ struct Dynamic_Diameter {
     vector<Info> st;
     vector<ll> lz;
 
-    void build(int u, int lo, int hi, const vector<ll> &f) {
+    void build(int u, int lo, int hi, const vector<ll> &f) { // internal
         if (lo == hi) {
             st[u] = {f[lo], -2 * f[lo], -f[lo], -f[lo], 0};
             return;
@@ -33,7 +33,7 @@ struct Dynamic_Diameter {
         build(2 * u, lo, mid, f), build(2 * u + 1, mid + 1, hi, f);
         st[u] = combine(st[2 * u], st[2 * u + 1]);
     }
-    void add(int u, int lo, int hi, int l, int r, ll v) {
+    void add(int u, int lo, int hi, int l, int r, ll v) { // internal
         if (r < lo || hi < l) return;
         if (l <= lo && hi <= r) {
             shift(st[u], v), lz[u] += v;
@@ -76,10 +76,10 @@ struct Dynamic_Diameter {
         build(1, 0, m - 1, tour_f);
     }
 
-    void set_weight(int i, ll w) {
+    void set_weight(int i, ll w) { // sets the weight of edge i (input order) to w
         int c = child[i];
         add(1, 0, m - 1, tin[c], tout[c], w - weight[i]);
         weight[i] = w;
     }
-    ll diameter() { return st[1].e; }
+    ll diameter() { return st[1].e; } // returns the current diameter
 };

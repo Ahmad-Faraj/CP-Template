@@ -1,5 +1,7 @@
-// Use when: "which vertices, if removed, disconnect the graph" (critical cities)
-// Usage: add_edge(u, v) undirected; ap.solve() once; ap.get_articulation_points() · 1-based
+// Use when:
+//   - "which cities, if destroyed, disconnect the network"
+//   - "is there a single point of failure" in an undirected graph
+// Usage: ap.solve() before ap.get_articulation_points() · 1-based
 // Note: recursive (depth up to n): can overflow an 8 MB stack near 2e5 nodes.
 
 #include <bits/stdc++.h>
@@ -47,17 +49,18 @@ template <typename T = int> struct Articulation_points {
         }
     }
 
-    void solve() {
+    void solve() { // run once after all edges
         for (T i = 1; i < (int)adj.size(); ++i)
             if (!dfs_num[i]) tarjan(i, -1);
     }
 
-    void print() {
+    void print() { // prints the count, then one vertex per line
         cout << (int)articulation_points.size() << "\n";
         for (auto &x : articulation_points) {
             cout << x << "\n";
         }
     }
 
+    // returns the cut vertices, sorted
     set<T> get_articulation_points() { return articulation_points; }
 };

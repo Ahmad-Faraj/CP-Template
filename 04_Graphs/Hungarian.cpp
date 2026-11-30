@@ -1,8 +1,9 @@
-// Use when: assign workers to jobs at least total cost, n <= ~500 (CSES 2129 Task Assignment)
-// Usage: Hungarian M(n1, n2); ll c = M.maximum_matching() once; M.l[u] (0 = none), M.r[v]
-//        1-based both sides; max cost: add -cost, negate the answer
-// Time: O(n^3)
-// Note: most pairs first, then least cost; |cost| * n << 1e18.
+// Use when:
+//   - assign n workers to n jobs, cost[i][j], min total (CSES 2129 Task Assignment)
+//   - same with max total: add -cost, negate the answer
+// Note: 1-based. maximum_matching() returns the COST: max pairs first, then min cost. Call once.
+// Note: |cost| * n << 1e18.
+// Time: O(n^3), n <= ~500
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -20,7 +21,9 @@ struct Hungarian {
         fx.assign(n + 1, 0), fy.assign(n + 1, 0), d.assign(n + 1, 0);
         l.assign(n + 1, 0), r.assign(n + 1, 0), arg.assign(n + 1, 0), trace.assign(n + 1, 0);
     }
+    // worker u, job v; keeps the cheapest if repeated
     void add_edge(int u, int v, long long cost) { c[u][v] = min(c[u][v], cost); }
+    // internal: getC, initBFS, findAugPath, subX_addY, Enlarge
     inline long long getC(int u, int v) { return c[u][v] - fx[u] - fy[v]; }
     void initBFS() {
         while (!q.empty()) q.pop();

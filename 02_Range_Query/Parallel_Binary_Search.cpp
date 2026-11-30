@@ -1,8 +1,10 @@
-// Use when: for each query, the first time t (after how many updates / edges / days) its
-//           condition holds, and once true it stays true (POI Meteors).
-// Usage: auto ans = parallel_binary_search(Q, E, reset(), apply(t), check(i) -> bool);
-//        ans[i] = smallest t in [0, E] true after events 1..t, or -1 · events 1..E
-// Time: O(log E) rounds of reset + E applies + Q checks
+// Use when:
+//   - "after how many updates / days / added edges does query i first hold" (POI Meteors)
+//   - "first edge index after which u and v are connected", for many pairs
+//   - binary search per query, but one simulation of the events costs O(E)
+// Usage: parallel_binary_search(Q, E, reset(), apply(t), check(i) -> bool); events are 1..E
+// Note: check must stay true once true. ans[i] in [0, E] (0 = true before any event),
+//       -1 = never. reset() must undo every apply().
 
 #include <bits/stdc++.h>
 using namespace std;

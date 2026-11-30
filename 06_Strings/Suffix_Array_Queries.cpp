@@ -1,8 +1,8 @@
-// Use when: many substring queries by position: compare s[a..b] with s[c..d], occurrences of
-// s[l..r], k-th distinct substring.
-// Usage: Suffix_Array_Queries S(s); compare(l1, r1, l2, r2) -> -1/0/1; occurrences(l, r)
-//        kth_distinct(k) = {start, len}, 1-based k, {-1, 0} if none · 0-based [l, r]
-// Note: memory n log n ints (~80 MB at n = 1e6).
+// Use when:
+//   - sort / compare many substrings s[l..r]
+//   - how many times does s[l..r] occur in s
+//   - k-th lexicographically smallest distinct substring (CSES 2108)
+// Note: 0-based [l, r]. Memory n log n ints (~80 MB at n = 1e6).
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -64,7 +64,7 @@ struct Suffix_Array_Queries {
         if (a > b) swap(a, b);
         return range_min(a + 1, b);
     }
-    int lcp_sub(int l1, int r1, int l2, int r2) {
+    int lcp_sub(int l1, int r1, int l2, int r2) { // LCP of s[l1..r1] and s[l2..r2]
         return min({lcp_suffix(l1, l2), r1 - l1 + 1, r2 - l2 + 1});
     }
     int compare(int l1, int r1, int l2, int r2) { // -1: s[l1..r1] < s[l2..r2], 0 equal, 1 greater
@@ -81,7 +81,7 @@ struct Suffix_Array_Queries {
         }
         return {lo, hi};
     }
-    int occurrences(int l, int r) {
+    int occurrences(int l, int r) { // how many times s[l..r] occurs in s
         auto [lo, hi] = rank_range(l, r);
         return hi - lo + 1;
     }
@@ -95,7 +95,7 @@ struct Suffix_Array_Queries {
         });
         return (int)(hi - lo);
     }
-    long long distinct() { return pref[n]; }
+    long long distinct() { return pref[n]; } // distinct non-empty substrings
     pair<int, int> kth_distinct(long long k) { // {start, length} of the k-th smallest, 1-based k
         if (k < 1 || k > pref[n]) return {-1, 0};
         int r = (int)(lower_bound(pref.begin() + 1, pref.end(), k) - pref.begin()) - 1;

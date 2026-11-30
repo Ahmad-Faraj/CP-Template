@@ -1,7 +1,8 @@
-// Use when: one-way roads, reach every node from root at least cost; "each node picks one parent"
-// Usage: d.add_edge(u, v, w, id = -1); ll cost = d.solve(root) (-1 = some node unreachable)
-//        d.par[v], d.par_id[v] (par[root] = root) · 1-based
-// Note: |w| * n < 1e18. No root given: add root 0 with weight BIG edges, subtract BIG.
+// Use when:
+//   - one-way roads, reach every city from the capital at least total cost
+//   - "each node picks one parent / one source to copy from", minimise the total
+//   - no fixed root: add node 0 -> every v with weight BIG, solve(0), subtract BIG
+// Note: 1-based. solve returns -1 if some node is unreachable. |w| * n < 1e18.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -42,9 +43,10 @@ struct Directed_MST {
 
     Directed_MST(int n) : n(n + 1) {}
 
+    // one-way edge u -> v; id comes back in par_id
     void add_edge(int u, int v, ll w, int id = -1) { edges.push_back({u, v, w, w, id}); }
 
-    ll solve(int root) {
+    ll solve(int root) { // returns the min cost, -1 if some node is unreachable
         const ll INF = (ll)2e18 / 2;
         int N = n;
         vector<int> link(2 * N, -1), up(2 * N, -1);

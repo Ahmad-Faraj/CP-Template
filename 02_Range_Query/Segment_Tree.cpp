@@ -1,6 +1,9 @@
-// Use when: range sum / min / max / gcd with point updates; any f with (x*y)*z = x*(y*z).
-// Usage: SegTree st; st.init(n); st.build(a);  // a[0] -> position 1 · 1-based [l, r]
-// Note: change Node, merge() and Default together: merge(Default, x) = x.
+// Use when:
+//   - "set a[i] = v" mixed with "sum / min / max / gcd of a[l..r]"
+//   - xor / product mod p / any other way to join two neighbouring pieces: edit merge()
+// Usage: st.init(n) before st.build(a)
+// Note: 1-based, a[0] goes to position 1. To change the operation, edit Node, merge() and
+//       Default together, with merge(Default, x) = x (0 for sum, +INF for min).
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -20,7 +23,7 @@ struct SegTree {
     vector<Node> tree;
     Node Default;
 
-    void init(int n) {
+    void init(int n) { // n positions, all Default
         size = 1;
         while (size < n) size *= 2;
         Default = 0;
@@ -43,7 +46,7 @@ struct SegTree {
         tree[idx] = merge(tree[2 * idx], tree[2 * idx + 1]);
     }
 
-    void build(const vector<ll> &nums) { build(nums, 1, 1, size); }
+    void build(const vector<ll> &nums) { build(nums, 1, 1, size); } // nums[0] -> position 1
 
     void update(int i, ll v, int idx, int lx, int rx) {
         if (lx == rx) {

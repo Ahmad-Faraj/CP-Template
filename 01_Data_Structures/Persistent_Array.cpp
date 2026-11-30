@@ -1,6 +1,7 @@
-// Use when: "undo to version k", "apply to the array as it was after query v", branching history.
-// Usage: Persistent_Array<ll> pa(a); int nv = pa.set(ver, i, x);  // version 0 = a · 0-based
-// Note: memory ~ (2n + q log n) * (sizeof(T) + 8) bytes.
+// Use when:
+//   - "undo to version k", "apply to the array as it was after query v"
+//   - branching history: each query starts from some earlier version
+// Note: 0-based; version 0 = a. Memory ~ (2n + q log n) * (sizeof(T) + 8) bytes.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -12,7 +13,7 @@ template <typename T = ll> struct Persistent_Array {
     vector<T> val;
     vector<int> roots;
 
-    int build(int lo, int hi, const vector<T> &a) {
+    int build(int lo, int hi, const vector<T> &a) { // internal
         int u = (int)val.size();
         L.push_back(-1), R.push_back(-1), val.push_back(lo == hi ? a[lo] : T());
         if (lo < hi) {
@@ -29,9 +30,9 @@ template <typename T = ll> struct Persistent_Array {
     }
     Persistent_Array(int n, T init = T()) : Persistent_Array(vector<T>(n, init)) {}
 
-    int versions() { return (int)roots.size(); }
+    int versions() { return (int)roots.size(); } // returns the number of versions
 
-    T get(int ver, int i) {
+    T get(int ver, int i) { // returns a[i] in version ver
         int u = roots[ver], lo = 0, hi = n - 1;
         while (lo < hi) {
             int mid = (lo + hi) / 2;
@@ -41,7 +42,7 @@ template <typename T = ll> struct Persistent_Array {
         return val[u];
     }
 
-    int set(int ver, int i, T x) {
+    int set(int ver, int i, T x) { // returns the id of a new version: ver with a[i] = x
         vector<int> path;
         int u = roots[ver], lo = 0, hi = n - 1;
         vector<bool> went_left;
@@ -65,10 +66,11 @@ template <typename T = ll> struct Persistent_Array {
         return (int)roots.size() - 1;
     }
 
-    int copy(int ver) {
+    int copy(int ver) { // returns the id of a new version equal to ver
         roots.push_back(roots[ver]);
         return (int)roots.size() - 1;
     }
 
+    // optional: pre-allocate nodes
     void reserve(size_t nodes) { L.reserve(nodes), R.reserve(nodes), val.reserve(nodes); }
 };

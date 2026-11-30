@@ -1,6 +1,7 @@
-// Use when: sliding-window maximum, "max of the last k elements" as the window advances.
-// Usage: Monotonic_Queue<int> q;   // pop() removes the OLDEST element, top() = max
-// Note: for a minimum, push -x and negate top().
+// Use when:
+//   - sliding-window maximum: the max of every k consecutive elements
+//   - DP $dp_i = c_i + \max_{i-k \le j < i} dp_j$ (best of the last k states)
+// Note: max only: for a minimum, push -x and negate top().
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -10,7 +11,7 @@ template <typename T = int> struct Monotonic_Queue {
     vector<int> b;
     int l = 0;
 
-    void push(T val) {
+    void push(T val) { // adds val at the back
         int cnt = 0;
         while ((int)a.size() > l && a.back() <= val) {
             cnt += b.back() + 1;
@@ -27,5 +28,5 @@ template <typename T = int> struct Monotonic_Queue {
         }
         l++;
     }
-    bool empty() { return l >= (int)a.size(); }
+    bool empty() { return l >= (int)a.size(); } // returns whether the queue is empty
 };

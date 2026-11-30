@@ -1,6 +1,7 @@
-// Use when: product mod 998244353 longer than NTT's 2^23 (~8.4e6).
-// Usage: vector<int> c = NTT_Large::fast_ntt_poly_mul(a, b);  // a, b are restored on return
-// Note: inputs in [0, 998244353), non-empty, |a| + |b| <= ~5e8.
+// Use when:
+//   - convolution mod 998244353 with |a| + |b| between ~8.4e6 and ~5e8
+// Note: inputs in [0, 998244353), non-empty, |a| + |b| <= ~5e8. a, b are modified, restored on
+//       return.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -11,6 +12,7 @@ struct NTT_Large {
     static constexpr int primitive_root = 3;
     static constexpr int lim = 64;
 
+    // internals: powrmod = b^n mod m, mod_div = x / 2, mod_poly / 3-arg mul = recursion steps
     static ll powrmod(ll b, ll n, ll m) {
         ll result = 1;
         while (n > 0) {
@@ -75,7 +77,7 @@ struct NTT_Large {
         return result;
     }
 
-    static vector<int> fast_ntt_poly_mul(vector<int> &a, vector<int> &b) {
+    static vector<int> fast_ntt_poly_mul(vector<int> &a, vector<int> &b) { // a * b mod p
         int n1 = a.size(), n2 = b.size();
         int len = n1 + n2 - 1;
         int x = 1;

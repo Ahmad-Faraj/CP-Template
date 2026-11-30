@@ -1,6 +1,7 @@
-// Use when: "set s[l..r] to c" mixed with "is s[a..b] == s[c..d]".
-// Usage: Hash_LazySegmentTree<> st(n, s); update(l, r, c); equal(a, b, c, d) · 1-based [l, r]
-// Note: 'a'..'z' only. query() values do not match other hashing templates.
+// Use when:
+//   - "set s[l..r] to c" mixed with "is s[a..b] == s[c..d]"
+//   - "does s[l..r] have period d" with range assignments: check s[l..r-d] == s[l+d..r]
+// Note: 1-based. 'a'..'z' only. query() values do not match other hashing templates.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -10,7 +11,7 @@ template <typename T = int, bool Base = 0> struct Hash_LazySegmentTree {
     static constexpr ll M[2] = {1000000007, 1000000009};
     inline static ll P[2] = {0, 0}, INVP1[2]; // random bases, shared by every tree
 
-    static ll power(ll b, ll e, ll m) {
+    static ll power(ll b, ll e, ll m) { // internal: b^e mod m
         ll r = 1;
         for (b %= m; e; e >>= 1, b = b * b % m)
             if (e & 1) r = r * b % m;
@@ -49,6 +50,7 @@ template <typename T = int, bool Base = 0> struct Hash_LazySegmentTree {
         if (n > 0) build(1, 1, n);
     }
 
+    // internal helpers up to the public update / query below
     pair<T, T> merge(const pair<T, T> &a, const pair<T, T> &b, T len) {
         return {(a.first + b.first * pw[0][len]) % M[0], (a.second + b.second * pw[1][len]) % M[1]};
     }

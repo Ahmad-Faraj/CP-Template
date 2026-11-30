@@ -1,13 +1,16 @@
-// Use when: sum of 1..n / odds / evens in O(1), floor(log_b a), substring test.
-// Usage: sumall(n); sumodd(n); sumeven(n); log_floor(a, b) exact; get_log(a, b) is a double
-// Note: sumall fits for n <= 4.29e9 (sumodd / sumeven to 6.07e9). issubstring is O(|a| |b|).
+// Use when:
+//   - a closed form for 1 + 2 + ... + n without overflow in the middle
+//   - number of digits of a in base b (log_floor + 1), without floating-point error
+// Note: sumall fits for n <= 4.29e9 (sumodd / sumeven to 6.07e9). get_log is a double: rounding.
 
 #include <bits/stdc++.h>
 using namespace std;
 using ll = long long;
 
+// returns true if s1 occurs inside s2, O(|s1| |s2|)
 bool issubstring(const string &s1, const string &s2) { return s2.find(s1) != string::npos; }
 
+// returns 1 + 2 + ... + x
 ll sumall(ll x) { return x % 2 == 0 ? x / 2 * (x + 1) : (x + 1) / 2 * x; }
 
 ll sumodd(ll x) { // 1 + 3 + 5 + ... (odd numbers <= x)

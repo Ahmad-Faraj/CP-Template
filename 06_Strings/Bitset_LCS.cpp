@@ -1,11 +1,12 @@
-// Use when: LCS length with n, m up to ~5e4, O(n m / 64).
-// Usage: bitset_lcs(s, t) (or vectors); bitset_lcs(s, t, [&](int i, int len) {...}):
-//        len = LCS(s, t[0..i]) · length only, no subsequence
+// Use when:
+//   - LCS length with n, m up to ~5e4
+//   - LCS of s with every prefix of t (callback)
 
 #include <bits/stdc++.h>
 using namespace std;
 using ll = long long;
 
+// returns LCS(s, t); on_prefix(i, len) is called with len = LCS(s, t[0..i]) for every i
 template <class T, class F> int bitset_lcs(const vector<T> &s, const vector<T> &t, F on_prefix) {
     int n = s.size(), W = (n + 63) / 64;
     vector<T> vals(s.begin(), s.end());
@@ -38,6 +39,7 @@ template <class T, class F> int bitset_lcs(const vector<T> &s, const vector<T> &
     }
     return res;
 }
+// same without the callback, and the same two for std::string
 template <class T> int bitset_lcs(const vector<T> &s, const vector<T> &t) {
     return bitset_lcs(s, t, [](int, int) {});
 }

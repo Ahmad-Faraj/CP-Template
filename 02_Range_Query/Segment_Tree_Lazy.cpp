@@ -1,5 +1,8 @@
-// Use when: "add v to a[l..r]" mixed with "sum of a[l..r]".
-// Usage: Lazy_Segment_Tree st; st.init(n); st.build(a);  // a[0] -> position 1 · 1-based [l, r]
+// Use when:
+//   - "add v to a[l..r]" mixed with "sum of a[l..r]"
+//   - "add x to all salaries in [l, r]", "total salary in [l, r]" style statements
+// Usage: st.init(n) before st.build(a)
+// Note: 1-based [l, r], a[0] goes to position 1.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -38,7 +41,7 @@ struct Lazy_Segment_Tree {
         build(nums, 2 * idx + 1, mx + 1, rx);
         tree[idx] = merge(tree[2 * idx], tree[2 * idx + 1]);
     }
-    void build(const vector<ll> &nums) { build(nums, 1, 1, size); }
+    void build(const vector<ll> &nums) { build(nums, 1, 1, size); } // a[0] -> position 1
 
     void push(int idx, int lx, int rx) {
         if (tree[idx].lazy == 0) return;
@@ -64,7 +67,7 @@ struct Lazy_Segment_Tree {
         tree[idx] = merge(tree[2 * idx], tree[2 * idx + 1]);
     }
 
-    void update(int l, int r, ll v) { update(l, r, v, 1, 1, size); }
+    void update(int l, int r, ll v) { update(l, r, v, 1, 1, size); } // a[l..r] += v
 
     Node query(int l, int r, int idx, int lx, int rx) {
         push(idx, lx, rx);
@@ -76,5 +79,5 @@ struct Lazy_Segment_Tree {
         return merge(left, right);
     }
 
-    ll query(int l, int r) { return query(l, r, 1, 1, size).val; }
+    ll query(int l, int r) { return query(l, r, 1, 1, size).val; } // returns sum a[l..r]
 };

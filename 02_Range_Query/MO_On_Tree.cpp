@@ -1,7 +1,9 @@
-// Use when: offline queries about the path u..v (default: distinct values on it), no updates.
-// Usage: MoTree<int> mo(n, q, G, V); mo.add_query(u, v); mo.run();  // MoTree<int, true>: edges
-// Time: O((n + q) sqrt q) · Indexing: 1-based nodes
-// Note: values must be small non-negative ints - compress them first.
+// Use when:
+//   - "number of distinct colours on the path u..v" (the default), no updates (SPOJ COT2)
+//   - any path question where one node entering / leaving is cheap to handle (edit add / remove)
+//   - values on edges instead of nodes: MoTree<int, true>
+// Usage: MoTree<int> mo(n, q, G, V): q = number of queries, given up front
+// Note: values must be small non-negative ints - compress them first. Nodes 1-based.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -39,6 +41,7 @@ template <typename T = int, bool VAL_ON_EDGE = false> class MoTree {
         freq.assign((size_t)*max_element(val.begin(), val.end()) + 2, 0);
     }
 
+    // returns the position of (x, y) on a Hilbert curve (used to sort queries)
     static inline int64_t hilbertOrder(int x, int y, int pow, int rotate) {
         if (pow == 0) return 0;
         int hpow = 1 << (pow - 1);

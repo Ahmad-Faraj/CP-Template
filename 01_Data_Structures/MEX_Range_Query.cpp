@@ -1,10 +1,11 @@
-// Use when: "mex of a[l..r]" for q offline queries, no updates.
-// Usage: vector<int> ans = mex_queries(a, qs);  // qs = {{l, r}, ...} · 0-based [l, r]
+// Use when:
+//   - "mex of a[l..r]" for q queries, no updates
+// Note: qs = {{l, r}, ...}, 0-based inclusive.
 
 #include <bits/stdc++.h>
 using namespace std;
 
-struct MexSegTree {
+struct MexSegTree { // internal
     int n;
     vector<int> tree;
 

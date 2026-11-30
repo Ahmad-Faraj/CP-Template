@@ -1,11 +1,14 @@
-// Use when: count integer (x, y) with a*x + b*y = c, minx <= x <= maxx, miny <= y <= maxy.
-// Usage: find_all_solutions(a, b, c, minx, maxx, miny, maxy);   // bounds inclusive
-// Note: safe while |a|, |b|, |c|, bounds <= 1e9. a = b = c = 0 returns the box area.
+// What: how many integer pairs (x, y) satisfy a*x + b*y = c with x and y inside given ranges.
+// Use when:
+//   - "how many ways to pay exactly c with x coins of a and y coins of b", 0 <= x, y <= limits
+//   - count lattice points on a line inside a box
+// Note: bounds inclusive. Safe while |a|, |b|, |c|, bounds <= 1e9. a = b = c = 0: the box area.
 
 #include <bits/stdc++.h>
 using namespace std;
 using ll = long long;
 
+// returns g = gcd(a, b) and sets a*x + b*y = g
 ll extended_gcd(ll a, ll b, ll &x, ll &y) {
     if (b == 0) {
         x = 1;
@@ -19,6 +22,7 @@ ll extended_gcd(ll a, ll b, ll &x, ll &y) {
     return d;
 }
 
+// one solution of a * x0 + b * y0 = c; false if none
 bool find_any_solution(ll a, ll b, ll c, ll &x0, ll &y0, ll &g) {
     g = extended_gcd(abs(a), abs(b), x0, y0);
     if (g == 0) return x0 = y0 = 0, c == 0;
@@ -30,6 +34,7 @@ bool find_any_solution(ll a, ll b, ll c, ll &x0, ll &y0, ll &g) {
     return true;
 }
 
+// move to the cnt-th next solution
 void shift_solution(ll &x, ll &y, ll a, ll b, ll cnt) {
     x += cnt * b;
     y -= cnt * a;

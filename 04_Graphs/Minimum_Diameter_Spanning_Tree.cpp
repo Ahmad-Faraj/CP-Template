@@ -1,7 +1,7 @@
-// Use when: spanning tree with the smallest longest path; a point on the roads (even inside one)
-//           minimising the farthest distance, n <= 500
-// Usage: ll D = g.solve() (-1 = disconnected); g.tree, g.tree_id
-//        best point: on edge g.cu - g.cv, g.off2 / 2 away from cu · 1-based
+// Use when:
+//   - spanning tree with the smallest longest path, n <= 500
+//   - place one facility anywhere on the roads, minimize the farthest distance (= D / 2)
+// Note: 1-based. D = -1 if disconnected.
 // Time: O(n^3 + n m log n)
 
 #include <bits/stdc++.h>
@@ -12,9 +12,9 @@ struct Minimum_Diameter_Spanning_Tree {
     static constexpr ll INF = LLONG_MAX / 4;
     int n;
     vector<array<ll, 3>> es; // u, v, 2w
-    vector<pair<int, int>> tree;
-    vector<int> tree_id;
-    int cu = 1, cv = 1;
+    vector<pair<int, int>> tree; // the tree's edges {u, v}
+    vector<int> tree_id;         // their index in add_edge order
+    int cu = 1, cv = 1;          // best point: on edge cu - cv, off2 / 2 away from cu
     ll off2 = 0, ecc2 = 0;
 
     Minimum_Diameter_Spanning_Tree(int n) : n(n) {}

@@ -1,6 +1,9 @@
-// Use when: edges added / removed online, change root; connectivity, LCA, path or subtree sums.
-// Usage: LCT t(n); t.link(p, u); t.cut(u);  // all isolated, value 0 · 1-based
-// Note: link needs 2 different trees, cut(u) a non-root u, lca connected nodes.
+// Use when:
+//   - "add road u-v / remove road u-v / are a and b connected?" while the graph stays a forest
+//   - add x on every node of the path u..v, sum on a path, while the tree changes
+//   - "reroot at r, then the sum of u's subtree"
+// Note: 1-based; nodes start alone with value 0. link needs 2 different trees, cut(u) a
+//       non-root u, lca connected nodes.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -18,6 +21,7 @@ struct LCT {
     vector<node> t;
     LCT(int n) : t(n + 1, node(0)) { t[0] = node(); }
 
+    // internal: dir, set, pull, push, rotate, splay, access
     int dir(int x, int y) { return t[x].c[1] == y; }
     void set(int x, int d, int y) {
         if (x) t[x].c[d] = y, pull(x);
@@ -116,26 +120,29 @@ struct LCT {
         splay(u);
         return u;
     }
-    int find_root(int u) {
+    int find_root(int u) { // returns the root of u's tree
         access(u), splay(u), push(u);
         while (t[u].c[0]) u = t[u].c[0], push(u);
         splay(u);
         return u;
     }
+    // returns true if u and v are in the same tree
     bool connected(int u, int v) { return find_root(u) == find_root(v); }
     int depth(int u) { // nodes on the path root..u
         access(u), splay(u);
         return t[u].sz;
     }
-    int lca(int u, int v) {
+    int lca(int u, int v) { // returns the LCA under the current root
         if (u == v) return u;
         if (depth(u) > depth(v)) swap(u, v);
         access(v);
         return access(u);
     }
+    // returns true if u is the root of its tree
     bool is_root(int u) { return get_parent(u) == 0; }
+    // returns the number of nodes in u's tree
     int component_size(int u) { return t[find_root(u)].ssz; }
-    int subtree_size(int u) {
+    int subtree_size(int u) { // returns the number of nodes under u (u included)
         int p = get_parent(u);
         if (p == 0) return component_size(u);
         cut(u);
@@ -143,8 +150,9 @@ struct LCT {
         link(p, u);
         return ans;
     }
+    // returns the sum of values in u's tree
     ll component_sum(int u) { return t[find_root(u)].subsum; }
-    ll subtree_sum(int u) {
+    ll subtree_sum(int u) { // returns the sum of values under u (u included)
         int p = get_parent(u);
         if (p == 0) return component_sum(u);
         cut(u);

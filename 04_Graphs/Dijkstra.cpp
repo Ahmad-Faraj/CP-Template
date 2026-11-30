@@ -1,6 +1,7 @@
-// Use when: shortest paths, weights >= 0, one or several sources (CSES 1671 Shortest Routes I)
-// Usage: g.add_edge(u, v, w, bidirectional = true); auto d = g.shortest_path(src); g.path(s, t)
-//        1-based; unreachable = INF, path empty
+// Use when:
+//   - shortest route, all edge weights >= 0 (CSES 1671 Shortest Routes I)
+//   - distance to the nearest of several starts (hospitals, exits): pass them all as srcs
+// Note: 1-based. add_edge is two-way unless bidirectional = false. Unreachable = INF, not -1.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -24,7 +25,7 @@ template <typename T = ll> struct Dijkstra {
 
     Dijkstra(int n) : n(n), adj(n + 1), dist(n + 1, INF), par(n + 1, -1) {}
 
-    void add_edge(int u, int v, T w, bool bidirectional = true) {
+    void add_edge(int u, int v, T w, bool bidirectional = true) { // two-way by default
         adj[u].push_back(Edge(v, w));
         if (bidirectional) adj[v].push_back(Edge(u, w));
     }
@@ -53,6 +54,7 @@ template <typename T = ll> struct Dijkstra {
         return dist;
     }
 
+    // returns dist[1..n] from src, INF = unreachable
     vector<T> shortest_path(int src) { return shortest_path(vector<int>{src}); }
 
     // INF if dest is unreachable

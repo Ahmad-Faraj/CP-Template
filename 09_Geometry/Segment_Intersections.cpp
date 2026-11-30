@@ -1,6 +1,8 @@
-// Use when: "do any two of n segments cross or touch", self-intersecting polyline, n up to 2e5
-// Usage: auto [i, j] = any_intersection(segs); // {-1, -1} if none; segments_intersect(a, b, c, d)
-// Note: finds one pair, not all. Polygon: neighbouring edges always touch, skip them yourself.
+// Use when:
+//   - "do any two of n segments cross or touch", n up to 2e5
+//   - is a polyline / polygon self-intersecting
+// Note: any_intersection = {-1, -1} if none; finds one pair, not all.
+// Note: polygon: neighbouring edges always touch, skip them yourself.
 
 #include <bits/stdc++.h>
 using namespace std;

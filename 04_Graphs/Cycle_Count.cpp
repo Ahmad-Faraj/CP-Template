@@ -1,6 +1,7 @@
-// Use when: "count triangles / 4-cycles (rectangles of edges)", m up to ~2e5
-// Usage: ll t = cc.triangles(); ll q = cc.four_cycles() · 1-based; the graph is made simple
-// Time: O(m sqrt m)
+// Use when:
+//   - "how many triples of people are all pairwise friends"
+//   - "how many 4-cycles / rectangles of edges a-b-c-d-a", m up to ~2e5
+// Note: 1-based. Duplicate edges and self loops are dropped (the graph is made simple).
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -23,7 +24,7 @@ struct Cycle_Count {
         return g[a].size() != g[b].size() ? g[a].size() < g[b].size() : a < b;
     }
 
-    void build() {
+    void build() { // internal, called by the counters
         if (built) return;
         for (auto &v : g) sort(v.begin(), v.end()), v.erase(unique(v.begin(), v.end()), v.end());
         out.assign(n + 1, {});
@@ -33,7 +34,7 @@ struct Cycle_Count {
         built = true;
     }
 
-    ll triangles() {
+    ll triangles() { // returns the number of triangles
         build();
         vector<int> mark(n + 1, 0);
         ll cnt = 0;
@@ -46,7 +47,7 @@ struct Cycle_Count {
         return cnt;
     }
 
-    ll four_cycles() {
+    ll four_cycles() { // returns the number of 4-cycles
         build();
         vector<ll> c(n + 1, 0);
         ll cnt = 0;

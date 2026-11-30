@@ -1,8 +1,7 @@
-// Use when: shortest paths with edges u -> [l, r], [l, r] -> v, [l1, r1] -> [l2, r2] (CF 786B).
-// Usage: Segment_Tree_Graph g(n); g.add_edge_to_range(u, l, r, w);
-//        g.add_edge_from_range(l, r, v, w);
-//        g.add_edge_range(l1, r1, l2, r2, w); auto d = g.shortest_path(s);  // INF if unreachable
-// Note: weights >= 0. 2e5 nodes + 2e5 range-to-range edges ~350 MB. · Indexing: 1-based
+// Use when:
+//   - "from u you can go to any of l..r for cost w" / "from any of l..r to v" (CF 786B)
+//   - "every city in [l1, r1] has a road to every city in [l2, r2]": too many edges to list
+// Note: weights >= 0. Nodes 1-based. 2e5 nodes + 2e5 range-to-range edges ~350 MB.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -23,13 +22,16 @@ struct Segment_Tree_Graph {
         }
     }
 
-    void add_edge(int u, int v, ll w) { adj[u].push_back({v, w}); }
+    void add_edge(int u, int v, ll w) { adj[u].push_back({v, w}); } // u -> v
+    // u -> every node in [l, r]
     void add_edge_to_range(int u, int l, int r, ll w) {
         for (int p : cover(l, r)) adj[u].push_back({down(p), w});
     }
+    // every node in [l, r] -> v
     void add_edge_from_range(int l, int r, int v, ll w) {
         for (int p : cover(l, r)) adj[up(p)].push_back({v, w});
     }
+    // every node in [l1, r1] -> every node in [l2, r2], cost w
     void add_edge_range(int l1, int r1, int l2, int r2, ll w) {
         int x = (int)adj.size();
         adj.emplace_back();
@@ -37,6 +39,7 @@ struct Segment_Tree_Graph {
         for (int p : cover(l2, r2)) adj[x].push_back({down(p), 0});
     }
 
+    // returns d[0..n], d[v] = distance src -> v (INF if unreachable)
     vector<ll> shortest_path(int src) {
         vector<ll> d(adj.size(), INF);
         priority_queue<pair<ll, int>, vector<pair<ll, int>>, greater<pair<ll, int>>> pq;

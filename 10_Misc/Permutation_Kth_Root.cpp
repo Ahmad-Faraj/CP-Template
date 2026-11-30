@@ -1,11 +1,13 @@
-// Use when: find q with q^k = p (q applied k times), e.g. the square root of a permutation.
-// Usage: kth_root(p, k) = q, empty if none; has_kth_root(p, k) · 0-based
+// Use when:
+//   - "find a shuffle that done twice (k times) gives this arrangement"
+//   - does a square root / k-th root of a permutation exist
+// Note: 0-based, q^k(x) = q[q[..q[x]]].
 
 #include <bits/stdc++.h>
 using namespace std;
 using ll = long long;
 
-vector<int> kth_root(const vector<int> &p, ll k) {
+vector<int> kth_root(const vector<int> &p, ll k) { // returns q with q^k = p, empty if none
     int n = p.size();
     vector<int> q(n);
     if (k == 0) {
@@ -39,4 +41,5 @@ vector<int> kth_root(const vector<int> &p, ll k) {
     }
     return q;
 }
+// returns true if some q has q^k = p
 bool has_kth_root(const vector<int> &p, ll k) { return p.empty() || !kth_root(p, k).empty(); }

@@ -1,5 +1,7 @@
-// Use when: exact integer geometry: cross, side of line, point in polygon (CSES 2189, 2192)
-// Usage: Point<ll> p(x, y); pointInPolygon(p, poly) (border counts inside); pointOnLineLeft(p, l)
+// Use when:
+//   - is the point left of / right of / on the line through a, b (CSES 2189)
+//   - is the point inside, outside or on the border of a polygon (CSES 2192)
+// Note: pointInPolygon counts the border as inside.
 // Note: lineIntersection divides: use Point<long double>. |coordinates| <= 1e9.
 
 #include <bits/stdc++.h>
@@ -67,23 +69,23 @@ template<class T> struct Point {
     }
 };
 
-template<class T> T dot(Point<T> a, Point<T> b) {
+template<class T> T dot(Point<T> a, Point<T> b) { // dot product
     return a.x * b.x + a.y * b.y;
 }
 
-template<class T> T cross(Point<T> a, Point<T> b) {
+template<class T> T cross(Point<T> a, Point<T> b) { // > 0 if b is counter-clockwise of a
     return a.x * b.y - a.y * b.x;
 }
 
-template<class T> T square(Point<T> p) {
+template<class T> T square(Point<T> p) { // squared length
     return dot(p, p);
 }
 
-template<class T> double length(Point<T> p) {
+template<class T> double length(Point<T> p) { // length
     return std::sqrt(double(square(p)));
 }
 
-long double length(Point<long double> p) {
+long double length(Point<long double> p) { // length
     return std::sqrt(square(p));
 }
 
@@ -95,30 +97,30 @@ template<class T> struct Line {
     }
 };
 
-template<class T> Point<T> rotate(Point<T> a) {
+template<class T> Point<T> rotate(Point<T> a) { // a rotated by +90 degrees
     return Point(-a.y, a.x);
 }
 
-template<class T> int sgn(Point<T> a) {
+template<class T> int sgn(Point<T> a) { // 1 upper half (angle in [0, pi)), -1 lower
     return a.y > 0 || (a.y == 0 && a.x > 0) ? 1 : -1;
 }
 
-template<class T> bool pointOnLineLeft(Point<T> p, Line<T> l) {
+template<class T> bool pointOnLineLeft(Point<T> p, Line<T> l) { // strictly left of a -> b
     return cross(l.b - l.a, p - l.a) > 0;
 }
 
-template<class T> Point<T> lineIntersection(Line<T> l1, Line<T> l2) {
+template<class T> Point<T> lineIntersection(Line<T> l1, Line<T> l2) { // not parallel
     return l1.a +
            (l1.b - l1.a) * (cross(l2.b - l2.a, l1.a - l2.a) / cross(l2.b - l2.a, l1.a - l1.b));
 }
 
-template<class T> bool pointOnSegment(Point<T> p, Line<T> l) {
+template<class T> bool pointOnSegment(Point<T> p, Line<T> l) { // ends included
     return cross(p - l.a, l.b - l.a) == 0 && std::min(l.a.x, l.b.x) <= p.x &&
            p.x <= std::max(l.a.x, l.b.x) && std::min(l.a.y, l.b.y) <= p.y &&
            p.y <= std::max(l.a.y, l.b.y);
 }
 
-template<class T> bool pointInPolygon(Point<T> a, const std::vector<Point<T>>& p) {
+template<class T> bool pointInPolygon(Point<T> a, const std::vector<Point<T>>& p) { // border = true
     int n = p.size();
     for(int i = 0; i < n; i++) {
         if(pointOnSegment(a, Line(p[i], p[(i + 1) % n]))) {

@@ -1,6 +1,7 @@
-// Use when: pack n <= 20 items into the fewest bins of capacity x (CSES 1653 Elevator Rides).
-// Usage: int rides = elevator_rides(w, x);   // needs 1 <= w[i] <= x
-// Time: O(2^n n), memory O(2^n)
+// Use when:
+//   - pack n <= 20 items into the fewest bins / trips / days of capacity x (CSES 1653)
+//   - bitmask DP over "who is already done" storing (bins used, load of the last bin)
+// Note: needs 1 <= w[i] <= x.
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,5 +1,6 @@
-// Use when: "smallest number >= 0 not present", Grundy values of game states.
-// Usage: int m = mex(a);
+// Use when:
+//   - "smallest number >= 0 not present"
+//   - Grundy value of a game state = mex of the Grundy values of its moves
 
 #include <bits/stdc++.h>
 using namespace std;

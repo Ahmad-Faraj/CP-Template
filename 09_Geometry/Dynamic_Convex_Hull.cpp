@@ -1,7 +1,8 @@
-// Use when: points inserted online, queries "is q inside the hull so far" (CF 70D),
-//           max a*x + b*y over the points so far, running hull area
-// Usage: h.add(PT(x, y)); h.contains(q) (border counts); h.max_dot(PT(a, b)); h.area2() = 2 * area
-//        empty hull: contains false, max_dot LLONG_MIN
+// Use when:
+//   - points arrive online, queries "is q inside the hull so far" (CF 70D)
+//   - max a*x + b*y over the points inserted so far
+//   - hull area after every insertion
+// Note: contains(q) counts the border as inside. Empty hull: contains false, max_dot LLONG_MIN.
 // Note: exact for |coordinates|, |a|, |b| <= 1e9. No deletions.
 
 #include <bits/stdc++.h>
@@ -48,7 +49,7 @@ struct Dynamic_Convex_Hull {
         set<Node, Cmp> s;
         __int128 sum = 0; // sum of cross(p_i, p_{i+1}) along the chain
 
-        void relink(It it) {
+        void relink(It it) { // internal
             auto nx = next(it);
             it->has_next = nx != s.end();
             if (it->has_next) it->nxt = nx->p;
@@ -61,7 +62,7 @@ struct Dynamic_Convex_Hull {
             if (hp && hn) d -= cross(prev(it)->p, next(it)->p);
             sum += sg * d;
         }
-        void erase(It it) {
+        void erase(It it) { // internal
             change(it, -1);
             bool hp = it != s.begin();
             It pv = hp ? prev(it) : it;
@@ -75,7 +76,7 @@ struct Dynamic_Convex_Hull {
             if (it == s.begin()) return false;
             return cross(prev(it)->p, it->p, q) <= 0;
         }
-        void add(PT q) {
+        void add(PT q) { // internal
             if (under(q)) return;
             auto same = s.find(Node{q, PT(), false});
             if (same != s.end()) erase(same);
@@ -102,14 +103,14 @@ struct Dynamic_Convex_Hull {
         if (up.s.empty()) return LLONG_MIN;
         return v.y >= 0 ? up.max_dot(v.x, v.y) : lo.max_dot(-v.x, -v.y);
     }
-    ll area2() const {
+    ll area2() const { // returns 2 * hull area
         if (up.s.empty()) return 0;
         PT u1 = up.s.begin()->p, uk = prev(up.s.end())->p;
         PT w1 = lo.s.begin()->p, wm = prev(lo.s.end())->p;
         __int128 t = up.sum + lo.sum + cross(uk, PT(-w1.x, -w1.y)) + cross(PT(-wm.x, -wm.y), u1);
         return (ll)(-t);
     }
-    vector<PT> points() const {
+    vector<PT> points() const { // returns the hull vertices, counter-clockwise
         vector<PT> res;
         for (auto it = lo.s.rbegin(); it != lo.s.rend(); ++it)
             res.push_back(PT(-it->p.x, -it->p.y));

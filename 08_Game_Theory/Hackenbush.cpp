@@ -1,7 +1,9 @@
-// Use when: "cut an edge, whatever loses its path to the root falls off" (trees / graphs)
-// Usage: h.set_ground(v) BEFORE add_edge (default ground 1); h.grundy() (0 = mover loses)
-//        1-based
-// Note: recursive DFS: big stack for long paths.
+// What: the Grundy value of Green Hackenbush on any graph tied to the ground (0 = mover loses).
+// Use when:
+//   - "cut an edge, whatever loses its path to the root disappears", last to cut wins
+//   - several such trees / graphs at once: XOR their Grundy values
+// Usage: h.set_ground(v) BEFORE add_edge · 1-based
+// Note: without set_ground, vertex 1 is the ground. Recursive DFS: big stack for long paths.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -14,19 +16,19 @@ struct Hackenbush {
 
     Hackenbush(int n) : n(n), adj(n + 1), tin(n + 1), low(n + 1), is_ground(n + 1, 0) {}
 
-    void set_ground(int v) {
+    void set_ground(int v) { // v is on the ground (all ground vertices merge into one)
         is_ground[v] = 1;
         if (root < 0) root = v;
     }
 
-    void add_edge(int u, int v) {
+    void add_edge(int u, int v) { // an edge that can be cut
         if (is_ground[u]) u = root;
         if (is_ground[v]) v = root;
         adj[u].push_back(v);
         if (u != v) adj[v].push_back(u);
     }
 
-    int dfs(int u, int pre) {
+    int dfs(int u, int pre) { // internal
         tin[u] = low[u] = ++timer;
         int ans = 0;
         for (int v : adj[u]) {
@@ -48,7 +50,7 @@ struct Hackenbush {
         return ans;
     }
 
-    int grundy() {
+    int grundy() { // returns the Grundy value, 0 = the player to move loses
         if (root < 0) set_ground(1);
         fill(tin.begin(), tin.end(), 0);
         fill(low.begin(), low.end(), 0);
@@ -56,5 +58,5 @@ struct Hackenbush {
         return dfs(root, 0);
     }
 
-    bool first_player_wins() { return grundy() != 0; }
+    bool first_player_wins() { return grundy() != 0; } // returns grundy() != 0
 };

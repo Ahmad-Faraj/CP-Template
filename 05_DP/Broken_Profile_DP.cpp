@@ -1,7 +1,8 @@
-// Use when: count 1x2 domino tilings of an n x m grid, '#' blocked (CSES 2181), min(n, m) <= ~12.
-// Usage: count_domino_tilings(n, m) mod 1e9+7, or count_domino_tilings(grid, mod) ('#' blocked)
-//        Other profile DPs: change the three transitions marked EDIT.
-// Time: O(n m 2^min(n, m))
+// What: the number of ways to tile an n x m grid with 1x2 dominoes ('#' cells stay empty), mod p.
+// Use when:
+//   - count domino tilings of a grid, maybe with blocked cells (CSES 2181), min(n, m) <= ~12
+//   - any "fill the grid cell by cell" DP whose state is which cells of the next row are taken:
+//     change the three transitions marked EDIT
 
 #include <bits/stdc++.h>
 using namespace std;

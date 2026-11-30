@@ -1,5 +1,8 @@
-// Use when: count numbers in [l, r] (up to 1e18) with a digit property; here digit sum % k == 0.
-// Usage: digit_dp(l, r, k), 0 <= l <= r < 1e19, k <= 90. Other property: edit state + base case.
+// What: how many numbers in [l, r] have digit sum divisible by k.
+// Use when:
+//   - count numbers in [l, r] (up to 1e18) by their digits: digit sum, no two equal neighbours..
+//   - other property: change the state (sum) and the base case in rec
+// Note: 0 <= l <= r <= 1e18, 1 <= k <= 90.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -8,6 +11,7 @@ using ll = long long;
 ll dp[20][2][2][90], k;
 string L, R;
 
+// returns the count of ways to fill digits idx.. (EDIT: state = sum, base case = !sum)
 ll rec(int idx = 0, bool not_smaller = true, bool not_greater = true, int sum = 0) {
     if (idx == (int)L.size()) return !sum;
     ll &ret = dp[idx][not_smaller][not_greater][sum];

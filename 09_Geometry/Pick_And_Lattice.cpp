@@ -1,7 +1,8 @@
-// Use when: integer points inside / on a lattice polygon, A = I + B/2 - 1 (CSES 2193)
-// Usage: area2(poly) = 2 * area (>= 0); boundary_points(poly); interior_points(poly)
-//        lattice_on_segment(a, b) counts both ends · simple polygon, last != first
-// Note: |coordinates| <= 1e9.
+// Use when:
+//   - count lattice points inside / on a polygon (CSES 2193)
+//   - lattice points on a segment
+// Note: area2 = 2 * area; poly without repeating the first vertex at the end.
+// Note: simple polygon only. lattice_on_segment(a, b) counts both ends. |coordinates| <= 1e9.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -25,18 +26,20 @@ ll cross(PT o, PT a, PT b) { return cross(a - o, b - o); } // > 0: o -> a -> b t
 ll norm2(PT a) { return dot(a, a); }
 #endif
 
-ll area2(const vector<PT> &p) {
+ll area2(const vector<PT> &p) { // returns 2 * area
     ll s = 0;
     for (size_t i = 0; i < p.size(); i++) s += cross(p[i], p[(i + 1) % p.size()]);
     return llabs(s);
 }
 
+// both ends counted
 ll lattice_on_segment(PT a, PT b) { return gcd(llabs(a.x - b.x), llabs(a.y - b.y)) + 1; }
 
-ll boundary_points(const vector<PT> &p) {
+ll boundary_points(const vector<PT> &p) { // returns lattice points on the border
     ll b = 0;
     for (size_t i = 0; i < p.size(); i++) b += lattice_on_segment(p[i], p[(i + 1) % p.size()]) - 1;
     return b;
 }
 
+// returns lattice points strictly inside
 ll interior_points(const vector<PT> &p) { return (area2(p) - boundary_points(p) + 2) / 2; }

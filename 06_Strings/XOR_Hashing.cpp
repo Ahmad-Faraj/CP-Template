@@ -1,5 +1,5 @@
-// Use when: do a[0..x] and b[0..y] hold the same SET of values (counts and order ignored).
-// Usage: XorHashing h; auto pa = h.prefix(a), pb = h.prefix(b); same set iff pa[x] == pb[y]
+// Use when:
+//   - many queries "do a[0..x] and b[0..y] contain the same SET of values"
 // Note: use ONE XorHashing object for all arrays. prefix ~0.6 s per 1e6.
 
 #include <bits/stdc++.h>
@@ -9,7 +9,7 @@ struct XorHashing {
     map<long long, unsigned long long> tag;
     mt19937_64 gen{(unsigned long long)chrono::steady_clock::now().time_since_epoch().count()};
 
-    unsigned long long tag_of(long long v) {
+    unsigned long long tag_of(long long v) { // random tag of value v (same v, same tag)
         auto it = tag.find(v);
         if (it != tag.end()) return it->second;
         return tag[v] = gen();

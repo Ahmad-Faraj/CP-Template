@@ -1,8 +1,11 @@
-// Use when: generating functions mod 998244353: 1/f, ln f, e^f, sqrt f, f^k mod x^n, f / g, f % g,
-//           evaluate at many points, interpolate, f(x + c).
-// Usage: using P = Poly_Ops;  P::inverse / log / exp / pow(f, k, n): all mod x^n;  sqrt: {} if none
-// Time: n = 2e5: exp 0.22 s, pow 0.31 s, evaluate 0.5 s, interpolate 0.8 s
-// Note: inverse: f[0] != 0 | log: f[0] == 1 | exp: f[0] == 0 (else assert). Length <= 2^23.
+// Use when:
+//   - a generating function needs 1 / f, ln, exp or a k-th power, first n terms up to ~2e5
+//     (e.g. all labelled graphs = exp of the connected ones, as e.g.f. with x^n / n!)
+//   - evaluate one polynomial at many x, or rebuild it from (x, y) points, n up to ~2e5
+//   - divide polynomials (f / g, f % g), or shift f(x) -> f(x + c)
+// Usage: P::inverse / log / exp / pow(f, k, n) all give n terms
+// Note: inverse: f[0] != 0 | log: f[0] == 1 | exp: f[0] == 0 (else assert); sqrt: {} if none.
+//       Length <= 2^23. n = 2e5: exp 0.22 s, pow 0.31 s, evaluate 0.5 s, interpolate 0.8 s.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -13,6 +16,7 @@ struct Poly_Ops {
     using ull_t = unsigned long long;
     static constexpr ll MOD = 998244353;
 
+    // helpers: b^e mod MOD, 1 / x mod MOD, every coefficient reduced to [0, MOD)
     static ll power(ll b, ll e) {
         b %= MOD;
         if (b < 0) b += MOD;
@@ -31,7 +35,7 @@ struct Poly_Ops {
         for (int i = 0; i < min((int)a.size(), n); i++) r[i] = (a[i] % MOD + MOD) % MOD;
         return r;
     }
-    static void trim(poly &a) {
+    static void trim(poly &a) { // drop trailing zero coefficients
         while (!a.empty() && a.back() == 0) a.pop_back();
     }
 
@@ -71,7 +75,7 @@ struct Poly_Ops {
     }
 
     // ---------------- public API ----------------
-    static poly multiply(poly a, poly b) {
+    static poly multiply(poly a, poly b) { // a * b, full length
         if (a.empty() || b.empty()) return {};
         a = norm(a), b = norm(b);
         int need = a.size() + b.size() - 1;
@@ -90,6 +94,7 @@ struct Poly_Ops {
         a.resize(need);
         return a;
     }
+    // a + b, a - b
     static poly add(const poly &a, const poly &b) {
         poly c = prefix(a, max(a.size(), b.size()));
         for (int i = 0; i < (int)b.size(); i++) c[i] = ((c[i] + b[i]) % MOD + MOD) % MOD;
@@ -106,7 +111,7 @@ struct Poly_Ops {
         for (int i = (int)a.size() - 1; i >= 0; i--) r = (r * x + (a[i] % MOD + MOD)) % MOD;
         return r;
     }
-    static poly derivative(const poly &a) {
+    static poly derivative(const poly &a) { // f'(x)
         if (a.size() <= 1) return {};
         poly r(a.size() - 1);
         for (int i = 1; i < (int)a.size(); i++) r[i - 1] = (a[i] % MOD + MOD) % MOD * i % MOD;
@@ -261,6 +266,7 @@ struct Poly_Ops {
     }
 
     // product tree: q[v] = prod (1 - xs[i] x) over the node's range [l, r), size r - l + 1
+    // internals of evaluate / interpolate: build, middle, down, evaluate_tree, up
     static void build(vector<poly> &q, int v, int l, int r, const poly &xs) {
         if (r - l == 1) {
             q[v] = {1, (MOD - xs[l]) % MOD};

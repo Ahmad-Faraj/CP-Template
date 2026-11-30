@@ -1,6 +1,7 @@
-// Use when: a range question a segment tree cannot merge but a block of sqrt n can summarize.
-// Usage: SqrtDecomp sd(a); sd.update(i, v); sd.query(l, r); · 0-based [l, r]
-// Time: update O(1) | query O(sqrt n)
+// Use when:
+//   - a range query whose answer can't be merged from two halves, but a block can keep a summary
+//   - a starting point to edit: point set + range sum is already written
+// Note: 0-based [l, r].
 
 #include <bits/stdc++.h>
 using namespace std;

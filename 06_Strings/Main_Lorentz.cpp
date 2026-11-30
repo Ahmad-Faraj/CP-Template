@@ -1,6 +1,10 @@
-// Use when: find / count all substrings uu (some string twice in a row).
-// Usage: for (auto [lo, hi, half] : tandem_repeats(s))   // s.substr(i, 2 half) = uu, i in [lo, hi]
+// What: all squares uu (one string written twice in a row) in s, as groups of starts.
+// Use when:
+//   - find / count squares (tandem repeats) like "aa", "abab" in a string
+//   - is there any substring that is some string repeated twice
+// Usage: for (auto [lo, hi, half] : tandem_repeats(s)) // s.substr(i, 2 half) = uu, i in [lo, hi]
 // Note: there can be ~n^2 such substrings: count them as sum of hi - lo + 1, do not list them.
+//       0-based.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -9,6 +13,7 @@ using ll = long long;
 struct Main_Lorentz {
     vector<array<int, 3>> groups;
 
+    // internal: z_function, get_z, add, solve (tandem_repeats below is the entry)
     static vector<int> z_function(const string& s) {
         int n = s.size();
         vector<int> z(n, 0);

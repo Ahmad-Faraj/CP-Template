@@ -1,9 +1,10 @@
-// Use when: distinct substrings (CSES 2105), occurrences of many patterns, k-th substring
-// (CSES 2108 / 2109), longest common substring with t (SPOJ LCS).
-// Usage: Suffix_Automaton sa(s) (or extend(c) online, then prepare() before cnt / kth)
-//        first_occurrence(p) 0-based, -1 if none; kth(k, true) = k-th distinct (false: with
-//        repeats), "" if too big; auto [len, pos] = sa.lcs(t)
-// Note: 'a'..'z' (EDIT K / BASE). Memory 2n K ints (~21 MB at n = 1e5).
+// Use when:
+//   - number of distinct substrings (CSES 2105)
+//   - occurrences / first position of many patterns in s
+//   - k-th smallest substring, distinct or with repeats (CSES 2108 / 2109)
+//   - longest common substring of s and t (SPOJ LCS)
+// Note: online: extend(c) per char, then prepare() before occurrences / kth. 0-based positions.
+//       'a'..'z' (EDIT K / BASE). Memory 2n K ints (~21 MB at n = 1e5).
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -17,7 +18,7 @@ template <int K = 26, char BASE = 'a'> struct Suffix_Automaton {
     int sz = 0, last = 0;
     bool sub_distinct = true;
 
-    int new_state(int l) {
+    int new_state(int l) { // internal
         nxt.push_back({});
         nxt.back().fill(-1);
         len.push_back(l), link.push_back(-1), firstpos.push_back(0), is_clone.push_back(false);
@@ -31,7 +32,7 @@ template <int K = 26, char BASE = 'a'> struct Suffix_Automaton {
         prepare();
     }
 
-    void extend(char ch) {
+    void extend(char ch) { // append ch to s
         int c = ch - BASE;
         int cur = new_state(len[last] + 1);
         firstpos[cur] = len[cur] - 1;
@@ -53,7 +54,7 @@ template <int K = 26, char BASE = 'a'> struct Suffix_Automaton {
     }
 
     vector<int> order;   // states by increasing len
-    void prepare() {
+    void prepare() { // fills cnt; call after the last extend
         int mx = *max_element(len.begin(), len.end());
         vector<int> bucket(mx + 2, 0);
         for (int v = 0; v < sz; v++) bucket[len[v]]++;
@@ -66,7 +67,7 @@ template <int K = 26, char BASE = 'a'> struct Suffix_Automaton {
         sub.clear();
     }
 
-    int walk(const string& p) const {
+    int walk(const string& p) const { // state reached by p, -1 if p is not a substring
         int v = 0;
         for (char ch : p) {
             int c = ch - BASE;
@@ -75,22 +76,23 @@ template <int K = 26, char BASE = 'a'> struct Suffix_Automaton {
         }
         return v;
     }
-    bool is_substring(const string& p) const { return walk(p) != -1; }
-    ll occurrences(const string& p) const {
+    bool is_substring(const string& p) const { return walk(p) != -1; } // does p occur
+    ll occurrences(const string& p) const { // times p occurs in s (0 for empty p)
         int v = walk(p);
         return v <= 0 ? 0 : cnt[v];
     }
-    int first_occurrence(const string& p) const {
+    int first_occurrence(const string& p) const { // first start of p, -1 if none
         int v = walk(p);
         if (v == -1) return -1;
         return p.empty() ? 0 : firstpos[v] - (int)p.size() + 1;
     }
-    ll distinct_substrings() const {
+    ll distinct_substrings() const { // distinct non-empty substrings
         ll r = 0;
         for (int v = 1; v < sz; v++) r += len[v] - len[link[v]];
         return r;
     }
 
+    // k-th smallest substring, 1-based k (distinct = false: repeats counted), "" if none
     string kth(ll k, bool distinct = true) {
         if (sub.empty() || sub_distinct != distinct) {
             sub_distinct = distinct;

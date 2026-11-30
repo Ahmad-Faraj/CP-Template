@@ -1,7 +1,8 @@
-// Use when: letters on nodes: is the path u-v a palindrome, are paths a-b and c-d equal, with
-//           letter changes.
-// Usage: Tree_Path_Hash T(n); T.build(val, root);  // val[1..n]; T.get(u, v) depends on direction
-// Note: compare len(u, v) too when lengths can differ.
+// Use when:
+//   - letters on nodes: "is the path u-v a palindrome", with letter updates
+//   - "do paths a-b and c-d spell the same string"
+// Note: 1-based, build(val, root) with val[1..n]. get(u, v) != get(v, u). Compare len(u, v) too
+//       when lengths can differ.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -9,7 +10,7 @@ using namespace std;
 struct Tree_Path_Hash {
     using u64 = unsigned long long;
     static constexpr u64 M = (1ULL << 61) - 1;
-    static u64 mul(u64 a, u64 b) {
+    static u64 mul(u64 a, u64 b) { // internal: mul, add, sub, power, base, bit_*
         __uint128_t c = (__uint128_t)a * b;
         u64 r = (u64)(c & M) + (u64)(c >> 61);
         return r >= M ? r - M : r;
@@ -76,21 +77,23 @@ struct Tree_Path_Hash {
         for (int v = 1; v <= n; v++) set(v, (u64)values[v]);
     }
 
-    void set(int x, u64 c) {
+    void set(int x, u64 c) { // value of node x = c
         c %= M;
         u64 d = sub(c, val[x]);
         val[x] = c;
         range_add(fd, x, mul(d, pw[dep[x]])), range_add(fu, x, mul(d, ipw[dep[x]]));
     }
 
+    // returns true if a is above u (or a == u)
     bool is_anc(int a, int u) { return tin[a] <= tin[u] && tout[u] <= tout[a]; }
-    int lca(int u, int v) {
+    int lca(int u, int v) { // returns the lowest common ancestor
         if (is_anc(u, v)) return u;
         if (is_anc(v, u)) return v;
         for (int k = LOG - 1; k >= 0; k--)
             if (!is_anc(up[k][u], v)) u = up[k][u];
         return up[0][u];
     }
+    // returns the number of nodes on the path u..v
     int len(int u, int v) { return dep[u] + dep[v] - 2 * dep[lca(u, v)] + 1; }
 
     u64 get(int u, int v) { // sum of s[i] * B^i, s = values along u -> v
@@ -101,8 +104,10 @@ struct Tree_Path_Hash {
         return add(a, b);
     }
 
+    // returns true if the path u..v reads the same both ways
     bool is_palindrome(int u, int v) { return get(u, v) == get(v, u); }
 
+    // returns the hash of a plain string, equal to get(u, v) of a path spelling s
     template <class S> u64 hash_of(const S &s) {
         u64 h = 0, p = 1;
         for (auto c : s) h = add(h, mul((u64)c % M, p)), p = mul(p, base());

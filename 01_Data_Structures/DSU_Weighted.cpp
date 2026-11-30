@@ -1,8 +1,8 @@
-// Use when: facts "a[v] - a[u] = w" arrive online: report the first contradiction or a[v] - a[u];
-//           same / opposite side (online bipartite), "x_u xor x_v = w".
-// Usage: DSU_Weighted<> d(n); bool ok = d.unite(u, v, w); d.diff(u, v);  // false = contradiction
-//        DSU_Weighted<ll, 1, 2> = DSU_Parity;  DSU_Weighted<ll, 1, -1> = DSU_Xor · nodes 1..n
-// Note: diff(u, v) is only meaningful when same(u, v).
+// Use when:
+//   - facts "x_v - x_u = w" arrive online: print the first contradiction or a difference
+//   - online two-colouring: "u, v on different sides / same side" -> DSU_Parity
+//   - facts "x_u xor x_v = w" -> DSU_Xor
+// Note: 1-based.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -18,7 +18,7 @@ template <typename T = ll, int Base = 1, ll Mod = 0> struct DSU_Weighted {
         iota(parent.begin(), parent.end(), 0);
     }
 
-    static T norm(T x) { return Mod > 0 ? (x % (T)Mod + (T)Mod) % (T)Mod : x; }
+    static T norm(T x) { return Mod > 0 ? (x % (T)Mod + (T)Mod) % (T)Mod : x; } // internal
     static T op(T a, T b) { return Mod < 0 ? (a ^ b) : norm(a + b); } // compose
     static T inv_op(T a, T b) { return Mod < 0 ? (a ^ b) : norm(a - b); } // a - b
 
@@ -29,7 +29,7 @@ template <typename T = ll, int Base = 1, ll Mod = 0> struct DSU_Weighted {
         return parent[u] = r;
     }
 
-    bool same(int u, int v) { return find(u) == find(v); }
+    bool same(int u, int v) { return find(u) == find(v); } // returns whether u and v are connected
 
     T diff(int u, int v) { // a[v] - a[u] (a[u] ^ a[v] in XOR mode); requires same(u, v)
         find(u), find(v);
@@ -48,7 +48,7 @@ template <typename T = ll, int Base = 1, ll Mod = 0> struct DSU_Weighted {
         return true;
     }
 
-    int size(int u) { return comp_size[find(u)]; }
+    int size(int u) { return comp_size[find(u)]; } // returns the size of u's group
 };
 
 using DSU_Parity = DSU_Weighted<ll, 1, 2>; // unite(u, v, 1) = "different side"; 0 = "same side"

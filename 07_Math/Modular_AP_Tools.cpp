@@ -1,8 +1,8 @@
-// Use when: smallest x >= 0 with l <= a*x mod m <= r, #i < n with (a*i + b) mod m in [l, r],
-//           sum of (a*i + b) mod m.
-// Usage: Modular_AP_Tools::min_x(a, m, l, r) -> -1 if none;  count_in_range(n, m, a, b, l, r);
-//        sum_mod(n, m, a, b)
-// Note: count / sum need n, m < 2^32; min_x needs m <= ~4e18.
+// Use when:
+//   - "after how many steps of +a on a circle of length m do you first land in [l, r]": min_x
+//   - count i < n with (a*i + b) mod m in [l, r], n and m up to 4e9
+//   - sum of (a*i + b) mod m over i < n
+// Note: min_x = -1 if never. count / sum need n, m < 2^32; min_x needs m <= ~4e18.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -10,9 +10,9 @@ using ll = long long;
 
 struct Modular_AP_Tools {
     using i128 = __int128;
-    static ll norm(ll a, ll m) { return (a % m + m) % m; }
+    static ll norm(ll a, ll m) { return (a % m + m) % m; } // a mod m in [0, m)
 
-    static ll min_x_rec(ll p, ll a, ll l, ll r) { // 0 <= a < p, 0 <= l <= r < p
+    static ll min_x_rec(ll p, ll a, ll l, ll r) { // min_x core: 0 <= a < p, 0 <= l <= r < p
         if (l == 0) return 0;
         if (a == 0) return -1;
         ll c = (ll)(((i128)l + a - 1) / a);
@@ -28,6 +28,7 @@ struct Modular_AP_Tools {
         return min_x_rec(m, a, l, r);
     }
 
+    // fs_unsigned / floor_sum_ap: sum of floor((a*i + b) / m) over i < n (see Floor_Sum.cpp)
     static unsigned long long fs_unsigned(unsigned long long n, unsigned long long m,
                                           unsigned long long a, unsigned long long b) {
         unsigned long long ans = 0;
@@ -55,7 +56,8 @@ struct Modular_AP_Tools {
         }
         return (ll)(ans + fs_unsigned(n, m, a, b));
     }
-    static ll count_at_least(ll n, ll m, ll a, ll b, ll c) { // 0 <= c <= m
+    // #i < n with (a*i + b) mod m >= c, 0 <= c <= m
+    static ll count_at_least(ll n, ll m, ll a, ll b, ll c) {
         return floor_sum_ap(n, m, a, b + m - c) - floor_sum_ap(n, m, a, b);
     }
     static ll count_in_range(ll n, ll m, ll a, ll b, ll l, ll r) {
@@ -63,7 +65,7 @@ struct Modular_AP_Tools {
         if (l > r || n <= 0) return 0;
         return count_at_least(n, m, a, b, l) - count_at_least(n, m, a, b, r + 1);
     }
-    static ll sum_mod(ll n, ll m, ll a, ll b) {
+    static ll sum_mod(ll n, ll m, ll a, ll b) { // sum of (a*i + b) mod m over i < n
         a = norm(a, m), b = norm(b, m);
         i128 s = (i128)a * n * (n - 1) / 2 + (i128)b * n - (i128)m * floor_sum_ap(n, m, a, b);
         return (ll)s;

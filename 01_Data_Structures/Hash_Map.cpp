@@ -1,7 +1,7 @@
-// Use when: map keyed by int / ll / pair is too slow, or anti-hash tests (Codeforces hacks) blow
-//           up plain unordered_map.
-// Usage: Fast_Map<ll, int> cnt; Fast_Set<ll> s;  // fastest; Safe_Map / Safe_Set: unordered_map API
-// Note: m[x] inserts x; test membership with find().
+// Use when:
+//   - map<ll, int> or unordered_map is too slow (counting, memo by key)
+//   - Codeforces hacks with anti-hash tests that blow up plain unordered_map
+// Usage: Fast_Map / Fast_Set are fastest; Safe_Map / Safe_Set keep the unordered_map API
 
 #include <bits/stdc++.h>
 #pragma push_macro("int") // pb_ds breaks under #define int long long, so lift it while including
@@ -12,7 +12,7 @@ using namespace std;
 using namespace __gnu_pbds;
 using ll = long long;
 
-struct Custom_Hash {
+struct Custom_Hash { // internal: randomised hash for integers and pairs
     static uint64_t splitmix64(uint64_t x) {
         x += 0x9e3779b97f4a7c15ULL;
         x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9ULL;

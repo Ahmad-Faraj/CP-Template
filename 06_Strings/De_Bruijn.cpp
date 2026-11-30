@@ -1,11 +1,13 @@
-// Use when: shortest string containing every length-n word over k symbols (CSES 1692).
-// Usage: de_bruijn(k, n) = cyclic, size k^n; de_bruijn_string(k, n, "01") = linear, k^n + n - 1
-// Note: k^n must fit in memory (~1e7).
+// Use when:
+//   - shortest bit string containing all n-bit words (CSES 1692)
+//   - a lock / code: try every combination with the fewest key presses
+// Note: de_bruijn_string has length k^n + n - 1. k^n must fit in memory (~1e7).
 
 #include <bits/stdc++.h>
 using namespace std;
 using ll = long long;
 
+// returns the cyclic version: k^n symbols 0..k-1, every word appears reading around the end
 vector<int> de_bruijn(int k, int n) {
     vector<int> res;
     if (n <= 0) return res;

@@ -1,14 +1,15 @@
-// Use when: "number of spanning trees mod p", directed trees rooted at r,
-//           sum over spanning trees of the product of edge weights
-// Usage: mt.add_edge(u, v, w = 1) undirected; mt.add_arc(u, v, w = 1) directed
-//        mt.count_trees(mod); mt.count_out_trees(root, mod) / count_in_trees (away / toward root)
-//        determinant(matrix, mod) · 1-based
-// Note: mod must be prime. O(n^3), n <= ~500.
+// Use when:
+//   - "number of ways to keep n - 1 roads so that everything stays connected", mod p
+//   - number of directed trees where every node is reachable from r (or reaches r)
+//   - sum over spanning trees of the product of edge weights
+// Note: 1-based. mod must be prime. Directed edges go in with add_arc, not add_edge.
+// Time: O(n^3), n <= ~500
 
 #include <bits/stdc++.h>
 using namespace std;
 using ll = long long;
 
+// returns det(a) mod a prime, O(n^3); a is 0-based
 ll determinant(vector<vector<ll>> a, ll mod) {
     int n = a.size();
     auto pw = [&](ll b, ll e) {
@@ -40,7 +41,9 @@ struct Matrix_Tree {
 
     Matrix_Tree(int n) : n(n) {}
 
+    // undirected edge, for count_trees
     void add_edge(int u, int v, ll w = 1) { und.push_back({u, v, w}); }
+    // directed u -> v, for count_out_trees / count_in_trees
     void add_arc(int u, int v, ll w = 1) { dir.push_back({u, v, w}); }
 
     // Laplacian without row / column `skip`
@@ -56,7 +59,7 @@ struct Matrix_Tree {
         return determinant(m, mod);
     }
 
-    ll count_trees(ll mod) {
+    ll count_trees(ll mod) { // returns the number of spanning trees (weighted) mod p
         if (n == 1) return 1 % mod;
         vector<vector<ll>> L(n + 1, vector<ll>(n + 1, 0));
         for (auto [u, v, w] : und) {
@@ -68,7 +71,7 @@ struct Matrix_Tree {
         return minor_det(L, n, n, mod);
     }
 
-    ll count_directed(int root, ll mod, bool out) {
+    ll count_directed(int root, ll mod, bool out) { // internal
         if (n == 1) return 1 % mod;
         vector<vector<ll>> L(n + 1, vector<ll>(n + 1, 0));
         for (auto [u, v, w] : dir) {
@@ -79,6 +82,8 @@ struct Matrix_Tree {
         }
         return minor_det(L, n, root, mod);
     }
+    // returns trees with every edge pointing away from root
     ll count_out_trees(int root, ll mod) { return count_directed(root, mod, true); }
+    // returns trees with every edge pointing toward root
     ll count_in_trees(int root, ll mod) { return count_directed(root, mod, false); }
 };

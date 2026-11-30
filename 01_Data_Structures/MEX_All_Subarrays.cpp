@@ -1,6 +1,7 @@
-// Use when: "mex of the mexes of all subarrays" (CF 1436E), "can some subarray have mex k".
-// Usage: auto f = subarray_mexes(a);  // f[k] = 1 iff some subarray has mex k
-//        int m = mex_of_subarray_mexes(a);
+// Use when:
+//   - "mex of the mexes of all subarrays" (CF 1436E)
+//   - "can some subarray have mex k"
+// Usage: f = subarray_mexes(a): f[k] = some subarray has mex k
 // Note: mex counts from 0. CF 1436E counts from 1: subtract 1 from every value, add 1 to answer.
 
 #include <bits/stdc++.h>

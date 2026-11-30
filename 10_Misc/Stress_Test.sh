@@ -1,16 +1,13 @@
 #!/usr/bin/env bash
-# Stress Test: run gen -> brute and sol on random tests until the outputs differ, then print it.
-# Use when: WA with no idea why, you have a slow but surely correct brute force, before submitting
-#           a tricky greedy / DP.
-# Usage: put gen.cpp, brute.cpp, sol.cpp next to this script, then
-#        bash Stress_Test.sh [tests=1000]
-#        gen.cpp reads the seed from argv[1] (mt19937 rng(atoi(argv[1]))) and prints one test.
-# Handles: runtime errors and timeouts (5 s) in either program, whitespace-only differences
-#          (ignored), stops at the first failing test and keeps it in in.txt.
-# Time: tests * (gen + brute + sol)
-# Indexing: seeds 1..tests
-# Note: answers with several valid outputs need a checker: replace the diff line with
-#       ./checker in.txt out_sol.txt (EDIT).
+# What: runs your solution and a slow but surely correct brute force on random tests until their
+#       outputs differ, then prints that test (kept in in.txt), expected and actual output.
+#       A crash or a 5 s timeout also stops it; whitespace differences are ignored.
+# Use when:
+#   - WA and no idea why, and a brute force is easy to write
+#   - before submitting a tricky greedy / DP
+# Usage: gen.cpp, brute.cpp, sol.cpp next to this script; bash Stress_Test.sh [tests=1000]
+#        gen.cpp takes the seed in argv[1] (mt19937 rng(atoi(argv[1]))) and prints one test
+# Note: several valid outputs: replace the diff line with ./checker in.txt out_sol.txt (EDIT).
 
 set -u
 TESTS=${1:-1000}

@@ -1,6 +1,10 @@
-// Use when: k-th smallest in a[l..r], "how many in [l, r] are <= x", median of a subarray.
-// Usage: wavelet_tree t; t.init(a + 1, a + n + 1, lo, hi); t.kth(l, r, k); t.LTE(l, r, x);
-// Note: init() REORDERS the input array. Every value must be in [lo, hi]. k is 1-based.
+// Use when:
+//   - k-th smallest or median of a subarray, online
+//   - "how many a[i] in [l, r] are <= x" (or in [x, y]: LTE(y) - LTE(x - 1))
+//   - "sum of the a[i] in [l, r] that are <= x"
+// Usage: t.init(a + 1, a + n + 1, lo, hi) · 1-based [l, r], k 1-based
+// Note: init() REORDERS the input array (copy it first). Every value must be in [lo, hi]; with
+//       values up to 1e9 compress them or use lo = -1e9, hi = 1e9.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -12,7 +16,7 @@ struct wavelet_tree {
     vector<int> b;
     vector<ll> c;
 
-    void init(int *from, int *to, int x, int y) {
+    void init(int *from, int *to, int x, int y) { // build on [from, to), values in [x, y]
         lo = x, hi = y;
         if (from >= to) return;
         int mid = (int)(((ll)lo + hi) >> 1);

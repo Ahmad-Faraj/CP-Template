@@ -1,6 +1,8 @@
-// Use when: max / min / gcd of a submatrix, static grid, very many queries.
-// Usage: SparseTable2D<int> st(grid); st.query(x1, y1, x2, y2);  // edit merge() · 0-based
-// Note: 500 x 500 ints take ~65 MB.
+// Use when:
+//   - "max / min / gcd in rows x1..x2, columns y1..y2", grid never changes, very many queries
+//   - binary search on a square side, checking "max in this square" each step
+// Note: 0-based. Only for merge(x, x) = x (not sum). Memory n m log n log m: 500 x 500 ints
+//       ~65 MB.
 
 #include <bits/stdc++.h>
 using namespace std;

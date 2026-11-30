@@ -1,7 +1,9 @@
-// Use when: sum on the path u..v / the subtree of u with point updates (CSES 2134).
-// Usage: HLD<int> h(n, adj, root);  // adj[u] = {nbr, weight}, weight unused; HLD<T, 1>: edges
-// Time: path query O(log^2 n) · Indexing: 1-based
-// Note: update SETS (all start at 0). Recursive: big stack for deep trees.
+// Use when:
+//   - "set the value of node s; sum (or max) on the path a..b" (CSES 2134 with max)
+//   - the same with values on edges: HLD<int, 1>
+// Usage: HLD<int> h(n, adj, root); adj[u] = {v, w}, w unused
+// Note: update SETS (all start at 0). For max edit operation() AND the += in query().
+//       Recursive: big stack for deep trees. 1-based.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -42,7 +44,7 @@ template <typename T = int, int Base = 0> struct Segment_Tree {
     Node operation(const Node &a, const Node &b) { return a.val + b.val; }
 
 
-    void build(const vector<T> &nums, int idx, int lx, int rx) {
+    void build(const vector<T> &nums, int idx, int lx, int rx) { // internal
         if (Base ? lx >= (int)nums.size() : lx > (int)nums.size()) return;
         if (rx == lx)
             tree[idx] = nums[lx - !Base];
@@ -54,9 +56,10 @@ template <typename T = int, int Base = 0> struct Segment_Tree {
         }
     }
 
+    // fills positions from nums
     void build(const vector<T> &nums) { build(nums, 1, 1, size); }
 
-    void update(int index, T v, int idx, int lx, int rx) {
+    void update(int index, T v, int idx, int lx, int rx) { // internal
         if (rx == lx)
             tree[idx] = v;
         else {
@@ -69,19 +72,23 @@ template <typename T = int, int Base = 0> struct Segment_Tree {
         }
     }
 
+    // sets position index to v
     void update(const int index, const T v) { update(index, v, 1, 1, size); }
 
-    Node query(int l, int r, int idx, int lx, int rx) {
+    Node query(int l, int r, int idx, int lx, int rx) { // internal
         if (lx > r || l > rx) return DEFAULT;
         if (lx >= l && rx <= r) return tree[idx];
         int mx = (lx + rx) / 2;
         return operation(query(l, r, 2 * idx, lx, mx), query(l, r, 2 * idx + 1, mx + 1, rx));
     }
 
+    // returns the Node for positions l..r
     Node query_Node(const int l, const int r) { return query(l, r, 1, 1, size); }
 
+    // returns the sum of positions l..r
     T query(const int l, const int r) { return query_Node(l, r).val; }
 
+    // returns the value at position idx
     T get(const int idx) { return query_Node(idx, idx).val; }
 };
 
@@ -100,7 +107,7 @@ template <typename T = int, const int VAL_ON_EDGE = 0> struct HLD {
         seg = Segment_Tree<T>(n + 5);
     }
 
-    void init(int u, int p = -1, int d = 0) {
+    void init(int u, int p = -1, int d = 0) { // internal
         dep[u] = d, par[u] = p, SubtreeSz[u] = 1;
         for (auto [v, _] : adj[u]) {
             if (v == p) continue;
@@ -110,7 +117,7 @@ template <typename T = int, const int VAL_ON_EDGE = 0> struct HLD {
         }
     }
 
-    int get_lca(int u, int v) {
+    int get_lca(int u, int v) { // returns the lowest common ancestor
         while (root[u] != root[v]) {
             if (dep[root[u]] < dep[root[v]]) swap(u, v);
             u = par[root[u]];
@@ -118,7 +125,7 @@ template <typename T = int, const int VAL_ON_EDGE = 0> struct HLD {
         return dep[u] < dep[v] ? u : v;
     }
 
-    void build(int u, bool newChain = true) {
+    void build(int u, bool newChain = true) { // internal
         root[u] = newChain ? u : root[par[u]];
         pos[u] = nxtPos++;
         if (child[u]) build(child[u], false);
@@ -128,17 +135,17 @@ template <typename T = int, const int VAL_ON_EDGE = 0> struct HLD {
         }
     }
 
-    void makeULower(int &u, int &v) {
+    void makeULower(int &u, int &v) { // internal
         if (dep[root[u]] < dep[root[v]] || (root[u] == root[v] && dep[u] < dep[v])) swap(u, v);
     }
 
-    pair<T, T> moveUp(int &u) {
+    pair<T, T> moveUp(int &u) { // internal
         pair<T, T> ret = {pos[root[u]], pos[u]};
         u = par[root[u]];
         return ret;
     }
 
-    vector<pair<T, T>> queryPath(int u, int v) {
+    vector<pair<T, T>> queryPath(int u, int v) { // returns position ranges of the path
         vector<pair<T, T>> ret;
         while (root[u] != root[v]) {
             makeULower(u, v);
@@ -152,7 +159,7 @@ template <typename T = int, const int VAL_ON_EDGE = 0> struct HLD {
         return ret;
     }
 
-    int getChild(int u, int v) {
+    int getChild(int u, int v) { // internal
         if (par[u] == v) return u;
         return v;
     }
@@ -166,7 +173,7 @@ template <typename T = int, const int VAL_ON_EDGE = 0> struct HLD {
         seg.update(pos[u], val);
     }
 
-    T query(int u_q, int v_q) {
+    T query(int u_q, int v_q) { // returns the sum on the path u..v
         T ret = 0;
         for (auto &[u, v] : queryPath(u_q, v_q)) ret += seg.query(u, v);
         return ret;

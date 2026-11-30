@@ -1,7 +1,8 @@
-// Use when: polynomial product / convolution modulo 998244353.
-// Usage: NTT::multiply(a, b)[k] = sum a[i] b[j] over i + j = k | NTT::poly_pow_mod(a, e)
-//        generator(p) = g whose powers give 1..p-1
-// Note: |a| + |b| <= ~8.3e6 (padded 2^23); longer: NTT_Large.
+// Use when:
+//   - "answer modulo 998244353" and you need counts of pairs with x + y = k for every k
+//   - multiply generating functions: ways to reach each total from two (or more) choices
+//   - (1 + x)^n style powers of a polynomial: poly_pow_mod(a, e)
+// Note: |a| + |b| <= ~8.3e6 (padded 2^23); longer: NTT_Large. Other mod: NTT_Any_Mod.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -11,7 +12,7 @@ struct NTT {
     static constexpr ll MOD = 998244353;
     static constexpr ll ROOT = 3;
 
-    static ll mod_pow(ll base, ll exp, ll mod) {
+    static ll mod_pow(ll base, ll exp, ll mod) { // base^exp mod mod
         ll result = 1;
         base %= mod;
         while (exp > 0) {
@@ -22,7 +23,8 @@ struct NTT {
         return result;
     }
 
-    static void ntt(vector<ll> &a, bool invert) { // a.size() is a power of two, values in [0, MOD)
+    // in-place transform, a.size() a power of two, values in [0, MOD); multiply uses it
+    static void ntt(vector<ll> &a, bool invert) {
         int n = a.size();
         for (int i = 1, j = 0; i < n; i++) {
             int bit = n >> 1;

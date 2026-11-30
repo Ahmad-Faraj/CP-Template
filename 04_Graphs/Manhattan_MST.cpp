@@ -1,12 +1,13 @@
-// Use when: MST of n <= 2e5 points, cost |x1 - x2| + |y1 - y2|
-//           (cost max(|dx|, |dy|): use points (x + y, x - y), halve the cost)
-// Usage: auto [cost, tree] = manhattan_mst(pts); // pts: vector<pair<ll,ll>>, tree: {w, i, j}
-//        manhattan_candidates(pts) = <= 4n edges for your own MST · 0-based indices
+// Use when:
+//   - connect all points, cost = Manhattan distance, n <= 2e5
+//   - cost max(|dx|, |dy|): use points (x + y, x - y), halve the cost
+// Note: tree edges are {w, i, j} with 0-based point indices.
 
 #include <bits/stdc++.h>
 using namespace std;
 using ll = long long;
 
+// returns <= 4n candidate edges {w, i, j} that contain an MST (for your own MST)
 vector<array<ll, 3>> manhattan_candidates(vector<pair<ll, ll>> ps) {
     int n = ps.size();
     vector<int> id(n);
@@ -34,6 +35,7 @@ vector<array<ll, 3>> manhattan_candidates(vector<pair<ll, ll>> ps) {
     return edges;
 }
 
+// returns {cost, tree edges {w, i, j}}
 pair<ll, vector<array<ll, 3>>> manhattan_mst(const vector<pair<ll, ll>> &ps) {
     auto edges = manhattan_candidates(ps);
     sort(edges.begin(), edges.end());

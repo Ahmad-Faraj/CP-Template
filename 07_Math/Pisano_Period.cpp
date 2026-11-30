@@ -1,5 +1,6 @@
-// Use when: F(n) mod m with n huge / a tower (reduce n mod the period), first k with m | F(k).
-// Usage: Pisano_Period::period(m);  entry_point(m) = alpha(m): m | F(k) iff alpha(m) | k
+// Use when:
+//   - F(F(n)) mod m, or F(n) mod m with n given as a huge string: reduce n mod period(m)
+//   - "which Fibonacci numbers are divisible by m": F(k) % m == 0 iff entry_point(m) | k
 // Note: m up to 1e12; periods reach 6m.
 
 #include <bits/stdc++.h>
@@ -7,6 +8,7 @@ using namespace std;
 using ll = long long;
 
 struct Pisano_Period {
+    // a * b mod m
     static ll mulm(ll a, ll b, ll m) { return (ll)((__int128)a * b % m); }
 
     static pair<ll, ll> fib_pair(ll n, ll m) { // (F(n), F(n + 1)) mod m, iterative doubling
@@ -24,7 +26,7 @@ struct Pisano_Period {
     }
     static ll fib(ll n, ll m) { return fib_pair(n, m).first; }
 
-    static vector<pair<ll, int>> factor(ll x) {
+    static vector<pair<ll, int>> factor(ll x) { // {prime, exponent}
         vector<pair<ll, int>> f;
         for (ll p = 2; p * p <= x; p++)
             if (x % p == 0) {
@@ -36,7 +38,7 @@ struct Pisano_Period {
         return f;
     }
 
-    static ll period_prime(ll p) {
+    static ll period_prime(ll p) { // period for a prime p
         if (p == 2) return 3;
         if (p == 5) return 20;
         ll x = (p % 5 == 1 || p % 5 == 4) ? p - 1 : 2 * (p + 1); // pi(p) divides x

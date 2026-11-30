@@ -1,6 +1,7 @@
-// Use when: "how many values in a[l..r] are > k", online.
-// Usage: Merge_Sort_Tree st(n, a); st.query(l, r, k);  // a 0-based, query 1-based [l, r]
-// Time: query O(log^2 n) | update O(n), memory O(n log n)
+// Use when:
+//   - count values > k (or <= k, by subtracting) inside a subarray, queries online
+//   - rare point changes a[i] = v mixed with many such counts
+// Note: l, r 1-based (a[0] = position 1). update is O(n) per call. Memory O(n log n).
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -45,7 +46,7 @@ struct Merge_Sort_Tree {
         }
     }
 
-    void build(const vector<int> &nums) { build(nums, 1, 1, size); }
+    void build(const vector<int> &nums) { build(nums, 1, 1, size); } // load nums (0-based)
 
     void update(int index, int v, int idx, int lx, int rx) {
         if (rx == lx)

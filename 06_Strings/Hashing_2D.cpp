@@ -1,5 +1,7 @@
-// Use when: compare equal-size rectangles of a grid in O(1), find a pattern grid.
-// Usage: Hash_2D H(grid); H.get_hash(x1, y1, x2, y2) · 1-based inclusive (grid itself 0-based)
+// Use when:
+//   - find a small pattern grid inside a big grid
+//   - is this sub-rectangle equal to that one; largest repeated square (binary search on size)
+// Note: get_hash is 1-based inclusive (the grid itself is 0-based).
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -12,6 +14,7 @@ struct Hash_2D {
     vector<ll> PWX, PWY;
     vector<vector<ll>> hs;
 
+    // arithmetic mod 2^61 - 1
     static ll add(ll a, ll b) { return (a += b) >= MOD ? a - MOD : a; }
     static ll sub(ll a, ll b) { return (a -= b) < 0 ? a + MOD : a; }
     static ll mul(ll a, ll b) { return (ll)((__int128)a * b % MOD); }

@@ -1,5 +1,8 @@
-// Use when: range sum / min / max with point updates, shortest and fastest version.
-// Usage: SegTree st(n); st.build(a);  // edit merge() and none: merge(none, x) = x · 0-based
+// Use when:
+//   - "set a[i] = v" mixed with "sum / min / max of a[l..r]"
+//   - tight time limit with many point updates and range queries
+// Note: 0-based [l, r]. For min / max change merge() AND none together: merge(none, x) = x
+//       (min: none = INF).
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -17,7 +20,7 @@ struct SegTree {
         seg.assign(n << 1, none);
     }
 
-    void build(const vector<ll> &a) {
+    void build(const vector<ll> &a) { // a[0..] -> positions 0..
         for (int i = 0; i < (int)a.size(); i++) seg[n + i] = a[i];
         for (int i = n - 1; i >= 1; i--) seg[i] = merge(seg[i << 1], seg[i << 1 | 1]);
     }

@@ -1,5 +1,7 @@
-// Use when: negative weights and Bellman-Ford O(n m) is too slow on non-adversarial tests
-// Usage: SPFA<ll> g(n); auto d = g.shortest_path(src); if (g.neg_cycle) ... · 1-based
+// Use when:
+//   - negative weights and Bellman-Ford O(n m) is too slow on random / non-adversarial tests
+//   - detect a negative cycle reachable from src (has_negative_cycle)
+// Note: 1-based, directed. If g.neg_cycle, d is unusable.
 // Note: the O(n m) worst case is constructible: use Bellman_Ford.cpp on adversarial input.
 
 #include <bits/stdc++.h>
@@ -27,7 +29,7 @@ template <typename T = ll> struct SPFA {
         if (bidirectional) adj[v].push_back({u, w});
     }
 
-    static bool is_inf(T d) { return d >= INF; }
+    static bool is_inf(T d) { return d >= INF; } // true = unreachable
 
     // distances from src; sets neg_cycle and returns early if one is reachable
     vector<T> shortest_path(int src) {
@@ -61,7 +63,7 @@ template <typename T = ll> struct SPFA {
         return dist;
     }
 
-    T shortest_path(int src, int dest) { return shortest_path(src)[dest]; }
+    T shortest_path(int src, int dest) { return shortest_path(src)[dest]; } // src -> dest only
 
     bool has_negative_cycle(int src) { // one reachable from src
         shortest_path(src);

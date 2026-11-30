@@ -1,7 +1,8 @@
-// Use when: shortest closed walk using every edge at least once (postman), or a -> b: solve(a, b)
-// Usage: ll c = cp.solve();  // -1 if the edges are not connected; cp.tour() = nodes · 1-based
+// Use when:
+//   - "inspect / clean / deliver along every street and return", minimum total length
+//   - "traverse every edge at least once", start a and end b given: solve(a, b)
+// Note: 1-based. solve() = -1 when the edges are not connected; weights >= 0, undirected only.
 // Time: O(k * m log n + 2^k * k), k = number of odd-degree nodes, k <= ~22 (memory 2^k)
-// Note: weights >= 0, undirected only.
 
 #include <bits/stdc++.h>
 using namespace std;

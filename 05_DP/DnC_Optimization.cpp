@@ -1,7 +1,11 @@
-// Use when: dp[i][j] = min_{t<j} dp[i-1][t] + cost(t+1, j) and the best t never moves left as j
-// grows, e.g. split 1..n into k groups, cost = (group sum)^2 (CF 321E).
-// Usage: dnc_dp(n, k, [&](int l, int r) -> ll {...}) · 1-based 1 <= l <= r <= n · max: -cost
-// Time: O(k n log n) calls of cost, so cost must be O(1). k > n gives LLONG_MAX / 4.
+// What: the min total cost to split positions 1..n into exactly k consecutive groups, given
+//       cost(l, r) of one group [l, r].
+// Use when:
+//   - split an array into k segments, minimise the sum of segment costs (CF 321E)
+//   - $dp_{i,j} = \min_{t<j} dp_{i-1,t} + cost(t+1, j)$ and n k is too big for O(n^2 k)
+// Usage: dnc_dp(n, k, [&](int l, int r) -> ll {...})   // 1-based 1 <= l <= r <= n
+// Note: cost must be O(1): O(k n log n) calls. k > n gives LLONG_MAX / 4. Max: use -cost.
+//       Only works if the best split point t never moves left as j grows ((group sum)^2 is fine).
 
 #include <bits/stdc++.h>
 using namespace std;

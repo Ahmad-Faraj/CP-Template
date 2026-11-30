@@ -1,8 +1,13 @@
-// Use when: every edge on at most one cycle: u-v distance, "number of simple u-v paths"
-//           (= 2^cycles_on_path(u, v)), DP over cycles.
-// Usage: C.build() after all edges (C.ok = false: not a cactus); dist / cycles_on_path = -1 if
-//        disconnected; C.cycles[c] = cycle c in order, [0] = top; in C.par / C.dep cycle c is
-//        node n + 1 + c · 1-based vertices, 0-based cycles · Note: weights >= 0.
+// What: in a cactus (each edge on at most one cycle): u-v shortest distance and the number of
+//       cycles a u-v path goes through, O(log n) per query.
+// Use when:
+//   - "every road belongs to at most one ring": distance queries
+//   - number of simple u-v paths = $2^{c}$, c = cycles_on_path(u, v)
+//   - DP over the cycles of a cactus (C.cycles lists each cycle in order)
+// Usage: build() first · 1-based vertices, 0-based cycles; C.cycles[c][0] = top vertex of cycle c
+// Note: check C.ok after build(): false = some edge is on two cycles (not a cactus).
+// Note: dist / cycles_on_path return -1 if u, v are disconnected; weights must be >= 0.
+// Note: in C.par / C.dep, cycle c is node n + 1 + c.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -23,7 +28,7 @@ struct Cactus {
         adj[u].push_back({v, w, m}), adj[v].push_back({u, w, m}), m++;
     }
 
-    void build() {
+    void build() { // run once after all edges
         vector<int> state(n + 1, 0), pv(n + 1, 0), pe(n + 1, -1), it(n + 1, 0);
         vector<ll> pw(n + 1, 0);
         vector<char> on_cyc(m, 0);
@@ -98,12 +103,12 @@ struct Cactus {
             for (int x = 1; x < N; x++) up[k][x] = up[k - 1][up[k - 1][x]];
     }
 
-    int lift(int u, int k) {
+    int lift(int u, int k) { // k-th ancestor in the internal tree
         for (int b = 0; k; b++, k >>= 1)
             if (k & 1) u = up[b][u];
         return u;
     }
-    int lca(int u, int v) {
+    int lca(int u, int v) { // lca in the internal tree (may be a cycle node > n)
         if (dep[u] < dep[v]) swap(u, v);
         u = lift(u, dep[u] - dep[v]);
         if (u == v) return u;
@@ -112,7 +117,7 @@ struct Cactus {
         return up[0][u];
     }
 
-    ll dist(int u, int v) {
+    ll dist(int u, int v) { // shortest u-v distance, -1 if disconnected
         if (comp[u] != comp[v]) return -1;
         int l = lca(u, v);
         if (l <= n) return d[u] + d[v] - 2 * d[l];
@@ -121,13 +126,13 @@ struct Cactus {
         return d[u] - d[a] + d[v] - d[b] + min(x, L - x);
     }
 
-    int cycles_on_path(int u, int v) {
+    int cycles_on_path(int u, int v) { // cycles any u-v path crosses, -1 if disconnected
         if (comp[u] != comp[v]) return -1;
         int l = lca(u, v);
         return cnt[u] + cnt[v] - 2 * cnt[l] + (l > n);
     }
 
-    bool is_vertex_cactus() {
+    bool is_vertex_cactus() { // true if no vertex is on two cycles
         vector<int> seen(n + 1, 0);
         for (auto &cy : cycles)
             for (int x : cy)

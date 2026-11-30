@@ -1,6 +1,7 @@
-// Use when: n <= ~20, "fewest groups / days / colours so that conflicting items are apart"
-// Usage: int k = g.solve() (-1 with a self loop); g.colorable(k) · 1-based; number only
-// Time: O(n * 2^n), memory O(2^n)
+// Use when:
+//   - n <= ~20: "fewest groups / days / rooms so that conflicting items are apart"
+//   - "can the conflict graph be split into k groups?": colorable(k)
+// Note: 1-based. solve() = -1 with a self loop. Does not return the coloring itself.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -23,7 +24,7 @@ struct Chromatic_Number {
 
     // f(k) = sum over S of (-1)^(n - |S|) * ind(S)^k  ( > 0 iff k-colourable ), for each mod
     vector<vector<ll>> ind_cache;
-    void prepare() {
+    void prepare() { // internal, called by solve / colorable
         if (!ind_cache.empty()) return;
         const ll mods[2] = {1000000007LL, 998244353LL};
         int N = 1 << n;
@@ -40,7 +41,7 @@ struct Chromatic_Number {
         }
     }
 
-    bool colorable(int k) {
+    bool colorable(int k) { // true if k colors are enough
         if (loop) return false;
         if (n == 0) return true;
         if (k <= 0) return false;

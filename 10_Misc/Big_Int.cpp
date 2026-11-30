@@ -1,7 +1,8 @@
-// Use when: numbers beyond __int128 (100+ digits, huge factorials).
-// Usage: BigInt a("-123"), b = 42; + - * / % (also with ll), power(a, k), gcd, cin / cout
+// Use when:
+//   - the answer or a middle value is bigger than ~1.7e38 (__int128)
+//   - huge factorials / powers, e.g. 2^100, 100!
+// Note: / and % truncate toward zero (-7 / 2 = -3, -123 % 5 = -3); a % (ll v) needs |v| <= 9e9.
 // Time: * O(n^2) (FFT when big), / and % O(n^2), n = digits / 9
-// Note: / and % truncate toward zero (-7 / 2 = -3). a % (ll v) needs |v| <= 9e9.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -32,7 +33,7 @@ struct BigInt {
         for (; u > 0; u /= BASE) a.push_back(u % BASE);
         return *this;
     }
-    void read(const string &s) {
+    void read(const string &s) { // sets *this from a decimal string, optional sign
         sgn = 1;
         a.clear();
         int k = 0;
@@ -70,7 +71,7 @@ struct BigInt {
     bool operator>=(const BigInt &v) const { return !(*this < v); }
     bool operator==(const BigInt &v) const { return !(*this < v) && !(v < *this); }
     bool operator!=(const BigInt &v) const { return *this < v || v < *this; }
-    friend int cmp_abs(const BigInt &x, const BigInt &y) {
+    friend int cmp_abs(const BigInt &x, const BigInt &y) { // returns -1 / 0 / 1 for |x| vs |y|
         if (x.a.size() != y.a.size()) return x.a.size() < y.a.size() ? -1 : 1;
         for (int i = (int)x.a.size() - 1; i >= 0; --i)
             if (x.a[i] != y.a[i]) return x.a[i] < y.a[i] ? -1 : 1;
@@ -82,7 +83,7 @@ struct BigInt {
         if (!zero()) res.sgn = -sgn;
         return res;
     }
-    void add_abs(const BigInt &v) {
+    void add_abs(const BigInt &v) { // internal: |*this| += |v|
         if (a.size() < v.a.size()) a.resize(v.a.size(), 0);
         for (int i = 0, carry = 0; i < (int)max(a.size(), v.a.size()) || carry; ++i) {
             if (i == (int)a.size()) a.push_back(0);
@@ -91,7 +92,7 @@ struct BigInt {
             if (carry) a[i] -= BASE;
         }
     }
-    void sub_abs(const BigInt &v) {
+    void sub_abs(const BigInt &v) { // internal: |*this| -= |v|, needs |*this| >= |v|
         for (int i = 0, carry = 0; i < (int)v.a.size() || carry; ++i) {
             a[i] -= carry + (i < (int)v.a.size() ? v.a[i] : 0);
             carry = a[i] < 0;
@@ -191,6 +192,7 @@ struct BigInt {
         return res;
     }
 
+    // internal: FFT multiplication helpers (used by * when both numbers are big)
     static vector<int> convert_base(const vector<int> &a, int old_digits, int new_digits) {
         vector<ll> p(max(old_digits, new_digits) + 1);
         p[0] = 1;
@@ -287,17 +289,18 @@ struct BigInt {
         return mul_fft(v);
     }
 
-    BigInt abs() const {
+    BigInt abs() const { // returns |*this|
         BigInt res = *this;
         res.sgn = 1;
         return res;
     }
-    void trim() {
+    void trim() { // internal: drops leading zero limbs
         while (!a.empty() && !a.back()) a.pop_back();
         if (a.empty()) sgn = 1;
     }
+    // returns whether *this == 0
     bool zero() const { return a.empty() || (a.size() == 1 && !a[0]); }
-    friend BigInt gcd(const BigInt &a, const BigInt &b) {
+    friend BigInt gcd(const BigInt &a, const BigInt &b) { // returns gcd(|a|, |b|)
         return b.zero() ? a.abs() : gcd(b, a % b);
     }
 };

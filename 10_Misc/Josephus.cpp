@@ -1,18 +1,21 @@
-// Use when: every k-th of n people in a circle is removed: survivor, m-th removed, the order.
-// Usage: josephus(n, k) O(k log n), huge n; josephus_linear(n, k) O(n); josephus_k2(n)
-//        kth_removed(n, k, m); removal_order(n, k) · people 1..n, the first removed is person k
+// Use when:
+//   - "who survives" in a counting-out game, n up to 1e18 (Josephus problem)
+//   - the m-th person removed, or the whole removal order (CSES 2162, 2163)
+// Note: people 1..n, counting starts at person 1, every k-th one still standing leaves (the
+//       first one removed is person k).
+// Time: josephus O(k log n) (huge n, small k); josephus_linear O(n) (big k)
 
 #include <bits/stdc++.h>
 using namespace std;
 using ll = long long;
 
-ll josephus_linear(ll n, ll k) {
+ll josephus_linear(ll n, ll k) { // returns the survivor, O(n)
     ll pos = 0;
     for (ll i = 2; i <= n; i++) pos = (pos + k) % i;
     return pos + 1;
 }
 
-ll josephus(ll n, ll k) {
+ll josephus(ll n, ll k) { // returns the survivor, O(k log n)
     if (k == 1) return n;
     vector<ll> sizes;
     while (n >= k) sizes.push_back(n), n -= n / k;
@@ -26,13 +29,13 @@ ll josephus(ll n, ll k) {
     return res + 1;
 }
 
-ll josephus_k2(ll n) {
+ll josephus_k2(ll n) { // returns the survivor for k = 2, O(log n)
     ll high = 1;
     while (high * 2 <= n) high *= 2;
     return 2 * (n - high) + 1;
 }
 
-ll kth_removed(ll n, ll k, ll m) {
+ll kth_removed(ll n, ll k, ll m) { // returns the m-th person removed (m 1-based)
     m = n - m;
     if (k <= 1) return n - m;
     ll i = m;
@@ -46,7 +49,7 @@ ll kth_removed(ll n, ll k, ll m) {
     return m + 1;
 }
 
-vector<ll> removal_order(ll n, ll k) {
+vector<ll> removal_order(ll n, ll k) { // returns all n people in removal order
     vector<int> bit(n + 1, 0);
     for (ll i = 1; i <= n; i++) bit[i] = i & -i; // Fenwick tree of all ones
     int LOG = 1;

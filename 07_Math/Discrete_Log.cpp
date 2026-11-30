@@ -1,12 +1,14 @@
-// Use when: smallest x with a^x = b (mod m), any m up to ~1e12, gcd(a, m) > 1 allowed.
-// Usage: discrete_log(a, b, m) -> x >= 0 or -1 | discrete_log_positive: x >= 1 (order: a, 1, m)
-//        discrete_log_with_k(a, b, m, k): smallest x with k * a^x = b
-// Time: O(sqrt(m)) · Note: 0^0 = 1.
+// Use when:
+//   - "after how many doublings / multiplications by a does the value become b mod m"
+//   - solve k * a^x = b (mod m) for x: discrete_log_with_k(a, b, m, k)
+//   - smallest x >= 1 (e.g. period of a, b = 1): discrete_log_positive(a, b, m)
+// Note: any m up to ~1e12, gcd(a, m) > 1 allowed. 0^0 = 1.
 
 #include <bits/stdc++.h>
 using namespace std;
 using ll = long long;
 
+// returns smallest x >= 0 with k * a^x = b (mod m), or -1
 ll discrete_log_with_k(ll a, ll b, ll m, ll k) {
     a %= m, b %= m, k %= m;
     if (a < 0) a += m;
@@ -40,6 +42,7 @@ ll discrete_log(ll a, ll b, ll m) {
     return discrete_log_with_k(a, b, m, 1);
 }
 
+// returns smallest x >= 1 with a^x = b (mod m), or -1
 ll discrete_log_positive(ll a, ll b, ll m) {
     if (m == 1) return 1;
     ll y = discrete_log_with_k(a, b, m, a % m); // a * a^y = b, so x = y + 1

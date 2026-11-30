@@ -1,6 +1,7 @@
-// Use when: p(n) = #ways to write n as an unordered sum of positive integers, n up to ~5e5.
-// Usage: partitions(n, m)[i] = p(i) mod m, p[0] = 1 (any m >= 1)
-// Time: O(n sqrt n)
+// Use when:
+//   - "in how many ways can n be split into parts", any part sizes, order does not matter
+//   - n identical balls into identical boxes (empty boxes allowed, any number of boxes)
+//   - n up to ~5e5 (O(n sqrt n)), any mod m >= 1
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,7 +1,8 @@
-// Use when: array of size 2^k, "swap / reverse every block of size 2^j" + point set + range sum
-//           (CF 1401F); Segment_Tree_Value_Xor: "a[i] ^= x for i in [l, r]" + range sum (CF 242E).
-// Usage: XOR_Segment_Tree t(k, a); xor_index(x) turns the array into a[i ^ x] · 0-based [l, r]
-//        Segment_Tree_Value_Xor v(a, B);  // every value < 2^B
+// Use when:
+//   - "reverse every block of size 2^j", "swap neighbouring blocks of size 2^j" (CF 1401F):
+//     XOR_Segment_Tree t(k, a), |a| = 2^k
+//   - "a[i] ^= x on [l, r]" and "sum of a[l..r]" (CF 242E): Segment_Tree_Value_Xor v(a, B)
+// Note: 0-based. Value_Xor needs every value < 2^B (B = 30 default); memory 4 n B ints.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -18,16 +19,16 @@ struct XOR_Segment_Tree {
         for (int i = N - 1; i >= 1; i--) t[i] = t[2 * i] + t[2 * i + 1];
     }
 
-    void xor_index(ll x) { mask ^= x; }
-    void swap_blocks(int j) { mask ^= 1LL << j; }
-    void reverse_blocks(int j) { mask ^= (1LL << j) - 1; }
-    void set(ll i, ll v) {
+    void xor_index(ll x) { mask ^= x; }                 // view becomes view[i ^ x]
+    void swap_blocks(int j) { mask ^= 1LL << j; }       // swap neighbour blocks of 2^j
+    void reverse_blocks(int j) { mask ^= (1LL << j) - 1; } // reverse each block of 2^j
+    void set(ll i, ll v) { // view[i] = v
         int p = (int)((i ^ mask) + N);
         for (t[p] = v, p >>= 1; p; p >>= 1) t[p] = t[2 * p] + t[2 * p + 1];
     }
-    void add(ll i, ll v) { set(i, get(i) + v); }
-    ll get(ll i) { return t[(i ^ mask) + N]; }
-    ll sum(ll l, ll r) { return sum(l, r, 0); }
+    void add(ll i, ll v) { set(i, get(i) + v); } // view[i] += v
+    ll get(ll i) { return t[(i ^ mask) + N]; }   // returns view[i]
+    ll sum(ll l, ll r) { return sum(l, r, 0); }  // returns view[l] + ... + view[r]
     ll sum(ll l, ll r, ll x) { // view[i ^ x] = a[i ^ x ^ mask]
         if (l > r) return 0;
         return qry(1, k, 0, l, r, x ^ mask);
@@ -58,8 +59,8 @@ struct Segment_Tree_Value_Xor {
         if (n) build(1, 0, n - 1, a);
     }
 
-    void apply_xor(int l, int r, ll x) { if (l <= r) upd(1, 0, n - 1, l, r, x); }
-    ll sum(int l, int r) {
+    void apply_xor(int l, int r, ll x) { if (l <= r) upd(1, 0, n - 1, l, r, x); } // a[l..r] ^= x
+    ll sum(int l, int r) { // returns a[l] + ... + a[r]
         if (l > r) return 0;
         vector<ll> c(B, 0);
         qry(1, 0, n - 1, l, r, c);
@@ -67,7 +68,7 @@ struct Segment_Tree_Value_Xor {
         for (int b = 0; b < B; b++) s += c[b] << b;
         return s;
     }
-    ll get(int i) { return sum(i, i); }
+    ll get(int i) { return sum(i, i); } // returns a[i]
 
   private:
     void pull(int x) {

@@ -1,7 +1,7 @@
-// Use when: k smallest s -> t route lengths, nodes may repeat (CSES 1196 Flight Routes)
-// Usage: K_Shortest_Paths<ll> g(n); auto r = g.solve(s, t, k); g.solve_all(s, k)[v] · 1-based
-// Time: O(k (n + m) log(k m))
-// Note: add_edge is DIRECTED by default. Weights >= 0. Not simple paths.
+// Use when:
+//   - "the k cheapest flight routes from 1 to n" (CSES 1196 Flight Routes)
+//   - k-th shortest walk / route length, to every node at once (solve_all)
+// Note: 1-based. add_edge is DIRECTED by default. Weights >= 0. Not simple paths: nodes repeat.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -14,12 +14,12 @@ template <typename T = ll> struct K_Shortest_Paths {
 
     K_Shortest_Paths(int n) : n(n), adj(n + 1) {}
 
-    void add_edge(int u, int v, T w, bool bidirectional = false) {
+    void add_edge(int u, int v, T w, bool bidirectional = false) { // one-way by default
         adj[u].push_back({v, w});
         if (bidirectional) adj[v].push_back({u, w});
     }
 
-    vector<vector<T>> solve_all(int s, int k) {
+    vector<vector<T>> solve_all(int s, int k) { // returns [v] = k smallest s -> v lengths
         vector<vector<T>> res(n + 1);
         priority_queue<pair<T, int>, vector<pair<T, int>>, greater<>> pq;
         pq.push({0, s});

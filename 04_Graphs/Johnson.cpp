@@ -1,8 +1,9 @@
-// Use when: all-pairs shortest paths, negative edges, sparse, n ~ 1000-3000 (too big for Floyd)
-// Usage: if (!J.build()) negative cycle; J.d[u][v] (INF: J.is_inf); J.from(s) = row s only
-//        1-based, directed
+// Use when:
+//   - all-pairs shortest paths, negative edges, sparse, n ~ 1000-3000
+//   - many Dijkstra runs on a graph with negative edges (from(s) = one row only)
+// Note: 1-based. build() = false means a negative cycle. Unreachable = INF: test with is_inf.
+// Note: edges are directed; an undirected negative edge is already a negative cycle.
 // Time: O(n m log n), memory O(n^2)
-// Note: an undirected negative edge is already a negative cycle.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -19,9 +20,9 @@ struct Johnson {
 
     Johnson(int n) : n(n), adj(n + 1), h(n + 1, 0) {}
 
-    void add_edge(int u, int v, ll w) { adj[u].push_back({v, w}); }
+    void add_edge(int u, int v, ll w) { adj[u].push_back({v, w}); } // directed
 
-    bool is_inf(ll x) { return x >= INF / 2; }
+    bool is_inf(ll x) { return x >= INF / 2; } // true = unreachable
 
     bool potentials() { // Bellman-Ford from a virtual source joined to all with weight 0
         h.assign(n + 1, 0);

@@ -1,7 +1,9 @@
-// Use when: nearest smaller / greater to the left / right: histogram rectangle, next greater,
-//           count subarrays where a[i] is the min / max.
-// Usage: auto L = prev_smaller(a), R = next_smaller(a);  // -1 / n when none · 0-based
-// Note: strict - equal values do not count. Counting with duplicates: one strict side only.
+// Use when:
+//   - largest rectangle in a histogram (CSES 1142)
+//   - "nearest smaller value to the left" (CSES 1645), "next greater element"
+//   - count subarrays where a[i] is the min: (i - L[i]) * (R[i] - i)
+// Note: -1 / n when none. Strict: equal values do not count. Counting with duplicates: one
+//       strict side only.
 
 #include <bits/stdc++.h>
 using namespace std;

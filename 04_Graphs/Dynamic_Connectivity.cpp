@@ -1,8 +1,9 @@
-// Use when: offline "+ u v", "- u v", "? u v connected / component count", all ops known up front
-// Usage: D(n, T); D.add_edge(t, u, v); D.remove_edge(t, u, v); D.add_query(t, u, v); D.run()
-//        then D.comps[t], D.same[t]; add_query(t) = count only · 1-based nodes, times 1..T
-// Time: O(T log T log n)
-// Note: time t sees every op at time <= t. Remove only present edges.
+// Use when:
+//   - queries "+ u v", "- u v", "? u v" or "count components", read all first
+//   - a graph that changes over time and you only need connectivity at each moment
+// Usage: D(n, T); D.add_edge(t, u, v) / D.remove_edge(t, u, v) / D.add_query(t, u, v);
+//        D.run(); then D.same[t], D.comps[t] · nodes 1..n, times 1..T
+// Note: time t sees every op at time <= t; one op per time step. Remove only present edges.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -54,6 +55,7 @@ struct Dynamic_Connectivity {
         d.init(n);
     }
 
+    // internal: puts edge p on segment-tree times [i, j]
     void upd(int x, int b, int e, int i, int j, const pair<int, int> &p) {
         if (b > j || e < i) return;
         if (b >= i && e <= j) return alive[x].push_back(p);
@@ -61,11 +63,11 @@ struct Dynamic_Connectivity {
         upd(2 * x, b, mid, i, j, p);
         upd(2 * x + 1, mid + 1, e, i, j, p);
     }
-    void add_edge(int t, int u, int v) {
+    void add_edge(int t, int u, int v) { // edge u-v appears at time t
         if (u > v) swap(u, v);
         since[{u, v}].push_back(t);
     }
-    void remove_edge(int t, int u, int v) {
+    void remove_edge(int t, int u, int v) { // edge u-v disappears at time t
         if (u > v) swap(u, v);
         auto &s = since[{u, v}];
         upd(1, 1, T, s.back(), t - 1, {u, v});
@@ -73,7 +75,7 @@ struct Dynamic_Connectivity {
     }
     void add_query(int t, int u = 0, int v = 0) { ask[t] = {u, v}; } // u = 0: count only
 
-    void query(int x, int b, int e) {
+    void query(int x, int b, int e) { // internal: walks the time tree, fills comps / same
         int prevsz = (int)d.st.size();
         for (auto &p : alive[x]) d.unite(p.first, p.second);
         if (b == e) {

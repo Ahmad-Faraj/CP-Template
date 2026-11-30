@@ -1,6 +1,7 @@
-// Use when: values up to 1e9 but few distinct: map them to dense ranks 0..k-1.
-// Usage: Coordinate_Compression<int> cc; cc.add(v); cc.build(); cc.rank(x); cc.value_at(r)
-// Note: rank(x) of a value never added gives where it WOULD sit: check contains(x) first.
+// Use when:
+//   - values up to 1e9 index an array / Fenwick tree, but only n <= ~2e5 of them occur
+//   - offline sweeps over coordinates: count points below x, events sorted by position
+// Note: rank(x) of a value never added is where it WOULD sit (rank(50) = 2): check contains(x).
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -12,12 +13,12 @@ template <typename T = int> struct Coordinate_Compression {
     Coordinate_Compression() {}
     Coordinate_Compression(const vector<T> &v) : values(v) { build(); }
 
-    void add(T x) {
+    void add(T x) { // adds a value (duplicates fine); rank() rebuilds itself
         values.push_back(x);
         built = false;
     }
 
-    void add(const vector<T> &v) {
+    void add(const vector<T> &v) { // adds every value of v
         values.insert(values.end(), v.begin(), v.end());
         built = false;
     }
@@ -62,7 +63,7 @@ template <typename T = int> struct Coordinate_Compression {
         return (int)(upper_bound(values.begin(), values.end(), x) - values.begin());
     }
 
-    int size() {
+    int size() { // returns the number of distinct values
         if (!built) build();
         return (int)values.size();
     }

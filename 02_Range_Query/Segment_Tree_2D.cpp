@@ -1,6 +1,8 @@
-// Use when: submatrix sum with point updates, grid up to ~1000 x 1000.
-// Usage: SegTree2D st(n, m, a); st.query(x1, x2, y1, y2);  // (row lo, row hi, col lo, col hi)
-// Indexing: query / update 1-based, grid 0-based · Note: memory 16 n m ints.
+// Use when:
+//   - "set cell (x, y) = v" mixed with "sum of the rectangle rows x1..x2, cols y1..y2"
+//   - grid up to ~1000 x 1000
+// Note: query takes (row lo, row hi, col lo, col hi), NOT (x1, y1, x2, y2). 1-based cells,
+//       grid a is 0-based. Memory 16 n m ints.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -41,7 +43,7 @@ struct SegTree2D {
         build_y(vx, lx, rx, 1, 1, m, a);
     }
 
-    void build(vector<vector<int>> &a) { build_x(1, 1, n, a); }
+    void build(vector<vector<int>> &a) { build_x(1, 1, n, a); } // a[0][0] -> cell (1, 1)
 
     int query_y(int vx, int vy, int tly, int try_, int ly, int ry) {
         if (ly > ry) return Default;

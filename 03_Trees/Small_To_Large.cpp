@@ -1,6 +1,9 @@
-// Use when: number of distinct colours in every subtree (CSES 1139), per-subtree sets / maps.
-// Usage: Small_To_Large S(n); S.colors[u].insert(c); auto d = S.run(root);  // d[u] · 1-based
-// Time: O(n log^2 n) · Note: run() empties colors[]. Recursive.
+// What: for every node u, the set of values in u's subtree; here: how many distinct values each
+//       subtree has.
+// Use when:
+//   - number of distinct colours in every subtree (CSES 1139)
+//   - any per-subtree set / map answer
+// Note: 1-based. run() empties colors[]. Recursive: big stack for a 2e5 path.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -18,7 +21,7 @@ struct Small_To_Large {
         adj[v].push_back(u);
     }
 
-    void dfs(int node, int par) {
+    void dfs(int node, int par) { // internal
         for (int child : adj[node]) {
             if (child == par) continue;
             dfs(child, node);
@@ -29,7 +32,7 @@ struct Small_To_Large {
         distinct_num[node] = (int)colors[node].size();
     }
 
-    vector<int> run(int root = 1) {
+    vector<int> run(int root = 1) { // returns d[u] = distinct values in u's subtree
         dfs(root, 0);
         return distinct_num;
     }

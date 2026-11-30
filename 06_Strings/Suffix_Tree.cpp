@@ -1,8 +1,9 @@
-// Use when: occurrences / positions of p, longest repeated substring, distinct substrings, LCS of
-// s and t, or a DFS over all substrings.
-// Usage: Suffix_Tree st(s); count(p); positions(p); longest_repeated() = {len, pos}; lcs(s, t)
-//        nodes in st.order (root 0, skip node 1); depth[v], leaves[v] = occurrences, children(v)
-// Note: 'a'..'z' (EDIT code(), ALPHA). ~110 MB at |s| = 5e5: keep |s| <= ~3e5.
+// Use when:
+//   - count / list the positions of a pattern p in s
+//   - longest repeated substring, number of distinct substrings
+//   - longest common substring of two strings, DFS over all substrings
+// Note: 0-based positions. Nodes in st.order (root 0, skip node 1); depth[v], leaves[v] =
+//       occurrences. 'a'..'z' (EDIT code(), ALPHA). ~110 MB at |s| = 5e5: keep |s| <= ~3e5.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -27,9 +28,9 @@ struct Suffix_Tree {
     }
     Suffix_Tree(const vector<int32_t> &codes) { build(codes); } // last code must be unique
 
-    bool is_leaf(int32_t x) const { return x >= 2 && r[x] == N; }
-    int suffix_start(int32_t leaf) const { return N - depth[leaf]; }
-    vector<int32_t> children(int32_t x) const {
+    bool is_leaf(int32_t x) const { return x >= 2 && r[x] == N; } // one suffix ends here
+    int suffix_start(int32_t leaf) const { return N - depth[leaf]; } // start of its suffix
+    vector<int32_t> children(int32_t x) const { // child nodes of x
         vector<int32_t> ch;
         for (int32_t c = 0; c < ALPHA; c++)
             if (t[x][c] != -1) ch.push_back(t[x][c]);
@@ -51,11 +52,11 @@ struct Suffix_Tree {
         }
         return x;
     }
-    ll count(const string &pat) const {
+    ll count(const string &pat) const { // occurrences of pat in s
         int32_t x = locate(pat);
         return x == -1 ? 0 : leaves[x] - (x == 0); // root: drop the empty END-only suffix
     }
-    vector<int> positions(const string &pat) const {
+    vector<int> positions(const string &pat) const { // starts of pat, sorted
         vector<int> res;
         int32_t x = locate(pat);
         if (x == -1) return res;
@@ -79,7 +80,7 @@ struct Suffix_Tree {
             if (x != 0 && !is_leaf(x) && depth[x] > best.first) best = {depth[x], r[x] - depth[x]};
         return best;
     }
-    ll distinct_substrings() const {
+    ll distinct_substrings() const { // distinct non-empty substrings
         ll res = 0;
         for (int32_t x : order)
             if (x != 0) res += (r[x] - l[x]) - (is_leaf(x) ? 1 : 0); // leaf edge ends with END

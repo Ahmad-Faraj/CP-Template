@@ -1,6 +1,8 @@
-// Use when: offline "[l, r]" queries, no updates, adding / removing one element is O(1) (CF 86D).
-// Usage: MO mo(a, max_val); mo.add_query(l, r); auto ans = mo.run();  // edit add / remove
-// Time: O((n + q) sqrt q) · Indexing: 0-based [l, r]
+// Use when:
+//   - offline queries on subarrays, no updates, and the answer is easy to fix when one element
+//     enters or leaves: distinct count, pairs of equal values, sum of cnt^2 * v (CF 86D)
+//   - n, q up to ~2e5 and nothing faster is obvious
+// Usage: edit add() / remove(); the default answer is sum over v of cnt[v]^2 * v · 0-based
 // Note: values index cnt directly, so they must be in [0, max_val] - compress first.
 
 #include <bits/stdc++.h>
@@ -31,9 +33,9 @@ struct MO {
         cur += cnt[a[i]] * cnt[a[i]] * a[i];
     }
 
-    void add_query(int l, int r) { qs.push_back({l, r, (int)qs.size()}); }
+    void add_query(int l, int r) { qs.push_back({l, r, (int)qs.size()}); } // ask about a[l..r]
 
-    vector<ll> run() {
+    vector<ll> run() { // returns answers in the order add_query() was called
         vector<ll> ans(qs.size());
         int block = max<int>(1, (int)(n / sqrt((double)qs.size() + 1)));
         sort(qs.begin(), qs.end(), [&](const Query &x, const Query &y) {

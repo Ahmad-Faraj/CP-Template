@@ -1,6 +1,6 @@
-// Use when: ~1e7 numbers in or out and cin is too slow.
-// Usage: fast_io::read(x) (false at EOF); fast_io::write(x, ' '); fast_io::write_double(d, 9)
-// Note: never mix with cin / cout / scanf / printf. Interactive: fast_io::flush() after answers.
+// Use when:
+//   - ~1e7 numbers to read or write and cin / cout (even with sync off) is too slow
+// Note: never mix with cin / cout / scanf / printf; interactive: fast_io::flush() after answers.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -10,7 +10,7 @@ const int SZ = 1 << 16;
 char ibuf[SZ], obuf[SZ];
 int ipos = 0, ilen = 0, opos = 0;
 
-inline int get_char() {
+inline int get_char() { // returns the next byte, -1 at EOF
     if (ipos == ilen) {
         ilen = (int)fread(ibuf, 1, SZ, stdin), ipos = 0;
         if (ilen <= 0) return -1;
@@ -41,19 +41,19 @@ bool read(string &s) { // next whitespace-separated token
     return true;
 }
 
-bool read(double &d) {
+bool read(double &d) { // returns false at EOF
     string s;
     if (!read(s)) return false;
     d = strtod(s.c_str(), nullptr);
     return true;
 }
 
-inline void flush() {
+inline void flush() { // sends buffered output now (interactive problems)
     fwrite(obuf, 1, opos, stdout), opos = 0;
     fflush(stdout);
 }
 
-inline void write_char(char c) {
+inline void write_char(char c) { // buffers one char
     if (opos == SZ) flush();
     obuf[opos++] = c;
 }
@@ -73,14 +73,14 @@ template <class T> void write(T x, char end = '\n') { // integers
     if (end) write_char(end);
 }
 
-void write(const string &s, char end = '\n') {
+void write(const string &s, char end = '\n') { // end = 0: nothing after
     for (char c : s) write_char(c);
     if (end) write_char(end);
 }
 
 void write(const char *s, char end = '\n') { write(string(s), end); }
 
-void write_double(double x, int prec = 9, char end = '\n') {
+void write_double(double x, int prec = 9, char end = '\n') { // prec digits after the point
     char s[64];
     snprintf(s, sizeof s, "%.*f", (int32_t)prec, x);
     write(string(s), end);

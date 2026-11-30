@@ -1,7 +1,8 @@
-// Use when: DP over typed characters that must avoid / contain patterns (count length-L strings
-// with no pattern inside), matrix power on states.
-// Usage: AhoCorasickAutomaton ac(patterns); s = ac.go(s, ch), start s = 0; ac.cnt[s] = #patterns
-//        that end at the last typed char · or insert(p, idx) each, then build() once
+// Use when:
+//   - count length-L strings that contain none of the patterns (dp[i][state])
+//   - dp / matrix power over a string being built that must contain or avoid patterns
+//   - total occurrences of all patterns in a text, or of each pattern
+// Usage: s = ac.go(s, ch) from s = 0; ac.cnt[s] = how many patterns end at the char just typed
 // Note: 'a'..'z' (EDIT K / BASE).
 
 #include <bits/stdc++.h>
@@ -21,13 +22,13 @@ struct AhoCorasickAutomaton {
         build();
     }
 
-    int add_node() {
+    int add_node() { // new empty state, returns its id
         array<int, K> a;
         a.fill(-1);
         nxt.push_back(a), link.push_back(0), cnt.push_back(0);
         return (int)nxt.size() - 1;
     }
-    int size() const { return nxt.size(); }
+    int size() const { return nxt.size(); } // number of states (0..size()-1)
 
     int insert(const string &s, int idx) { // returns the terminal state of s
         int v = 0;
@@ -45,7 +46,7 @@ struct AhoCorasickAutomaton {
         return v;
     }
 
-    void build() {
+    void build() { // call once after the last insert
         order.assign(1, 0);
         for (int i = 0; i < (int)order.size(); i++) {
             int u = order[i];
@@ -60,7 +61,7 @@ struct AhoCorasickAutomaton {
         }
     }
 
-    int go(int s, char ch) const { return nxt[s][ch - BASE]; }
+    int go(int s, char ch) const { return nxt[s][ch - BASE]; } // state after typing ch
 
     ll total_matches(const string &text) const { // occurrences of all patterns, overlaps included
         ll res = 0;

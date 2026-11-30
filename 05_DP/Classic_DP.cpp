@@ -1,12 +1,14 @@
-// Use when: edit distance (CSES 1639) or LCS (AtCoder DP F), also printing the edit script / LCS.
-// Usage: edit_distance(a, b), lcs_length(a, b): O(m) memory; edit_script(a, b), lcs(a, b): O(n m)
-//        ops {'I'|'D'|'R'|'M', i, j}, 0-based in the original a, b; 'I' inserts b[j] before a[i]
-// Note: edit_script / lcs store (n+1)(m+1) ints: keep n m <= ~2.5e7.
+// What: edit distance and longest common subsequence of two strings, plus the steps / one LCS.
+// Use when:
+//   - "min operations to turn a into b" (CSES 1639)
+//   - longest common subsequence, print one (AtCoder DP F)
+// Note: edit_script / lcs store (n+1)(m+1) ints: keep n m <= ~2.5e7 (else Hirschberg).
 
 #include <bits/stdc++.h>
 using namespace std;
 using ll = long long;
 
+// returns min inserts / deletes / replaces to turn a into b, O(m) memory
 template <class S> int edit_distance(const S& a, const S& b) {
     int n = a.size(), m = b.size();
     vector<int> dp(m + 1);
@@ -28,6 +30,8 @@ struct Edit_Op {
     int i, j;
 };
 
+// returns {distance, ops}; op {'I'|'D'|'R'|'M', i, j}, 0-based in the original a, b;
+// 'I' inserts b[j] before a[i], 'M' = match
 template <class S> pair<int, vector<Edit_Op>> edit_script(const S& a, const S& b) {
     int n = a.size(), m = b.size();
     vector<vector<int>> dp(n + 1, vector<int>(m + 1));
@@ -55,6 +59,7 @@ template <class S> pair<int, vector<Edit_Op>> edit_script(const S& a, const S& b
     return {dp[n][m], ops};
 }
 
+// returns the LCS length, O(m) memory
 template <class S> int lcs_length(const S& a, const S& b) {
     int m = b.size();
     vector<int> dp(m + 1, 0);
@@ -69,6 +74,7 @@ template <class S> int lcs_length(const S& a, const S& b) {
     return dp[m];
 }
 
+// returns one longest common subsequence
 template <class S> S lcs(const S& a, const S& b) {
     int n = a.size(), m = b.size();
     vector<vector<int>> dp(n + 1, vector<int>(m + 1, 0));

@@ -1,5 +1,6 @@
-// Use when: "answer modulo 1e9+7 / 998244353" with plain + - * / operators.
-// Usage: using mint = ModInt<1000000007>;  mint c = a * b / 2 + 1;  c.val
+// Use when:
+//   - "print the answer modulo 1e9+7 / 998244353" and the formula has many operations
+//   - modular DP where you do not want to write % everywhere
 // Note: MOD prime < 2^31. inverse(0) = 0. No stream operators: read an ll, print x.val.
 
 #include <bits/stdc++.h>
@@ -48,6 +49,6 @@ template <ll MOD = 1000000007> struct ModInt {
             if (e & 1) res *= a;
         return res;
     }
-    ModInt inverse() const { return power(MOD - 2); }
+    ModInt inverse() const { return power(MOD - 2); } // 1 / val
 };
 using mint = ModInt<1000000007>;

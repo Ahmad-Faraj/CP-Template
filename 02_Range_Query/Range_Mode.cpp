@@ -1,6 +1,7 @@
-// Use when: "most frequent value in a[l..r]" and its count, online; ties -> SMALLEST value.
-// Usage: Range_Mode rm(a); auto [val, freq] = rm.query(l, r);  // a 0-based, 1-based [l, r]
-// Time: build O(n sqrt n) | query O(sqrt n) · Note: needs l <= r. Static array.
+// Use when:
+//   - "most frequent value in a[l..r]" with its count, ties -> the SMALLEST value
+//   - queries forced online, so MO is not allowed
+// Note: l, r 1-based (a[0] = position 1), needs l <= r. No updates. Build O(n sqrt n).
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -39,7 +40,7 @@ struct Range_Mode {
         }
     }
 
-    pair<ll, int> query(int l, int r) {
+    pair<ll, int> query(int l, int r) { // returns {mode, its count} of a[l..r]
         l--, r--;
         int bl = l / B, br = r / B, best = INT_MAX, f = 0;
         auto check = [&](int p) { // p in [l, r]; count of a[p] in [l, r] >= its count from p

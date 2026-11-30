@@ -1,9 +1,9 @@
-// Use when: shortest cycle (CSES 1707 Graph Girth), cheapest round trip through v, per edge
-// Usage: Girth_And_Min_Cycle g(n, directed = false); int id = g.add_edge(u, v, w = 1);
-//        g.min_cycle(); g.through_vertex(s); g.each_vertex()[v]; g.each_edge()[id]; -1 = none
-//        1-based nodes, 0-based edge ids
+// Use when:
+//   - shortest cycle / girth (CSES 1707 Graph Girth)
+//   - cheapest round trip that starts and ends at v
+//   - for every edge, the shortest cycle that uses it
+// Note: 1-based. -1 = no cycle. Weights >= 0. Edge ids 0-based (add_edge returns them).
 // Time: n BFS O(n m) if every w = 1, else n Dijkstra O(n m log n)
-// Note: weights >= 0.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -22,7 +22,7 @@ struct Girth_And_Min_Cycle {
     Girth_And_Min_Cycle(int n, bool directed = false)
         : n(n), directed(directed), adj(n + 1), radj(n + 1) {}
 
-    int add_edge(int u, int v, ll w = 1) {
+    int add_edge(int u, int v, ll w = 1) { // returns the edge id
         int id = es.size();
         es.push_back({u, v, w});
         if (w != 1) unit = false;
@@ -74,14 +74,14 @@ struct Girth_And_Min_Cycle {
         return best;
     }
 
-    ll self_loop(int s) {
+    ll self_loop(int s) { // internal: cheapest loop s -> s
         ll r = INF;
         for (auto [v, id] : adj[s])
             if (v == s) r = min(r, es[id].w);
         return r;
     }
 
-    ll through_vertex(int s) {
+    ll through_vertex(int s) { // returns the shortest cycle through s, -1 = none
         sp(s);
         ll r = self_loop(s);
         if (directed) {
@@ -94,13 +94,13 @@ struct Girth_And_Min_Cycle {
         return r >= INF ? -1 : r;
     }
 
-    vector<ll> each_vertex() {
+    vector<ll> each_vertex() { // returns through_vertex(v) for every v
         vector<ll> r(n + 1, -1);
         for (int s = 1; s <= n; s++) r[s] = through_vertex(s);
         return r;
     }
 
-    ll min_cycle() {
+    ll min_cycle() { // returns the shortest cycle, -1 = none
         ll r = INF;
         for (int s = 1; s <= n; s++) {
             ll c = through_vertex(s);
@@ -109,7 +109,7 @@ struct Girth_And_Min_Cycle {
         return r >= INF ? -1 : r;
     }
 
-    vector<ll> each_edge() {
+    vector<ll> each_edge() { // returns [id] = shortest cycle using edge id, -1 = none
         int m = es.size();
         vector<ll> r(m, INF);
         for (int s = 1; s <= n; s++) {

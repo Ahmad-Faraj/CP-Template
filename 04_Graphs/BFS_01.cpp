@@ -1,7 +1,9 @@
-// Use when: every edge costs 0 or 1: "fewest walls to break / turns", multi-source nearest exit
-// Usage: g.add_edge(u, v, w, bidirectional = true); auto d = g.run({s1, s2, ...}); g.path(t)
-//        D = grid_bfs01(R, C, {{r, c}, ...}, cost); cost(r, c, nr, nc) -> 0, 1, or -1 = blocked
-//        graph 1-based, unreachable INF · grid 0-based, unreachable -1
+// Use when:
+//   - "fewest walls to break", "fewest turns", "fewest reversed edges"
+//   - moving along a road is free, switching costs 1
+//   - multi-source: distance to the nearest exit / fire / shop
+// Usage: grid: D = grid_bfs01(R, C, {{r, c}}, cost), cost(r, c, nr, nc) = 0, 1 or -1 (blocked)
+// Note: graph 1-based, unreachable = INF; grid 0-based, unreachable = -1. Weights 0 or 1 only.
 // Note: grid moves are 4-directional; EDIT DR / DC for 8 directions or knight moves.
 
 #include <bits/stdc++.h>
@@ -22,7 +24,7 @@ struct BFS_01 {
         if (bidirectional) adj[v].push_back({u, w});
     }
 
-    vector<ll> run(const vector<int> &srcs) {
+    vector<ll> run(const vector<int> &srcs) { // returns dist to the nearest source
         dist.assign(n + 1, INF), par.assign(n + 1, -1);
         deque<int> dq;
         for (int s : srcs) dist[s] = 0, dq.push_back(s);
@@ -37,7 +39,7 @@ struct BFS_01 {
         }
         return dist;
     }
-    vector<ll> run(int src) { return run(vector<int>{src}); }
+    vector<ll> run(int src) { return run(vector<int>{src}); } // single source
 
     vector<int> path(int t) { // after run(): nearest source .. t, empty if unreachable
         if (dist[t] == INF) return {};

@@ -1,6 +1,9 @@
-// Use when: "can everyone reach everyone", collapse cycles into a DAG (CSES 1683, 1686)
-// Usage: g.run(); g.component_of(u) in 1..count; g.condensation() · 1-based
-// Note: ids come out in reverse topological order. run() is recursive: big stack at ~1e5.
+// Use when:
+//   - "can everyone reach everyone", label the groups (CSES 1683 Planets and Kingdoms)
+//   - collapse cycles into a DAG, then DP on it (CSES 1686 Coin Collector)
+//   - 2-SAT (see 2_SAT.cpp)
+// Note: 1-based; call run() first. Ids come out in reverse topological order.
+// Note: run() is recursive: big stack at ~1e5.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -21,7 +24,7 @@ struct Strongly_Connected_Components {
         if (bidirectional) adj[v].push_back(u);
     }
 
-    void dfs(int u) {
+    void dfs(int u) { // internal
         tin[u] = low[u] = ++timer;
         st.push(u);
         on_stack[u] = 1;
@@ -52,9 +55,9 @@ struct Strongly_Connected_Components {
             if (!tin[i]) dfs(i);
     }
 
-    int component_count() { return count; }
-    int component_of(int u) { return comp[u]; }
-    bool same_component(int u, int v) { return comp[u] == comp[v]; }
+    int component_count() { return count; }                     // number of groups
+    int component_of(int u) { return comp[u]; }                 // u's group, 1..count
+    bool same_component(int u, int v) { return comp[u] == comp[v]; } // u, v in one group
 
     vector<vector<int>> condensation() { // the DAG over component ids, no duplicate edges
         vector<set<int>> uniq(count + 1);

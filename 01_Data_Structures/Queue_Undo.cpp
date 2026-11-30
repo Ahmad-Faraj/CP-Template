@@ -1,15 +1,21 @@
-// Use when: sliding window over updates you can add and undo but not delete oldest-first:
-//           "for each l, the largest r such that edges l..r keep the graph bipartite" (CF 1386C).
-// Usage: struct D { DSU dsu; D(int n) : dsu(n) {}
-//            void apply(const pair<int, int> &e) { dsu.join(e.first, e.second); }
-//            void undo() { dsu.rollback(1); } };       // DSU from DSU_Rollback.cpp
-//        Queue_Undo<D, pair<int, int>> q{D(n)};        // braces; q.push(e); q.pop(); q.ds
-// Time: O(log n) applies per operation on average
+// What: a queue of updates on a structure that can only undo its LAST update (like DSU_Rollback):
+//       pop() still removes the OLDEST update.
+// Use when:
+//   - two pointers over edges: "for each l, the largest r such that edges l..r keep the graph
+//     bipartite" (CF 1386C)
+//   - a sliding window where adding is easy and undo-last is easy, but removing the oldest is not
+// Usage: Queue_Undo<D, U> q{D(n)};  // braces; write the adapter D as in the comment below
 // Note: undo must be strict last-in first-out (DSU WITHOUT path compression).
+// Time: O(log n) applies per operation on average
 
 #include <bits/stdc++.h>
 using namespace std;
 
+// Adapter D: apply(u) does an update, undo() reverts the last one. Example with DSU_Rollback.cpp:
+//   struct D { DSU dsu; D(int n) : dsu(n) {}
+//       void apply(const pair<int, int> &e) { dsu.join(e.first, e.second); }
+//       void undo() { dsu.rollback(1); } };
+//   Queue_Undo<D, pair<int, int>> q{D(n)};  q.ds.dsu.get_sets()
 template <class DS, class U> struct Queue_Undo {
     DS ds;
     vector<pair<U, bool>> stk; // (update, is_A); A = "old" side, the top-most A is the oldest
@@ -17,10 +23,10 @@ template <class DS, class U> struct Queue_Undo {
 
     Queue_Undo(DS d) : ds(std::move(d)) {}
 
-    int size() { return (int)stk.size(); }
-    bool empty() { return stk.empty(); }
+    int size() { return (int)stk.size(); } // returns the number of updates in the queue
+    bool empty() { return stk.empty(); } // returns whether the queue is empty
 
-    void push(const U &u) { push_raw(u, false); }
+    void push(const U &u) { push_raw(u, false); } // applies u and adds it as the newest update
 
     void pop() { // remove the oldest update; queue must be non-empty
         assert(!stk.empty());

@@ -1,9 +1,11 @@
-// Use when: #primes <= n, sum of primes <= n, or sum_{i<=n} f(i) where f(ab) = f(a) f(b) for
-//           coprime a, b and f(p) is a polynomial in p of degree <= 3 (phi, sigma, d); n <= ~1e11.
-// Usage: Min_25_Sieve s(n, K, mod) (K = top degree, mod = 0: exact); s.pi(v) only for v = n / i
-//        s.multiplicative_sum(c, f): f(p) = c[0] + c[1] p + ..., f(p, e, pe) = f(p^e) mod mod
-//        e.g. phi: c = {-1, 1}, f = pe / p * (p - 1) · Time: 1e10 ~0.5 s, 1e11 ~1.5 s
-// Note: f(p, 1, p) must equal the polynomial at p.
+// Use when:
+//   - sum of phi(i), sigma(i), d(i) for i <= 1e10 (sieves stop at ~1e8)
+//   - #primes <= n or $\sum_{p \le n} p^k$ (k <= 3) for n up to 1e11
+//   - f(ab) = f(a) f(b) for coprime a, b, and f(p) is a polynomial in p of degree <= 3
+// Usage: s(n, K, mod): K = top degree of f(p), mod = 0: exact
+//        s.multiplicative_sum(c, f): f(p) = c[0] + c[1] p + ..., f(p, e, pe) = f(p^e)
+//        e.g. phi: c = {-1, 1}, f = [](ll p, ll e, ll pe) { return pe / p * (p - 1); }
+// Note: pi(v) only for v = n / i. f(p, 1, p) must equal the polynomial at p. 1e11 ~1.5 s.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -19,6 +21,7 @@ struct Min_25_Sieve {
     vector<vector<ull>> g;    // g[k][id] = sum of p^k over primes p <= vals[id]
     vector<int32_t> id1, id2;
 
+    // red / add / sub / mul: arithmetic mod mod (or mod 2^64 when mod = 0); idx: slot of v = n / i
     ull red(__int128 v) const { return mod ? (ull)(v % mod) : (ull)v; }
     ull add(ull a, ull b) const { return mod ? (a + b) % mod : a + b; }
     ull sub(ull a, ull b) const { return mod ? (a + mod - b) % mod : a - b; }
@@ -81,9 +84,11 @@ struct Min_25_Sieve {
         }
     }
 
+    // sum of p^k over primes p <= v, v = n / i only
     ll prime_pow_sum(int k, ll v) const { return v < 2 ? 0 : (ll)g[k][idx(v)]; }
     ll pi(ll v) const { return prime_pow_sum(0, v); }
 
+    // f(1) + ... + f(n); f(p) = sum coef[k] p^k, f(p, e, pe) = f(p^e)
     template <class F> ll multiplicative_sum(vector<ll> coef, F f) const {
         vector<ull> c(K + 1, 0);
         assert((int)coef.size() <= K + 1);

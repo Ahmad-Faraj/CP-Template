@@ -1,5 +1,7 @@
-// Use when: convex hull of non-integer points (complex<double>)
-// Usage: CH ch; vector<pt> h = ch.hull_points(pts); // sorts pts in place; CCW, collinear dropped
+// Use when:
+//   - the outer boundary / fence around non-integer points
+//   - integer points: prefer Convex_Hull_2 (exact)
+// Note: hull_points sorts and dedups pts IN PLACE. Result CCW, points on edges dropped.
 // Note: EPS = 1e-9 absolute: keep coordinates within ~1e4.
 
 #include <bits/stdc++.h>

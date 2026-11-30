@@ -1,7 +1,9 @@
-// Use when: are two substrings equal in O(1), binary search on a length.
-// Usage: Hash<> h(s); h.equal(l1, r1, l2, r2); h.sub(l, r) · queries 1-based [l, r]
-//        Base = 1: s[0] is a dummy. sub() values compare only for equal lengths.
-// Note: T must be 64-bit; p, m are shared by every Hash of one type.
+// Use when:
+//   - many queries "is s[a..b] == s[c..d]"
+//   - binary search on a length (longest common prefix, longest repeated substring)
+//   - count distinct substrings of one length; palindrome check with a hash of reversed s
+// Note: 1-based [l, r] (Hash<ll, 1>: s[0] is a dummy). T must be 64-bit; p, m are shared by
+//       every Hash of one type. sub() values compare only for equal lengths.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -31,6 +33,7 @@ template <typename T = long long, int Base = 0> struct Hash {
         calculate_hashes(vec);
     }
 
+    // internal: the next four are called by the constructors
     static void initialize_static() {
         static once_flag flag;
         static mt19937 rng(chrono::steady_clock::now().time_since_epoch().count());
@@ -78,7 +81,7 @@ template <typename T = long long, int Base = 0> struct Hash {
         }
     }
 
-    pair<T, T> sub(int l, int r) const {
+    pair<T, T> sub(int l, int r) const { // hash pair of s[l..r]
         T F = (h1[r] - (h1[l - 1] * pow1[r - l + 1] % m1) + m1) % m1;
         T S = (h2[r] - (h2[l - 1] * pow2[r - l + 1] % m2) + m2) % m2;
         return {F, S};
@@ -91,9 +94,9 @@ template <typename T = long long, int Base = 0> struct Hash {
         return {F, S};
     }
 
-    pair<T, T> at(int idx) const { return sub(idx, idx); }
+    pair<T, T> at(int idx) const { return sub(idx, idx); } // hash of s[idx]
 
-    bool equal(int l1, int r1, int l2, int r2) const {
+    bool equal(int l1, int r1, int l2, int r2) const { // is s[l1..r1] == s[l2..r2]
         return r1 - l1 == r2 - l2 && sub(l1, r1) == sub(l2, r2);
     }
 };

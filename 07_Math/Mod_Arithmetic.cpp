@@ -1,5 +1,6 @@
-// Use when: answer modulo m, division mod a prime, a huge decimal string mod m.
-// Usage: last argument m defaults to MOD = 1e9 + 7; Big_Mod(s, m) = decimal string s mod m
+// Use when:
+//   - "print the answer modulo 1e9+7" and the formula has a division or a^b
+//   - n is given as a string of 1e5 digits and you need n mod m
 // Note: mod_inv needs a PRIME m and a % m != 0. Big_Mod takes digits only (no sign, no spaces).
 
 #include <bits/stdc++.h>
@@ -8,6 +9,7 @@ using ll = long long;
 
 const ll MOD = 1e9 + 7;
 
+// add_mod / sub_mod / mul_mod: (a + b), (a - b), (a * b) mod m, always in [0, m)
 ll add_mod(ll a, ll b, ll m = MOD) { return ((__int128)(a % m) + b % m + 2 * (__int128)m) % m; }
 ll sub_mod(ll a, ll b, ll m = MOD) { return ((__int128)(a % m) - b % m + 2 * (__int128)m) % m; }
 ll mul_mod(ll a, ll b, ll m = MOD) {

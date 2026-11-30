@@ -1,8 +1,10 @@
-// Use when: k-th permutation in lexicographic order, rank of p, the permutation k steps after p,
-//           n up to 2e5; sum of two permutations (CF 501D).
-// Usage: Factoradic F; F.kth_perm(n, k) (k 0-based); F.advance(p, k) (wraps mod n!); F.rank(p)
-//        CF 501D: F.digits_to_perm(F.add_digits(F.perm_to_digits(p), F.perm_to_digits(q)))
-// Note: permutations of 0..n-1, rank 0 = 0 1 .. n-1. rank / digits_to_number overflow for n > 20.
+// Use when:
+//   - "print the k-th permutation of 0..n-1 in lexicographic order"
+//   - "which permutation comes k steps after p" with n up to 2e5 and k up to 1e18
+//   - sum of two permutations: rank(p) + rank(q) mod n! (CF 501D):
+//     F.digits_to_perm(F.add_digits(F.perm_to_digits(p), F.perm_to_digits(q)))
+// Note: permutations of 0..n-1, rank 0 = 0 1 .. n-1 (k 0-based); advance wraps mod n!. rank /
+//       digits_to_number overflow for n > 20.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -11,6 +13,7 @@ using ll = long long;
 struct Factoradic {
     vector<int> bit;
     int n_ = 0, lg = 0;
+    // init / erase / less_than / kth_present: Fenwick tree of unused values (internal)
     void init(int n) { // all values 0..n-1 present
         n_ = n, bit.assign(n + 1, 0);
         for (int i = 1; i <= n; i++) {
@@ -38,6 +41,7 @@ struct Factoradic {
         return pos;
     }
 
+    // perm_to_digits / digits_to_perm: p <-> its factorial-base digits (d[i] < n - i)
     vector<int> perm_to_digits(const vector<int> &p) {
         int n = (int)p.size();
         init(n);
@@ -52,7 +56,7 @@ struct Factoradic {
         for (int i = 0; i < n; i++) p[i] = kth_present(d[i]), erase(p[i]);
         return p;
     }
-    vector<int> add_digits(vector<int> a, const vector<int> &b) { // same length
+    vector<int> add_digits(vector<int> a, const vector<int> &b) { // a + b in factorial base, wraps
         int n = (int)a.size();
         ll carry = 0;
         for (int i = n - 1; i >= 0; i--) {
@@ -61,6 +65,7 @@ struct Factoradic {
         }
         return a;
     }
+    // number_to_digits / digits_to_number: k <-> n factorial-base digits
     vector<int> number_to_digits(ll k, int n) {
         vector<int> d(n, 0);
         for (int i = n - 1; i >= 0 && k > 0; i--) {
@@ -75,10 +80,12 @@ struct Factoradic {
         for (int i = 0; i < n; i++) k = k * (n - i) + d[i];
         return k;
     }
+    // k-th permutation of 0..n-1, k 0-based
     vector<int> kth_perm(int n, ll k) { return digits_to_perm(number_to_digits(k, n)); }
     vector<int> advance(const vector<int> &p, ll k) { // k-th permutation after p, wraps mod n!
         int n = (int)p.size();
         return digits_to_perm(add_digits(perm_to_digits(p), number_to_digits(k, n)));
     }
+    // 0-based position of p in lexicographic order
     ll rank(const vector<int> &p) { return digits_to_number(perm_to_digits(p)); }
 };

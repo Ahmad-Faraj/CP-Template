@@ -1,12 +1,13 @@
-// Use when: F(n) mod m with n up to 1e18; any 2-term recurrence via matpow.
-// Usage: fib(n, m) (m defaults to 1e9 + 7);  matpow(matrix{{{1, 1}, {1, 0}}}, n, m).mat[0][1]
-//        F(0) = 0, F(1) = 1
+// Use when:
+//   - F(n) mod m for huge n, or tilings of a 2 x n board with dominoes (= F(n + 1))
+//   - any recurrence f(n) = a f(n-1) + b f(n-2): matpow(matrix{{{a, b}, {1, 0}}}, n, m)
+// Note: F(0) = 0, F(1) = 1. fibonacci(n, m) is the O(n) loop, for checking only.
 
 #include <bits/stdc++.h>
 using namespace std;
 using ll = long long;
 
-ll fibonacci(ll n, ll m = 1e9 + 7) {
+ll fibonacci(ll n, ll m = 1e9 + 7) { // F(n) mod m by an O(n) loop
     ll a = 0, b = 1 % m;
     for (ll i = 0; i < n; i++) {
         ll tmp = ((__int128)a + b) % m;
@@ -20,7 +21,7 @@ struct matrix {
     ll mat[2][2];
 };
 
-matrix mul(const matrix &a, const matrix &b, ll m) {
+matrix mul(const matrix &a, const matrix &b, ll m) { // a * b mod m
     matrix c;
     for (int i = 0; i < 2; i++)
         for (int j = 0; j < 2; j++) {
@@ -41,7 +42,7 @@ matrix matpow(matrix base, ll n, ll m) { // entries of base must be in [0, m)
     return ans;
 }
 
-ll fib(ll n, ll m = 1e9 + 7) {
+ll fib(ll n, ll m = 1e9 + 7) { // F(n) mod m, O(log n)
     matrix base{{{1 % m, 1 % m}, {1 % m, 0}}};
     return matpow(base, n, m).mat[0][1];
 }

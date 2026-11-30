@@ -1,6 +1,8 @@
-// Use when: #subsets with sum exactly s for every s <= S (each item once), n, S up to ~5e5.
-// Usage: Subset_Sum_Count::count(a, S)[s] mod 998244353 | count_slow(a, S, mod) O(n S), any mod
-// Note: values >= 0; each zero doubles every count; f[0] counts the empty subset.
+// Use when:
+//   - "how many subsets have sum s" for all s, with n and S up to ~5e5 (0/1 knapsack count)
+//   - the O(n S) DP is too slow (n * S ~ 1e11)
+// Note: mod 998244353 (count_slow: any mod). values >= 0; each zero doubles every count; f[0]
+//       counts the empty subset.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -10,6 +12,7 @@ struct Subset_Sum_Count {
     using poly = vector<ll>;
     static constexpr ll MOD = 998244353;
 
+    // internals (power, ntt, multiply, inverse, log, exp): power series mod 998244353
     static ll power(ll b, ll e) {
         ll r = 1;
         for (b %= MOD; e > 0; e >>= 1, b = b * b % MOD)
@@ -103,7 +106,7 @@ struct Subset_Sum_Count {
     }
 
     // ---------------- public API ----------------
-    static poly count(const vector<ll> &a, int S) {
+    static poly count(const vector<ll> &a, int S) { // [s] = #subsets with sum s, s <= S
         vector<ll> cnt(S + 1, 0), inv(S + 1, 1);
         ll zeros = 0;
         for (ll x : a) {
@@ -125,6 +128,7 @@ struct Subset_Sum_Count {
         return f;
     }
 
+    // same by the O(n S) DP, any mod
     static poly count_slow(const vector<ll> &a, int S, ll mod = MOD) {
         poly f(S + 1, 0);
         f[0] = 1 % mod;

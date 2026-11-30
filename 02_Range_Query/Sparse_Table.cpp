@@ -1,5 +1,8 @@
-// Use when: min / max / gcd on [l, r], no updates; O(1) needs f(x, x) = x.
-// Usage: SparseTable<int> sp(a); sp.query(l, r);  // query_any: f(x,x) != x ok, O(log n) · 0-based
+// Use when:
+//   - many "min / max / gcd of a[l..r]" questions, the array never changes
+//   - LCA via min over an Euler tour, RMQ inside a binary search
+// Note: 0-based [l, r]. query() is only right when merge(x, x) = x (min, max, gcd, and, or);
+//       for sum / xor / product use query_any(), O(log n).
 
 #include <bits/stdc++.h>
 using namespace std;

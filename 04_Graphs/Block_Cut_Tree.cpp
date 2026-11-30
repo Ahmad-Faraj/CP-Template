@@ -1,8 +1,12 @@
-// Use when: "must every u-v path pass through x", parts that survive losing any one vertex
-// Usage: B.build(); B.comps[b] = vertices of block b; B.is_cut[v]; B.tree = adjacency
-//        tree nodes: vertex v = v (1-based), block b = n + 1 + b (blocks 0-based)
-// Note: the cut vertices strictly inside the u-v tree path are exactly those every u-v path uses.
-//       dfs recurses up to n deep.
+// What: the blocks (pieces that stay connected after removing any one vertex) and cut vertices,
+//       linked into a tree.
+// Use when:
+//   - "must every path from u to v pass through x?": yes iff x is a cut vertex strictly inside
+//     the u-v tree path
+//   - "how many vertices are on every u-v path"
+//   - DP / counting over the pieces that survive the loss of any one vertex
+// Usage: build() first; tree node of vertex v = v (1-based), of block b = n + 1 + b (b 0-based)
+// Note: dfs recurses up to n deep: big stack near 2e5.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -37,7 +41,7 @@ struct Block_Cut_Tree {
         }
     }
 
-    void build() {
+    void build() { // run once after all edges; fills comps, is_cut, tree
         tin.assign(n + 1, 0), low.assign(n + 1, 0), comps.clear(), timer = 0;
         for (int v = 1; v <= n; v++)
             if (!tin[v]) {
