@@ -8,11 +8,12 @@
 //        vector<ll> dp = Monge_DP::one_d_dc(n, dp0, w);  // same answer, D&C over halves
 //        // dp[0] = dp0; dp[j] for j = 1..n; w(i, j) is only called with 0 <= i < j <= n
 //        // max version: negate w (and dp0), call, negate the result
-// Handles: ties (smawk returns the leftmost argmin), n = 0, m = 1, w returning a big INF.
+// Handles: ties (smawk returns the leftmost argmin), n = 0, m = 1.
 // Time: smawk O(n + m) calls of A; one_d O(n log n); one_d_dc O(n log^2 n)
 // Indexing: 0-based rows/cols for smawk; dp indices 0..n (segment (i, j] = elements i+1..j)
 // Note: needs w(a, c) + w(b, d) <= w(a, d) + w(b, c) for a <= b <= c <= d; if unsure, check a few
-//       values with brute force. Keep INF around 1e18 so dp + w does not overflow.
+//       values with brute force. A constant INF for forbidden (i, j) (e.g. length > L) is NOT
+//       Monge and gives wrong dp (both one_d and one_d_dc): add C * max(0, j - i - L) instead.
 
 #include <bits/stdc++.h>
 using namespace std;

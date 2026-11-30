@@ -51,8 +51,9 @@ struct Berlekamp_Massey {
         return C;
     }
 
-    ll kth_with(vector<ll> s, const vector<ll> &c, ll k) const {
+    ll kth_with(vector<ll> s, vector<ll> c, ll k) const {
         for (ll &x : s) x = ((x % mod) + mod) % mod;
+        for (ll &x : c) x = ((x % mod) + mod) % mod;
         if (k < (ll)s.size()) return s[k];
         int n = (int)c.size();
         if (n == 0) return 0;

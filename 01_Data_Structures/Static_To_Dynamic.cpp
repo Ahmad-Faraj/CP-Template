@@ -20,6 +20,7 @@
 
 #include <bits/stdc++.h>
 using namespace std;
+using ll = long long;
 
 template <class T, class S> struct Static_To_Dynamic {
     vector<vector<T>> items; // items[g]: the items of group g (size 0 or 2^g)

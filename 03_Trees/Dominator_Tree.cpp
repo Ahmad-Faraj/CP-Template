@@ -49,7 +49,7 @@ struct Dominator_Tree {
             while (dsu[r] != r) path.push_back(r), r = dsu[r];
             for (int j = (int)path.size() - 1; j >= 0; j--) {
                 int y = path[j], p = dsu[y];
-                if (sdom[best[p]] < sdom[best[y]]) best[y] = best[p];
+                if (p != r && sdom[best[p]] < sdom[best[y]]) best[y] = best[p]; // r excluded
                 dsu[y] = r;
             }
             return best[x];
