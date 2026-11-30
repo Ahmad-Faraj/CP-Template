@@ -29,12 +29,10 @@ the array as it was after the k-th update                  -> Segment_Tree_Persi
 range add on versions, query any old version               -> Segment_Tree_Lazy_Persistent
 range product mod p / product of matrices on [l, r], O(1)  -> Disjoint_Sparse_Table, Sqrt_Tree
 1e6..1e7 range queries, O(log n) too slow                  -> Sqrt_Tree
-"in a[l..r) turn every x into y", values <= 100            -> Segment_Tree_Lazy_Iterative
 a[i] ^= x on [l, r] with range sums                        -> XOR_Segment_Tree
 "swap / reverse every block of size 2^j"                   -> XOR_Segment_Tree
 range question no segment tree can merge, blocks of sqrt n -> SQRT_Decomposition
 for each query, first time t its condition becomes true    -> Parallel_Binary_Search
-count pairs i in [l1, r1], j in [l2, r2] with a[i] == a[j] -> MO_4D
 sliding window maximum, max of the last k elements         -> Monotonic_Queue
 nearest smaller / greater element to the left / right      -> Monotonic_Stack
 largest rectangle in a histogram                           -> Monotonic_Stack
@@ -67,7 +65,6 @@ smallest number >= 0 not present (mex)                     -> MEX
 "set a[i] = x, then print the mex of the whole array"      -> MEX_With_Updates
 mex of the mexes of all subarrays                          -> MEX_All_Subarrays
 unordered_map too slow / hacked by anti-hash tests         -> Hash_Map, Random
-items arrive between queries but structure is built once   -> Static_To_Dynamic
 add and undo but cannot delete oldest-first, sliding window -> Queue_Undo
 for each l the largest r with edges l..r still bipartite   -> Queue_Undo
 closest point to (x, y), k nearest points                  -> KD_Tree
@@ -178,7 +175,6 @@ every edge needs lo <= flow <= hi                          -> Flow_Lower_Bounds
 pair up items with a profit per pair, not bipartite        -> Weighted_General_Matching
 min cut between every pair, sum of max flow over pairs     -> Gomory_Hu
 cheapest cut into two non-empty parts, no s / t            -> Stoer_Wagner
-maximise (edges inside S) / |S|                            -> Max_Density_Subgraph
 match by preference lists, no pair both prefer each other  -> Stable_Marriage
 token moves to unvisited vertex, stuck loses               -> Matching_Game
 min vertex cover = max matching (Konig), Hall's condition  -> Modelling_Cards
@@ -197,7 +193,6 @@ split 1..n into k groups, cost = (group sum)^2             -> DnC_Optimization, 
 dp[i][j] = min_t dp[i-1][t] + cost(t+1, j), opt monotone   -> DnC_Optimization
 dp[l][r] = min_m dp[l][m] + dp[m][r] + C(l, r)             -> Knuth_Optimization
 merging piles, cost = sum of the merged pile               -> Knuth_Optimization
-cut a stick at given points, each cut costs piece length   -> Knuth_Optimization_Stick_Cutting
 "exactly / at most k groups", ans convex in k              -> Aliens_Trick
 dp[j] = min_i dp[i] + w(i, j), w Monge (quadrangle ineq)   -> Monge_DP
 c[k] = min_{i+j=k} a[i] + b[j], b convex                   -> Min_Plus_Convex
@@ -230,7 +225,6 @@ all occurrences of p in s                                  -> KMP, Z_Function
 occurrences of many patterns in one text                   -> Aho_Corasick, Suffix_Automaton
 every pattern occurrence as an interval [start, end]       -> Aho_Corasick_Intervals
 patterns added / removed online, count occurrences         -> Aho_Corasick_Dynamic
-for every pair of patterns, is p_i a substring of p_j      -> Aho_All_Pairs
 are two substrings equal, binary search on a length        -> Hashing, Suffix_Array_Queries
 compare s[a..b] with s[c..d] lexicographically             -> Suffix_Array_Queries
 "set s[l..r] to c" mixed with "is s[a..b] == s[c..d]"      -> Hashing_Lazy_Segment_Tree
@@ -278,11 +272,8 @@ count x in [1, n] divisible by none of a1..ak              -> Inclusion_Exclusio
 print the expected value as P * Q^-1 mod p                 -> Expected_Value, Modelling_Cards
 E[sum] = sum E[X_i], probability that i before j           -> Modelling_Cards
 count labelled graphs: connected / DAG / forests           -> Graph_Counting
-n vectors in [0, 2^k) whose XOR basis has size r           -> Q_Binomial
-k-dim subspaces / matrices of rank r over F_q              -> Q_Binomial
 count labelled trees with given degrees                    -> Prufer_Code
 count / list integer right triangles a^2 + b^2 = c^2       -> Pythagorean_Triples
-how many permutations can be made from generators          -> Schreier_Sims
 k-th permutation in lexicographic order / rank of p        -> Factoradic, Bit_Tricks
 sum of two permutations (as ranks)                         -> Factoradic
 
@@ -302,7 +293,7 @@ prime factors / divisors of one n up to 1e13               -> Divisors_And_Facto
 gcd(i, n) = 1 count, phi(n)                                -> Euler_Phi
 sum floor(n / i), sum n mod i, n up to 1e12                -> Harmonic_Blocks
 sum_{i<=n} phi(i) or mu(i), n up to 1e10                   -> Du_Sieve
-sum of multiplicative f(i), n up to 1e11                   -> Min_25_Sieve, Powerful_Number_Sieve
+sum of multiplicative f(i), n up to 1e11                   -> Min_25_Sieve
 number of primes <= n / sum of primes, n up to 1e11        -> Prime_Counting, Min_25_Sieve
 smallest x with a^x = b (mod m)                            -> Discrete_Log
 x^2 = a (mod p), is a a square mod p                       -> Tonelli_Shanks
@@ -314,7 +305,6 @@ F(n) mod m, n up to 1e18                                   -> Fibonacci, Matrix_
 F(n) mod m with n huge, period of Fibonacci                -> Pisano_Period
 sum_{i<=n} i^k for every k <= K / Bernoulli numbers        -> Faulhaber
 sum of 1..n, squares, cubes, geometric series              -> Formulas, Misc_Helpers
-smallest n with exactly k divisors / max divisors <= N     -> Smallest_K_Divisors
 n = a^2 + b^2, lattice points on a circle                  -> Sum_Of_Two_Squares
 min number of squares summing to n                         -> Sum_Of_Two_Squares
 x^2 - D y^2 = 1 in integers                                -> Pell
@@ -342,7 +332,6 @@ c[k] = sum a[i]*b[j] over i ^ j = k / i | j / i & j        -> FWHT
 n linear equations in m unknowns (reals or XOR)            -> Gaussian_Elimination
 solve / rank / det / inverse mod a prime                   -> Gaussian_Elimination_Mod
 determinant mod a composite m                              -> Determinant_Any_Mod
-det(A + t I) for many t, det(x I - A)                      -> Characteristic_Polynomial
 check A * B == C fast                                      -> Freivalds
 maximise c . x subject to A x <= b, x >= 0                 -> Simplex
 a[i] x[i-1] + b[i] x[i] + c[i] x[i+1] = d[i]               -> Thomas_Algorithm
@@ -356,11 +345,8 @@ take from up to k piles, split a pile                      -> Nim_Variants
 g(x) = mex of g over the moves of x                        -> Impartial_Games, MEX
 two piles: take from one or the same from both             -> Wythoff
 positions can repeat, win / lose / draw                    -> Games_On_Graph
-small game, search the tree: max gain - opponent value     -> Alpha_Beta
 "cut an edge, whatever loses its path to root falls"       -> Hackenbush
 Blue cuts only blue edges, Red only red                    -> Partisan_Hackenbush
-win as fast as possible / lose as slowly as possible       -> Remoteness_Suspense
-you move in EVERY component each turn                      -> Remoteness_Suspense
 "whoever empties a pile wins" in a sum of games            -> Super_Win_Lose
 token moves to an unvisited vertex, stuck loses            -> Matching_Game
 
@@ -382,8 +368,6 @@ smallest circle covering all points                        -> Circles
 overlap area of two circles                                -> Circles
 region with a*x + b*y <= c for every constraint            -> Half_Plane_Intersection
 where one guard sees every wall (kernel of a polygon)      -> Half_Plane_Intersection
-which polygon contains each of q points                    -> Point_Location
-peel the convex hull again and again                       -> Onion_Layers
 area from three sides, circumradius, inradius              -> Triangle_Tools, Geometry
 point at distance a from P and b from Q                    -> Triangle_Tools, Circles
 3D distances, line-plane meet, 3D hull volume              -> Geometry_3D

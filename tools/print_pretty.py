@@ -636,7 +636,7 @@ def draw_toc(c, pages, team, offset, total):
 
 
 # ---------- keyword index (tools/keyword_index.txt: "# Topic" / "phrase -> Stem, Stem2") ---------
-IFS, ILEAD = 6.7, 7.7
+IFS, ILEAD = 7.5, 8.9
 
 
 def index_entries(known):
@@ -674,10 +674,10 @@ def index_layout(entries):
     new_col()
     for kind, text, stems in entries:
         if kind == "topic":
-            h, lines = 15, []
+            h, lines = 18, []
         else:
-            lines = wrap(text, "Sans", IFS, cw - tw - 6)
-            h = max(len(lines), len(stems)) * ILEAD + 1.5
+            lines = wrap(text, "Sans", IFS, cw - tw - 8)
+            h = max(len(lines), len(stems)) * ILEAD + 3
         if y - h < BOT + 4 or (kind == "topic" and y - h - 3 * ILEAD < BOT):
             new_col()
         pages[-1][-1].append((kind, text, stems, lines, y))
@@ -702,15 +702,22 @@ def draw_index(c, pages, team, first_no, total, where):
                          "(click to jump). Notes pages are in section 11.")
         for ci, col in enumerate(cols):
             x = M + ci * (cw + GAP)
+            row = 0
             for kind, text, stems, lines, y in col:
                 if kind == "topic":
+                    row = 0
                     c.setFillColor(BLUE)
-                    c.roundRect(x - 2, y - 11, cw + 4, 11, 2, stroke=0, fill=1)
+                    c.roundRect(x - 3, y - 13, cw + 6, 13, 2.5, stroke=0, fill=1)
                     c.setFillColor(Color(1, 1, 1))
-                    c.setFont("SansB", 8)
-                    c.drawString(x + 2, y - 8.3, text)
+                    c.setFont("SansB", 9)
+                    c.drawString(x + 2, y - 9.8, text)
                     continue
-                ty = y - IFS - 0.5
+                hgt = max(len(lines), len(stems)) * ILEAD + 3
+                if row % 2:
+                    c.setFillColor(Color(0.94, 0.95, 0.98))
+                    c.rect(x - 3, y - hgt, cw + 6, hgt, stroke=0, fill=1)
+                row += 1
+                ty = y - IFS - 1.5
                 c.setFillColor(INK)
                 c.setFont("Sans", IFS)
                 for i, ln in enumerate(lines):
@@ -728,13 +735,9 @@ def draw_index(c, pages, team, first_no, total, where):
                     c.setFont("SansB", fs)
                     c.drawString(x + cw - tw, yy, name)
                     c.setFillColor(INK)
-                    c.setFont("Sans", IFS)
+                    c.setFont("SansB", IFS)
                     c.drawRightString(x + cw, yy, str(pg))
                     c.linkRect("", key, (x + cw - tw, yy - 2, x + cw, yy + 7), relative=0)
-                c.setStrokeColor(Color(0.90, 0.91, 0.93))
-                c.setLineWidth(0.4)
-                hgt = max(len(lines), len(stems)) * ILEAD + 1.5
-                c.line(x, y - hgt + 0.6, x + cw, y - hgt + 0.6)
         c.showPage()
 
 
