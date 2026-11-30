@@ -2,7 +2,7 @@
 //   - "answer modulo 998244353" and you need counts of pairs with x + y = k for every k
 //   - multiply generating functions: ways to reach each total from two (or more) choices
 //   - (1 + x)^n style powers of a polynomial: poly_pow_mod(a, e)
-// Note: |a| + |b| <= ~8.3e6 (padded 2^23); longer: NTT_Large. Other mod: NTT_Any_Mod.
+// Note: |a| + |b| <= ~8.3e6 (padded 2^23). Other mod: NTT_Any_Mod.
 
 #include <bits/stdc++.h>
 using namespace std;

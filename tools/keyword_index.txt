@@ -27,8 +27,7 @@ rectangle sum, coordinates up to 1e9, online               -> Segment_Tree_Dynam
 max / min / gcd of a submatrix, static grid                -> Sparse_Table_2D
 the array as it was after the k-th update                  -> Segment_Tree_Persistent, Persistent_Array
 range add on versions, query any old version               -> Segment_Tree_Lazy_Persistent
-range product mod p / product of matrices on [l, r], O(1)  -> Disjoint_Sparse_Table, Sqrt_Tree
-1e6..1e7 range queries, O(log n) too slow                  -> Sqrt_Tree
+range product mod p / product of matrices on [l, r], O(1)  -> Disjoint_Sparse_Table
 a[i] ^= x on [l, r] with range sums                        -> XOR_Segment_Tree
 "swap / reverse every block of size 2^j"                   -> XOR_Segment_Tree
 range question no segment tree can merge, blocks of sqrt n -> SQRT_Decomposition
@@ -90,7 +89,6 @@ count paths of length exactly k                            -> Centroid_Decomposi
 number of pairs at distance k, for every k                 -> Paths_Of_Each_Length
 pairs with dist(u, v) in [L, R]                            -> Paths_Of_Each_Length
 nearest marked node, with marking updates                  -> Centroid_Decomposition
-dp over the nodes exactly d levels below v                 -> Long_Path_Decomposition
 each query marks k nodes, sum of k <= 2e5                  -> Virtual_Tree
 edges added / removed online, change root, path sums       -> Link_Cut_Tree
 is x on path u-v, common part of two paths                 -> Path_Intersection
@@ -212,8 +210,6 @@ count y with y & x == y                                    -> SOS, Dynamic_Subma
 insert / erase masks, online count submasks of q           -> Dynamic_Submask_Count
 h[S] = sum over T in S of f[T] * g[S ^ T]                  -> Subset_Convolution
 f[n] = sum over d | n of f[d], pairs with gcd exactly k    -> DP_Over_Divisors
-permutations built by inserting values into blocks         -> Connected_Component_DP
-zigzag permutations with fixed ends, sum |p[i]-p[i+1]|<=L  -> Connected_Component_DP
 count length-L strings avoiding a set of patterns          -> Aho_Corasick_Automaton
 count length-n strings without the pattern p               -> KMP_Automaton
 expected steps, states with cycles                         -> Gaussian_Elimination_Mod, Modelling_Cards
@@ -293,8 +289,7 @@ prime factors / divisors of one n up to 1e13               -> Divisors_And_Facto
 gcd(i, n) = 1 count, phi(n)                                -> Euler_Phi
 sum floor(n / i), sum n mod i, n up to 1e12                -> Harmonic_Blocks
 sum_{i<=n} phi(i) or mu(i), n up to 1e10                   -> Du_Sieve
-sum of multiplicative f(i), n up to 1e11                   -> Min_25_Sieve
-number of primes <= n / sum of primes, n up to 1e11        -> Prime_Counting, Min_25_Sieve
+number of primes <= n / sum of primes, n up to 1e11        -> Prime_Counting
 smallest x with a^x = b (mod m)                            -> Discrete_Log
 x^2 = a (mod p), is a a square mod p                       -> Tonelli_Shanks
 x^k = a (mod p), order of a, generator g                   -> Primitive_Root
@@ -325,7 +320,7 @@ sum_{i<=n} i^k, n up to 1e18                               -> Lagrange_Interpola
 polynomial product mod 998244353 / convolution             -> NTT
 polynomial product mod 1e9+7 / any modulus                 -> NTT_Any_Mod, FFT_Apps
 exact integer product, big-number multiply, pair sums      -> FFT, FFT_Apps
-convolution longer than 8e6 terms                          -> NTT_Large, Fast_NTT
+convolution longer than 8e6 terms                          -> Fast_NTT
 1 / a(x), first n terms of a generating function           -> Poly_Inverse, Poly_Ops
 ln f, e^f, sqrt f, f^k mod x^n, multipoint evaluation      -> Poly_Ops
 c[k] = sum a[i]*b[j] over i ^ j = k / i | j / i & j        -> FWHT
