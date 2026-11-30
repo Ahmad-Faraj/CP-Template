@@ -73,6 +73,20 @@ def code_hash(text):
     return hashlib.md5(re.sub(r"\s+", "", text).encode()).hexdigest()[:6]
 
 
+GOLD = Color(0.85, 0.60, 0.02)
+
+
+def core_set():
+    """tools/core.txt: one stem per line ('# ...' comments allowed) -> starred templates."""
+    f = ROOT / "tools" / "core.txt"
+    if not f.exists():
+        return set()
+    return {ln.split("#")[0].strip() for ln in f.read_text().splitlines() if ln.split("#")[0].strip()}
+
+
+CORE = set()
+
+
 def readme_status():
     st = {}
     readme = ROOT / "README.md"
@@ -681,6 +695,10 @@ def draw_page(c, page, team, n, total):
             c.setFont("SansB", 9.5)
             c.drawString(x, y - 10, num)
             c.drawString(x + 28, y - 10, name.replace("_", " "))
+            if name in CORE:
+                c.setFillColor(GOLD)
+                c.drawString(x + 32 + pdfmetrics.stringWidth(name.replace("_", " "), "SansB", 9.5),
+                             y - 10, "★")
             c.setFont("Mono", 6.5)
             c.setFillColor(GREYT)
             c.drawRightString(x + COL_W, y - 10, h)
@@ -770,10 +788,13 @@ def draw_toc(c, pages, team, offset, total):
             c.drawString(M, TOP - 38, team)
             c.setFillColor(GREYT)
             c.setFont("Sans", 7.5)
-            c.drawString(M + 260, TOP - 22, "Every file assumes #include <bits/stdc++.h> and "
+            c.drawString(M + 260, TOP - 14, "Every file assumes #include <bits/stdc++.h> and "
                          "using namespace std; and compiles after #define int long long.")
-            c.drawString(M + 260, TOP - 32, "verified = brute-force test or judge AC.   tested = brute-force stress test "
-                         "(tests/sweep), no judge AC yet.   Hash: tools/print.py --hash file.cpp")
+            c.drawString(M + 260, TOP - 24, "verified = brute-force test or judge AC.   tested = "
+                         "brute-force stress test (tests/sweep), no judge AC yet.")
+            c.setFillColor(GOLD)
+            c.drawString(M + 260, TOP - 34, "★ = core: most likely at ACPC, find these first. "
+                         "Keyword Index starts with \"Pick this first\".")
         y0 = TOP - 60
         for ci, col in enumerate(cols):
             x = M + ci * (cw + GAP)
@@ -797,15 +818,21 @@ def draw_toc(c, pages, team, offset, total):
                     c.setFillColor(INK)
                     label = name.replace("_", " ")
                     c.drawString(x + 22, y, label)
+                    lw = pdfmetrics.stringWidth(label, "Sans", 7.2)
+                    if name in CORE:
+                        c.setFillColor(GOLD)
+                        c.setFont("SansB", 7.2)
+                        c.drawString(x + 24 + lw, y, "★")
+                        c.setFont("Sans", 7.2)
+                        lw += 8
                     if st == "new":
                         c.setFillColor(TESTED)
-                        c.circle(x + 26 + pdfmetrics.stringWidth(label, "Sans", 7.2), y + 2.3, 1.3,
-                                 stroke=0, fill=1)
+                        c.circle(x + 26 + lw, y + 2.3, 1.3, stroke=0, fill=1)
                     c.setFillColor(INK)
                     c.drawRightString(x + cw, y, str(pno))
                     c.setStrokeColor(Color(0.85, 0.86, 0.88))
                     c.setDash(0.5, 1.5)
-                    lx = x + 30 + pdfmetrics.stringWidth(label, "Sans", 7.2)
+                    lx = x + 30 + lw
                     c.line(lx, y + 1, x + cw - 14, y + 1)
                     c.setDash()
                     c.linkRect("", key, (x, y - 2, x + cw, y + 7), relative=0)
@@ -854,7 +881,7 @@ def index_layout(entries):
         if kind == "topic":
             h, lines = 18, []
         else:
-            lines = wrap(text, "Sans", IFS, cw - tw - 8)
+            lines = wrap(text, "Sans", IFS, cw - tw - 12)
             h = max(len(lines), len(stems)) * ILEAD + 3
         if y - h < BOT + 4 or (kind == "topic" and y - h - 3 * ILEAD < BOT):
             new_col()
@@ -877,7 +904,7 @@ def draw_index(c, pages, team, first_no, total, where):
             c.setFillColor(GREYT)
             c.setFont("Sans", 7.5)
             c.drawString(M + 130, TOP - 16, "What the statement says  ->  template and page "
-                         "(click to jump). Notes pages are in section 11.")
+                         "(click to jump).  ★ = core.  Start with \"Pick this first\".")
         for ci, col in enumerate(cols):
             x = M + ci * (cw + GAP)
             row = 0
@@ -906,12 +933,16 @@ def draw_index(c, pages, team, first_no, total, where):
                     c.setFillColor(BLUE)
                     name = st.replace("notes/", "").replace("_", " ")
                     fs = IFS - 0.3
-                    while pdfmetrics.stringWidth(name, "SansB", fs) > tw - 14 and fs > 4.9:
+                    while pdfmetrics.stringWidth(name, "SansB", fs) > tw - 19 and fs > 4.9:
                         fs -= 0.1
-                    while pdfmetrics.stringWidth(name, "SansB", fs) > tw - 14 and len(name) > 4:
+                    while pdfmetrics.stringWidth(name, "SansB", fs) > tw - 19 and len(name) > 4:
                         name = name[:-2] + "…"
                     c.setFont("SansB", fs)
                     c.drawString(x + cw - tw, yy, name)
+                    if st in CORE:
+                        c.setFillColor(GOLD)
+                        c.setFont("SansB", IFS - 0.5)
+                        c.drawString(x + cw - tw - 8, yy, "★")
                     c.setFillColor(INK)
                     c.setFont("SansB", IFS)
                     c.drawRightString(x + cw, yy, str(pg))
@@ -923,6 +954,8 @@ def main():
     args = sys.argv[1:]
     out = Path(args[args.index("-o") + 1]) if "-o" in args else ROOT / "notebook.pdf"
     team = args[args.index("--team") + 1] if "--team" in args else "CP-Template"
+    global CORE
+    CORE = core_set()
     files = sources("--examples" in args)
     pages, toc = layout(files, readme_status())
     last = max((r[1] for r in toc if r[0] == "section"), key=int, default="0")

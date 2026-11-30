@@ -1,0 +1,121 @@
+# Core templates: starred in the printed notebook. Find these first.
+# One stem per line; text after '#' is the reason.
+
+# Data structures
+DSU                         # workhorse; Kruskal, connectivity
+DSU_Weighted                # parity / difference DSU (ACPC 2024 J)
+DSU_Rollback                # offline add/remove, DFS with undo (quals 5M)
+DSU_Range_Parallel          # sparse-table DSU (ACPC 2025 I)
+Disjoint_Sparse_Table       # O(1) static sum / product / any associative op
+Ordered_Set                 # rank / k-th of a changing set
+Monotonic_Stack             # nearest smaller, subarray min/max contribution
+Monotonic_Queue             # sliding window max
+MEX                         # mex / Grundy values (MEX themes recur)
+Binary_Trie                 # max XOR pair / subarray (bitwise is the top theme)
+Persistent_Trie             # range XOR queries (Fady prediction)
+Treap_Implicit              # insert / cut / reverse in the middle
+
+# Range queries
+Fenwick_Tree                # point add + prefix sum, inversions
+Fenwick_Tree_Range          # range add + range sum, 2D Fenwick
+Segment_Tree                # DEFAULT point update + range query, any merge
+Segment_Tree_Lazy           # range add + range sum
+Segment_Tree_Lazy_Generic   # range assign / affine / min-max with lazy, max_right
+Segment_Tree_Persistent     # old versions, k-th in range (Coach Academy)
+Segment_Tree_Dynamic        # indices to 1e9, forced-online (setter_2026)
+Sparse_Table                # static RMQ / gcd
+Wavelet_Tree                # k-th / count <= x in a[l..r] online (ECPC 2025 I)
+MO                          # offline range queries (quals 1N)
+MO_On_Tree                  # path queries (PS 2026 C)
+SQRT_Decomposition          # forced-online fallback (setter_2026)
+
+# Trees
+LCA                         # DEFAULT lca / dist / k-th ancestor
+Euler_Tour                  # subtree as a range
+HLD                         # path updates / queries (ECPC 2025 E)
+Centroid_Decomposition      # quals 2C, 4L, 5F
+Small_To_Large              # per-subtree sets (AO D, quals DSU-on-tree x2)
+DSU_On_Tree                 # per-subtree colour stats (sack)
+Rerooting                   # tree DP for every root (Fady: tree DP)
+Virtual_Tree                # per-query tree DP over k nodes (PS E, quals 7G)
+Diameter                    # longest path, centre (ACPC 2023 J)
+Dominator_Tree              # must-pass nodes (Fady prediction)
+Tree_Path_Hash              # path palindrome / equality (quals 8C, TN L)
+
+# Graphs
+Dijkstra                    # DEFAULT shortest path
+BFS_01                      # 0/1 weights, grids, multi-source
+Bellman_Ford                # negative edges / cycles
+Floyd_Warshall              # all pairs, n <= 500
+Topological_Sort            # DAG order, DAG DP, cycle
+SCC_Tarjan                  # condensation
+2_SAT                       # quals 2K
+Bridges                     # ECPC 2026 N
+Articulation_Points         # cut vertices
+Bipartite_Check             # 2-colouring
+Euler_Path                  # Coach Academy session 16
+MST_Kruskal                 # DEFAULT MST
+Max_Flow_Dinic              # max flow / min cut
+Min_Cost_Max_Flow           # ACPC 2025 J, quals 4K
+Hungarian                   # assignment (ACPC 2025 J)
+Hopcroft_Karp               # bipartite matching, Konig (SY C)
+
+# DP
+Classic_DP                  # edit distance / LCS
+LIS                         # LIS, count LIS
+Digit_DP                    # 6 quals problems
+SOS                         # submask sums (bitwise)
+Subset_Sum_Bitset           # ACPC 2025 M
+Li_Chao_Tree                # DEFAULT CHT, any order (ECPC 2025 E)
+Line_Container              # online max hull
+Li_Chao_Persistent          # persistent Li Chao on a tree (ACPC 2024 E)
+DnC_Optimization            # k groups, opt monotone (Coach Academy)
+
+# Strings
+KMP                         # matching, borders, periods
+KMP_Automaton               # DP avoiding / counting p (ACPC 2025 A)
+Z_Function                  # matching, periods
+Hashing                     # substring equality, binary search on length
+Manacher                    # palindromes
+Trie                        # prefix counts
+Aho_Corasick                # many patterns in a text (ACPC 2024 H)
+Aho_Corasick_Automaton      # DP / matrix power over patterns, fail links
+Suffix_Automaton            # DEFAULT suffix structure (ACPC 2024 K, quals SAM x2)
+Suffix_Array                # SA + LCP (ECPC 2025 I)
+Palindromic_Tree            # setter_2026: SAM + eertree
+
+# Math
+Mod_Int                     # DEFAULT modular arithmetic
+Exponentiation              # pow_mod, mod_inv
+Combinatorics               # nCr, Catalan, stars and bars
+Sieve                       # primes, factorize many
+Linear_Sieve                # phi / mu / spf / multiplicative up to 1e7
+Divisors_And_Factors        # factor n <= 1e13, list divisors
+Euler_Phi                   # coprime counts, exponent reduction
+Harmonic_Blocks             # floor(n/i) blocks, Mobius sums
+Inclusion_Exclusion         # coprime counting, exact gcd pairs
+Extended_GCD                # ax + by = c, inverse mod non-prime
+CRT                         # system of congruences
+Matrix_Power                # linear recurrences 1e18 (ACPC 2024 F, quals 3N, 5H)
+XOR_Basis                   # subset XOR (SY O, bitwise top theme)
+NTT_Any_Mod                 # DEFAULT convolution, any modulus
+NTT                         # 998244353, base for Poly_Ops
+FFT                         # exact pair-sum counts, big ints
+Poly_Ops                    # GF inverse / log / exp / pow (Fady: counting / GF)
+Partitions                  # ACPC 2025 H, ECPC 2026 I
+Lagrange_Interpolation      # sum i^k, polynomial answers
+Expected_Value              # P/Q mod p (ACPC 2025 B, ECPC 2026 K)
+
+# Games
+Impartial_Games             # Grundy / Nim (6 quals problems)
+Nim_Variants                # staircase, Moore Nim_k (quals 3E)
+
+# Geometry
+Points_And_Polygons         # DEFAULT integer orientation, point in polygon
+Convex_Hull_2               # DEFAULT hull, exact (Fady: convex hull)
+Geometry_Lib                # double geometry: intersections, distances
+
+# Misc
+Coordinate_Compression      # values to ranks
+Bit_Tricks                  # XOR of [L, R], submask loops, k-th permutation
+Ternary_Search              # unimodal / convex answer (ECPC 2025 N)

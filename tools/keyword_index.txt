@@ -1,3 +1,44 @@
+# Pick this first
+set a[i] + sum / min / max / gcd / any merge of a[l..r]    -> Segment_Tree, Fenwick_Tree, Segment_Tree_Iterative
+add v to a[l..r] + sum of a[l..r]                          -> Segment_Tree_Lazy, Fenwick_Tree_Range
+range update + range query, any other op (assign, a*x+b)   -> Segment_Tree_Lazy_Generic, Segment_Tree_Lazy
+old versions / k-th smallest in a[l..r]                    -> Segment_Tree_Persistent, Wavelet_Tree, Segment_Tree_Lazy_Persistent
+indices up to 1e9 or forced online, no compression         -> Segment_Tree_Dynamic, Segment_Tree_Dynamic_2D
+2D grid: rectangle sum + point updates                     -> Fenwick_Tree_Range, Segment_Tree_2D, Sparse_Table_2D
+static range min / max / gcd, array never changes          -> Sparse_Table, Disjoint_Sparse_Table
+groups: union + same group? (edges only added)             -> DSU, DSU_Persistent
+union facts with a difference / parity / xor               -> DSU_Weighted
+union with undo, offline add + remove of edges             -> DSU_Rollback, Dynamic_Connectivity
+s[a..a+len) = s[b..b+len) constraints                      -> DSU_Range_Parallel
+LCA, distance, k-th ancestor                               -> LCA, LCA_O1
+k moves along nxt[v] (functional graph)                    -> Binary_Lifting
+is s[a..b] == s[c..d] (substring compare)                  -> Hashing, Hashing_Updates_Reverse, Hashing_2D
+one pattern in a text, borders, periods                    -> KMP, Z_Function
+many patterns in one text: occurrences                     -> Aho_Corasick_Automaton, Aho_Corasick, Aho_Corasick_Dynamic
+DP / matrix power over a string with banned patterns       -> Aho_Corasick_Automaton, KMP_Automaton
+mex of a set / array                                       -> MEX, MEX_With_Updates, MEX_Range_Query
+LCS / edit distance of two strings                         -> Classic_DP, Bitset_LCS, Hirschberg
+convolution / pair-sum counts / GF product                 -> NTT_Any_Mod, NTT, FFT
+mod arithmetic: + - * / and a^b mod p                      -> Mod_Int, Exponentiation, Mod_Arithmetic
+nCr mod p                                                  -> Combinatorics, Lucas
+convex hull of points                                      -> Convex_Hull_2, Convex_Hull, Dynamic_Convex_Hull
+polynomial / GF inverse, ln, exp, pow                      -> Poly_Ops, Poly_Inverse
+sum of i^k for i <= n, polynomial in n                     -> Lagrange_Interpolation, Faulhaber
+shortest path, weights >= 0                                -> Dijkstra, BFS_01
+shortest path, negative weights / all pairs                -> Bellman_Ford, Floyd_Warshall, SPFA
+minimum spanning tree                                      -> MST_Kruskal, Prim_MST, Boruvka_MST
+max matching (pairs); odd cycles: General_Matching         -> Hopcroft_Karp, General_Matching, Max_Flow_Dinic
+assignment with costs                                      -> Hungarian, Min_Cost_Max_Flow
+min / max of lines at x, dp_j + b_j * a_i                  -> Li_Chao_Tree, Line_Container, CHT
+lines on a tree path / versions                            -> Li_Chao_Persistent
+substrings of one string: count, occurrences, k-th         -> Suffix_Automaton, Suffix_Array, Suffix_Tree
+smallest cyclic rotation                                   -> Booth, Lyndon
+per-subtree statistic (distinct colours etc.)              -> Small_To_Large, DSU_On_Tree
+max XOR: pair / subarray, range, subset                    -> Binary_Trie, Persistent_Trie, XOR_Basis
+primes / factorization of many numbers                     -> Sieve, Linear_Sieve, Divisors_And_Factors
+integer geometry: orientation, point in polygon            -> Points_And_Polygons, Geometry_Lib
+offline range queries [l, r]                               -> MO, MO_With_Updates, MO_Rollback
+
 # Ranges & queries
 sum of a[l..r], change a[i]                                -> Fenwick_Tree, Segment_Tree_Iterative
 min / max / gcd of a[l..r], change a[i]                    -> Segment_Tree, Segment_Tree_Iterative
