@@ -1,6 +1,6 @@
 // Use when: all-pairs shortest paths, negative edges, sparse, n ~ 1000-3000 (too big for Floyd)
-// Usage: if (!J.build()) negative cycle; J.d[u][v] (INF: J.is_inf); J.from(s) after build()
-//        J.h[v] gives w(u, v) + h[u] - h[v] >= 0 · 1-based, directed
+// Usage: if (!J.build()) negative cycle; J.d[u][v] (INF: J.is_inf); J.from(s) = row s only
+//        1-based, directed
 // Time: O(n m log n), memory O(n^2)
 // Note: an undirected negative edge is already a negative cycle.
 

@@ -1,8 +1,9 @@
-// Use when: counting over F_q, e.g. q = 2: "n vectors in [0, 2^k) whose XOR basis has size r",
-//           k-dim subspaces, independent vectors, matrices of rank r.
-// Usage: Q_Binomial qb(N, q, mod);  qb.binom(n, r) = #r-dim subspaces of F_q^n;
-//        qb.independent(n, k) = prod_{i<k} (q^n - q^i);  qb.rank_count(n, k, r) = #rank-r n x k
-// Note: mod PRIME; tables break if q^i = 1 mod p for some i <= N (q != 1): fine for q = 2, N < 5e8.
+// Use when: counting with XOR of bit vectors (q = 2): "how many lists of n numbers in [0, 2^k)
+//           have an XOR basis of size r", independent vectors, r-dim subspaces, rank-r matrices.
+// Usage: Q_Binomial qb(N, q, mod); qb.rank_count(n, k, r) = #lists of n vectors of length k with
+//        span of dimension r; qb.binom(n, r) = #r-dim subspaces of n-dim space;
+//        qb.independent(n, k) = prod_{i<k} (q^n - q^i) = #ordered k independent vectors of length n
+// Note: mod PRIME; breaks if q^i = 1 mod p for some i <= N (q != 1): fine for q = 2, N < 5e8.
 
 #include <bits/stdc++.h>
 using namespace std;

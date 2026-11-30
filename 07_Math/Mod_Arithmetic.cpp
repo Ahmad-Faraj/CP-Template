@@ -1,5 +1,5 @@
 // Use when: answer modulo m, division mod a prime, a huge decimal string mod m.
-// Usage: add_mod / sub_mod / mul_mod / mod_pow / mod_inv (m defaults to MOD);  Big_Mod(s, m)
+// Usage: last argument m defaults to MOD = 1e9 + 7; Big_Mod(s, m) = decimal string s mod m
 // Note: mod_inv needs a PRIME m and a % m != 0. Big_Mod takes digits only (no sign, no spaces).
 
 #include <bits/stdc++.h>

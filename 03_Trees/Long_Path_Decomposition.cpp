@@ -1,10 +1,8 @@
-// Use when: O(n) tree DP f_v[d] over the nodes d levels below v: CF 1009F, "pairs at distance
-//           exactly k" (CF 161D), when small-to-large is too slow / too much memory.
-// Usage: Long_Path_Decomposition T(n); T.build(root); T.run<ll>(init, merge, done);
-//          init(v)                   -> f_v[0]
-//          merge(v, T* f, const T* g, lg) : light child c, g[d] = f_c[d] (d < lg) -> f[d + 1]
-//          done(v, T* f, int lv)    : f_v final (size lv); answer v's queries here
-// Note: after done(v) the heavy child's array is overwritten.
+// Use when: tree DP f_v[d] = info about the nodes d levels below v, O(n) total (CF 1009F),
+//           "pairs at distance exactly k" (CF 161D); small-to-large is too slow.
+// Usage: T.build(root); T.run<ll>(init, merge, done) · 1-based. f[d + 1] starts as the deepest
+//        child's f[d]; init(v) = f_v[0]; merge(v, f, g, lg): add other child g[0..lg) into f[1..]
+//        done(v, f, lv): f_v final (size lv): answer v's queries now, it is overwritten later.
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,5 +1,5 @@
 // Use when: count stored words with a given prefix, dictionary lookups.
-// Usage: Trie<> t; insert / erase / search / is_prefix / count_prefix · Mode = lower/upper/digits
+// Usage: Trie<> t ('a'..'z'), Trie<1> ('A'..'Z'), Trie<2> ('0'..'9')
 // Note: count_prefix("") returns 0. erase removes one copy, only if present.
 
 #include <bits/stdc++.h>

@@ -1,8 +1,8 @@
-// Use when: is x on path u-v, common part of paths a-b and c-d, "are these nodes one path",
+// Use when: is x on path u-v, common part of paths a-b and c-d, "do these nodes lie on one path",
 //           how many of k paths use each node / edge.
-// Usage: Path_Intersection T(n); T.build(root); T.intersect(a, b, c, d);  // {-1, -1} if empty
-//        T.merge(p, q);  // shortest path containing both, {-1, -1} if none, {0, 0} = start
-//        T.edge_cover(paths)[v] = paths using edge (v, parent v) · 1-based
+// Usage: T.build(root); T.intersect(a, b, c, d) -> {-1, -1} if empty; T.merge(p, q) = one path
+//        through all 4 ends, {-1, -1} if none; "one path?": fold merge from {0, 0} over {v, v}
+//        T.edge_cover(paths)[v] = #paths using edge (v, parent v) · 1-based
 
 #include <bits/stdc++.h>
 using namespace std;

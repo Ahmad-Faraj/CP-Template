@@ -1,9 +1,9 @@
-// Use when: sum_{i<=n} phi(i) or mu(i) for n up to 1e10, or S(n) = sum f(i) given g, g(1) = 1, with
-//           easy prefix sums G of g and H of h(n) = sum_{d|n} f(d) g(n/d).
-// Usage: Du_Sieve::phi_sum(n, mod);  Du_Sieve::mu_sum(n, mod);   // mod = 0: arithmetic mod 2^64
-//        generic: small[i] = S(i), i <= ~n^(2/3);  Du_Sieve d(n, small, G, H, mod);  d.get(n / i)
-// Time: O(n^(2/3)): n = 1e10 about 1 s
-// Note: G, H return values reduced mod mod. sum phi(1e10) ~ 3e19 does not fit: use a mod.
+// Use when: sum_{i<=n} phi(i) or mu(i), n up to 1e10 (~1 s). Generic S(n) = sum_{i<=n} f(i): pick
+//           g with g(1) = 1 so that h(n) = sum_{d|n} f(d) g(n/d) and g both have O(1) prefix sums
+//           (phi: g = 1, h(n) = n; mu: g = 1, h(n) = [n == 1]).
+// Usage: Du_Sieve::phi_sum(n, mod), mu_sum(n, mod); mod = 0 wraps mod 2^64 (phi sum of 1e10 needs
+//        a mod). Generic: Du_Sieve d(n, small, G, H, mod), small[i] = S(i) for i <= ~n^(2/3),
+//        G / H = prefix sums of g / h reduced mod mod; d.get(x) only for x = n / i.
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,0 +1,425 @@
+# Ranges & queries
+sum of a[l..r], change a[i]                                -> Fenwick_Tree, Segment_Tree_Iterative
+min / max / gcd of a[l..r], change a[i]                    -> Segment_Tree, Segment_Tree_Iterative
+min / max / gcd of a[l..r], array never changes            -> Sparse_Table
+add v to a[l..r], then ask sum of a[l..r]                  -> Segment_Tree_Lazy, Fenwick_Tree_Range
+a[i] = b*a[i] + c on a range, assign a range, range sum    -> Segment_Tree_Lazy_Generic
+how many values in a[l..r] are > k (online)                -> Merge_Sort_Tree, Wavelet_Tree
+k-th smallest in a[l..r] / median of a subarray            -> Wavelet_Tree, Segment_Tree_Persistent
+offline queries [l, r], adding / removing one value is easy -> MO
+"set a[p] = v" mixed with f(a[l..r]) queries, offline      -> MO_With_Updates
+add is easy but remove is hard, offline [l, r] queries     -> MO_Rollback
+how many different values in a[l..r] (forced online)       -> Range_Distinct_Online, MO_Online
+most frequent value in a[l..r] and its count               -> Range_Mode, MO_Online
+mex of a[l..r] for many queries                            -> MEX_Range_Query
+max subarray sum inside a[l..r] with point changes         -> Segment_Tree_Max_Subarray
+is s[l..r] a balanced bracket sequence, with changes       -> Bracket_Segment_Tree
+fewest insertions to balance brackets in s[l..r]           -> Bracket_Segment_Tree
+a[i] = min(a[i], x) on a range, with range sum             -> Segment_Tree_Beats
+add 1, 2, 3, ... (arithmetic progression) on [l, r]        -> Segment_Tree_AP, Higher_Order_Difference
+add C(i - l + k, k) / 1, 4, 9, ... on [l, r], final array  -> Higher_Order_Difference
+"after each step b[i] += a[i]", sum of b[l..r]             -> Segment_Tree_Historic
+largest value a[i] has ever had                            -> Segment_Tree_Historic
+sum over all subarrays [x, y] inside [l, r]                -> Segment_Tree_Historic
+indices up to 1e9 or negative, point add + range sum       -> Segment_Tree_Dynamic
+submatrix sum with point updates, grid ~1000 x 1000        -> Segment_Tree_2D, Fenwick_Tree_Range
+rectangle sum, coordinates up to 1e9, online               -> Segment_Tree_Dynamic_2D
+max / min / gcd of a submatrix, static grid                -> Sparse_Table_2D
+the array as it was after the k-th update                  -> Segment_Tree_Persistent, Persistent_Array
+range add on versions, query any old version               -> Segment_Tree_Lazy_Persistent
+range product mod p / product of matrices on [l, r], O(1)  -> Disjoint_Sparse_Table, Sqrt_Tree
+1e6..1e7 range queries, O(log n) too slow                  -> Sqrt_Tree
+"in a[l..r) turn every x into y", values <= 100            -> Segment_Tree_Lazy_Iterative
+a[i] ^= x on [l, r] with range sums                        -> XOR_Segment_Tree
+"swap / reverse every block of size 2^j"                   -> XOR_Segment_Tree
+range question no segment tree can merge, blocks of sqrt n -> SQRT_Decomposition
+for each query, first time t its condition becomes true    -> Parallel_Binary_Search
+count pairs i in [l1, r1], j in [l2, r2] with a[i] == a[j] -> MO_4D
+sliding window maximum, max of the last k elements         -> Monotonic_Queue
+nearest smaller / greater element to the left / right      -> Monotonic_Stack
+largest rectangle in a histogram                           -> Monotonic_Stack
+count subarrays where a[i] is the min / max                -> Monotonic_Stack, Cartesian_Tree
+sum over all subarrays of their max / min                  -> Cartesian_Tree, Monotonic_Stack
+median of every window of size k, running median           -> Sliding_Median
+min cost to make every window of size k equal              -> Sliding_Median
+number of subarrays with gcd / AND / OR exactly x          -> Logarithmic_Subarray_Aggregator
+values up to 1e9 but few distinct: map to ranks 0..k-1     -> Coordinate_Compression
+
+# Sets, heaps & DSU
+merge groups, "are u and v in the same group", group sizes -> DSU
+facts "a[v] - a[u] = w" arrive, report first contradiction -> DSU_Weighted
+"x_u xor x_v = w" / same or opposite side, online          -> DSU_Weighted
+"were u and v connected after the first t unions"          -> DSU_Persistent
+earliest time u and v joined                               -> DSU_Persistent, Kruskal_Reconstruction_Tree
+s[a..a+len) equals s[b..b+len) constraints, answer 26^comp -> DSU_Range_Parallel
+undo the last k unions, divide and conquer over time       -> DSU_Rollback
+rank of x / k-th element of a changing set                 -> Ordered_Set, Treap
+count smaller elements seen so far                         -> Ordered_Set, Fenwick_Tree
+insert / erase in the middle, reverse a[l..r)              -> Treap_Implicit
+cut a block and paste it elsewhere, range sum              -> Treap_Implicit
+"copy [l, r) and paste it at p", version k of the text     -> Persistent_Treap
+undo to version k, branching history of an array           -> Persistent_Array
+key of item i changes inside a heap / remove x from heap   -> Indexed_Heap
+merge heaps keeping the old ones, k-th best path           -> Persistent_Heap
+paint [l, r] with colour c, count colour runs              -> Interval_Set
+set of disjoint covered segments                           -> Interval_Set
+smallest number >= 0 not present (mex)                     -> MEX
+"set a[i] = x, then print the mex of the whole array"      -> MEX_With_Updates
+mex of the mexes of all subarrays                          -> MEX_All_Subarrays
+unordered_map too slow / hacked by anti-hash tests         -> Hash_Map, Random
+items arrive between queries but structure is built once   -> Static_To_Dynamic
+add and undo but cannot delete oldest-first, sliding window -> Queue_Undo
+for each l the largest r with edges l..r still bipartite   -> Queue_Undo
+closest point to (x, y), k nearest points                  -> KD_Tree
+count / weight of points in a rectangle                    -> KD_Tree, Segment_Tree_Dynamic_2D
+
+# Trees
+LCA, distance between u and v, k-th ancestor               -> LCA
+up to 1e6 LCA / distance queries                           -> LCA_O1
+where am I after k (1e18) moves, each node has one next    -> Binary_Lifting
+fewest moves from u to v on a functional graph             -> Binary_Lifting
+sum on path u..v with point updates                        -> HLD
+update a node, query the subtree of u                      -> Euler_Tour, HLD
+is u an ancestor of v                                      -> Euler_Tour, LCA
+longest path in a tree, farthest pair, tree centre         -> Diameter
+"change the weight of edge i, then print the diameter"     -> Dynamic_Diameter
+sum of distances from every node                           -> Rerooting
+farthest node from every vertex                            -> Rerooting
+answer the tree DP for every possible root                 -> Rerooting
+number of distinct colours in every subtree                -> Small_To_Large, DSU_On_Tree
+most frequent colour in each subtree                       -> DSU_On_Tree, Segment_Tree_Merging
+k-th smallest / count in [x, y] among subtree values       -> Segment_Tree_Merging
+count paths of length exactly k                            -> Centroid_Decomposition, Paths_Of_Each_Length
+number of pairs at distance k, for every k                 -> Paths_Of_Each_Length
+pairs with dist(u, v) in [L, R]                            -> Paths_Of_Each_Length
+nearest marked node, with marking updates                  -> Centroid_Decomposition
+dp over the nodes exactly d levels below v                 -> Long_Path_Decomposition
+each query marks k nodes, sum of k <= 2e5                  -> Virtual_Tree
+edges added / removed online, change root, path sums       -> Link_Cut_Tree
+is x on path u-v, common part of two paths                 -> Path_Intersection
+how many of k paths use each node / edge                   -> Path_Intersection
+offline distinct values on the path u..v                   -> MO_On_Tree
+letters on nodes: is path u-v a palindrome                 -> Tree_Path_Hash
+are these two trees the same shape                         -> Tree_Isomorphism
+count labelled trees, n^(n-2), trees with degrees d_i      -> Prufer_Code
+add edges to connect k components, count the ways          -> Prufer_Code
+max over vertices reachable using edges with cost <= w     -> Kruskal_Reconstruction_Tree
+minimise the largest edge on a path u..v                   -> Kruskal_Reconstruction_Tree, MST_Kruskal
+lca(i, j) = position of max(a[i..j])                       -> Cartesian_Tree
+root a tree: parent, depth, subtree size, in / out times   -> DFS
+
+# Shortest paths
+shortest route, weights >= 0, one or many sources          -> Dijkstra
+every edge costs 0 or 1, fewest walls to break / turns     -> BFS_01
+negative weights, detect a negative cycle                  -> Bellman_Ford, SPFA
+longest path / max score with cycles allowed               -> Bellman_Ford
+all-pairs shortest paths, n <= 500                         -> Floyd_Warshall
+all-pairs, negative edges, sparse, n ~ 1000-3000           -> Johnson
+k smallest route lengths from s to t                       -> K_Shortest_Paths, Persistent_Heap
+for each edge: shortest s-t if that edge is removed        -> Replacement_Paths
+edges from u to all of [l, r], or from [l, r] to v         -> Segment_Tree_Graph
+shortest cycle in the graph (girth)                        -> Girth_And_Min_Cycle
+cheapest round trip through v                              -> Girth_And_Min_Cycle
+least average cost per step over a cycle                   -> Min_Mean_Cycle
+x_a - x_b <= c for every constraint                        -> Difference_Constraints
+"a happens at least c after b", find times                 -> Difference_Constraints
+"a road between every pair except the m listed"            -> Complement_Graph_BFS
+minimum knight moves between two squares                   -> Knight_Moves
+shortest closed walk using every edge at least once        -> Chinese_Postman
+connect k <= 10 special nodes at least cost                -> Steiner_Tree
+Dijkstra with decrease-key                                 -> Indexed_Heap
+
+# Connectivity & graph structure
+"do task a before task b", order or IMPOSSIBLE             -> Topological_Sort
+longest path / number of paths in a DAG                    -> Topological_Sort
+"can everyone reach everyone", collapse cycles             -> SCC_Tarjan
+count nodes reachable from each node / can u reach v       -> DAG_Reachability
+"which roads, if closed, disconnect the network"           -> Bridges, Online_Bridges
+"which cities, if removed, disconnect the graph"           -> Articulation_Points, Block_Cut_Tree
+must every u-v path pass through x                         -> Block_Cut_Tree
+remove one city, which become unreachable from the capital -> Dominator_Tree
+nodes that every path from the source to v visits          -> Dominator_Tree
+add roads one by one, number of bridges after each         -> Online_Bridges
+"make every road one-way so all can still reach all"       -> Strong_Orientation
+add / remove edges, "connected?" / components, offline     -> Dynamic_Connectivity, DSU_Rollback
+each item two states, rules "a or b", "not both"           -> 2_SAT, Modelling_Cards
+"split into two teams so no two friends share a team"      -> Bipartite_Check, DFS
+walk using every edge exactly once                         -> Euler_Path
+shortest string containing every length-n word             -> De_Bruijn
+connect all cities at least total cost                     -> MST_Kruskal
+MST of a complete graph, cost from a formula               -> Prim_MST, Boruvka_MST
+MST with cost a_i xor a_j / a_i + a_j                      -> Boruvka_MST
+MST of points, cost |x1 - x2| + |y1 - y2|                  -> Manhattan_MST
+one-way roads, reach every node from root at least cost    -> Directed_MST
+spanning tree with the smallest longest path               -> Minimum_Diameter_Spanning_Tree
+point on the roads minimising the farthest distance        -> Minimum_Diameter_Spanning_Tree
+"number of spanning trees mod p"                           -> Matrix_Tree, Determinant_Any_Mod
+every edge on at most one cycle (cactus)                   -> Cactus
+number of simple u-v paths = 2^cycles                      -> Cactus
+count triangles / 4-cycles                                 -> Cycle_Count
+fewest colours / days so conflicting items are apart       -> Chromatic_Number
+largest group where everyone knows everyone, n <= 150      -> Max_Clique
+max independent set / min vertex cover, small n            -> Max_Clique
+fewest rounds, each person at most once per round          -> Edge_Coloring_Bipartite
+count paths visiting every vertex once, n <= 20            -> Hamiltonian_Paths
+count labelled connected graphs / DAGs / bipartite         -> Graph_Counting
+
+# Flows & matching
+max flow / min cut / disjoint paths                        -> Max_Flow_Dinic, Modelling_Cards
+assign workers to jobs, max pairs (bipartite)              -> Hopcroft_Karp
+assign workers to jobs at least total cost, n <= 500       -> Hungarian, Min_Cost_Max_Flow
+send the max flow at least cost                            -> Min_Cost_Max_Flow
+"choose a side per item", penalties for pairs split        -> Max_Flow_Dinic, Modelling_Cards
+taking u requires v, max profit (project selection)        -> Max_Flow_Dinic, Modelling_Cards
+min path cover of a DAG, max antichain (Dilworth)          -> Hopcroft_Karp, Modelling_Cards
+every edge needs lo <= flow <= hi                          -> Flow_Lower_Bounds
+"use each road at least once", min flow                    -> Flow_Lower_Bounds
+"pair up items, max pairs", graph not bipartite            -> General_Matching
+pair up items with a profit per pair, not bipartite        -> Weighted_General_Matching
+min cut between every pair, sum of max flow over pairs     -> Gomory_Hu
+cheapest cut into two non-empty parts, no s / t            -> Stoer_Wagner
+maximise (edges inside S) / |S|                            -> Max_Density_Subgraph
+match by preference lists, no pair both prefer each other  -> Stable_Marriage
+token moves to unvisited vertex, stuck loses               -> Matching_Game
+min vertex cover = max matching (Konig), Hall's condition  -> Modelling_Cards
+
+# DP patterns
+longest increasing subsequence, n - LIS removals to sort   -> LIS
+edit distance / LCS, print the edit script                 -> Classic_DP
+LCS but n * m cells do not fit in memory                   -> Hirschberg
+LCS length with n, m up to 5e4                             -> Bitset_LCS
+count numbers in [l, r] (1e18) with a digit property       -> Digit_DP
+dp[i] = min_j dp[j] + b[j]*a[i], b[j] decreasing           -> CHT, Line_Container
+dp[i] = min_j dp[j] + b[j]*a[i], any order                 -> Line_Container, Li_Chao_Tree
+min of lines y = m x + c, line valid only on [l, r]        -> Li_Chao_Tree
+min of lines along a root path of a tree                   -> Li_Chao_Persistent
+split 1..n into k groups, cost = (group sum)^2             -> DnC_Optimization, Aliens_Trick
+dp[i][j] = min_t dp[i-1][t] + cost(t+1, j), opt monotone   -> DnC_Optimization
+dp[l][r] = min_m dp[l][m] + dp[m][r] + C(l, r)             -> Knuth_Optimization
+merging piles, cost = sum of the merged pile               -> Knuth_Optimization
+cut a stick at given points, each cut costs piece length   -> Knuth_Optimization_Stick_Cutting
+"exactly / at most k groups", ans convex in k              -> Aliens_Trick
+dp[j] = min_i dp[i] + w(i, j), w Monge (quadrangle ineq)   -> Monge_DP
+c[k] = min_{i+j=k} a[i] + b[j], b convex                   -> Min_Plus_Convex
+make the array non-decreasing, min total |change|          -> Slope_Trick
+dp[i][x] = min_y dp[i-1][y] + |x - a_i|                    -> Slope_Trick
+pick so every k in a row has a pick, max sum               -> Deque_Trick
+knapsack, item i has at most c[i] copies                   -> Bounded_Knapsack
+which subset sums are reachable, total <= 1e6              -> Subset_Sum_Bitset
+number of subsets with sum exactly s, for every s          -> Subset_Sum_Count
+count subsets with sum x, n <= 40, big values              -> Meet_In_The_Middle
+count subsets with product >= K                            -> Product_At_Least_K
+non-overlapping jobs {start, end, profit}, max profit      -> Weighted_Job_Scheduling
+pack n <= 20 items into the fewest bins                    -> Bitmask_DP_Elevator_Rides
+count domino tilings of an n x m grid                      -> Broken_Profile_DP
+f[x] = sum of f[y] over submasks y of x                    -> SOS
+count y with y & x == y                                    -> SOS, Dynamic_Submask_Count
+insert / erase masks, online count submasks of q           -> Dynamic_Submask_Count
+h[S] = sum over T in S of f[T] * g[S ^ T]                  -> Subset_Convolution
+f[n] = sum over d | n of f[d], pairs with gcd exactly k    -> DP_Over_Divisors
+permutations built by inserting values into blocks         -> Connected_Component_DP
+zigzag permutations with fixed ends, sum |p[i]-p[i+1]|<=L  -> Connected_Component_DP
+count length-L strings avoiding a set of patterns          -> Aho_Corasick_Automaton
+count length-n strings without the pattern p               -> KMP_Automaton
+expected steps, states with cycles                         -> Gaussian_Elimination_Mod, Modelling_Cards
+random walk on a line E[i] = p E[i-1] + q E[i+1] + 1       -> Thomas_Algorithm
+f falls then rises, best point / time / speed              -> Ternary_Search
+
+# Strings
+all occurrences of p in s                                  -> KMP, Z_Function
+occurrences of many patterns in one text                   -> Aho_Corasick, Suffix_Automaton
+every pattern occurrence as an interval [start, end]       -> Aho_Corasick_Intervals
+patterns added / removed online, count occurrences         -> Aho_Corasick_Dynamic
+for every pair of patterns, is p_i a substring of p_j      -> Aho_All_Pairs
+are two substrings equal, binary search on a length        -> Hashing, Suffix_Array_Queries
+compare s[a..b] with s[c..d] lexicographically             -> Suffix_Array_Queries
+"set s[l..r] to c" mixed with "is s[a..b] == s[c..d]"      -> Hashing_Lazy_Segment_Tree
+s[i] = c updates mixed with "is s[l..r] a palindrome"      -> Hashing_Updates_Reverse
+push / pop characters at both ends, keep the hash          -> Hashing_Dynamic
+find a pattern grid inside a grid                          -> Hashing_2D
+same multiset of values in A[l..r] and B[L..R]             -> Subarray_Hashing
+same SET of values in two prefixes                         -> XOR_Hashing
+number of distinct substrings                              -> Suffix_Automaton, Suffix_Array
+k-th lexicographic substring                               -> Suffix_Automaton, Suffix_Array
+longest repeated substring / longest common substring      -> Suffix_Array, Suffix_Tree
+suffix array over integers / huge alphabet                 -> Suffix_Array_Integers
+distinct substrings of s[l..r], many queries               -> Distinct_Substrings_Range
+DFS over all substrings                                    -> Suffix_Tree
+longest palindromic substring                              -> Manacher
+is s[l..r] a palindrome in O(1)                            -> Manacher
+count distinct palindromic substrings                      -> Palindromic_Tree
+palindromic substrings inside s[l..r]                      -> Palindrome_Range_Queries
+split s into the fewest palindromes / count the ways       -> Palindrome_Factorization
+smallest cyclic shift / rotation                           -> Booth, Lyndon
+smallest period, is s = t^k, period of every prefix        -> String_Period_Tools, KMP
+prefix that is also a suffix                               -> KMP, Z_Function
+substrings uu (some string twice in a row)                 -> Main_Lorentz
+'?' matches any character                                  -> Wildcard_Matching, Bitset_Matching
+'?' pattern matching with text updates t[i] = c            -> Bitset_Matching
+LCS over all rotations of two circular strings             -> Cyclic_LCS
+LCS of a with every substring b[i..j]                      -> All_Substring_LCS
+count stored words with a given prefix                     -> Trie
+count matched characters at every shift, wildcards         -> FFT_Apps, Wildcard_Matching
+
+# Counting & combinatorics
+"how many ways to choose / arrange" mod p, nCr             -> Combinatorics, Formulas
+x_1 + ... + x_k = n, x_i >= 0 (stars and bars)             -> Formulas, Combinatorics
+x_1 + ... + x_k = n with x_i <= U                          -> Stars_and_Bars_with_Upper_Bound
+Catalan, balanced brackets, paths not crossing diagonal    -> Combinatorics, Formulas
+nCr mod p with n up to 1e18 / mod a non-prime              -> Lucas
+sum_{i<=k} C(n, i) mod p, many queries                     -> Binomial_Prefix_Queries
+sum of C(n, i) over i = r (mod k), huge n                  -> Binomial_Sums
+n items into k non-empty groups / permutations k cycles    -> Stirling_Bell
+derangements, set partitions (Bell)                        -> Stirling_Bell, Formulas
+"A stays ahead of B" (ballot)                              -> Stirling_Bell
+ways to write n as an unordered sum (partitions)           -> Partitions
+none / at least one of k conditions                        -> Inclusion_Exclusion
+count x in [1, n] divisible by none of a1..ak              -> Inclusion_Exclusion
+print the expected value as P * Q^-1 mod p                 -> Expected_Value, Modelling_Cards
+E[sum] = sum E[X_i], probability that i before j           -> Modelling_Cards
+count labelled graphs: connected / DAG / forests           -> Graph_Counting
+n vectors in [0, 2^k) whose XOR basis has size r           -> Q_Binomial
+k-dim subspaces / matrices of rank r over F_q              -> Q_Binomial
+count labelled trees with given degrees                    -> Prufer_Code
+count / list integer right triangles a^2 + b^2 = c^2       -> Pythagorean_Triples
+how many permutations can be made from generators          -> Schreier_Sims
+k-th permutation in lexicographic order / rank of p        -> Factoradic, Bit_Tricks
+sum of two permutations (as ranks)                         -> Factoradic
+
+# Number theory & mod
+answer modulo 1e9+7 / 998244353                            -> Mod_Int, Mod_Arithmetic
+a^n mod m, inverse mod a prime                             -> Exponentiation, Mod_Arithmetic
+a huge decimal string mod m                                -> Mod_Arithmetic
+a^b mod m with b a tower / huge exponent (Euler)           -> Knowledge, Euler_Phi
+integer x, y with a*x + b*y = c, inverse mod non-prime     -> Extended_GCD
+count (x, y) with a*x + b*y = c in boxes                   -> LDE_All_Solutions
+one solution of a[0]*x[0] + ... + a[n-1]*x[n-1] = c        -> LDE_N_Vars
+which amounts are payable with unlimited coins             -> LDE_N_Vars_Non_Negative
+x = r_i (mod m_i) for every i                              -> CRT
+all primes up to n, factorise many x <= n                  -> Sieve, Linear_Sieve
+phi / mu / divisor count for every i <= 1e7                -> Linear_Sieve
+prime factors / divisors of one n up to 1e13               -> Divisors_And_Factors
+gcd(i, n) = 1 count, phi(n)                                -> Euler_Phi
+sum floor(n / i), sum n mod i, n up to 1e12                -> Harmonic_Blocks
+sum_{i<=n} phi(i) or mu(i), n up to 1e10                   -> Du_Sieve
+sum of multiplicative f(i), n up to 1e11                   -> Min_25_Sieve, Powerful_Number_Sieve
+number of primes <= n / sum of primes, n up to 1e11        -> Prime_Counting, Min_25_Sieve
+smallest x with a^x = b (mod m)                            -> Discrete_Log
+x^2 = a (mod p), is a a square mod p                       -> Tonelli_Shanks
+x^k = a (mod p), order of a, generator g                   -> Primitive_Root
+sum_{i<n} floor((a*i + b) / m), lattice points under line  -> Floor_Sum
+#i with (a*i + b) mod m in [l, r]                          -> Modular_AP_Tools
+smallest x with l <= a*x mod m <= r                        -> Modular_AP_Tools
+F(n) mod m, n up to 1e18                                   -> Fibonacci, Matrix_Power
+F(n) mod m with n huge, period of Fibonacci                -> Pisano_Period
+sum_{i<=n} i^k for every k <= K / Bernoulli numbers        -> Faulhaber
+sum of 1..n, squares, cubes, geometric series              -> Formulas, Misc_Helpers
+smallest n with exactly k divisors / max divisors <= N     -> Smallest_K_Divisors
+n = a^2 + b^2, lattice points on a circle                  -> Sum_Of_Two_Squares
+min number of squares summing to n                         -> Sum_Of_Two_Squares
+x^2 - D y^2 = 1 in integers                                -> Pell
+closest fraction with denominator <= N                     -> Stern_Brocot
+exact floor(sqrt(n)), cbrt, perfect square test            -> Integer_Roots
+exact p/q answers, compare ratios without doubles          -> Fraction
+millions of % m with m read at runtime: TLE                -> Barrett
+divisible by 7 / 11 / 12 test on a digit string            -> Divisability_Rules
+numbers with 100+ digits, huge factorials                  -> Big_Int
+pairs with gcd exactly d, subsets with gcd 1               -> DP_Over_Divisors, Inclusion_Exclusion
+
+# Polynomials, sequences & linear algebra
+k-th term, n up to 1e18, linear recurrence                 -> Matrix_Power, Berlekamp_Massey
+recurrence unknown: brute the first terms, ask s[k]        -> Berlekamp_Massey
+number of walks of length k in a graph                     -> Matrix_Power
+answer is a polynomial in n: brute d + 1 values            -> Lagrange_Interpolation
+sum_{i<=n} i^k, n up to 1e18                               -> Lagrange_Interpolation, Faulhaber
+polynomial product mod 998244353 / convolution             -> NTT
+polynomial product mod 1e9+7 / any modulus                 -> NTT_Any_Mod, FFT_Apps
+exact integer product, big-number multiply, pair sums      -> FFT, FFT_Apps
+convolution longer than 8e6 terms                          -> NTT_Large, Fast_NTT
+1 / a(x), first n terms of a generating function           -> Poly_Inverse, Poly_Ops
+ln f, e^f, sqrt f, f^k mod x^n, multipoint evaluation      -> Poly_Ops
+c[k] = sum a[i]*b[j] over i ^ j = k / i | j / i & j        -> FWHT
+n linear equations in m unknowns (reals or XOR)            -> Gaussian_Elimination
+solve / rank / det / inverse mod a prime                   -> Gaussian_Elimination_Mod
+determinant mod a composite m                              -> Determinant_Any_Mod
+det(A + t I) for many t, det(x I - A)                      -> Characteristic_Polynomial
+check A * B == C fast                                      -> Freivalds
+maximise c . x subject to A x <= b, x >= 0                 -> Simplex
+a[i] x[i-1] + b[i] x[i] + c[i] x[i+1] = d[i]               -> Thomas_Algorithm
+definite integral, area under a curve                      -> Integration
+f'(x) of a function you can only evaluate                  -> Differentiation
+
+# Games
+"who wins", Nim, sum of games: XOR of Grundy values        -> Impartial_Games, Modelling_Cards
+take 1..k stones / last-take-loses / staircase Nim         -> Nim_Variants
+take from up to k piles, split a pile                      -> Nim_Variants
+g(x) = mex of g over the moves of x                        -> Impartial_Games, MEX
+two piles: take from one or the same from both             -> Wythoff
+positions can repeat, win / lose / draw                    -> Games_On_Graph
+small game, search the tree: max gain - opponent value     -> Alpha_Beta
+"cut an edge, whatever loses its path to root falls"       -> Hackenbush
+Blue cuts only blue edges, Red only red                    -> Partisan_Hackenbush
+win as fast as possible / lose as slowly as possible       -> Remoteness_Suspense
+you move in EVERY component each turn                      -> Remoteness_Suspense
+"whoever empties a pile wins" in a sum of games            -> Super_Win_Lose
+token moves to an unvisited vertex, stuck loses            -> Matching_Game
+
+# Geometry
+cross product, side of a line, point in polygon (integer)  -> Points_And_Polygons
+non-integer lines, segments, angles, polygon cuts          -> Geometry_Lib
+convex hull of integer points                              -> Convex_Hull_2
+convex hull of real points                                 -> Convex_Hull
+points added online, "is q inside the hull so far"         -> Dynamic_Convex_Hull
+many "is q inside the convex polygon" queries              -> Convex_Polygon_Tools
+farthest pair, width of a polygon, Minkowski sum           -> Convex_Polygon_Tools
+closest pair of n points                                   -> Closest_Pair
+max |x1 - x2| + |y1 - y2| over pairs                       -> Max_Manhattan_Distance
+area of the union of n rectangles                          -> Line_Sweep_Rectangles
+do any two of n segments cross or touch                    -> Segment_Intersections
+integer points inside a polygon, A = I + B/2 - 1           -> Pick_And_Lattice, Formulas
+circle-line / circle-circle meet points, tangents          -> Circles
+smallest circle covering all points                        -> Circles
+overlap area of two circles                                -> Circles
+region with a*x + b*y <= c for every constraint            -> Half_Plane_Intersection
+where one guard sees every wall (kernel of a polygon)      -> Half_Plane_Intersection
+which polygon contains each of q points                    -> Point_Location
+peel the convex hull again and again                       -> Onion_Layers
+area from three sides, circumradius, inradius              -> Triangle_Tools, Geometry
+point at distance a from P and b from Q                    -> Triangle_Tools, Circles
+3D distances, line-plane meet, 3D hull volume              -> Geometry_3D
+shoelace area, Euler V - E + F = 2, sphere volume          -> Formulas
+Manhattan to Chebyshev: use (x + y, x - y)                 -> Formulas, Manhattan_MST
+nearest point to (x, y) among many                         -> KD_Tree
+
+# Bits & XOR
+max XOR of a pair / max XOR subarray                       -> Binary_Trie
+count v with x ^ v <= k                                    -> Binary_Trie
+"max of a[i] xor x for l <= i <= r"                        -> Persistent_Trie
+largest XOR of a subset, is x a subset XOR                 -> XOR_Basis
+k-th smallest subset XOR                                   -> XOR_Basis
+largest subset XOR inside a[l..r]                          -> XOR_Basis_Range
+count x in [L, R] with lo <= (x ^ a) <= hi                 -> XOR_Equation
+x_0 ^ ... ^ x_{n-1} = X with 0 <= x_i <= A_i               -> XOR_Equation
+XOR / AND / OR of all numbers in [L, R]                    -> Bit_Tricks, Formulas
+x + y = (x ^ y) + 2(x & y), x & -x lowest bit              -> Formulas, notes/Bits
+next mask with the same popcount                           -> Bit_Tricks
+set / clear / toggle / test bit i, popcount                -> Bits
+__builtin_popcount / clz, a + b via XOR and AND            -> notes/Bits
+all 2^k bit strings changing one bit at a time             -> Gray_Code
+write n in base -2                                         -> Negative_Base
+convert between base 10 and base 2..36                     -> Bases
+
+# Permutations & misc
+count pairs (i<j) with a[i] > a[j]                         -> Inversions
+min adjacent swaps to sort                                 -> Inversions
+after how many shuffles is the deck back                   -> Permutation_Cycles
+apply permutation p k times, k up to 1e18                  -> Permutation_Cycles, Exponentiation
+find q with q applied k times = p                          -> Permutation_Kth_Root
+every k-th person in a circle removed, survivor            -> Josephus
+brute force over every order, n <= 10                      -> All_Permutations
+weekday of a date, days between dates                      -> Dates
+evaluate a formula string with + - * / ^ and brackets      -> Expression_Parsing
+1e7 numbers in or out, cin too slow                        -> Fast_IO
+random numbers, shuffles, random test generator            -> Random
+floor(log_b a), sum of odds / evens in O(1)                -> Misc_Helpers
+C++17 lambda tricks, recursive lambdas                     -> Lambda

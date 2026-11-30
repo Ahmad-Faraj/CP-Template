@@ -1,10 +1,9 @@
-// Use when: sum_{i<=n} f(i), n up to ~1e11, f(ab) = f(a) f(b) for coprime a, b and f(p) a
-//           polynomial of degree <= 3 in p; #primes <= n, sum of primes <= n.
-// Usage: Min_25_Sieve s(n, K, mod);  // K = highest power of p needed, mod = 0: exact
-//        s.pi(v), s.prime_pow_sum(k, v) for v = n / i;  s.multiplicative_sum({c0, c1, ..}, f)
-//        f(p) = c0 + c1 p + ...; f(p, e, pe) returns f(p^e) mod mod (phi: {-1, 1}, pe / p * (p-1))
-// Time: O(n^(3/4) / log n): 1e10 ~0.5 s, 1e11 ~1.5 s
-// Note: the lambda must agree with the polynomial at e = 1.
+// Use when: #primes <= n, sum of primes <= n, or sum_{i<=n} f(i) where f(ab) = f(a) f(b) for
+//           coprime a, b and f(p) is a polynomial in p of degree <= 3 (phi, sigma, d); n <= ~1e11.
+// Usage: Min_25_Sieve s(n, K, mod) (K = top degree, mod = 0: exact); s.pi(v) only for v = n / i
+//        s.multiplicative_sum(c, f): f(p) = c[0] + c[1] p + ..., f(p, e, pe) = f(p^e) mod mod
+//        e.g. phi: c = {-1, 1}, f = pe / p * (p - 1) · Time: 1e10 ~0.5 s, 1e11 ~1.5 s
+// Note: f(p, 1, p) must equal the polynomial at p.
 
 #include <bits/stdc++.h>
 using namespace std;

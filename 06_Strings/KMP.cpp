@@ -1,7 +1,8 @@
-// Use when: all occurrences of p in s, prefix = suffix lengths, periods.
-// Usage: KMP k(p); k.match(s) = 1-based starts; lp[i] = longest proper prefix = suffix of p[0..i]
-//        count()[len] = occurrences of the length-len prefix in p; countInAnother(t)[len - 1] in t
-//        nol[i] after build_non_overlapping(): lp with 2 len <= i + 1
+// Use when: all occurrences of p in s (CSES 1753), lengths where p's prefix = its suffix, periods,
+//           how often each prefix of p occurs in p or in another string t.
+// Usage: KMP k(p); k.match(s) = 1-based starts; k.lp[i] = longest prefix of p[0..i] that is also
+//        its suffix (shorter than i + 1); k.count()[len] in p; k.countInAnother(t)[len - 1] in t
+//        k.nol[i] = same as lp[i] but the two copies may not overlap; call build_non_overlapping()
 // Note: non-empty p, no '\0' (and no '#' for countInAnother).
 
 #include <bits/stdc++.h>

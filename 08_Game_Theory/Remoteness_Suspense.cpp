@@ -1,8 +1,9 @@
-// Use when: "win as fast as possible / lose as slowly as possible" (remoteness), the reverse
-//   (suspense), or sums where you move in EVERY component: game ends when ANY component ends ->
-//   mover wins iff min remoteness is odd; ends when ALL end -> mover wins iff max suspense is odd.
-// Usage: g.add_move(u, v); g.remoteness(u); g.suspense(u); g.is_winning(u) · 0-based
-// Note: DAG only. Recursive, depth up to the longest path: big stack for long chains.
+// Use when: k games at once and each turn you move in EVERY one (stuck = lose). All stop when ANY
+//           stops -> mover wins iff min remoteness(u_i) is odd; play goes on until ALL stop ->
+//           mover wins iff max suspense(u_i) is odd.
+// Usage: 0-based; remoteness(u) = game length when the winner hurries and the loser stalls,
+//        suspense(u) = when the winner stalls and the loser hurries
+// Note: DAG only. Recursive, depth up to the longest path.
 
 #include <bits/stdc++.h>
 using namespace std;

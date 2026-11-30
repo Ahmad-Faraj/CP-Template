@@ -1,5 +1,5 @@
 // Use when: set / clear / toggle / test bit i, popcount.
-// Usage: m = set_bit(m, i); check_bit(m, i); count_bits(m); count_zero_bits(m) (over 32 / 64)
+// Usage: helpers return the new mask: m = set_bit(m, i); count_zero_bits counts in all 32 / 64 bits
 // Note: bit i >= 31 needs a long long mask.
 
 #include <bits/stdc++.h>

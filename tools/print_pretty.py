@@ -635,22 +635,140 @@ def draw_toc(c, pages, team, offset, total):
         c.showPage()
 
 
+# ---------- keyword index (tools/keyword_index.txt: "# Topic" / "phrase -> Stem, Stem2") ---------
+IFS, ILEAD = 6.7, 7.7
+
+
+def index_entries(known):
+    f = ROOT / "tools" / "keyword_index.txt"
+    if not f.exists():
+        return []
+    out = []
+    for raw in f.read_text().splitlines():
+        line = raw.strip()
+        if not line or line.startswith("//"):
+            continue
+        if line.startswith("#"):
+            out.append(("topic", line.lstrip("#").strip(), []))
+        elif "->" in line:
+            phrase, targets = line.rsplit("->", 1)
+            stems = [t.strip() for t in targets.split(",") if t.strip() in known]
+            if stems:
+                out.append(("entry", phrase.strip(), stems))
+    return out
+
+
+def index_layout(entries):
+    cw = (W - 2 * M - 2 * GAP) / 3
+    tw = cw * 0.38
+    pages, cols, y = [], [], None
+    first_top = TOP - 34
+
+    def new_col():
+        nonlocal y
+        if not pages or len(pages[-1]) == 3:
+            pages.append([])
+        pages[-1].append([])
+        y = first_top if len(pages) == 1 else TOP - 4
+
+    new_col()
+    for kind, text, stems in entries:
+        if kind == "topic":
+            h, lines = 15, []
+        else:
+            lines = wrap(text, "Sans", IFS, cw - tw - 6)
+            h = max(len(lines), len(stems)) * ILEAD + 1.5
+        if y - h < BOT + 4 or (kind == "topic" and y - h - 3 * ILEAD < BOT):
+            new_col()
+        pages[-1][-1].append((kind, text, stems, lines, y))
+        y -= h
+    return pages
+
+
+def draw_index(c, pages, team, first_no, total, where):
+    cw = (W - 2 * M - 2 * GAP) / 3
+    tw = cw * 0.38
+    for pi, cols in enumerate(pages):
+        draw_header(c, first_no + pi, total, "Keyword Index", team)
+        if pi == 0:
+            c.bookmarkPage("kindex")
+            c.addOutlineEntry("Keyword Index", "kindex", level=0)
+            c.setFillColor(BLUE)
+            c.setFont("SansB", 15)
+            c.drawString(M, TOP - 16, "Keyword Index")
+            c.setFillColor(GREYT)
+            c.setFont("Sans", 7.5)
+            c.drawString(M + 130, TOP - 16, "What the statement says  ->  template and page "
+                         "(click to jump). Notes pages are in section 11.")
+        for ci, col in enumerate(cols):
+            x = M + ci * (cw + GAP)
+            for kind, text, stems, lines, y in col:
+                if kind == "topic":
+                    c.setFillColor(BLUE)
+                    c.roundRect(x - 2, y - 11, cw + 4, 11, 2, stroke=0, fill=1)
+                    c.setFillColor(Color(1, 1, 1))
+                    c.setFont("SansB", 8)
+                    c.drawString(x + 2, y - 8.3, text)
+                    continue
+                ty = y - IFS - 0.5
+                c.setFillColor(INK)
+                c.setFont("Sans", IFS)
+                for i, ln in enumerate(lines):
+                    c.drawString(x, ty - i * ILEAD, ln)
+                for i, st in enumerate(stems):
+                    pg, key = where[st]
+                    yy = ty - i * ILEAD
+                    c.setFillColor(BLUE)
+                    name = st.replace("notes/", "").replace("_", " ")
+                    fs = IFS - 0.3
+                    while pdfmetrics.stringWidth(name, "SansB", fs) > tw - 14 and fs > 4.9:
+                        fs -= 0.1
+                    while pdfmetrics.stringWidth(name, "SansB", fs) > tw - 14 and len(name) > 4:
+                        name = name[:-2] + "…"
+                    c.setFont("SansB", fs)
+                    c.drawString(x + cw - tw, yy, name)
+                    c.setFillColor(INK)
+                    c.setFont("Sans", IFS)
+                    c.drawRightString(x + cw, yy, str(pg))
+                    c.linkRect("", key, (x + cw - tw, yy - 2, x + cw, yy + 7), relative=0)
+                c.setStrokeColor(Color(0.90, 0.91, 0.93))
+                c.setLineWidth(0.4)
+                hgt = max(len(lines), len(stems)) * ILEAD + 1.5
+                c.line(x, y - hgt + 0.6, x + cw, y - hgt + 0.6)
+        c.showPage()
+
+
 def main():
     args = sys.argv[1:]
     out = Path(args[args.index("-o") + 1]) if "-o" in args else ROOT / "notebook.pdf"
     team = args[args.index("--team") + 1] if "--team" in args else "CP-Template"
-    pages, toc = layout(sources("--examples" in args), readme_status())
+    files = sources("--examples" in args)
+    pages, toc = layout(files, readme_status())
+    last = max((r[1] for r in toc if r[0] == "section"), key=int, default="0")
+    notes_keys = ({r[4] for r in toc if r[0] == "title" and r[4].startswith(f"t{last}_")}
+                  if files and files[-1][0] == "11_Notes" else set())
     tpages = toc_layout(toc, 0)
-    total = len(tpages) + len(pages)
+    titles = {}
+    for r in toc:  # plain stem = template (.cpp wins); "notes/Stem" = the notes page
+        if r[0] == "title":
+            titles.setdefault(r[2], (r[3], r[4]))
+            if r[4] in notes_keys:
+                titles["notes/" + r[2]] = (r[3], r[4])
+    ipages = index_layout(index_entries(titles))
+    front = len(tpages) + len(ipages)
+    total = front + len(pages)
+    where = {st: (pg + front + 1, key) for st, (pg, key) in titles.items()}
     c = canvas.Canvas(str(out), pagesize=(W, H))
     c.setTitle(f"{team} - Team Notebook")
     c.showOutline()
-    draw_toc(c, tpages, team, len(tpages), total)
+    draw_toc(c, tpages, team, front, total)
+    if ipages:
+        draw_index(c, ipages, team, len(tpages) + 1, total, where)
     for i, p in enumerate(pages):
-        draw_page(c, p, team, len(tpages) + i + 1, total)
+        draw_page(c, p, team, front + i + 1, total)
         c.showPage()
     c.save()
-    print(f"{out}: {total} pages ({len(tpages)} contents), {sum(1 for t in toc if t[0] == 'title')} files")
+    print(f"{out}: {total} pages ({len(tpages)} contents, {len(ipages)} index), {sum(1 for t in toc if t[0] == 'title')} files")
 
 
 if __name__ == "__main__":

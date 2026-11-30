@@ -1,9 +1,9 @@
-// Use when: "exactly / at most k groups", ans(k+1) - ans(k) >= ans(k) - ans(k-1), and without the
-// k-limit the DP loses a dimension (IOI 2016 Aliens).
-// Usage: ll ans = aliens_trick(k, lo, hi, f);   // exactly k; lo = 0 gives at most k
-//        f(lambda) = {min of cost + lambda * cnt, the SMALLEST cnt among optimal solutions}
-//        lo / hi = -/+ the max gain of one more item (e.g. +-1e12); needs f(hi).second <= k
-// Note: maximize: negate costs and the answer. Integer costs only.
+// Use when: min cost with exactly k groups, ans(k+1) - ans(k) >= ans(k) - ans(k-1), and the DP
+//           without the k limit is fast (IOI 2016 Aliens).
+// Usage: aliens_trick(k, lo, hi, f); f(c) = your DP with no k limit where each group costs c more,
+//        returns {best total, SMALLEST group count among best}. lo = 0 -> at most k groups;
+//        lo / hi = -/+ max gain of one more group (e.g. +-1e12), f(hi) must use <= k groups
+// Note: integer costs only. Maximize: negate costs and the answer.
 
 #include <bits/stdc++.h>
 using namespace std;

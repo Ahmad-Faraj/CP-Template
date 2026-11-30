@@ -1,7 +1,8 @@
-// Use when: range add, and "after each step b[i] += a[i]" then sum of b[l..r], or the largest
-//           value a[i] ever had; sum over all subarrays [x, y] inside [l, r] (sweep y, tick()).
-// Usage: Segment_Tree_Historic st(n); st.tick();  // hist[i] += a[i]; hist_sum, hist_max
-// Indexing: 1-based [l, r] · Note: hist_sum ~ ticks * value: watch ll overflow.
+// Use when: range add on a[], plus questions about a's PAST values: tick() does hist[i] += a[i]
+//           for all i (sum with hist_sum), hist_max(l, r) = largest a[i] ever. Classic: sum of
+//           f(x..y) over subarrays inside [l, r]: sweep y, a[x] = f(x..y), tick(); at y = r
+//           read hist_sum(l, r).
+// Usage: Segment_Tree_Historic st(a) · 1-based [l, r] · Note: hist_sum ~ ticks * value: overflow
 
 #include <bits/stdc++.h>
 using namespace std;

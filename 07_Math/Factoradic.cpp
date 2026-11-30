@@ -1,8 +1,8 @@
-// Use when: k-th permutation in lexicographic order, rank of p, p advanced by k, n up to 2e5
-//           (CF 501D: sum of two permutations).
-// Usage: digits d[i] = #unused values < p[i], rank = sum d[i] (n-1-i)!;  kth_perm(n, k);
-//        advance(p, k);  add_digits(a, b) = digits of (rank a + rank b) mod n!
-// Note: permutations of 0..n-1, rank 0 = 0 1 .. n-1. digits_to_number / rank overflow for n > 20.
+// Use when: k-th permutation in lexicographic order, rank of p, the permutation k steps after p,
+//           n up to 2e5; sum of two permutations (CF 501D).
+// Usage: Factoradic F; F.kth_perm(n, k) (k 0-based); F.advance(p, k) (wraps mod n!); F.rank(p)
+//        CF 501D: F.digits_to_perm(F.add_digits(F.perm_to_digits(p), F.perm_to_digits(q)))
+// Note: permutations of 0..n-1, rank 0 = 0 1 .. n-1. rank / digits_to_number overflow for n > 20.
 
 #include <bits/stdc++.h>
 using namespace std;

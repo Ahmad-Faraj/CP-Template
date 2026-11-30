@@ -1,10 +1,8 @@
-// Use when: every edge on at most one cycle: distance queries, "number of simple u-v paths"
-//           (= 2^cycles_on_path), DP over cycles
-// Usage: C.add_edge(u, v, w = 1); C.build();       // C.ok = false if not a cactus
-//        C.dist(u, v) (-1 = disconnected); C.cycles_on_path(u, v); C.is_vertex_cactus()
-//        C.cycles[c] in cycle order, [0] = top; tree node of cycle c = n + 1 + c; C.par, C.dep
-//        1-based vertices, 0-based cycles
-// Note: weights >= 0.
+// Use when: every edge on at most one cycle: u-v distance, "number of simple u-v paths"
+//           (= 2^cycles_on_path(u, v)), DP over cycles.
+// Usage: C.build() after all edges (C.ok = false: not a cactus); dist / cycles_on_path = -1 if
+//        disconnected; C.cycles[c] = cycle c in order, [0] = top; in C.par / C.dep cycle c is
+//        node n + 1 + c · 1-based vertices, 0-based cycles · Note: weights >= 0.
 
 #include <bits/stdc++.h>
 using namespace std;

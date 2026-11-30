@@ -1,8 +1,8 @@
 // Use when: DP over typed characters that must avoid / contain patterns (count length-L strings
 // with no pattern inside), matrix power on states.
-// Usage: AhoCorasickAutomaton ac(patterns); s = ac.go(s, ch) (state 0 = empty);
-//        ac.cnt[s] = patterns ending at s · or insert(p, idx) each, then build() once
-// Note: 'a'..'z' (EDIT K / BASE). order = BFS order (link[v] before v): sum along link in reverse.
+// Usage: AhoCorasickAutomaton ac(patterns); s = ac.go(s, ch), start s = 0; ac.cnt[s] = #patterns
+//        that end at the last typed char · or insert(p, idx) each, then build() once
+// Note: 'a'..'z' (EDIT K / BASE).
 
 #include <bits/stdc++.h>
 using namespace std;

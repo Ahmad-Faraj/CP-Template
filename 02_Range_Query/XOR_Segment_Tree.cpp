@@ -1,7 +1,7 @@
-// Use when: view b[i] = a[i ^ x]: "swap / reverse every block of size 2^j" (CF 1401F);
-//           Segment_Tree_Value_Xor: "a[i] ^= x on [l, r]" + range sum (CF 242E).
-// Usage: XOR_Segment_Tree t(k, a);  // a.size() == 2^k; t.xor_index(x); t.sum(l, r) · 0-based
-//        Segment_Tree_Value_Xor v(a, B); v.apply_xor(l, r, x);  // values < 2^B
+// Use when: array of size 2^k, "swap / reverse every block of size 2^j" + point set + range sum
+//           (CF 1401F); Segment_Tree_Value_Xor: "a[i] ^= x for i in [l, r]" + range sum (CF 242E).
+// Usage: XOR_Segment_Tree t(k, a); xor_index(x) turns the array into a[i ^ x] · 0-based [l, r]
+//        Segment_Tree_Value_Xor v(a, B);  // every value < 2^B
 
 #include <bits/stdc++.h>
 using namespace std;

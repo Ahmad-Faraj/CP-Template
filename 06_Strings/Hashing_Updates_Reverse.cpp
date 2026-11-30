@@ -1,6 +1,5 @@
-// Use when: updates s[i] = c mixed with "is s[l..r] a palindrome" / substring equality.
-// Usage: Hashing_Updates_Reverse H(s); update(i, c); is_palindrome(l, r); equal(l1, r1, l2, r2)
-//        rev_hash(l, r) compares with get_hash · 0-based [l, r]
+// Use when: "set s[i] = c" mixed with "is s[l..r] a palindrome" or "is s[a..b] == s[c..d]".
+// Usage: Hashing_Updates_Reverse H(s); rev_hash(l, r) = hash of s[l..r] reversed · 0-based [l, r]
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,9 +1,9 @@
-// Use when: a structure built once from a list (sorted array, Aho-Corasick, hull) but items
-//           arrive between queries, and ans(all) = combine of ans(each group) (count / sum / min).
-// Usage: struct S { vector<ll> v; S() {}
-//            S(const vector<ll> &items) : v(items) { sort(v.begin(), v.end()); } };
-//        Static_To_Dynamic<ll, S> d; d.insert(x); d.for_each([&](const S &s) { ... });
-// Time: total O(build(n) log n) | a query visits <= log n groups
+// Use when: a build-once structure (sorted array, Aho-Corasick, hull) but items are inserted
+//           between queries, and the answer over all items = sum / min / count over the answers
+//           of separate groups. Inserts only.
+// Usage: S(const vector<T> &) builds a group, S() = empty; Static_To_Dynamic<T, S> d; d.insert(x);
+//        d.for_each([&](const S &s) { ans += ...; });  // visits <= log n groups
+// Time: every item is rebuilt O(log n) times: total O(build(n) log n)
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -1,7 +1,7 @@
 // Use when: count / k-th / max over the vertices u reaches using edges <= w, "minimise the
 //           largest edge on a path u..v", offline "after the roads with cost <= w are built".
 // Usage: Kruskal_Reconstruction_Tree krt(n, edges);   // edges: {w, u, v}
-//        int x = krt.component(u, w);  // vertices = krt.leaf_order[lo[x] .. hi[x] - 1]
+//        int x = krt.component(u, w);  // all u reaches with edges <= w: krt.vertices(x)
 //        krt.max_edge(u, v);           // LLONG_MAX if disconnected · vertices 1..n
 // Note: for "edges >= w" pass {-w, u, v} and negate the answers.
 

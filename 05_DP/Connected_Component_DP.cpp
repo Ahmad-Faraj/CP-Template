@@ -1,10 +1,9 @@
-// Use when: count permutations by inserting values in sorted order into separate blocks:
-// zigzag with fixed ends (CEOI 2016 Kangaroo), sum |p[i] - p[i+1]| <= L, n <= ~2000.
-// Usage: Connected_Component_DP cc(n, X, mod);   // dp[j blocks][x], x in [0, X), dp[0][0] = 1
-//        cc.step([&](ll j, ll x, auto go) {...}); // go(new_j, new_x, ways) adds dp[j][x] * ways
-//        new block go(j+1, x, j+1), glue to an end go(j, x, 2j), merge two go(j-1, x, j-1)
-//        cc.get(1, x) = full arrangements; worked example: kangaroo(n, s, t, mod)
-// Note: first / last position fixed: subtract the gaps left / right of it (see kangaroo).
+// Use when: count permutations by placing 1..n in order into blocks that later join: zigzag
+//           with fixed ends (CEOI 2016 Kangaroo), sum |p[i] - p[i+1]| <= L; n <= ~2000.
+// Usage: cc(n, X, mod); per value cc.step([&](ll j, ll x, auto go) {...}); answer cc.get(1, x)
+//        j = blocks, x < X your state; go(j2, x2, w): dp[j2][x2] += dp[j][x] * w. New block
+//        go(j+1, x, j+1), stick to a block end go(j, x, 2j), join two go(j-1, x, j-1).
+// Note: fixed first / last element: fewer free ends, see kangaroo(n, s, t, mod).
 
 #include <bits/stdc++.h>
 using namespace std;

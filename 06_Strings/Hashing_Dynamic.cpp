@@ -1,5 +1,5 @@
 // Use when: hash a string while pushing / popping at both ends (deque window, build char by char).
-// Usage: Dynamic_Hashing h("abc"); push_front / push_back / pop_*; get_Hash(); merge(a, b)
+// Usage: Dynamic_Hashing h("abc"); h.get_Hash() = pair to compare; merge(a, b) = hash of a + b
 // Note: 'a'..'z' only. Fixed bases (31, 313): can be hacked.
 
 #include <bits/stdc++.h>
