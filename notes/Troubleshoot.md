@@ -7,6 +7,13 @@
 - Anything overflow? `1 << k` is still 32-bit: write `1LL << k`. Product of two values near 1e9 needs `% mod` before the next multiply.
 - Submit the right file, right problem, right language.
 
+## Interactive problems
+- Flush after every query: `cout << "? " << x << endl;` (`endl` flushes; with `#define endl '\n'` add `cout.flush()`).
+- Read the judge's reply before the next query; `-1` from the judge means exit at once (else you get WA, not TLE).
+- Count queries: binary search on [1, 1e9] needs 30 queries, on 1e18 needs 60. Fits the limit?
+- No `fast_io` freopen to files, and never wait for more input after printing the answer `! ...`.
+- Test locally by writing a tiny judge that answers from a hidden value.
+
 ## Wrong answer
 - Print your answer and debug output (to `cerr`); remove debug before submit.
 - Multi-test: clearing all globals, vectors, adjacency lists, counters between test cases?
