@@ -3,7 +3,10 @@
 //   - repeat until success with probability p: expected tries = 1 / p
 //   - collect all n coupons, each draw uniform: expected draws = n (1 + 1/2 + ... + 1/n)
 //   - sums 1 + r + ... + r^(n-1) (geo_sum, n up to 1e18) or 1 + r + r^2 + ... (geo_inf)
+//   - random walk on a line, n up to 1e6: E[i] = 1 + p E[i-1] + q E[i+1] (Gauss is O(n^3))
+//     -> a[i] E[i-1] + b[i] E[i] + c[i] E[i+1] = d[i]: tridiag (mod p) or tridiag_real
 // Note: mod must be PRIME; the inverse of 0 returns 0.
+// Note: tridiag: all of size n, a[0] and c[n-1] ignored; {} if a pivot is 0 (use Gaussian).
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -50,4 +53,40 @@ struct Expected_Value {
         for (ll i = 1; i <= n; i++) h = (h + inv(i)) % mod;
         return mul(n, h);
     }
+
+    // a[i] x[i-1] + b[i] x[i] + c[i] x[i+1] = d[i] for i in [0, n), mod p, O(n log p)
+    vector<ll> tridiag(vector<ll> a, vector<ll> b, vector<ll> c, vector<ll> d) const {
+        int n = b.size();
+        if (n == 0) return {};
+        for (int i = 0; i < n; i++)
+            a[i] = norm(a[i]), b[i] = norm(b[i]), c[i] = norm(c[i]), d[i] = norm(d[i]);
+        a[0] = c[n - 1] = 0;
+        for (int i = 1; i < n; i++) { // eliminate a[i] with row i - 1
+            if (!b[i - 1]) return {};
+            ll m = mul(a[i], inv(b[i - 1]));
+            b[i] = norm(b[i] - mul(m, c[i - 1])), d[i] = norm(d[i] - mul(m, d[i - 1]));
+        }
+        if (!b[n - 1]) return {};
+        vector<ll> x(n);
+        for (int i = n - 1; i >= 0; i--)
+            x[i] = mul(d[i] - (i + 1 < n ? mul(c[i], x[i + 1]) : 0), inv(b[i]));
+        return x;
+    }
 };
+
+// same system over reals; stable when |b[i]| >= |a[i]| + |c[i]| (true for random walks)
+vector<long double> tridiag_real(vector<long double> a, vector<long double> b,
+                                 vector<long double> c, vector<long double> d) {
+    int n = b.size();
+    if (n == 0) return {};
+    a[0] = c[n - 1] = 0;
+    for (int i = 1; i < n; i++) {
+        if (fabsl(b[i - 1]) < 1e-18L) return {};
+        long double m = a[i] / b[i - 1];
+        b[i] -= m * c[i - 1], d[i] -= m * d[i - 1];
+    }
+    if (fabsl(b[n - 1]) < 1e-18L) return {};
+    vector<long double> x(n);
+    for (int i = n - 1; i >= 0; i--) x[i] = (d[i] - (i + 1 < n ? c[i] * x[i + 1] : 0)) / b[i];
+    return x;
+}

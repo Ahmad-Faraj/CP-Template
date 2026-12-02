@@ -289,6 +289,7 @@ count stored words with a given prefix                     -> Trie
 count matched characters at every shift, wildcards         -> FFT_Apps, Wildcard_Matching
 
 # Counting & combinatorics
+random walk on a line, E[i] uses E[i-1] and E[i+1], n 1e6  -> Expected_Value
 "how many ways to choose / arrange" mod p, nCr             -> Combinatorics, Formulas
 x_1 + ... + x_k = n, x_i >= 0 (stars and bars)             -> Formulas, Combinatorics
 x_1 + ... + x_k = n with x_i <= U                          -> Stars_and_Bars_with_Upper_Bound
