@@ -7,6 +7,8 @@ usage: uv run --with reportlab --with pygments --with matplotlib python tools/pr
   A4 landscape, two columns, DejaVu Sans Mono 7pt. $...$ in headers and notes is typeset maths. The repeated `#include <bits/stdc++.h>` /
   `using namespace std;` lines are left out (every file assumes them). Each title shows its README
   status (verified / tested) and the 6-character hash used by `tools/print.py --hash`.
+  Inside each section the core templates (tools/core.txt, starred) come first, then an "Extras"
+  sub-header and the rest.
 """
 import hashlib
 import re
@@ -74,6 +76,16 @@ def code_hash(text):
 
 
 GOLD = Color(0.85, 0.60, 0.02)
+SUB_BG = Color(0.88, 0.965, 0.98)    # "Extras" sub-header band: light cyan
+SUB_INK = Color(0.0, 0.47, 0.56)
+SUB_TXT = Color(0.20, 0.42, 0.48)
+WHAT_C = Color(0.36, 0.40, 0.45)     # header label colours (text stays INK; Note text stays TRAP)
+USAGE_C = Color(0.0, 0.45, 0.50)
+TIME_C = Color(0.62, 0.36, 0.0)
+IDX_C = Color(0.48, 0.18, 0.56)
+LABEL_C = {"What": WHAT_C, "Use when": BLUE, "Usage": USAGE_C, "Example": USAGE_C,
+           "Time": TIME_C, "Memory": TIME_C, "Indexing": IDX_C, "Note": TRAP,
+           "Handles": WHAT_C, "Not": WHAT_C}
 
 
 def core_set():
@@ -201,7 +213,10 @@ def split_header(text):
     return lines[:i], "\n".join(lines[i:])
 
 
-def header_card(hlines, stem):
+EXTRA_KEEP = {"Use when", "Usage", "Note"}  # Extras cards show only these fields
+
+
+def header_card(hlines, stem, extra=False):
     """Parse '// Label: text' blocks -> card lines. Usage keeps its line breaks in monospace."""
     fields = []
     for k, raw in enumerate(hlines):
@@ -224,6 +239,8 @@ def header_card(hlines, stem):
             fields[-1][1].append(body)
         else:
             fields.append(["", [body.strip()]])
+    if extra:
+        fields = [f for f in fields if f[0] in EXTRA_KEEP]
     width = COL_W - 2 * PAD - LABW
     out = []
     for label, parts in fields:
@@ -486,7 +503,34 @@ def line_h(kind, line, lead):
     return lead + a + b
 
 
-def draw_segs(c, tx, ty, segs):
+CHIPS = [  # (pattern, colour): auto-highlighted in header cards
+    (re.compile(r"\b[01]-(?:based|indexed)\b|\[l, r[)\]]|\bEXCLUSIVE\b|\bexclusive\b"), IDX_C),
+    (re.compile(r"(?<![A-Za-z_])O\((?:[^()]|\([^()]*\))*\)"), TIME_C),
+]
+
+
+def draw_chipped(c, tx, ty, text, colour, font, size):
+    """drawString, but indexing / complexity tokens get a tinted chip and their own colour."""
+    marks = sorted((m.start(), m.end(), col) for rx, col in CHIPS for m in rx.finditer(text))
+    pos = 0
+    for a, b, col in marks:
+        if a < pos:
+            continue
+        c.setFillColor(colour)
+        c.drawString(tx, ty, text[pos:a])
+        tx += pdfmetrics.stringWidth(text[pos:a], font, size)
+        w = pdfmetrics.stringWidth(text[a:b], font, size)
+        c.setFillColor(Color(col.red, col.green, col.blue, alpha=0.16))
+        c.roundRect(tx - 1.2, ty - 2, w + 2.4, size + 2.4, 1.8, stroke=0, fill=1)
+        c.setFillColor(col)
+        c.drawString(tx, ty, text[a:b])
+        tx += w
+        pos = b
+    c.setFillColor(colour)
+    c.drawString(tx, ty, text[pos:])
+
+
+def draw_segs(c, tx, ty, segs, chips=False):
     for seg in segs:
         text, colour, font, size = seg[:4]
         if font == "MATH":
@@ -499,7 +543,10 @@ def draw_segs(c, tx, ty, segs):
             text, font = tex(text), "Sans"
         c.setFillColor(colour)
         c.setFont(font, size)
-        c.drawString(tx, ty, text)
+        if chips:
+            draw_chipped(c, tx, ty, text, colour, font, size)
+        else:
+            c.drawString(tx, ty, text)
         tx += pdfmetrics.stringWidth(text, font, size)
     return tx
 
@@ -573,16 +620,20 @@ def md_card(text):
     return out
 
 
+def is_extra(f):
+    return bool(CORE) and f.suffix == ".cpp" and f.stem not in CORE
+
+
 def sources(with_examples):
     files = []
-    for d in sorted(ROOT.glob("[0-9][0-9]_*")):
-        files += [(d.name, f) for f in sorted(d.glob("*.cpp"))]
+    for d in sorted(ROOT.glob("[0-9][0-9]_*")):  # per section: core (starred) first, then extras
+        files += [(d.name, f) for f in sorted(d.glob("*.cpp"), key=lambda f: (is_extra(f), f.stem))]
     if with_examples:
         for d in sorted((ROOT / "examples").glob("[0-9][0-9]_*")):
             files += [("examples/" + d.name, f) for f in sorted(d.glob("*.cpp"))]
     notes = ROOT / "notes"
-    order = ["Formulas", "Modelling_Cards", "Combinatorics", "Stars_and_Bars_with_Upper_Bound",
-             "Bits", "Divisability_Rules", "Geometry", "Subarray_Hashing", "FFT_Apps", "Fast_NTT",
+    order = ["Troubleshoot", "Formulas", "Modelling_Cards", "Combinatorics",
+             "Stars_and_Bars_with_Upper_Bound", "Bits", "Divisability_Rules", "Geometry", "Subarray_Hashing", "FFT_Apps", "Fast_NTT",
              "Knowledge", "Lambda"]
     mds = sorted(notes.glob("*.md"), key=lambda f: (order.index(f.stem) if f.stem in order else 99,
                                                       f.stem))
@@ -608,13 +659,21 @@ def layout(files, status):
         else:
             new_page(page["section"])
 
-    sec_no, sub_no, section = 0, 0, None
+    sec_no, sub_no, section, extras_open = 0, 0, None, False
     for sec, f in files:
         if sec != section:
-            section, sec_no, sub_no = sec, sec_no + 1, 0
+            section, sec_no, sub_no, extras_open = sec, sec_no + 1, 0, False
             new_page(pretty(sec))
             page["items"].append(("section", col, y, f"{sec_no}", pretty(sec)))
             toc.append(("section", f"{sec_no}", pretty(sec), len(pages) - 1, f"s{sec_no}", ""))
+            y -= 26
+        if not extras_open and is_extra(f) and not sec.startswith("examples/"):
+            extras_open = True
+            if y - 14 - 60 < BOT:
+                next_col()
+            n_extra = sum(1 for s2, f2 in files if s2 == sec and is_extra(f2))
+            page["items"].append(("sub", col, y, f"x{sec_no}", "Extras", n_extra))
+            toc.append(("sub", "", "Extras", len(pages) - 1, f"x{sec_no}", ""))
             y -= 26
         sub_no += 1
         text = f.read_text()
@@ -622,7 +681,7 @@ def layout(files, status):
             blocks = [("card", md_card(text), CLEAD)]
         else:
             hl, body = split_header(text)
-            blocks = [("card", header_card(hl, f.stem), CLEAD), ("box", code_lines(body), LEAD)]
+            blocks = [("card", header_card(hl, f.stem, is_extra(f)), CLEAD), ("box", code_lines(body), LEAD)]
         blocks = [b for b in blocks if b[1]]
         first_h = min(len(blocks[0][1]), 8) * blocks[0][2] if blocks else 0
         if y - 16 - first_h - 2 * PAD < BOT:
@@ -687,6 +746,22 @@ def draw_page(c, page, team, n, total):
             c.setStrokeColor(BLUE)
             c.setLineWidth(1.2)
             c.line(x, y - 19, x + COL_W, y - 19)
+        elif kind == "sub":  # grey band: "EXTRAS  Range Query" ... "n more · less likely at ACPC"
+            _, _, _, key, name, n_extra = it
+            c.bookmarkPage(key, fit="XYZ", top=y + 4)
+            c.addOutlineEntry(f"{name}  ({page['section']})", key, level=1)
+            c.setFillColor(SUB_BG)
+            c.roundRect(x, y - 18, COL_W, 17, 4, stroke=0, fill=1)
+            c.setFillColor(SUB_INK)
+            c.roundRect(x, y - 18, 2.5, 17, 1.2, stroke=0, fill=1)
+            c.setFont("SansB", 8.5)
+            c.drawString(x + 10, y - 12.5, " ".join(name.upper()))
+            tx = x + 16 + pdfmetrics.stringWidth(" ".join(name.upper()), "SansB", 8.5)
+            c.setFillColor(SUB_TXT)
+            c.setFont("Sans", 8.5)
+            c.drawString(tx, y - 12.5, page["section"])
+            c.setFont("Sans", 7)
+            c.drawRightString(x + COL_W - 6, y - 12, f"{n_extra} more · less likely at ACPC")
         elif kind == "title":
             _, _, _, num, name, st, h, key = it
             c.bookmarkPage(key, fit="XYZ", top=y + 4)
@@ -727,10 +802,10 @@ def draw_page(c, page, team, n, total):
                 up, down = card_extra(ln)
                 ty = top - CFS - up
                 if label:
-                    c.setFillColor(TRAP if label == "Note" else BLUE)
+                    c.setFillColor(LABEL_C.get(label, BLUE))
                     c.setFont("SansB", 7)
                     c.drawString(x + PAD + 2, ty, label)
-                draw_segs(c, x + PAD + 2 + xoff, ty, segs)
+                draw_segs(c, x + PAD + 2 + xoff, ty, segs, chips=True)
                 top -= CLEAD + up + down
         else:
             _, _, _, chunk, cont_top, cont_bot = it
@@ -795,6 +870,9 @@ def draw_toc(c, pages, team, offset, total):
             c.setFillColor(GOLD)
             c.drawString(M + 260, TOP - 34, "★ = core: most likely at ACPC, find these first. "
                          "Keyword Index starts with \"Pick this first\".")
+            c.setFillColor(GREYT)
+            c.drawString(M + 260, TOP - 44, "Each section lists its core templates first, then "
+                         "its Extras (less likely at ACPC).")
         y0 = TOP - 60
         for ci, col in enumerate(cols):
             x = M + ci * (cw + GAP)
@@ -811,14 +889,22 @@ def draw_toc(c, pages, team, offset, total):
                     c.drawRightString(x + cw - 2, y, str(pno))
                     c.linkRect("", key, (x, y - 3, x + cw, y + 8), relative=0)
                     y -= 12
+                elif kind == "sub":
+                    c.setFillColor(SUB_BG)
+                    c.roundRect(x - 2, y - 2.5, cw + 4, 9, 2, stroke=0, fill=1)
+                    c.setFillColor(SUB_INK)
+                    c.setFont("SansB", 6.5)
+                    c.drawString(x + 2, y, " ".join(name.upper()))
+                    c.linkRect("", key, (x, y - 2, x + cw, y + 7), relative=0)
+                    y -= 9.2
                 else:
                     c.setFont("Sans", 7.2)
                     c.setFillColor(GREYT)
                     c.drawString(x, y, num)
                     c.setFillColor(INK)
                     label = name.replace("_", " ")
-                    c.drawString(x + 22, y, label)
-                    lw = pdfmetrics.stringWidth(label, "Sans", 7.2)
+                    c.drawString(x + 25, y, label)
+                    lw = pdfmetrics.stringWidth(label, "Sans", 7.2) + 3  # room for 2-digit section numbers
                     if name in CORE:
                         c.setFillColor(GOLD)
                         c.setFont("SansB", 7.2)
@@ -958,9 +1044,8 @@ def main():
     CORE = core_set()
     files = sources("--examples" in args)
     pages, toc = layout(files, readme_status())
-    last = max((r[1] for r in toc if r[0] == "section"), key=int, default="0")
-    notes_keys = ({r[4] for r in toc if r[0] == "title" and r[4].startswith(f"t{last}_")}
-                  if files and files[-1][0] == "11_Notes" else set())
+    notes_no = next((r[1] for r in toc if r[0] == "section" and r[2] == "Notes"), None)
+    notes_keys = {r[4] for r in toc if r[0] == "title" and notes_no and r[4].startswith(f"t{notes_no}_")}
     tpages = toc_layout(toc, 0)
     titles = {}
     for r in toc:  # plain stem = template (.cpp wins); "notes/Stem" = the notes page
