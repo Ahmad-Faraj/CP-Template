@@ -3,6 +3,7 @@
 //   - "how many points in rectangle" with points added/removed online: update(x, y, 1 or 0)
 // Usage: SegTree2D st(x_min, x_max, y_min, y_max)
 // Note: update SETS. Heavy: 1e5 points on [0, 1e9]^2 ~2 s, ~300 MB. Spans must fit in int.
+//       Grid <= ~1000 x 1000: use Segment_Tree_2D (this one TLEs on SPOJ MATSUM).
 
 #include <bits/stdc++.h>
 using namespace std;

@@ -233,7 +233,6 @@ dp[i][j] = min_t dp[i-1][t] + cost(t+1, j), opt monotone   -> DnC_Optimization
 dp[l][r] = min_m dp[l][m] + dp[m][r] + C(l, r)             -> Knuth_Optimization
 merging piles, cost = sum of the merged pile               -> Knuth_Optimization
 "exactly / at most k groups", ans convex in k              -> Aliens_Trick
-dp[j] = min_i dp[i] + w(i, j), w Monge (quadrangle ineq)   -> Monge_DP
 c[k] = min_{i+j=k} a[i] + b[j], b convex                   -> Min_Plus_Convex
 make the array non-decreasing, min total |change|          -> Slope_Trick
 dp[i][x] = min_y dp[i-1][y] + |x - a_i|                    -> Slope_Trick
