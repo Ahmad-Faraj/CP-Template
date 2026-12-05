@@ -1,7 +1,7 @@
 // Example: Max_Flow_Dinic - CSES 1711 "Distinct Routes" (https://cses.fi/problemset/task/1711)
 // Task: most days a game can be played 1 -> n, each teleporter used at most once; print routes.
 // Uses: Dinic F(n), add_edge(u, v, 1), max_flow(s, t), get_paths()
-// Verified: PENDING cses 1711
+// Verified: CSES AC https://cses.fi/problemset/result/19526386/
 #include <bits/stdc++.h>
 using namespace std;
 

@@ -9,16 +9,17 @@ using namespace std;
 struct HopcroftKarp {
     static const int inf = 1e9;
     int n;
-    vector<int> l, r, d;
+    vector<int> l, r, d, ptr;
     vector<vector<int>> g;
 
     HopcroftKarp(int _n, int _m)
-        : n(_n), l(_n + _m + 1), r(_n + _m + 1), d(_n + _m + 1), g(_n + 1) {}
+        : n(_n), l(_n + _m + 1), r(_n + _m + 1), d(_n + _m + 1), ptr(_n + 1), g(_n + 1) {}
 
     void add_edge(int u, int v) { g[u].push_back(v + n); } // left u, right v
 
     bool bfs() { // internal
         queue<int> q;
+        fill(ptr.begin(), ptr.end(), 0);
         for (int u = 1; u <= n; u++) {
             if (!l[u]) d[u] = 0, q.push(u);
             else d[u] = inf;
@@ -27,6 +28,7 @@ struct HopcroftKarp {
         while (!q.empty()) {
             int u = q.front();
             q.pop();
+            if (d[u] >= d[0]) continue; // only shortest augmenting paths belong to this phase
             for (int v : g[u])
                 if (d[r[v]] == inf) {
                     d[r[v]] = d[u] + 1;
@@ -35,15 +37,27 @@ struct HopcroftKarp {
         }
         return d[0] != inf;
     }
-    bool dfs(int u) { // internal
-        if (!u) return true;
-        for (int v : g[u])
-            if (d[r[v]] == d[u] + 1 && dfs(r[v])) {
-                l[u] = v;
-                r[v] = u;
-                return true;
+    bool dfs(int start) { // internal: iterative, so long augmenting paths do not exhaust the stack
+        vector<int> path{start};
+        while (!path.empty()) {
+            int u = path.back();
+            bool advanced = false;
+            while (ptr[u] < (int)g[u].size()) {
+                int v = g[u][ptr[u]++];
+                if (d[r[v]] != d[u] + 1) continue;
+                if (!r[v]) {
+                    for (auto it = path.rbegin(); it != path.rend(); ++it) {
+                        int old = l[*it];
+                        l[*it] = v, r[v] = *it, v = old;
+                    }
+                    return true;
+                }
+                path.push_back(r[v]);
+                advanced = true;
+                break;
             }
-        d[u] = inf;
+            if (!advanced) d[u] = inf, path.pop_back();
+        }
         return false;
     }
     int maximum_matching() { // returns the number of pairs, fills l, r

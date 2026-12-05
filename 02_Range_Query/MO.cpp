@@ -36,6 +36,8 @@ struct MO {
     void add_query(int l, int r) { qs.push_back({l, r, (int)qs.size()}); } // ask about a[l..r]
 
     vector<ll> run() { // returns answers in the order add_query() was called
+        fill(cnt.begin(), cnt.end(), 0);
+        cur = 0;
         vector<ll> ans(qs.size());
         int block = max<int>(1, (int)(n / sqrt((double)qs.size() + 1)));
         sort(qs.begin(), qs.end(), [&](const Query &x, const Query &y) {

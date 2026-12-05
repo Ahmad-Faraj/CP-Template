@@ -1,7 +1,7 @@
 // Example: Min_Cost_Max_Flow - CSES 2121 "Parcel Delivery" (https://cses.fi/problemset/task/2121)
 // Task: send k parcels 1 -> n; route i carries at most r parcels at c each. Min cost, or -1.
 // Uses: MCMF F(n), add_edge(u, v, cap, cost), solve(s, t, goal)
-// Verified: PENDING cses 2121
+// Verified: CSES AC https://cses.fi/problemset/result/19526394/
 #include <bits/stdc++.h>
 using namespace std;
 

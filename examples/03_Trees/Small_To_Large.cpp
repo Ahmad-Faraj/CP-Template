@@ -1,7 +1,7 @@
 // Example: Small_To_Large - CSES 1139 "Distinct Colors" (https://cses.fi/problemset/task/1139)
 // Task: tree rooted at 1, a colour on every node; the number of distinct colours in every subtree.
 // Uses: Small_To_Large S(n); S.add_edge(u, v); S.colors[u].insert(c); S.run(1).
-// Verified: PENDING cses 1139
+// Verified: CSES AC https://cses.fi/problemset/result/19526411/
 #include <bits/stdc++.h>
 using namespace std;
 

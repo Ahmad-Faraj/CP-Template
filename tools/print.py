@@ -5,7 +5,7 @@ usage: python3 tools/print.py [-o notebook.pdf] [--examples] [--team "Team name"
   A4 landscape, two columns, 6.5pt Courier. A cover/contents section first, then every template
   in folder order. Header comments print in grey so the code stands out; the repeated
   `#include <bits/stdc++.h>` / `using namespace std;` lines are left out (every file assumes them).
-  Each template title carries its README status (verified / unverified) and a 6-character hash of
+  Each template title carries its README evidence badge and a 6-character hash of
   the full file (whitespace ignored), so a hand-typed copy can be checked:
       python3 tools/print.py --hash path/to/typed.cpp
   --examples  also print examples/ after the templates.
@@ -17,6 +17,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from verification import evidence_status
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGE_W, PAGE_H = 842, 595  # A4 landscape, points
@@ -39,13 +40,7 @@ def code_hash(text):
 
 
 def readme_status():
-    """name -> 'ok' / 'new' from the README index marks."""
-    st = {}
-    readme = ROOT / "README.md"
-    if readme.exists():
-        for name, mark in re.findall(r"\[([^\]]+)\]\([^)]+\.cpp\)( [✓⚠])?", readme.read_text()):
-            st[name] = "ok" if "✓" in mark else ("new" if "⚠" in mark else "")
-    return st
+    return evidence_status(ROOT)
 
 
 def sources(with_examples):
@@ -150,12 +145,12 @@ def toc_pages(toc, offset, team):
         if s != sec:
             sec = s
             rows.append(("sec", pretty(s)))
-        mark = {"ok": "+", "new": "!"}.get(st, " ")
+        mark = {"online AC": "+", "official data": "=", "local tests": "~"}.get(st, " ")
         num = str(page + offset)
         dots = "." * max(2, CHARS - len(name) - len(num) - 13)
         rows.append(("toc", (f"{mark} {name} ", dots, f" {h}  {num}", st)))
     intro = [("cover", team), ("cmt", ""),
-             ("cmt", "+ verified (brute-force test / judge AC)    ! new, compiled + smoke-checked only"),
+             ("cmt", "+ online AC    = official data run locally    ~ local tests; checks have limited scope"),
              ("cmt", "Every file assumes #include <bits/stdc++.h> and using namespace std; and"),
              ("cmt", "compiles after #define int long long. Hash = md5 of the file, spaces ignored."),
              ("code", "")]
@@ -203,8 +198,8 @@ def render(pages, path, team):
                     name, h, st = item
                     ps.append(f"{TITLE_BG} setrgbcolor {x - 2} {y - 2} {COL_W + 4} {LEAD + 1.5} rectfill")
                     ps.append(f"{NAVY} setrgbcolor CB setfont {x} {y} moveto {ps_str(name)} show")
-                    tag = {"ok": "verified", "new": "unverified"}.get(st, "")
-                    color = OK_GREEN if st == "ok" else WARN
+                    tag = st
+                    color = OK_GREEN if st in {"online AC", "official data"} else WARN
                     ps.append(f"{color} setrgbcolor HR setfont {x + COL_W - 40} {y} moveto "
                               f"{ps_str(tag)} rshow")
                     ps.append(f"{GREY} setrgbcolor C setfont {x + COL_W} {y} moveto {ps_str(h)} rshow 0 setgray")

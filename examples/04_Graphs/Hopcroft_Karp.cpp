@@ -1,7 +1,8 @@
 // Example: Hopcroft_Karp - Library Checker "Matching on Bipartite Graph" (https://judge.yosupo.jp/problem/bipartitematching)
 // Task: maximum matching between L left and R right vertices; print its size and its edges.
 // Uses: HopcroftKarp M(L, R), add_edge(u, v), maximum_matching(), pairs()
-// Verified: Library Checker bipartitematching official data, 44/44 correct, 39/44 in 2x TL (local)
+// Verified: CSES AC https://cses.fi/problemset/result/19524869/ (School Dance adapter, 1-based input/output)
+// Also: iterative version passes all 44 official Library Checker cases locally within 5s each.
 #include <bits/stdc++.h>
 using namespace std;
 

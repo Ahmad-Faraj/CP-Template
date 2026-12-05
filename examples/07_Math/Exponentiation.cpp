@@ -1,7 +1,7 @@
 // Example: Exponentiation - CSES 1712 "Exponentiation II" (https://cses.fi/problemset/task/1712)
 // Task: n queries: print a^(b^c) mod 1e9+7.
 // Uses: pow_mod twice; the inner exponent is reduced mod 1e9+6 (Fermat).
-// Verified: PENDING cses 1712
+// Verified: CSES AC https://cses.fi/problemset/result/19526423/
 #include <bits/stdc++.h>
 using namespace std;
 

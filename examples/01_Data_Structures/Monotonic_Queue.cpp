@@ -1,7 +1,7 @@
 // Example: Monotonic_Queue - CSES 3221 "Sliding Window Minimum" (https://cses.fi/problemset/task/3221)
 // Task: generated array x_i = (a*x_{i-1} + b) mod c; XOR of the minimums of all k-windows.
 // Uses: Monotonic_Queue<int> q; q.push(-x); q.pop(); -q.top() (max of negatives = min).
-// Verified: PENDING cses 3221
+// Verified: CSES AC https://cses.fi/problemset/result/19526361/
 #include <bits/stdc++.h>
 using namespace std;
 

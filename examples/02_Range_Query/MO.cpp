@@ -1,7 +1,8 @@
 // Example: MO - Codeforces 86D "Powerful array" (https://codeforces.com/problemset/problem/86/D)
 // Task: for each query [l, r], print the sum over values s of K_s^2 * s, K_s = count of s in a[l..r].
 // Uses: MO mo(a, max_val) (the default add/remove is this statistic), mo.add_query(l, r), mo.run().
-// Verified: PENDING cf 86D
+// Judge: CF 86D TLE test 54 https://codeforces.com/problemset/submission/86/400956032
+// Known timing limitation retained at owner request; local tests also check repeated run().
 #include <bits/stdc++.h>
 using namespace std;
 

@@ -1,7 +1,7 @@
 // Example: Monotonic_Stack - CSES 1142 "Advertisement" (https://cses.fi/problemset/task/1142)
 // Task: largest rectangle in a histogram of n boards with heights k_i.
 // Uses: prev_smaller(a), next_smaller(a): board i spans (L[i], R[i]) at height a[i].
-// Verified: PENDING cses 1142
+// Verified: CSES AC https://cses.fi/problemset/result/19526360/
 #include <bits/stdc++.h>
 using namespace std;
 

@@ -1,7 +1,7 @@
 // Example: Aho_Corasick - Codeforces 963D "Frequency of String" (https://codeforces.com/problemset/problem/963/D)
 // Task: for each distinct pattern m and k: shortest piece of s holding k occurrences of m, or -1.
 // Uses: AhoCorasick ac(patterns); ac.search(s)[i] = patterns ending at i (|s| sqrt(sum) total).
-// Verified: PENDING cf 963D
+// Verified: Codeforces AC https://codeforces.com/problemset/submission/963/400956136
 #include <bits/stdc++.h>
 using namespace std;
 

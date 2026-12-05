@@ -1,6 +1,10 @@
 // Test for 04_Graphs/Hopcroft_Karp.cpp against a bitmask DP over the right side.
 // Every public method is checked: add_edge, maximum_matching (also re-called after more edges),
 // pairs, and the l[] / r[] arrays; the matching is verified to be valid and of maximum size.
+#include <bits/stdc++.h>
+#ifdef INT_LL
+#define int long long
+#endif
 #include "../../04_Graphs/Hopcroft_Karp.cpp"
 
 map<string, pair<long long, long long>> cov;
@@ -24,7 +28,7 @@ int brute(int n, int m, const vector<vector<int>> &adj) { // f[mask] over left n
     return *max_element(f.begin(), f.end());
 }
 
-int main() {
+signed main() {
     for (int it = 0; it < 40000; it++) {
         int n = rng() % 9, m = rng() % 9, e = rng() % 25;
         HopcroftKarp M(n, m);
@@ -67,7 +71,7 @@ int main() {
         auto t0 = clock();
         int r = M.maximum_matching();
         double sec = double(clock() - t0) / CLOCKS_PER_SEC;
-        printf("n=m=1e5 %s: %.3fs (matching=%d)\n", k ? "chain" : "random E=5e5", sec, r);
+        printf("n=m=1e5 %s: %.3fs (matching=%lld)\n", k ? "chain" : "random E=5e5", sec, (long long)r);
         if (k) chk("maximum_matching", r == n);
     }
     bool ok = true;

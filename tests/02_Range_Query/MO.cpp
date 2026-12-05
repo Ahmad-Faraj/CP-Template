@@ -1,5 +1,9 @@
 // Test for 02_Range_Query/MO.cpp against computing sum cnt(x)^2 * x of each range with a map.
 // Every public method is checked: constructor, add_query, run (answer order), add, remove.
+#include <bits/stdc++.h>
+#ifdef INT_LL
+#define int long long
+#endif
 #include "../../02_Range_Query/MO.cpp"
 
 map<string, pair<long long, long long>> cov;
@@ -14,7 +18,7 @@ ll brute(const vector<ll> &a, int l, int r) {
     return s;
 }
 
-int main() {
+signed main() {
     { // CF 86D samples (1-based input, converted to 0-based)
         MO a({1, 2, 1}, 2);
         a.add_query(0, 1), a.add_query(0, 2);
@@ -42,6 +46,7 @@ int main() {
         bool ok = ans.size() == qs.size();
         for (int i = 0; ok && i < q; i++) ok = ans[i] == brute(a, qs[i].first, qs[i].second);
         chk("run", ok);
+        chk("run repeated", m.run() == ans);
         // add / remove directly: after run, cur matches the last window; walk it by hand
         MO w(a, mx);
         bool ok2 = true;

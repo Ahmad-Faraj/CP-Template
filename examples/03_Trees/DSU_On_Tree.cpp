@@ -1,7 +1,7 @@
 // Example: DSU_On_Tree - CSES 1139 "Distinct Colors" (https://cses.fi/problemset/task/1139)
 // Task: tree rooted at 1, a colour on every node; the number of distinct colours in every subtree.
 // Uses: DSU_On_Tree D(n); D.add_edge(u, v); D.col[u] = compressed colour; D.run(1).
-// Verified: PENDING cses 1139
+// Verified: CSES AC https://cses.fi/problemset/result/19526416/
 #include <bits/stdc++.h>
 using namespace std;
 

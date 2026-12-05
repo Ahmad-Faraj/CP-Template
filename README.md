@@ -2,12 +2,13 @@
 
 Contest template library. One folder per area; the numbers fix the printed order.
 
-Every file will get a short header (what it does, use when, time, indexing) in phase 2, and this index will then be
-generated from the `Use when` lines, so a template can be found by what the problem says, not by its topic name.
+✓ = local brute-force harness in `tests/`; ⚠ = local stress sweep in `tests/sweep/`.
+Neither symbol means an online judge acceptance or guarantees every edge case and sequence of calls.
 
-✓ = verified by a brute-force test in `tests/` that calls every public method (run `tools/run_tests.sh`).
-⚠ = tested: passed the 2026-11-30 brute-force stress sweep (`tests/sweep/`, realistic inputs, run with
-`#define int long long` and sanitizers), but no judge AC yet. Printed as "tested" in the notebook.
+Notebook badges distinguish **local tests**, **official data** (run locally), and **online AC**.
+The latter two come from recorded verdicts in the corresponding `examples/` header; read that example
+for the problem, link, and scope. A verdict covers that solution and tested version, not every public API.
+Known timeouts remain documented limitations; they are not treated as wrong answers.
 
 Other material: `notes/` (cheat sheets, formulas) and `other/` (teammates' and coaches' templates, kept as they are).
 

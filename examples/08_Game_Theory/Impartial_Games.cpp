@@ -2,7 +2,7 @@
 // Task: a heap of i sticks, a move removes p_j sticks for some allowed p_j; for every i = 1..n
 //       print W if the first player wins, else L.
 // Uses: compute_grundy(h, moves, dp) (subtraction game, Grundy != 0 means the mover wins).
-// Verified: PENDING cses 1729
+// Verified: CSES AC https://cses.fi/problemset/result/19524852/
 #include <bits/stdc++.h>
 using namespace std;
 

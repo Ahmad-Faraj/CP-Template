@@ -6,7 +6,7 @@ usage: uv run --with reportlab --with pygments --with matplotlib python tools/pr
            [-o notebook.pdf] [--team "Team name"] [--examples]
   A4 landscape, two columns, DejaVu Sans Mono 7pt. $...$ in headers and notes is typeset maths. The repeated `#include <bits/stdc++.h>` /
   `using namespace std;` lines are left out (every file assumes them). Each title shows its README
-  status (verified / tested) and the 6-character hash used by `tools/print.py --hash`.
+  evidence badge and the 6-character hash used by `tools/print.py --hash`.
   Inside each section the core templates (tools/core.txt, starred) come first, then an "Extras"
   sub-header and the rest.
 """
@@ -14,6 +14,7 @@ import hashlib
 import re
 import sys
 from pathlib import Path
+from verification import evidence_status
 
 from pygments.lexers import CppLexer
 from pygments.token import Comment, Keyword, Name, Number, Operator, Punctuation, String
@@ -100,12 +101,7 @@ CORE = set()
 
 
 def readme_status():
-    st = {}
-    readme = ROOT / "README.md"
-    if readme.exists():
-        for name, mark in re.findall(r"\[([^\]]+)\]\([^)]+\.cpp\)( [✓⚠])?", readme.read_text()):
-            st[name] = "ok" if "✓" in mark else ("new" if "⚠" in mark else "")
-    return st
+    return evidence_status(ROOT)
 
 
 def pretty(sec):
@@ -778,10 +774,10 @@ def draw_page(c, page, team, n, total):
             c.setFillColor(GREYT)
             c.drawRightString(x + COL_W, y - 10, h)
             if st:
-                label = {"ok": "verified", "new": "tested"}.get(st, st)
+                label = st
                 tw = pdfmetrics.stringWidth(label, "SansB", 6) + 8
                 px = x + COL_W - 34 - tw
-                c.setFillColor(OK if st == "ok" else TESTED)
+                c.setFillColor(OK if st in {"online AC", "official data"} else TESTED)
                 c.roundRect(px, y - 12, tw, 9, 3, stroke=0, fill=1)
                 c.setFillColor(Color(1, 1, 1))
                 c.setFont("SansB", 6)
@@ -865,8 +861,8 @@ def draw_toc(c, pages, team, offset, total):
             c.setFont("Sans", 7.5)
             c.drawString(M + 260, TOP - 14, "Every file assumes #include <bits/stdc++.h> and "
                          "using namespace std; and compiles after #define int long long.")
-            c.drawString(M + 260, TOP - 24, "verified = brute-force test or judge AC.   tested = "
-                         "brute-force stress test (tests/sweep), no judge AC yet.")
+            c.drawString(M + 260, TOP - 24, "Badges: local tests / official data run locally / online AC. "
+                         "Recorded checks cover particular cases and uses.")
             c.setFillColor(GOLD)
             c.drawString(M + 260, TOP - 34, "★ = core: most likely at ACPC, find these first. "
                          "Keyword Index starts with \"Pick this first\".")
@@ -911,7 +907,7 @@ def draw_toc(c, pages, team, offset, total):
                         c.drawString(x + 24 + lw, y, "★")
                         c.setFont("Sans", 7.2)
                         lw += 8
-                    if st == "new":
+                    if st == "local tests":
                         c.setFillColor(TESTED)
                         c.circle(x + 26 + lw, y + 2.3, 1.3, stroke=0, fill=1)
                     c.setFillColor(INK)

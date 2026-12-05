@@ -1,7 +1,7 @@
 // Example: Centroid_Decomposition - Codeforces 342E "Xenia and Tree" (https://codeforces.com/problemset/problem/342/E)
 // Task: node 1 starts red; paint node v red, or print the distance from v to the nearest red node.
 // Uses: centroid_decomposition cd(n); cd.add_edge; cd.decompose(); walk cd.par[] up; LCA for dist.
-// Verified: PENDING cf 342E
+// Verified: Codeforces AC https://codeforces.com/problemset/submission/342/400956072
 #include <bits/stdc++.h>
 using namespace std;
 
