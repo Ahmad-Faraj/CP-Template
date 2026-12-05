@@ -1,8 +1,8 @@
 // Use when:
 //   - a sliding window or deque of characters compared with a target string
 //   - build a string char by char and compare it with other strings
-// Note: pass a std::string: Dynamic_Hashing h("abc") also hashes the hidden '\0' (WA).
-//       'a'..'z' only. Fixed bases (31, 313): can be hacked.
+// Note: 'a'..'z' only. C strings stop at '\0'; containers hash every element.
+//       Fixed bases (31, 313): can be hacked.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -23,6 +23,10 @@ struct Dynamic_Hashing {
     static ll get(char c) { return c - 'a' + 1; } // internal: letter value
 
     Dynamic_Hashing() {}
+    Dynamic_Hashing(const char *s) { // C string, excluding its terminating '\0'
+        for (; *s; ++s) push_back(*s);
+    }
+    Dynamic_Hashing(char *s) : Dynamic_Hashing(static_cast<const char *>(s)) {}
     template <typename T> Dynamic_Hashing(const T &v) { // a string or any char container
         for (char c : v) push_back(c);
     }

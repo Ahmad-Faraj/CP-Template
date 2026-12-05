@@ -1,7 +1,8 @@
 // Example: Hashing_Dynamic - Codeforces 1200E "Compress Words" (https://codeforces.com/problemset/problem/1200/E)
 // Task: merge words left to right, dropping the longest prefix of the next word that is a suffix.
 // Uses: Dynamic_Hashing push_front / push_back, get_Hash() (suffix grows left, prefix grows right).
-// Verified: Codeforces AC https://codeforces.com/problemset/submission/1200/399164387
+// Verified: Codeforces AC https://codeforces.com/problemset/submission/1200/400953381
+// C-string regression cases: tests/06_Strings/Hashing_Dynamic.cpp
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -37,7 +38,7 @@ void solve() {
         string w;
         cin >> w;
         int L = min(res.size(), w.size()), best = 0;
-        Dynamic_Hashing suf, pre;
+        Dynamic_Hashing suf(""), pre(""); // exercise the C-string constructor in the judge solution
         for (int k = 1; k <= L; k++) {
             int a = code(res[res.size() - k]), b = code(w[k - 1]);
             suf.push_front('a' + a % 26), suf.push_front('a' + a / 26);

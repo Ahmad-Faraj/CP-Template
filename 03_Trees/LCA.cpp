@@ -38,7 +38,11 @@ struct LCA {
         }
     }
 
-    void build(int root = 1) { dfs(root); }
+    void build(int root = 1) {
+        dep[root] = 0;
+        fill(anc[root].begin(), anc[root].end(), 0);
+        dfs(root);
+    }
 
     int kth_ancestor(int u, int k) { // the ancestor k levels above u, or -1 if u is not that deep
         if (dep[u] < k) return -1;

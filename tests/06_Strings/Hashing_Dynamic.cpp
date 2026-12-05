@@ -1,7 +1,11 @@
 // Test for 06_Strings/Hashing_Dynamic.cpp against a std::string mirror and a naive polynomial hash.
-// Every public method is checked: both constructors, push_back, pop_back, push_front, pop_front
+// Every public method is checked: constructors, push_back, pop_back, push_front, pop_front
 // (including on empty), get_Hash, merge. Oracle: H(s) = sum (s[i]-'a'+1) * P^(len-1-i) mod M, with
 // P^k by repeated multiplication. Collisions: all strings over {a,b,c} up to length 9 must differ.
+#include <bits/stdc++.h>
+#ifdef INT_LL
+#define int long long
+#endif
 #include "../../06_Strings/Hashing_Dynamic.cpp"
 
 map<string, pair<long long, long long>> cov;
@@ -25,7 +29,19 @@ bool same(const Dynamic_Hashing &h, const string &s) {
            string(h.hash.begin(), h.hash.end()) == s;
 }
 
-int main() {
+signed main() {
+    // C strings stop at their terminator; containers hash their explicit elements.
+    chk("ctor(literal)", same(Dynamic_Hashing("abc"), "abc"));
+    chk("ctor(empty literal)", same(Dynamic_Hashing(""), ""));
+    chk("ctor(terminated array)", same(Dynamic_Hashing("abc\0xyz"), "abc"));
+    const char *ptr = "xyz";
+    char buffer[] = "abc";
+    char *mutable_ptr = buffer;
+    chk("ctor(const char*)", same(Dynamic_Hashing(ptr), "xyz"));
+    chk("ctor(char array)", same(Dynamic_Hashing(buffer), "abc"));
+    chk("ctor(char*)", same(Dynamic_Hashing(mutable_ptr), "abc"));
+    chk("ctor(string_view)", same(Dynamic_Hashing(string_view("abc")), "abc"));
+    chk("ctor(array<char>)", same(Dynamic_Hashing(array<char, 3>{'a', 'b', 'c'}), "abc"));
     for (int it = 0; it < 20000; it++) {
         int alpha = vector<int>{1, 2, 3, 26}[rng() % 4];
         string init;

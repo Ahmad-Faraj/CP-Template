@@ -41,10 +41,14 @@ static vector<pair<int, int>> gen(int &n, int shape) {
     return e;
 }
 
-static void one(int n, const vector<pair<int, int>> &e, int root, bool via_dfs) {
+static void one(int n, const vector<pair<int, int>> &e, int root, bool via_dfs, bool rebuild = false) {
     LCA t(n);
     for (auto [u, v] : e) t.add_edge(u, v);
     cov["add_edge"] += e.size();
+    if (rebuild) {
+        t.build(root % n + 1);
+        cov["build again with another root"]++;
+    }
     if (via_dfs) t.dfs(root), cov["dfs(root) direct"]++;
     else t.build(root), cov["build(root)"]++;
 
@@ -80,6 +84,7 @@ signed main() {
         auto e = gen(n, shape);
         int root = it % 5 == 0 ? 1 : rnd(1, n);
         one(n, e, root, it % 4 == 3);
+        one(n, e, root, false, true);
     }
     for (auto &[k, v] : cov) cout << "coverage " << k << ": " << v << '\n';
     cout << "mismatches: " << fails << '\n';
