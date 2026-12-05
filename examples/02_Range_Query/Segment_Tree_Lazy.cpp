@@ -3,7 +3,7 @@
 //       into boxes B_i + 1, B_i + 2, ... (mod N). Print the final count of every box.
 // Uses: Lazy_Segment_Tree st; st.init(n), st.build(a), st.update(l, r, v) (range add),
 //       st.query(l, r) (range sum).
-// Verified: PENDING atcoder abc340_e
+// Verified: CSES AC https://cses.fi/problemset/result/19528830/ (CSES1651 range-add/point-query adapter)
 #include <bits/stdc++.h>
 using namespace std;
 

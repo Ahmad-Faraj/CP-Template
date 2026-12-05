@@ -1,0 +1,7 @@
+/home/faraj/code/cp/CP-Template/tests/sweep/g4/h_Line_Container.cpp: In function ‘int main()’:
+/home/faraj/code/cp/CP-Template/tests/sweep/g4/h_Line_Container.cpp:16:73: warning: format ‘%lld’ expects argument of type ‘long long int’, but argument 2 has type ‘int’ [-Wformat=]
+   16 |                 ll got=h.query(x); if(got!=(ll)best){printf("FAIL mx=%lld x=%lld got %lld\n",mx,x,got);return 1;} cases++;}
+      |                                                                      ~~~^                    ~~
+      |                                                                         |                    |
+      |                                                                         long long int        int
+      |                                                                      %d

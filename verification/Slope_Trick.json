@@ -1,0 +1,84 @@
+{
+  "template": "05_DP/Slope_Trick.cpp",
+  "sha256": "f55a8496c4172f70e43df783554e79320e85be8d40074b5e6779c2ac60a13ef7",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.805,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Slope_Trick_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.754,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g4/h_Slope_Trick.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Slope_Trick_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.021,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Slope_Trick_optimized"
+      ],
+      "log": "verification/logs/Slope_Trick_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.314,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g4/h_Slope_Trick.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Slope_Trick_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.317,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Slope_Trick_sanitized"
+      ],
+      "log": "verification/logs/Slope_Trick_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.758,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Slope_Trick.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g4/h_Slope_Trick.cpp",
+  "test_sha256": "45fdc14b3fc3e7700cf12f1d62c7908d31eca4f36658e1a4a5daeadbb4a323c6"
+}

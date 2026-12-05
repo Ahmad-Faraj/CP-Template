@@ -1,0 +1,84 @@
+{
+  "template": "04_Graphs/Stoer_Wagner.cpp",
+  "sha256": "835de8c073d3cc8ec35eecb8eb26f32dec25ceda65d406b4a234ee0fa397f602",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.781,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Stoer_Wagner_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.742,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g3/Stoer_Wagner_test.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Stoer_Wagner_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.06,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Stoer_Wagner_optimized"
+      ],
+      "log": "verification/logs/Stoer_Wagner_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.712,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g3/Stoer_Wagner_test.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Stoer_Wagner_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.576,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Stoer_Wagner_sanitized"
+      ],
+      "log": "verification/logs/Stoer_Wagner_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.804,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Stoer_Wagner.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g3/Stoer_Wagner_test.cpp",
+  "test_sha256": "e47b1edccde684ddeec3bf6a299f10ca4948670b9500e84f2004baa7a191bd61"
+}

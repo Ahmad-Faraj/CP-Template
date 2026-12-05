@@ -1,0 +1,12 @@
+20 x find_any_solution(n = 1e5, |a| <= 1e9): 0.084s (2000000)
+coverage extended_euclid                  checks=169       mismatches=0
+coverage extended_euclid big              checks=25483     mismatches=0
+coverage find_any_solution(a,b,c)         checks=38125     mismatches=0
+coverage find_any_solution(a,b,c) big     checks=100000    mismatches=0
+coverage find_any_solution(n=0)           checks=1507      mismatches=0
+coverage find_any_solution(vec)           checks=4493      mismatches=0
+coverage find_any_solution(vec) big       checks=20000     mismatches=0
+coverage find_any_solution(vec) chains    checks=20000     mismatches=0
+coverage find_any_solution(vec,n=4..5)    checks=3000      mismatches=0
+coverage oracle:box implies gcd           checks=150       mismatches=0
+RESULT: PASS

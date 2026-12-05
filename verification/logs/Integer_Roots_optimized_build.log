@@ -1,0 +1,19 @@
+/home/faraj/code/cp/CP-Template/tests/sweep/g6/Integer_Roots.cpp: In function ‘int main()’:
+/home/faraj/code/cp/CP-Template/tests/sweep/g6/Integer_Roots.cpp:19:167: warning: format ‘%d’ expects argument of type ‘int’, but argument 3 has type ‘long long int’ [-Wformat=]
+   19 |         for(int k: {1,2,3,4,5,7,13,40,63,64,70}){ U r = k>=64? (n>=1?1:0) : bf(n,k); cases++; if(IR::root_floor(n,k)!=r){fails++; if(fails<20) printf("root n=%llu k=%d got %llu want %llu\n",n,k,IR::root_floor(n,k),r);}
+      |                                                                                                                                                                      ~^                         ~
+      |                                                                                                                                                                       |                         |
+      |                                                                                                                                                                       int                       long long int
+      |                                                                                                                                                                      %lld
+/home/faraj/code/cp/CP-Template/tests/sweep/g6/Integer_Roots.cpp:21:102: warning: format ‘%d’ expects argument of type ‘int’, but argument 3 has type ‘long long int’ [-Wformat=]
+   21 |             if(k<64||n<=1) { if(IR::root_ceil(n,k)!=rc){fails++; if(fails<20) printf("ceil n=%llu k=%d got %llu want %llu\n",n,k,IR::root_ceil(n,k),rc);} }
+      |                                                                                                     ~^                         ~
+      |                                                                                                      |                         |
+      |                                                                                                      int                       long long int
+      |                                                                                                     %lld
+/home/faraj/code/cp/CP-Template/tests/sweep/g6/Integer_Roots.cpp:22:140: warning: format ‘%d’ expects argument of type ‘int’, but argument 3 has type ‘long long int’ [-Wformat=]
+   22 |             if(IR::is_kth_power(n,k)!=(pw(r,k)==n && k<64 ? true : (k>=64 ? n<=1 : false))) {fails++; if(fails<20) printf("iskth n=%llu k=%d\n",n,k);} }
+      |                                                                                                                                           ~^      ~
+      |                                                                                                                                            |      |
+      |                                                                                                                                            int    long long int
+      |                                                                                                                                           %lld

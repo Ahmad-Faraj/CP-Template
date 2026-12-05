@@ -1,0 +1,84 @@
+{
+  "template": "09_Geometry/Closest_Pair.cpp",
+  "sha256": "86a7de011b618050a6dae1a1a93ec1b59abacc9ce3aa87966bb8f1a26789ce9e",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.787,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Closest_Pair_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.685,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g4/h_Closest_Pair.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Closest_Pair_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.017,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Closest_Pair_optimized"
+      ],
+      "log": "verification/logs/Closest_Pair_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.486,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g4/h_Closest_Pair.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Closest_Pair_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.146,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Closest_Pair_sanitized"
+      ],
+      "log": "verification/logs/Closest_Pair_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.793,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Closest_Pair.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g4/h_Closest_Pair.cpp",
+  "test_sha256": "af02fa65ed67cbc92be6a36a99e1776740f1afeb70c124ec3a177c9dc06642f3"
+}

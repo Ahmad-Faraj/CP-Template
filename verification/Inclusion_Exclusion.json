@@ -1,0 +1,84 @@
+{
+  "template": "07_Math/Inclusion_Exclusion.cpp",
+  "sha256": "26c7a501c3b43040880a5bc721cf4cf090ad82140aca17efbb89bf9d885d5dce",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.78,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-abl6gg_9/Inclusion_Exclusion_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.691,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g6/Inclusion_Exclusion.cpp",
+        "-o",
+        "/tmp/cp-verify-abl6gg_9/Inclusion_Exclusion_optimized"
+      ],
+      "log": "verification/logs/Inclusion_Exclusion_optimized_build.log"
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.205,
+      "command": [
+        "/tmp/cp-verify-abl6gg_9/Inclusion_Exclusion_optimized"
+      ],
+      "log": "verification/logs/Inclusion_Exclusion_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.237,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g6/Inclusion_Exclusion.cpp",
+        "-o",
+        "/tmp/cp-verify-abl6gg_9/Inclusion_Exclusion_sanitized"
+      ],
+      "log": "verification/logs/Inclusion_Exclusion_sanitized_build.log"
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.256,
+      "command": [
+        "/tmp/cp-verify-abl6gg_9/Inclusion_Exclusion_sanitized"
+      ],
+      "log": "verification/logs/Inclusion_Exclusion_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.798,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Inclusion_Exclusion.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g6/Inclusion_Exclusion.cpp",
+  "test_sha256": "bd2828c541e6e79c558d72b5a60a5024817e5c76039de737cc540f410fbe6b91"
+}

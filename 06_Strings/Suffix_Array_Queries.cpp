@@ -70,7 +70,7 @@ struct Suffix_Array_Queries {
     int compare(int l1, int r1, int l2, int r2) { // -1: s[l1..r1] < s[l2..r2], 0 equal, 1 greater
         int len1 = r1 - l1 + 1, len2 = r2 - l2 + 1, h = lcp_sub(l1, r1, l2, r2);
         if (h == min(len1, len2)) return len1 == len2 ? 0 : (len1 < len2 ? -1 : 1);
-        return s[l1 + h] < s[l2 + h] ? -1 : 1;
+        return (unsigned char)s[l1 + h] < (unsigned char)s[l2 + h] ? -1 : 1;
     }
     pair<int, int> rank_range(int l, int r) { // ranks whose suffix starts with s[l..r]
         int len = r - l + 1, k = rnk[l], lo = k, hi = k, top = 1;

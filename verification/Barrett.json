@@ -1,0 +1,84 @@
+{
+  "template": "07_Math/Barrett.cpp",
+  "sha256": "88734911ac10457683e11c0cf1c2e702a2cec599147adfa53c279b49b0295012",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.83,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-abl6gg_9/Barrett_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.725,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g6/Barrett.cpp",
+        "-o",
+        "/tmp/cp-verify-abl6gg_9/Barrett_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.18,
+      "command": [
+        "/tmp/cp-verify-abl6gg_9/Barrett_optimized"
+      ],
+      "log": "verification/logs/Barrett_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.062,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g6/Barrett.cpp",
+        "-o",
+        "/tmp/cp-verify-abl6gg_9/Barrett_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.411,
+      "command": [
+        "/tmp/cp-verify-abl6gg_9/Barrett_sanitized"
+      ],
+      "log": "verification/logs/Barrett_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.769,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Barrett.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g6/Barrett.cpp",
+  "test_sha256": "188cff1aae3c3cab14674f9013c3025a3376e55fee16514fee2c97b663cc409e"
+}

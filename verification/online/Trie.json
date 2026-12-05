@@ -1,0 +1,8 @@
+{
+  "template": "06_Strings/Trie.cpp",
+  "source_sha256": "f7e970dd86705a552ec42e505db7c4c56599715b35e9d1507602e6255fb24406",
+  "url": "https://cses.fi/problemset/result/19528838/",
+  "status": "AC",
+  "scope": "CSES1731 insertion/traversal adapter; erase and prefix counts checked locally",
+  "adapter": "verification/adapters/Trie_CSES.cpp"
+}

@@ -1,0 +1,84 @@
+{
+  "template": "04_Graphs/Steiner_Tree.cpp",
+  "sha256": "841b300be63098b257586a2fd5e14122d4d312476d678f6811fc5b3b339ad068",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.778,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Steiner_Tree_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.851,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g3/Steiner_Tree_test.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Steiner_Tree_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.13,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Steiner_Tree_optimized"
+      ],
+      "log": "verification/logs/Steiner_Tree_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.994,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g3/Steiner_Tree_test.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Steiner_Tree_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.78,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Steiner_Tree_sanitized"
+      ],
+      "log": "verification/logs/Steiner_Tree_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.842,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Steiner_Tree.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g3/Steiner_Tree_test.cpp",
+  "test_sha256": "04f1cc0a8d57efa72368102ea8ab36b6d037e6f31d55dddde4d82c8820c05c0d"
+}

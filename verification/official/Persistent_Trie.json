@@ -1,0 +1,158 @@
+{
+  "template": "01_Data_Structures/Persistent_Trie.cpp",
+  "adapter": "verification/adapters/Persistent_Trie.cpp",
+  "problem": "data_structure/range_kth_smallest",
+  "source_sha256": "670fd0b95944ad7636e6be96066423b7de275dec3d9f1c829425bf1e4ae4ec34",
+  "adapter_sha256": "7921cda4c69883d322e5fbbe562f0b94649e20c267829c3b87163ffccd35dbdb",
+  "scope": "operations used by the adapter, under #define int long long",
+  "official_input_count": 24,
+  "cases": [
+    {
+      "input": "all_zero_00.in",
+      "seconds": 0.016,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "dense_large_a_00.in",
+      "seconds": 0.0428,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "dense_small_a_00.in",
+      "seconds": 0.0373,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "example_00.in",
+      "seconds": 0.0023,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "max_random_00.in",
+      "seconds": 0.9134,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "max_random_01.in",
+      "seconds": 0.9019,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "max_random_02.in",
+      "seconds": 0.8738,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "max_random_03.in",
+      "seconds": 0.802,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "max_random_04.in",
+      "seconds": 0.805,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "random_00.in",
+      "seconds": 0.5134,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "random_01.in",
+      "seconds": 0.6638,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "random_02.in",
+      "seconds": 0.3088,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "random_03.in",
+      "seconds": 0.3541,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "random_04.in",
+      "seconds": 0.1234,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "small_00.in",
+      "seconds": 0.0033,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "small_01.in",
+      "seconds": 0.0021,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "small_02.in",
+      "seconds": 0.0018,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "small_03.in",
+      "seconds": 0.0019,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "small_04.in",
+      "seconds": 0.0025,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "small_05.in",
+      "seconds": 0.0024,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "small_06.in",
+      "seconds": 0.0027,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "small_07.in",
+      "seconds": 0.0025,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "small_08.in",
+      "seconds": 0.0027,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "small_09.in",
+      "seconds": 0.0024,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    }
+  ],
+  "official_time_limit_seconds": 5.0,
+  "build_exit_code": 0,
+  "status": "pass"
+}

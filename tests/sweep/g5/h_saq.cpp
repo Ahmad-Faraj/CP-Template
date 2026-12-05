@@ -5,6 +5,13 @@ using namespace std;
 #include "common.h"
 signed main() {
     int cases = 0;
+    {
+        string bytes{char(127), char(128), char(255)};
+        Suffix_Array_Queries s(bytes);
+        CHECK(s.compare(0, 0, 1, 1) == -1, "unsigned byte ordering at 127/128");
+        CHECK(s.compare(1, 1, 2, 2) == -1, "unsigned byte ordering at 128/255");
+        cases++;
+    }
     for (int it = 0; it < 3000; it++) {
         int k = rnd(1, 3), n = it < 2000 ? rnd(1, 9) : rnd(1, 40);
         string s = rstr(n, k);

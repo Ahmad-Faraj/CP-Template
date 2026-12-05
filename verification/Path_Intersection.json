@@ -1,0 +1,84 @@
+{
+  "template": "03_Trees/Path_Intersection.cpp",
+  "sha256": "558ca2354352f8105a114d4609e2f17fea0c9b57c5125bf510a16c33a61cc97a",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.767,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Path_Intersection_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.416,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g2/t_path_intersection.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Path_Intersection_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.971,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Path_Intersection_optimized"
+      ],
+      "log": "verification/logs/Path_Intersection_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 4.003,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g2/t_path_intersection.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Path_Intersection_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 17.017,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Path_Intersection_sanitized"
+      ],
+      "log": "verification/logs/Path_Intersection_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.78,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Path_Intersection.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g2/t_path_intersection.cpp",
+  "test_sha256": "d4346ad6187f7ac5083243c15d3c32ea094eae53c721055b38a2f8bcb69c3cc3"
+}

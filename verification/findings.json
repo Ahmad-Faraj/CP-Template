@@ -1,0 +1,53 @@
+{
+  "baseline_commit": "8117b77",
+  "template_fixes": [
+    {
+      "template": "03_Trees/Tree_Isomorphism.cpp",
+      "issue": "Rooted canonicalization exhausted the 8 MiB call stack in the existing deep-path sanitizer test.",
+      "fix": "Explicit frames preserve child order and canonical strings, without changing the documented O(n * height) algorithm."
+    },
+    {
+      "template": "04_Graphs/DFS.cpp",
+      "issue": "A 200000-node path exhausted the call stack in optimized and sanitizer runs.",
+      "fix": "Iterative entry/exit traversal preserves parent, depth, colors, timestamps and subtree sizes; forest roots are reset on reruns."
+    },
+    {
+      "template": "06_Strings/Suffix_Array_Queries.cpp",
+      "issue": "Substring comparison used signed char ordering, inconsistent with suffix sorting and std::string for bytes >=128.",
+      "fix": "Compare differing bytes as unsigned char; explicit 127/128/255 regressions plus randomized byte strings."
+    },
+    {
+      "template": "08_Game_Theory/Super_Win_Lose.cpp",
+      "issue": "Memoized recursive evaluation exhausted the call stack on the existing long subtraction-game chain.",
+      "fix": "Explicit postorder frames preserve normal and misere recurrences, with the same memoization and special values."
+    },
+    {
+      "template": "10_Misc/Fast_IO.cpp",
+      "issue": "Reading signed minima overflowed the positive accumulator; signed input bytes could be confused with EOF.",
+      "fix": "Accumulate negative numbers negatively and return unsigned bytes from get_char; round trips test LLONG_MIN/MAX, int128 minimum and 0x80/0xFF tokens."
+    }
+  ],
+  "harness_fixes": [
+    {
+      "test": "tests/sweep/g7/h_proot.cpp",
+      "issue": "Independent pow oracle overflowed at modulus near 1e12.",
+      "fix": "128-bit modular multiplication in the oracle; production template already used it."
+    },
+    {
+      "test": "tests/10_Misc/Bits.cpp",
+      "issue": "Oracle assumed int remained 32-bit after macro replacement.",
+      "fix": "Derive tested bit width from sizeof(int)."
+    },
+    {
+      "test": "tests/01_Data_Structures/MEX_All_Subarrays.cpp",
+      "issue": "Harness max(n,1) failed to compile under int macro.",
+      "fix": "Specify max<int> in the harness."
+    },
+    {
+      "test": "tests/sweep/g2/t_fastio.cpp",
+      "issue": "Previous file was an echo driver requiring external input, not a self-contained assertion harness.",
+      "fix": "Temporary streams supply a known input and compare every output byte, including buffer boundaries and EOF."
+    }
+  ],
+  "timing_policy": "No performance-only optimizations; timing overruns are distinct from wrong outputs. ASan leak detection disabled for contest lifetime allocations."
+}

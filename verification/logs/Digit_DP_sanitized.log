@@ -1,0 +1,8 @@
+1000 calls at r=1e18, k=90: 0.366s (checksum 6471903157373687384)
+coverage additive                 checks=2000      mismatches=0
+coverage k=1 counts everything    checks=1         mismatches=0
+coverage medium                   checks=3000      mismatches=0
+coverage near_1e18                checks=300       mismatches=0
+coverage single zero              checks=1         mismatches=0
+coverage small                    checks=127512    mismatches=0
+RESULT: PASS

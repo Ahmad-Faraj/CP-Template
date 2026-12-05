@@ -1,0 +1,84 @@
+{
+  "template": "01_Data_Structures/Disjoint_Sparse_Table.cpp",
+  "sha256": "8df2bb452018d6d82bf1c6b28986b743d8a536317b426cc04f0acf53b6b8b80f",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.732,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Disjoint_Sparse_Table_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.959,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g1/dst.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Disjoint_Sparse_Table_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.088,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Disjoint_Sparse_Table_optimized"
+      ],
+      "log": "verification/logs/Disjoint_Sparse_Table_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.934,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g1/dst.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Disjoint_Sparse_Table_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.047,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Disjoint_Sparse_Table_sanitized"
+      ],
+      "log": "verification/logs/Disjoint_Sparse_Table_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.777,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Disjoint_Sparse_Table.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g1/dst.cpp",
+  "test_sha256": "d9354c394951d29b152bce0d63b337fc76726d2cf8ca6edf62e5187ed909ee93"
+}

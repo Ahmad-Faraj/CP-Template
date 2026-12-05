@@ -1,0 +1,84 @@
+{
+  "template": "05_DP/Dynamic_Submask_Count.cpp",
+  "sha256": "f096ab4a45f8f0f4602dec97f392b567c9296f5d4939e73458866d2da2aa19be",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.752,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Dynamic_Submask_Count_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.525,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g4/h_Dynamic_Submask_Count.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Dynamic_Submask_Count_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.004,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Dynamic_Submask_Count_optimized"
+      ],
+      "log": "verification/logs/Dynamic_Submask_Count_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.997,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g4/h_Dynamic_Submask_Count.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Dynamic_Submask_Count_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.023,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Dynamic_Submask_Count_sanitized"
+      ],
+      "log": "verification/logs/Dynamic_Submask_Count_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.775,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Dynamic_Submask_Count.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g4/h_Dynamic_Submask_Count.cpp",
+  "test_sha256": "e5855ba16221e93827d145996b49c98bfe4f3560965af029f84e1b48214cf7c7"
+}

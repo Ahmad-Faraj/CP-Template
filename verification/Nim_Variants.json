@@ -1,0 +1,84 @@
+{
+  "template": "08_Game_Theory/Nim_Variants.cpp",
+  "sha256": "33f0e0f322a6071c2942b3f406fd135663702861dd2074afe019c252750e6eb3",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.766,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Nim_Variants_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.008,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g2/t_nim_variants.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Nim_Variants_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.007,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Nim_Variants_optimized"
+      ],
+      "log": "verification/logs/Nim_Variants_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.82,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g2/t_nim_variants.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Nim_Variants_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.074,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Nim_Variants_sanitized"
+      ],
+      "log": "verification/logs/Nim_Variants_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.765,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Nim_Variants.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g2/t_nim_variants.cpp",
+  "test_sha256": "4da4e54d8e020476a59f75bc1ddc8569fdfa268ec663b7842874a4e7e4254f9d"
+}

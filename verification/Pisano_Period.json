@@ -1,0 +1,84 @@
+{
+  "template": "07_Math/Pisano_Period.cpp",
+  "sha256": "498f25a087b55f73d32d46efafdfe6515c1f48a3577ad71700b116665a9a2519",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.772,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-abl6gg_9/Pisano_Period_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.528,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g7/h_pisano.cpp",
+        "-o",
+        "/tmp/cp-verify-abl6gg_9/Pisano_Period_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.198,
+      "command": [
+        "/tmp/cp-verify-abl6gg_9/Pisano_Period_optimized"
+      ],
+      "log": "verification/logs/Pisano_Period_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.85,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g7/h_pisano.cpp",
+        "-o",
+        "/tmp/cp-verify-abl6gg_9/Pisano_Period_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.227,
+      "command": [
+        "/tmp/cp-verify-abl6gg_9/Pisano_Period_sanitized"
+      ],
+      "log": "verification/logs/Pisano_Period_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.781,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Pisano_Period.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g7/h_pisano.cpp",
+  "test_sha256": "1e73e6f4c517ce6eb313ce82a18948706c89725daa2761044e4b886dee40a5f7"
+}

@@ -1,0 +1,84 @@
+{
+  "template": "07_Math/Poly_Ops.cpp",
+  "sha256": "6730bcdcbddf4b67031f4b575e4f5db39fd1ba78805e93151d45c01d5d0d2241",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.971,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-abl6gg_9/Poly_Ops_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.846,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g7/h_poly.cpp",
+        "-o",
+        "/tmp/cp-verify-abl6gg_9/Poly_Ops_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.201,
+      "command": [
+        "/tmp/cp-verify-abl6gg_9/Poly_Ops_optimized"
+      ],
+      "log": "verification/logs/Poly_Ops_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 3.809,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g7/h_poly.cpp",
+        "-o",
+        "/tmp/cp-verify-abl6gg_9/Poly_Ops_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.557,
+      "command": [
+        "/tmp/cp-verify-abl6gg_9/Poly_Ops_sanitized"
+      ],
+      "log": "verification/logs/Poly_Ops_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.801,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Poly_Ops.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g7/h_poly.cpp",
+  "test_sha256": "8761bf813dbaa18f70c92b97e5d816bf707e821dc98cadd6eb1536dc5c0e9f74"
+}

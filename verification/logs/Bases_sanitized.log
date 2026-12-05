@@ -1,0 +1,14 @@
+1e6 round trips: 1.110s (1000000)
+coverage any_base_to_decimal              checks=300000    mismatches=0
+coverage any_base_to_decimal(lower)       checks=300000    mismatches=0
+coverage any_base_to_decimal(random digits) checks=300000    mismatches=0
+coverage decimal_to_any_base              checks=300000    mismatches=0
+coverage decimal_to_any_base(b=10)        checks=300000    mismatches=0
+coverage decimal_to_any_base(b=16)        checks=160291    mismatches=0
+coverage decimal_to_any_base(b=8)         checks=160291    mismatches=0
+coverage edge:LLONG_MIN b2                checks=1         mismatches=0
+coverage edge:max hex                     checks=1         mismatches=0
+coverage edge:zero                        checks=1         mismatches=0
+coverage samples(CF 61C 1)                checks=1         mismatches=0
+coverage samples(CF 61C a=16,b=10)        checks=1         mismatches=0
+RESULT: PASS

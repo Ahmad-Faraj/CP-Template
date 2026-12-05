@@ -1,0 +1,84 @@
+{
+  "template": "04_Graphs/Chinese_Postman.cpp",
+  "sha256": "73a86472cea8a25e376cdefd3605f5711e6724ff84d73df03e17684c5fe17445",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.8,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Chinese_Postman_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.031,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g3/Chinese_Postman_test.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Chinese_Postman_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.118,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Chinese_Postman_optimized"
+      ],
+      "log": "verification/logs/Chinese_Postman_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 3.119,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g3/Chinese_Postman_test.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Chinese_Postman_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.855,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Chinese_Postman_sanitized"
+      ],
+      "log": "verification/logs/Chinese_Postman_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.834,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Chinese_Postman.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g3/Chinese_Postman_test.cpp",
+  "test_sha256": "85295b2cc5890ea56a61498a7c4ae03258fde5868eba930c1c15795c96a38006"
+}

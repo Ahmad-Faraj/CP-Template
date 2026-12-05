@@ -1,0 +1,84 @@
+{
+  "template": "04_Graphs/Johnson.cpp",
+  "sha256": "7ef2991480258e1462a859e45c230da5c389fa3b18e2f5009f4c094407091b0b",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.789,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Johnson_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.678,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g3/Johnson_test.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Johnson_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.021,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Johnson_optimized"
+      ],
+      "log": "verification/logs/Johnson_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.356,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g3/Johnson_test.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Johnson_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.227,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Johnson_sanitized"
+      ],
+      "log": "verification/logs/Johnson_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.809,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Johnson.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g3/Johnson_test.cpp",
+  "test_sha256": "b7c03af840395ddd545949376a2002dc8f610b4a533e135088c9913420a33f6b"
+}

@@ -1,0 +1,84 @@
+{
+  "template": "09_Geometry/Max_Manhattan_Distance.cpp",
+  "sha256": "8a43bfc5e0328606583c1395650ac6610b64199f836415ce56ab44ce82c4cbe0",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.782,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Max_Manhattan_Distance_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.669,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g4/h_Max_Manhattan_Distance.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Max_Manhattan_Distance_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.028,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Max_Manhattan_Distance_optimized"
+      ],
+      "log": "verification/logs/Max_Manhattan_Distance_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.305,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g4/h_Max_Manhattan_Distance.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Max_Manhattan_Distance_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.23,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Max_Manhattan_Distance_sanitized"
+      ],
+      "log": "verification/logs/Max_Manhattan_Distance_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.775,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Max_Manhattan_Distance.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g4/h_Max_Manhattan_Distance.cpp",
+  "test_sha256": "1cb79d237cbaf8001bc459e1cbfdafd56eca5178be88b0287ef55f2dab4bab60"
+}

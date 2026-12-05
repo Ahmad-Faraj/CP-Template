@@ -1,0 +1,84 @@
+{
+  "template": "10_Misc/Fast_IO.cpp",
+  "sha256": "e3c0152bfe4e04910123ecb3049a8bd54f84f6bcac460772c76a355e124e1e03",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.785,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-mgh45y59/Fast_IO_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.663,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g2/t_fastio.cpp",
+        "-o",
+        "/tmp/cp-verify-mgh45y59/Fast_IO_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.004,
+      "command": [
+        "/tmp/cp-verify-mgh45y59/Fast_IO_optimized"
+      ],
+      "log": "verification/logs/Fast_IO_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.322,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g2/t_fastio.cpp",
+        "-o",
+        "/tmp/cp-verify-mgh45y59/Fast_IO_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.018,
+      "command": [
+        "/tmp/cp-verify-mgh45y59/Fast_IO_sanitized"
+      ],
+      "log": "verification/logs/Fast_IO_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.869,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-final-syntax-lni08h8r/Fast_IO.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g2/t_fastio.cpp",
+  "test_sha256": "67e61e3a1ed948218c1bd4f96893d5bdd2271a70f32ee4c0ce93821d58855179"
+}

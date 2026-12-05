@@ -1,0 +1,134 @@
+{
+  "template": "03_Trees/Paths_Of_Each_Length.cpp",
+  "adapter": "verification/adapters/Paths_Of_Each_Length.cpp",
+  "problem": "tree/frequency_table_of_tree_distance",
+  "source_sha256": "37e50845ea1e8b978e416a5e64ef6a6fab56c9fe34db19410f44fa5c3a9e2034",
+  "adapter_sha256": "147a038e15962ba3f94ca610790c11114461fbc573ea77b5ba5b14ad1ad56bb4",
+  "scope": "operations used by the adapter, under #define int long long",
+  "official_input_count": 20,
+  "cases": [
+    {
+      "input": "almost_uni_00.in",
+      "seconds": 0.1361,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "almost_uni_01.in",
+      "seconds": 0.1312,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "example_00.in",
+      "seconds": 0.0021,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "line_00.in",
+      "seconds": 0.5882,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "line_star_00.in",
+      "seconds": 0.5719,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "line_star_01.in",
+      "seconds": 0.489,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "line_star_02.in",
+      "seconds": 0.6727,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "max_random_00.in",
+      "seconds": 0.2424,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "max_random_01.in",
+      "seconds": 0.2415,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "random_00.in",
+      "seconds": 0.1502,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "random_01.in",
+      "seconds": 0.1791,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "random_02.in",
+      "seconds": 0.0486,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "random_03.in",
+      "seconds": 0.2081,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "random_04.in",
+      "seconds": 0.0118,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "small_random_00.in",
+      "seconds": 0.002,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "small_random_01.in",
+      "seconds": 0.0017,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "small_random_02.in",
+      "seconds": 0.0016,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "small_random_03.in",
+      "seconds": 0.0013,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "small_random_04.in",
+      "seconds": 0.0016,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "uni_00.in",
+      "seconds": 0.123,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    }
+  ],
+  "official_time_limit_seconds": 10.0,
+  "build_exit_code": 0,
+  "status": "pass"
+}

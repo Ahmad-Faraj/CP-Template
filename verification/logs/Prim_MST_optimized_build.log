@@ -1,0 +1,7 @@
+/home/faraj/code/cp/CP-Template/tests/sweep/g3/Prim_MST_test.cpp: In function ‘int main()’:
+/home/faraj/code/cp/CP-Template/tests/sweep/g3/Prim_MST_test.cpp:25:76: warning: format ‘%d’ expects argument of type ‘int’, but argument 6 has type ‘long long int’ [-Wformat=]
+   25 |             if(bad){printf("FAIL mode %lld n=%lld got %lld exp %lld comps %d/%lld\n",mode,n,c,tot,p.component_count(),comps);for(auto&e:E)printf("%lld %lld %lld\n",e[1],e[2],e[0]);return 1;}
+      |                                                                           ~^                      ~~~~~~~~~~~~~~~~~~~
+      |                                                                            |                                       |
+      |                                                                            int                                     long long int
+      |                                                                           %lld

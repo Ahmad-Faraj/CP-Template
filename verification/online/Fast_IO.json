@@ -1,0 +1,9 @@
+{
+  "template": "10_Misc/Fast_IO.cpp",
+  "source_sha256": "e3c0152bfe4e04910123ecb3049a8bd54f84f6bcac460772c76a355e124e1e03",
+  "url": "https://cses.fi/problemset/result/19528912/",
+  "status": "AC",
+  "adapter": "verification/adapters/Fast_IO_CSES.cpp",
+  "adapter_sha256": "16ebab5bbcd3b7dfc25513085b4b6e3fa601866d78d823d98d2828a95c4acd57",
+  "scope": "integer reads/writes; signed extrema, raw token bytes, double, int128 and EOF checked locally"
+}

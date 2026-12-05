@@ -1,0 +1,108 @@
+{
+  "template": "04_Graphs/DFS.cpp",
+  "sha256": "9fd4de071b6952d0d54d2c0b7daaf2387637dd7800b918591884177c10fc88c0",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.794,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-zlh_iimo/DFS_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.465,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/04_Graphs/DFS.cpp",
+        "-o",
+        "/tmp/cp-verify-zlh_iimo/DFS_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.257,
+      "command": [
+        "/tmp/cp-verify-zlh_iimo/DFS_optimized"
+      ],
+      "log": "verification/logs/DFS_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.56,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/04_Graphs/DFS.cpp",
+        "-o",
+        "/tmp/cp-verify-zlh_iimo/DFS_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.802,
+      "command": [
+        "/tmp/cp-verify-zlh_iimo/DFS_sanitized"
+      ],
+      "log": "verification/logs/DFS_sanitized.log"
+    },
+    "intll_harness_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.591,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-I/home/faraj/code/cp/CP-Template",
+        "/tmp/cp-intll-22wnoviz/DFS.cpp",
+        "-o",
+        "/tmp/cp-intll-22wnoviz/DFS"
+      ],
+      "log": null
+    },
+    "intll_runtime": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.337,
+      "command": [
+        "/tmp/cp-intll-22wnoviz/DFS"
+      ],
+      "log": "verification/logs/DFS_intll_test.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.812,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/DFS.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/04_Graphs/DFS.cpp",
+  "test_sha256": "a237091a4bf48c09f57b9cc7a4b476a472b58086a42dbb8467e629b73400905c"
+}

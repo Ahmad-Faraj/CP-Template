@@ -1,0 +1,84 @@
+{
+  "template": "03_Trees/Prufer_Code.cpp",
+  "sha256": "0be7c0e8bb628a9b5b79c03a6802a99d14f57a4cc515e86b86ff64406afde596",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.786,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Prufer_Code_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.156,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g2/t_prufer.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Prufer_Code_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.037,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Prufer_Code_optimized"
+      ],
+      "log": "verification/logs/Prufer_Code_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 3.378,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g2/t_prufer.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Prufer_Code_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.261,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Prufer_Code_sanitized"
+      ],
+      "log": "verification/logs/Prufer_Code_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.791,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Prufer_Code.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g2/t_prufer.cpp",
+  "test_sha256": "bb5892c77515acc5e0117a360b0bb00e602dc5cbaf14bb38ff17db1113922e01"
+}

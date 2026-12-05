@@ -1,0 +1,108 @@
+{
+  "template": "06_Strings/Hashing_Lazy_Segment_Tree.cpp",
+  "sha256": "495bbf8499475858fae78efa89d4a1a68518521f415636133a1e6c9b1682322b",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.855,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Hashing_Lazy_Segment_Tree_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.114,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/06_Strings/Hashing_Lazy_Segment_Tree.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Hashing_Lazy_Segment_Tree_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.811,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Hashing_Lazy_Segment_Tree_optimized"
+      ],
+      "log": "verification/logs/Hashing_Lazy_Segment_Tree_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 3.184,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/06_Strings/Hashing_Lazy_Segment_Tree.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Hashing_Lazy_Segment_Tree_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 26.849,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Hashing_Lazy_Segment_Tree_sanitized"
+      ],
+      "log": "verification/logs/Hashing_Lazy_Segment_Tree_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.77,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Hashing_Lazy_Segment_Tree.cpp"
+      ],
+      "log": null
+    },
+    "intll_harness_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.733,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-I/home/faraj/code/cp/CP-Template",
+        "/tmp/cp-intll-dd400wwu/Hashing_Lazy_Segment_Tree.cpp",
+        "-o",
+        "/tmp/cp-intll-dd400wwu/Hashing_Lazy_Segment_Tree"
+      ],
+      "log": null
+    },
+    "intll_runtime": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.205,
+      "command": [
+        "/tmp/cp-intll-dd400wwu/Hashing_Lazy_Segment_Tree"
+      ],
+      "log": "verification/logs/Hashing_Lazy_Segment_Tree_intll_test.log"
+    }
+  },
+  "test": "tests/06_Strings/Hashing_Lazy_Segment_Tree.cpp",
+  "test_sha256": "7b8611776c23945bc5d954447583ddd76ca43cab65ba6a93479d080bf1bfaa4e"
+}

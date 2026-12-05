@@ -1,0 +1,84 @@
+{
+  "template": "05_DP/Min_Plus_Convex.cpp",
+  "sha256": "56c6bcd7a0d86c1685565239ff405556a6043a791810d8012710b184fc7b8eef",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.76,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Min_Plus_Convex_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.701,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g4/h_Min_Plus_Convex.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Min_Plus_Convex_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.008,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Min_Plus_Convex_optimized"
+      ],
+      "log": "verification/logs/Min_Plus_Convex_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.31,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g4/h_Min_Plus_Convex.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Min_Plus_Convex_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.102,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Min_Plus_Convex_sanitized"
+      ],
+      "log": "verification/logs/Min_Plus_Convex_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.791,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Min_Plus_Convex.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g4/h_Min_Plus_Convex.cpp",
+  "test_sha256": "58803cab8b7c60bd171a97062f8c59be72de896b78cf41dcbfdba9bd7772dfad"
+}

@@ -1,0 +1,84 @@
+{
+  "template": "03_Trees/Paths_Of_Each_Length.cpp",
+  "sha256": "37e50845ea1e8b978e416a5e64ef6a6fab56c9fe34db19410f44fa5c3a9e2034",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.861,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Paths_Of_Each_Length_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.047,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g2/t_paths_len.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Paths_Of_Each_Length_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.724,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Paths_Of_Each_Length_optimized"
+      ],
+      "log": "verification/logs/Paths_Of_Each_Length_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.988,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g2/t_paths_len.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Paths_Of_Each_Length_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 5.54,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Paths_Of_Each_Length_sanitized"
+      ],
+      "log": "verification/logs/Paths_Of_Each_Length_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.784,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Paths_Of_Each_Length.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g2/t_paths_len.cpp",
+  "test_sha256": "9f82d0fc61e08dbd5713dea0c84cea66d3bee856c557f724fd6f70404676b6a9"
+}

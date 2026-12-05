@@ -1,0 +1,84 @@
+{
+  "template": "06_Strings/All_Substring_LCS.cpp",
+  "sha256": "8c8e5622f1ffedcd59b846825025142829c91031a0b64527aa24b4057512eb08",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.01,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/All_Substring_LCS_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.825,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g5/h_aslcs.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/All_Substring_LCS_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.01,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/All_Substring_LCS_optimized"
+      ],
+      "log": "verification/logs/All_Substring_LCS_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.906,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g5/h_aslcs.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/All_Substring_LCS_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.125,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/All_Substring_LCS_sanitized"
+      ],
+      "log": "verification/logs/All_Substring_LCS_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.77,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/All_Substring_LCS.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g5/h_aslcs.cpp",
+  "test_sha256": "06ace478d255553c7e0e3da935feaac7385eb6e39729b6d6bf29a0cdfb7e4de5"
+}

@@ -1,0 +1,8 @@
+n=q=2e5 run: 0.295s (10665581816)
+coverage add                              checks=20000     mismatches=0
+coverage remove                           checks=20000     mismatches=0
+coverage run                              checks=20000     mismatches=0
+coverage run repeated                     checks=20000     mismatches=0
+coverage run(q=0)                         checks=1         mismatches=0
+coverage samples                          checks=1         mismatches=0
+RESULT: PASS

@@ -1,0 +1,84 @@
+{
+  "template": "07_Math/Harmonic_Blocks.cpp",
+  "sha256": "edc6f0d8b38775312777486850f769a7df0e5a40c658b30dc6ce95a1d4f47c03",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.817,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-abl6gg_9/Harmonic_Blocks_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.631,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g6/Harmonic_Blocks.cpp",
+        "-o",
+        "/tmp/cp-verify-abl6gg_9/Harmonic_Blocks_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 12.166,
+      "command": [
+        "/tmp/cp-verify-abl6gg_9/Harmonic_Blocks_optimized"
+      ],
+      "log": "verification/logs/Harmonic_Blocks_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.028,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g6/Harmonic_Blocks.cpp",
+        "-o",
+        "/tmp/cp-verify-abl6gg_9/Harmonic_Blocks_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 12.741,
+      "command": [
+        "/tmp/cp-verify-abl6gg_9/Harmonic_Blocks_sanitized"
+      ],
+      "log": "verification/logs/Harmonic_Blocks_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.784,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Harmonic_Blocks.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g6/Harmonic_Blocks.cpp",
+  "test_sha256": "b9e49c6db2cc69b90f4e4968df5bd4c2010fe2ca6e033093bf16e1b2d73fa2ba"
+}

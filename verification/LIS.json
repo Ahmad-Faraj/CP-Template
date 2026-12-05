@@ -1,0 +1,84 @@
+{
+  "template": "05_DP/LIS.cpp",
+  "sha256": "f2f16dd7da21e5b90b31c299ea5bafe181ae7164dda30febb7ef9daae7273cff",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.785,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/LIS_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.774,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g4/h_LIS.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/LIS_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.026,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/LIS_optimized"
+      ],
+      "log": "verification/logs/LIS_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.952,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g4/h_LIS.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/LIS_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.13,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/LIS_sanitized"
+      ],
+      "log": "verification/logs/LIS_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.814,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/LIS.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g4/h_LIS.cpp",
+  "test_sha256": "2b5eec5963f897c56fbaa7938eeec2f8bb8304a4de5f23029dc600c9028cf9b3"
+}

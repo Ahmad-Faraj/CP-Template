@@ -10,6 +10,8 @@ The latter two come from recorded verdicts in the corresponding `examples/` head
 for the problem, link, and scope. A verdict covers that solution and tested version, not every public API.
 Known timeouts remain documented limitations; they are not treated as wrong answers.
 
+Full sweep records, exact commands, fixes and scope: [verification/README.md](verification/README.md).
+
 Other material: `notes/` (cheat sheets, formulas) and `other/` (teammates' and coaches' templates, kept as they are).
 
 ## 01 · Data Structures

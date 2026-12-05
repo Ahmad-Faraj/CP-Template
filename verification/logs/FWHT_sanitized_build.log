@@ -1,0 +1,13 @@
+/home/faraj/code/cp/CP-Template/tests/sweep/g6/FWHT.cpp: In function ‘int main()’:
+/home/faraj/code/cp/CP-Template/tests/sweep/g6/FWHT.cpp:13:72: warning: format ‘%d’ expects argument of type ‘int’, but argument 4 has type ‘long long int’ [-Wformat=]
+   13 |         if(!ok){ fails++; if(fails<10) printf("FAIL op=%c mod=%lld na=%d nb=%d\n",op,mod,na,nb);}
+      |                                                                       ~^                 ~~
+      |                                                                        |                 |
+      |                                                                        int               long long int
+      |                                                                       %lld
+/home/faraj/code/cp/CP-Template/tests/sweep/g6/FWHT.cpp:13:78: warning: format ‘%d’ expects argument of type ‘int’, but argument 5 has type ‘long long int’ [-Wformat=]
+   13 |         if(!ok){ fails++; if(fails<10) printf("FAIL op=%c mod=%lld na=%d nb=%d\n",op,mod,na,nb);}
+      |                                                                             ~^              ~~
+      |                                                                              |              |
+      |                                                                              int            long long int
+      |                                                                             %lld

@@ -1,0 +1,84 @@
+{
+  "template": "05_DP/Hirschberg.cpp",
+  "sha256": "45dcc5b132736601367b3a2c92c6decb993bbda726764d28e1913427d33d8c0b",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.746,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Hirschberg_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.854,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g4/h_Hirschberg.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Hirschberg_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.03,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Hirschberg_optimized"
+      ],
+      "log": "verification/logs/Hirschberg_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 4.219,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g4/h_Hirschberg.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Hirschberg_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.383,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Hirschberg_sanitized"
+      ],
+      "log": "verification/logs/Hirschberg_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.791,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Hirschberg.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g4/h_Hirschberg.cpp",
+  "test_sha256": "b2e0e6e2b5eebcf6caaab2f56cbf3f4b89a560e656514166fc5a98d895b531a3"
+}

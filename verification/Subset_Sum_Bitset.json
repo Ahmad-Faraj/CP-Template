@@ -1,0 +1,84 @@
+{
+  "template": "05_DP/Subset_Sum_Bitset.cpp",
+  "sha256": "7da307dcbe09a8c58f0a145dc410a471b2bbc18049540c1b4537c3fbea9904ae",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.798,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Subset_Sum_Bitset_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.709,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g4/h_Subset_Sum_Bitset.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Subset_Sum_Bitset_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.388,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Subset_Sum_Bitset_optimized"
+      ],
+      "log": "verification/logs/Subset_Sum_Bitset_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.201,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g4/h_Subset_Sum_Bitset.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Subset_Sum_Bitset_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.375,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Subset_Sum_Bitset_sanitized"
+      ],
+      "log": "verification/logs/Subset_Sum_Bitset_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.801,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Subset_Sum_Bitset.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g4/h_Subset_Sum_Bitset.cpp",
+  "test_sha256": "6c4d7e8b81c38b1fa692e982551dbb607c86275d2a82640afb4ea2e1570af08e"
+}

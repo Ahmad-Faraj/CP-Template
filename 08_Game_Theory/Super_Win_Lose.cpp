@@ -2,7 +2,7 @@
 //   - several piles, "whoever empties a pile first wins" (or loses: misere = true)
 //   - any sum of games stopped by the first finished component; plain Grundy XOR is wrong there
 // Usage: get_moves(s) = states reachable from s (empty = finished)
-// Note: moves must be acyclic. Recursive: depth up to the longest chain.
+// Note: moves must be acyclic. An explicit stack handles long chains.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -21,30 +21,41 @@ struct Super_Win_Lose {
             if (!s.count(i)) return i;
     }
 
-    int grundy_normal(int state) { // internal (SL / SW = finishing loses / wins at once)
-        if (memo_normal.count(state)) return memo_normal[state];
-        auto moves = get_moves(state);
-        if (moves.empty()) return memo_normal[state] = SL;
-        unordered_set<int> next;
-        for (int to : moves) {
-            int val = grundy_normal(to);
-            if (val == SL) return memo_normal[state] = SW;
-            if (val != SW) next.insert(val);
+    int evaluate(int state, bool misere) { // internal, postorder evaluation of the move DAG
+        auto &memo = misere ? memo_misere : memo_normal;
+        if (memo.count(state)) return memo[state];
+        struct Frame {
+            int state;
+            vector<int> moves;
+            size_t next;
+            unordered_set<int> values;
+        };
+        vector<Frame> stack;
+        stack.push_back({state, get_moves(state), 0, {}});
+        while (!stack.empty()) {
+            auto &f = stack.back();
+            if (f.moves.empty() || f.next == f.moves.size()) {
+                memo[f.state] = f.moves.empty() ? (misere ? SW : SL) : mex(f.values);
+                stack.pop_back();
+                continue;
+            }
+            int to = f.moves[f.next];
+            if (!memo.count(to)) {
+                stack.push_back({to, get_moves(to), 0, {}});
+                continue;
+            }
+            int val = memo[to];
+            f.next++;
+            if (!misere && val == SL) {
+                memo[f.state] = SW;
+                stack.pop_back();
+            } else if (val != SW) f.values.insert(val);
         }
-        return memo_normal[state] = mex(next);
+        return memo[state];
     }
 
-    int grundy_misere(int state) { // internal
-        if (memo_misere.count(state)) return memo_misere[state];
-        auto moves = get_moves(state);
-        if (moves.empty()) return memo_misere[state] = SW;
-        unordered_set<int> next;
-        for (int to : moves) {
-            int val = grundy_misere(to);
-            if (val != SW) next.insert(val);
-        }
-        return memo_misere[state] = mex(next);
-    }
+    int grundy_normal(int state) { return evaluate(state, false); } // internal
+    int grundy_misere(int state) { return evaluate(state, true); } // internal
 
     // returns true if the mover wins
     bool first_player_wins(const vector<int> &states, bool misere = false) {

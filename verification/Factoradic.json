@@ -1,0 +1,84 @@
+{
+  "template": "07_Math/Factoradic.cpp",
+  "sha256": "594851dacd29fc8fd6eb6a5c869111a1b7c0e43d8d875ce787c889eaa4d01758",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.761,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-abl6gg_9/Factoradic_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.2,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g6/Factoradic.cpp",
+        "-o",
+        "/tmp/cp-verify-abl6gg_9/Factoradic_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.677,
+      "command": [
+        "/tmp/cp-verify-abl6gg_9/Factoradic_optimized"
+      ],
+      "log": "verification/logs/Factoradic_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.484,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g6/Factoradic.cpp",
+        "-o",
+        "/tmp/cp-verify-abl6gg_9/Factoradic_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.046,
+      "command": [
+        "/tmp/cp-verify-abl6gg_9/Factoradic_sanitized"
+      ],
+      "log": "verification/logs/Factoradic_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.776,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Factoradic.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g6/Factoradic.cpp",
+  "test_sha256": "004f6f91e938730fea4e23da109628141e8c3f261bdd348ef16a99ca62a07e0f"
+}

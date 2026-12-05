@@ -1,0 +1,84 @@
+{
+  "template": "04_Graphs/Stable_Marriage.cpp",
+  "sha256": "61c588017984d0f999220a38c44ed87323fbb22c6babca795f0cf8544249d612",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.804,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Stable_Marriage_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.839,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g3/Stable_Marriage_test.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Stable_Marriage_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.045,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Stable_Marriage_optimized"
+      ],
+      "log": "verification/logs/Stable_Marriage_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.573,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g3/Stable_Marriage_test.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Stable_Marriage_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.311,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Stable_Marriage_sanitized"
+      ],
+      "log": "verification/logs/Stable_Marriage_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.765,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Stable_Marriage.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g3/Stable_Marriage_test.cpp",
+  "test_sha256": "c47fc7615abd2e88e53494fe1e0ef801cb8471dc6a9d7ef6cdeb03a31969b074"
+}

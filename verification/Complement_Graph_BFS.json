@@ -1,0 +1,84 @@
+{
+  "template": "04_Graphs/Complement_Graph_BFS.cpp",
+  "sha256": "bb47d90fe83cd0d95cc264fdff5871119d3dc2a3a89d2ea6720024a4788e4659",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.782,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Complement_Graph_BFS_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.809,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g3/Complement_Graph_BFS_test.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Complement_Graph_BFS_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.032,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Complement_Graph_BFS_optimized"
+      ],
+      "log": "verification/logs/Complement_Graph_BFS_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.576,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g3/Complement_Graph_BFS_test.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Complement_Graph_BFS_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.454,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Complement_Graph_BFS_sanitized"
+      ],
+      "log": "verification/logs/Complement_Graph_BFS_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.796,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Complement_Graph_BFS.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g3/Complement_Graph_BFS_test.cpp",
+  "test_sha256": "1df4ece64d9b2ee9584ff9d1030f47f28c39d4f445f067bf1d8b370d9fc5c1b1"
+}

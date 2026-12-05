@@ -1,0 +1,84 @@
+{
+  "template": "06_Strings/Palindrome_Range_Queries.cpp",
+  "sha256": "b76cf117fe98ce55ea653795c30c512ed293b5ed81d3bff3419f9b2a8cea14dd",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.764,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Palindrome_Range_Queries_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.952,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g5/h_prq.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Palindrome_Range_Queries_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.073,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Palindrome_Range_Queries_optimized"
+      ],
+      "log": "verification/logs/Palindrome_Range_Queries_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 3.239,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g5/h_prq.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Palindrome_Range_Queries_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.09,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Palindrome_Range_Queries_sanitized"
+      ],
+      "log": "verification/logs/Palindrome_Range_Queries_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.805,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Palindrome_Range_Queries.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g5/h_prq.cpp",
+  "test_sha256": "a1c29585326e84c8b346cc14ce859fe573790c873274b39bdbdd45bbde2c90d8"
+}

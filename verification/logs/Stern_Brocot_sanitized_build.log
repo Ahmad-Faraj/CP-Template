@@ -1,0 +1,13 @@
+/home/faraj/code/cp/CP-Template/tests/sweep/g7/h_sb.cpp: In function ‘int main()’:
+/home/faraj/code/cp/CP-Template/tests/sweep/g7/h_sb.cpp:26:53: warning: format ‘%d’ expects argument of type ‘int’, but argument 3 has type ‘long long int’ [-Wformat=]
+   26 |     if(r.p!=bp||r.q!=bq){printf("search N=%lld one=%d A=%lld B=%lld strict=%d got %lld/%lld exp %lld/%lld\n",N,(int)one,A,B,(int)strict,r.p,r.q,bp,bq);return 1;}
+      |                                                    ~^                                                          ~~~~~~~~
+      |                                                     |                                                          |
+      |                                                     int                                                        long long int
+      |                                                    %lld
+/home/faraj/code/cp/CP-Template/tests/sweep/g7/h_sb.cpp:26:77: warning: format ‘%d’ expects argument of type ‘int’, but argument 6 has type ‘long long int’ [-Wformat=]
+   26 |     if(r.p!=bp||r.q!=bq){printf("search N=%lld one=%d A=%lld B=%lld strict=%d got %lld/%lld exp %lld/%lld\n",N,(int)one,A,B,(int)strict,r.p,r.q,bp,bq);return 1;}
+      |                                                                            ~^                                               ~~~~~~~~~~~
+      |                                                                             |                                               |
+      |                                                                             int                                             long long int
+      |                                                                            %lld

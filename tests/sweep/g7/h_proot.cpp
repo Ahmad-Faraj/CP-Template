@@ -2,7 +2,7 @@
 using namespace std;
 #define int long long
 #include "../../../07_Math/Primitive_Root.cpp"
-int pw(int b,int e,int m){int r=1%m;b%=m;while(e){if(e&1)r=r*b%m;b=b*b%m;e>>=1;}return r;}
+int pw(int b,int e,int m){int r=1%m;b%=m;while(e){if(e&1)r=(__int128)r*b%m;b=(__int128)b*b%m;e>>=1;}return r;}
 signed main(){
   long long cases=0;
   for(int m=1;m<=700;m++){

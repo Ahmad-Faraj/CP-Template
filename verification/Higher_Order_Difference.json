@@ -1,0 +1,84 @@
+{
+  "template": "02_Range_Query/Higher_Order_Difference.cpp",
+  "sha256": "bd4485e3101d4d9726a90cc59b1d7adb15bb9d119fd71738c6f4135906086d4b",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.757,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Higher_Order_Difference_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.737,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g1/hod.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Higher_Order_Difference_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.01,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Higher_Order_Difference_optimized"
+      ],
+      "log": "verification/logs/Higher_Order_Difference_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.478,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g1/hod.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Higher_Order_Difference_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.128,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Higher_Order_Difference_sanitized"
+      ],
+      "log": "verification/logs/Higher_Order_Difference_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.754,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Higher_Order_Difference.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g1/hod.cpp",
+  "test_sha256": "24ae2a97c6ddb291f7c98e21734f4c5ff4b6b205681f3760e3bac78e0cc0438c"
+}

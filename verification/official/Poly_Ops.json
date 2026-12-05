@@ -1,0 +1,164 @@
+{
+  "template": "07_Math/Poly_Ops.cpp",
+  "adapter": "verification/adapters/Poly_Ops.cpp",
+  "problem": "polynomial/inv_of_formal_power_series",
+  "source_sha256": "6730bcdcbddf4b67031f4b575e4f5db39fd1ba78805e93151d45c01d5d0d2241",
+  "adapter_sha256": "ee2d9b4ebed1b5e65b7e9e3c535c2bd90c1df2f011d41d63d193d3803a0f5bbf",
+  "scope": "operations used by the adapter, under #define int long long",
+  "official_input_count": 25,
+  "cases": [
+    {
+      "input": "example_00.in",
+      "seconds": 0.0018,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "max_random_00.in",
+      "seconds": 0.1982,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "max_random_01.in",
+      "seconds": 0.2017,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "max_random_02.in",
+      "seconds": 0.2006,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "max_random_03.in",
+      "seconds": 0.2018,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "max_random_04.in",
+      "seconds": 0.219,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "max_random_or_zero_00.in",
+      "seconds": 0.2044,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "near_262144_00.in",
+      "seconds": 0.0988,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "near_262144_01.in",
+      "seconds": 0.0991,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "near_262144_02.in",
+      "seconds": 0.184,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "random_00.in",
+      "seconds": 0.1964,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "random_01.in",
+      "seconds": 0.2059,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "random_02.in",
+      "seconds": 0.0253,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "random_03.in",
+      "seconds": 0.2078,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "random_04.in",
+      "seconds": 0.1869,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "small_degree_00.in",
+      "seconds": 0.0031,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "small_degree_01.in",
+      "seconds": 0.0014,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "small_degree_02.in",
+      "seconds": 0.0014,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "small_degree_03.in",
+      "seconds": 0.0012,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "small_degree_04.in",
+      "seconds": 0.0014,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "small_degree_05.in",
+      "seconds": 0.0014,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "small_degree_06.in",
+      "seconds": 0.0014,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "small_degree_07.in",
+      "seconds": 0.0014,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "small_degree_08.in",
+      "seconds": 0.0015,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "small_degree_09.in",
+      "seconds": 0.0015,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    }
+  ],
+  "official_time_limit_seconds": 10.0,
+  "build_exit_code": 0,
+  "status": "pass"
+}

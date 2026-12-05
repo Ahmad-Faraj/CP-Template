@@ -1,0 +1,108 @@
+{
+  "template": "05_DP/Bitmask_DP_Elevator_Rides.cpp",
+  "sha256": "07e75896df09c9fd84a5193a63d2743acdd7209f5b278117c5e5c985bbc06893",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.912,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Bitmask_DP_Elevator_Rides_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.293,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/05_DP/Bitmask_DP_Elevator_Rides.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Bitmask_DP_Elevator_Rides_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.412,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Bitmask_DP_Elevator_Rides_optimized"
+      ],
+      "log": "verification/logs/Bitmask_DP_Elevator_Rides_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.855,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/05_DP/Bitmask_DP_Elevator_Rides.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Bitmask_DP_Elevator_Rides_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.209,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Bitmask_DP_Elevator_Rides_sanitized"
+      ],
+      "log": "verification/logs/Bitmask_DP_Elevator_Rides_sanitized.log"
+    },
+    "intll_harness_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.233,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-I/home/faraj/code/cp/CP-Template",
+        "/tmp/cp-intll-22wnoviz/Bitmask_DP_Elevator_Rides.cpp",
+        "-o",
+        "/tmp/cp-intll-22wnoviz/Bitmask_DP_Elevator_Rides"
+      ],
+      "log": "verification/logs/Bitmask_DP_Elevator_Rides_intll_test_build.log"
+    },
+    "intll_runtime": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.377,
+      "command": [
+        "/tmp/cp-intll-22wnoviz/Bitmask_DP_Elevator_Rides"
+      ],
+      "log": "verification/logs/Bitmask_DP_Elevator_Rides_intll_test.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.776,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Bitmask_DP_Elevator_Rides.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/05_DP/Bitmask_DP_Elevator_Rides.cpp",
+  "test_sha256": "3caa4effde0797695011f09f64f6abc1256b359e5e59480c6965fb626582021c"
+}

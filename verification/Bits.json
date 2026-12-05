@@ -1,0 +1,108 @@
+{
+  "template": "10_Misc/Bits.cpp",
+  "sha256": "502bc4dc44a875a3d3a6da6cabd380f57d83e9ca0c71e9a18238bb529591a6a0",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.84,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-qv3hrn_1/Bits_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.142,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/10_Misc/Bits.cpp",
+        "-o",
+        "/tmp/cp-verify-qv3hrn_1/Bits_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.426,
+      "command": [
+        "/tmp/cp-verify-qv3hrn_1/Bits_optimized"
+      ],
+      "log": "verification/logs/Bits_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.53,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/10_Misc/Bits.cpp",
+        "-o",
+        "/tmp/cp-verify-qv3hrn_1/Bits_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 3.913,
+      "command": [
+        "/tmp/cp-verify-qv3hrn_1/Bits_sanitized"
+      ],
+      "log": "verification/logs/Bits_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.762,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Bits.cpp"
+      ],
+      "log": null
+    },
+    "intll_harness_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.092,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-I/home/faraj/code/cp/CP-Template",
+        "/tmp/cp-intll-dd400wwu/Bits.cpp",
+        "-o",
+        "/tmp/cp-intll-dd400wwu/Bits"
+      ],
+      "log": null
+    },
+    "intll_runtime": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.415,
+      "command": [
+        "/tmp/cp-intll-dd400wwu/Bits"
+      ],
+      "log": "verification/logs/Bits_intll_test.log"
+    }
+  },
+  "test": "tests/10_Misc/Bits.cpp",
+  "test_sha256": "8c1ae9de9dbf55692eed36d49bb2b0cbd0d7fae69e1876da246eb47546b8e89e"
+}

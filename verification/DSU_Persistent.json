@@ -1,0 +1,84 @@
+{
+  "template": "01_Data_Structures/DSU_Persistent.cpp",
+  "sha256": "7fd90683c0c870eb79d6631c45392f07581aa304e4b16fd9c4149a3bf2d914bf",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.932,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/DSU_Persistent_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.937,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g1/dsup.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/DSU_Persistent_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.023,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/DSU_Persistent_optimized"
+      ],
+      "log": "verification/logs/DSU_Persistent_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 3.315,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g1/dsup.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/DSU_Persistent_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.18,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/DSU_Persistent_sanitized"
+      ],
+      "log": "verification/logs/DSU_Persistent_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.792,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/DSU_Persistent.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g1/dsup.cpp",
+  "test_sha256": "610541b953c9915fa6283e657f6fedc13b17863fd3bfcaf88a3322731db51a54"
+}

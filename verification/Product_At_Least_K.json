@@ -1,0 +1,84 @@
+{
+  "template": "05_DP/Product_At_Least_K.cpp",
+  "sha256": "d0c70daefde97e3370d1b5ea58e056b8fd4f3359af16cd4cb814f822ce820b4b",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.776,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Product_At_Least_K_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.553,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g4/h_Product_At_Least_K.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Product_At_Least_K_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 19.669,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Product_At_Least_K_optimized"
+      ],
+      "log": "verification/logs/Product_At_Least_K_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.291,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g4/h_Product_At_Least_K.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Product_At_Least_K_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 37.337,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Product_At_Least_K_sanitized"
+      ],
+      "log": "verification/logs/Product_At_Least_K_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.777,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Product_At_Least_K.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g4/h_Product_At_Least_K.cpp",
+  "test_sha256": "919cef49d64a8bb361274c4b95a7e94a8cbee509ad67a56f40aa69a79f7bc15a"
+}

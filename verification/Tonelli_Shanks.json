@@ -1,0 +1,84 @@
+{
+  "template": "07_Math/Tonelli_Shanks.cpp",
+  "sha256": "a4768923d5102f27ce0e7a9e89ed880e386035114bae04290e79241cbaa08f47",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.754,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-abl6gg_9/Tonelli_Shanks_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.644,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g7/h_ts.cpp",
+        "-o",
+        "/tmp/cp-verify-abl6gg_9/Tonelli_Shanks_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.362,
+      "command": [
+        "/tmp/cp-verify-abl6gg_9/Tonelli_Shanks_optimized"
+      ],
+      "log": "verification/logs/Tonelli_Shanks_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.889,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g7/h_ts.cpp",
+        "-o",
+        "/tmp/cp-verify-abl6gg_9/Tonelli_Shanks_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.376,
+      "command": [
+        "/tmp/cp-verify-abl6gg_9/Tonelli_Shanks_sanitized"
+      ],
+      "log": "verification/logs/Tonelli_Shanks_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.765,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Tonelli_Shanks.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g7/h_ts.cpp",
+  "test_sha256": "5ef0abac7a05e9ea3377ab05414e50379eb0bb0885d2dddb8354edd7df2322be"
+}

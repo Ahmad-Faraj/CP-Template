@@ -1,0 +1,8 @@
+In file included from /tmp/cp-intll-22wnoviz/All_Permutations.cpp:4:
+/home/faraj/code/cp/CP-Template/tests/10_Misc/All_Permutations.cpp: In function ‘long long int cp_verify_test_main()’:
+/home/faraj/code/cp/CP-Template/tests/10_Misc/All_Permutations.cpp:105:75: warning: format ‘%d’ expects argument of type ‘int’, but argument 4 has type ‘__gnu_cxx::__alloc_traits<std::allocator<long long int>, long long int>::value_type’ {aka ‘long long int’} [-Wformat=]
+  105 |         printf("permute n=2e5 k=1e18 + all 10! permutations: %.3fs (%lld %d)\n",
+      |                                                                          ~^
+      |                                                                           |
+      |                                                                           int
+      |                                                                          %lld

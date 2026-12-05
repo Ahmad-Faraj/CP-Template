@@ -15,7 +15,7 @@ inline int get_char() { // returns the next byte, -1 at EOF
         ilen = (int)fread(ibuf, 1, SZ, stdin), ipos = 0;
         if (ilen <= 0) return -1;
     }
-    return ibuf[ipos++];
+    return (unsigned char)ibuf[ipos++];
 }
 
 template <class T> bool read(T &x) { // integers
@@ -27,8 +27,8 @@ template <class T> bool read(T &x) { // integers
     bool neg = c == '-';
     if (neg) c = get_char();
     x = 0;
-    for (; c >= '0' && c <= '9'; c = get_char()) x = x * 10 + (c - '0');
-    if (neg) x = -x;
+    for (; c >= '0' && c <= '9'; c = get_char())
+        x = neg ? x * 10 - (c - '0') : x * 10 + (c - '0');
     return true;
 }
 

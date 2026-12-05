@@ -1,0 +1,108 @@
+{
+  "template": "01_Data_Structures/MEX_All_Subarrays.cpp",
+  "sha256": "0bc2cf1154f043f9a869972c25175881c43f5f992d0373878a1da8c4d98eba1c",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.783,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-l_bl22mu/MEX_All_Subarrays_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.46,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/01_Data_Structures/MEX_All_Subarrays.cpp",
+        "-o",
+        "/tmp/cp-verify-l_bl22mu/MEX_All_Subarrays_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.286,
+      "command": [
+        "/tmp/cp-verify-l_bl22mu/MEX_All_Subarrays_optimized"
+      ],
+      "log": "verification/logs/MEX_All_Subarrays_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.339,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/01_Data_Structures/MEX_All_Subarrays.cpp",
+        "-o",
+        "/tmp/cp-verify-l_bl22mu/MEX_All_Subarrays_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 3.344,
+      "command": [
+        "/tmp/cp-verify-l_bl22mu/MEX_All_Subarrays_sanitized"
+      ],
+      "log": "verification/logs/MEX_All_Subarrays_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.767,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/MEX_All_Subarrays.cpp"
+      ],
+      "log": null
+    },
+    "intll_harness_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.342,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-I/home/faraj/code/cp/CP-Template",
+        "/tmp/cp-intll-dd400wwu/MEX_All_Subarrays.cpp",
+        "-o",
+        "/tmp/cp-intll-dd400wwu/MEX_All_Subarrays"
+      ],
+      "log": "verification/logs/MEX_All_Subarrays_intll_test_build.log"
+    },
+    "intll_runtime": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.287,
+      "command": [
+        "/tmp/cp-intll-dd400wwu/MEX_All_Subarrays"
+      ],
+      "log": "verification/logs/MEX_All_Subarrays_intll_test.log"
+    }
+  },
+  "test": "tests/01_Data_Structures/MEX_All_Subarrays.cpp",
+  "test_sha256": "05d92e255ad336a67c5815ed234b19665f68985f5c33c89418a431f402d482ec"
+}

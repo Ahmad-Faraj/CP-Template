@@ -1,0 +1,108 @@
+{
+  "template": "08_Game_Theory/Wythoff.cpp",
+  "sha256": "db0238e20644a5ec5eb1b16eda281e99ee98ef2d305bae178709e5857004bbe9",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.823,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Wythoff_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.382,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/08_Game_Theory/Wythoff.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Wythoff_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.673,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Wythoff_optimized"
+      ],
+      "log": "verification/logs/Wythoff_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.091,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/08_Game_Theory/Wythoff.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Wythoff_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 12.267,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Wythoff_sanitized"
+      ],
+      "log": "verification/logs/Wythoff_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.775,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Wythoff.cpp"
+      ],
+      "log": null
+    },
+    "intll_harness_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.34,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-I/home/faraj/code/cp/CP-Template",
+        "/tmp/cp-intll-dd400wwu/Wythoff.cpp",
+        "-o",
+        "/tmp/cp-intll-dd400wwu/Wythoff"
+      ],
+      "log": null
+    },
+    "intll_runtime": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.644,
+      "command": [
+        "/tmp/cp-intll-dd400wwu/Wythoff"
+      ],
+      "log": "verification/logs/Wythoff_intll_test.log"
+    }
+  },
+  "test": "tests/08_Game_Theory/Wythoff.cpp",
+  "test_sha256": "38497c877104451b99f5ec576f734dfd5a84189af663092dc7316eeb798d1861"
+}

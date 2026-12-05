@@ -1,0 +1,108 @@
+{
+  "template": "06_Strings/Trie.cpp",
+  "sha256": "f7e970dd86705a552ec42e505db7c4c56599715b35e9d1507602e6255fb24406",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.739,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Trie_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.547,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/06_Strings/Trie.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Trie_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.888,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Trie_optimized"
+      ],
+      "log": "verification/logs/Trie_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.398,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/06_Strings/Trie.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Trie_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 3.804,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Trie_sanitized"
+      ],
+      "log": "verification/logs/Trie_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.782,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Trie.cpp"
+      ],
+      "log": null
+    },
+    "intll_harness_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.553,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-I/home/faraj/code/cp/CP-Template",
+        "/tmp/cp-intll-dd400wwu/Trie.cpp",
+        "-o",
+        "/tmp/cp-intll-dd400wwu/Trie"
+      ],
+      "log": null
+    },
+    "intll_runtime": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.334,
+      "command": [
+        "/tmp/cp-intll-dd400wwu/Trie"
+      ],
+      "log": "verification/logs/Trie_intll_test.log"
+    }
+  },
+  "test": "tests/06_Strings/Trie.cpp",
+  "test_sha256": "b37093890c6e083bd82cc2088ffe8bb74f2ab259248d0fcae05739aa5883930d"
+}

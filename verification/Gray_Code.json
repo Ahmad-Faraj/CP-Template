@@ -1,0 +1,108 @@
+{
+  "template": "10_Misc/Gray_Code.cpp",
+  "sha256": "937210f8a414ea0fe5d152a0f122ea488e1dd0dca4bb94040a4d4270f3c2403c",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.798,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Gray_Code_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.213,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/10_Misc/Gray_Code.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Gray_Code_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.241,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Gray_Code_optimized"
+      ],
+      "log": "verification/logs/Gray_Code_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.708,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/10_Misc/Gray_Code.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Gray_Code_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.895,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Gray_Code_sanitized"
+      ],
+      "log": "verification/logs/Gray_Code_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.76,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Gray_Code.cpp"
+      ],
+      "log": null
+    },
+    "intll_harness_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.223,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-I/home/faraj/code/cp/CP-Template",
+        "/tmp/cp-intll-dd400wwu/Gray_Code.cpp",
+        "-o",
+        "/tmp/cp-intll-dd400wwu/Gray_Code"
+      ],
+      "log": null
+    },
+    "intll_runtime": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.242,
+      "command": [
+        "/tmp/cp-intll-dd400wwu/Gray_Code"
+      ],
+      "log": "verification/logs/Gray_Code_intll_test.log"
+    }
+  },
+  "test": "tests/10_Misc/Gray_Code.cpp",
+  "test_sha256": "dcb0de4cebe11597e28f14092352486163ebb0dc2a2c80339237fa6ad84d0abd"
+}

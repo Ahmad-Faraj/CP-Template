@@ -1,0 +1,108 @@
+{
+  "template": "04_Graphs/Dynamic_Connectivity.cpp",
+  "sha256": "3d873c7e4cbcb65789ebbc86a0ef42ef6cba40af86da7e0efdd5d07b490d471c",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.97,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Dynamic_Connectivity_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.726,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/04_Graphs/Dynamic_Connectivity.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Dynamic_Connectivity_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.5,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Dynamic_Connectivity_optimized"
+      ],
+      "log": "verification/logs/Dynamic_Connectivity_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 3.337,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/04_Graphs/Dynamic_Connectivity.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Dynamic_Connectivity_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.339,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Dynamic_Connectivity_sanitized"
+      ],
+      "log": "verification/logs/Dynamic_Connectivity_sanitized.log"
+    },
+    "intll_harness_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.684,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-I/home/faraj/code/cp/CP-Template",
+        "/tmp/cp-intll-22wnoviz/Dynamic_Connectivity.cpp",
+        "-o",
+        "/tmp/cp-intll-22wnoviz/Dynamic_Connectivity"
+      ],
+      "log": "verification/logs/Dynamic_Connectivity_intll_test_build.log"
+    },
+    "intll_runtime": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.555,
+      "command": [
+        "/tmp/cp-intll-22wnoviz/Dynamic_Connectivity"
+      ],
+      "log": "verification/logs/Dynamic_Connectivity_intll_test.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.81,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Dynamic_Connectivity.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/04_Graphs/Dynamic_Connectivity.cpp",
+  "test_sha256": "56699b7897557ac55dd8298494c49af40f76d1f18495695ca82284eeb198b81b"
+}

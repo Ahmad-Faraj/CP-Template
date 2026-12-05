@@ -1,0 +1,84 @@
+{
+  "template": "03_Trees/Dominator_Tree.cpp",
+  "sha256": "1e5e80d387624d681bc6886d087488b02e3a552e12e6c5b90c16b509d3071046",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.788,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Dominator_Tree_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.517,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g2/_a.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Dominator_Tree_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.006,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Dominator_Tree_optimized"
+      ],
+      "log": null
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.712,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g2/_a.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Dominator_Tree_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.004,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Dominator_Tree_sanitized"
+      ],
+      "log": null
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.803,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Dominator_Tree.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g2/_a.cpp",
+  "test_sha256": "0602cc62bdaaff983c779b8a43160290434f152a68e9bb6ac7aa2905ac2d5487"
+}

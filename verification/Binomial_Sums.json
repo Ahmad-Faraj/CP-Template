@@ -1,0 +1,84 @@
+{
+  "template": "07_Math/Binomial_Sums.cpp",
+  "sha256": "b2f01780d8fed7ebfdbfeb7e056b4ec2a64f1300056e7d87434102c6c4f1cdde",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.771,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-abl6gg_9/Binomial_Sums_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.681,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g6/Binomial_Sums.cpp",
+        "-o",
+        "/tmp/cp-verify-abl6gg_9/Binomial_Sums_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.205,
+      "command": [
+        "/tmp/cp-verify-abl6gg_9/Binomial_Sums_optimized"
+      ],
+      "log": "verification/logs/Binomial_Sums_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.212,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g6/Binomial_Sums.cpp",
+        "-o",
+        "/tmp/cp-verify-abl6gg_9/Binomial_Sums_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.893,
+      "command": [
+        "/tmp/cp-verify-abl6gg_9/Binomial_Sums_sanitized"
+      ],
+      "log": "verification/logs/Binomial_Sums_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.771,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Binomial_Sums.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g6/Binomial_Sums.cpp",
+  "test_sha256": "09fd3e5e965ac3f288359fcabca0929304c7ad68c8e1695e87b44e25c88d33e1"
+}

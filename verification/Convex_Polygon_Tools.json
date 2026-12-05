@@ -1,0 +1,84 @@
+{
+  "template": "09_Geometry/Convex_Polygon_Tools.cpp",
+  "sha256": "26aa1fc8be36639fdfbf55d10fcfcbe12a6c3818ca8de158599fe7a44ddbeb21",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.773,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Convex_Polygon_Tools_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.079,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g4/h_Convex_Polygon_Tools.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Convex_Polygon_Tools_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.05,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Convex_Polygon_Tools_optimized"
+      ],
+      "log": "verification/logs/Convex_Polygon_Tools_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 3.335,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g4/h_Convex_Polygon_Tools.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Convex_Polygon_Tools_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.535,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Convex_Polygon_Tools_sanitized"
+      ],
+      "log": "verification/logs/Convex_Polygon_Tools_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.773,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Convex_Polygon_Tools.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g4/h_Convex_Polygon_Tools.cpp",
+  "test_sha256": "5ef498117711f40702b6f62b8e6ece88e65e4efeb4359ccd9e3842335789a60b"
+}

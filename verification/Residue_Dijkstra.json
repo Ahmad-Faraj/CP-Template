@@ -1,0 +1,84 @@
+{
+  "template": "04_Graphs/Residue_Dijkstra.cpp",
+  "sha256": "7c82ef74f45974a3ccf37b2eb06324794d7c62fa2c511bebd2f74caffa6e7c36",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.761,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Residue_Dijkstra_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.649,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g8/Residue_Dijkstra_test.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Residue_Dijkstra_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.147,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Residue_Dijkstra_optimized"
+      ],
+      "log": "verification/logs/Residue_Dijkstra_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.266,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g8/Residue_Dijkstra_test.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Residue_Dijkstra_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.414,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Residue_Dijkstra_sanitized"
+      ],
+      "log": "verification/logs/Residue_Dijkstra_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.794,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Residue_Dijkstra.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g8/Residue_Dijkstra_test.cpp",
+  "test_sha256": "34d71c6db63bf9d5d8640c42cf7713ff9c2796f8b7ac27df6ff258421784ff24"
+}

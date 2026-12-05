@@ -1,0 +1,15 @@
+1e7 sums + 1e6 log_floor: 0.079s (645893007099829595)
+coverage edge:empty strings               checks=1         mismatches=0
+coverage edge:zero                        checks=1         mismatches=0
+coverage get_log(trap documented)         checks=1         mismatches=0
+coverage get_log(within 1e-9 rel)         checks=300000    mismatches=0
+coverage issubstring                      checks=200000    mismatches=0
+coverage log_floor                        checks=300000    mismatches=0
+coverage samples(CSES 1083)               checks=1         mismatches=0
+coverage sumall(big)                      checks=200000    mismatches=0
+coverage sumall(naive)                    checks=1         mismatches=0
+coverage sumeven(big)                     checks=200000    mismatches=0
+coverage sumeven(naive)                   checks=1         mismatches=0
+coverage sumodd(big)                      checks=200000    mismatches=0
+coverage sumodd(naive)                    checks=1         mismatches=0
+RESULT: PASS

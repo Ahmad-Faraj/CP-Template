@@ -1,0 +1,108 @@
+{
+  "template": "06_Strings/Hashing_2D.cpp",
+  "sha256": "0dafd90777550e2af26ca64c5e2c6c8180d194a22b9d626016b1b1d723178c53",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.75,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Hashing_2D_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.796,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/06_Strings/Hashing_2D.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Hashing_2D_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.631,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Hashing_2D_optimized"
+      ],
+      "log": "verification/logs/Hashing_2D_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.78,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/06_Strings/Hashing_2D.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Hashing_2D_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 6.039,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Hashing_2D_sanitized"
+      ],
+      "log": "verification/logs/Hashing_2D_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.77,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Hashing_2D.cpp"
+      ],
+      "log": null
+    },
+    "intll_harness_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.827,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-I/home/faraj/code/cp/CP-Template",
+        "/tmp/cp-intll-dd400wwu/Hashing_2D.cpp",
+        "-o",
+        "/tmp/cp-intll-dd400wwu/Hashing_2D"
+      ],
+      "log": null
+    },
+    "intll_runtime": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.675,
+      "command": [
+        "/tmp/cp-intll-dd400wwu/Hashing_2D"
+      ],
+      "log": "verification/logs/Hashing_2D_intll_test.log"
+    }
+  },
+  "test": "tests/06_Strings/Hashing_2D.cpp",
+  "test_sha256": "e91e28dba0e51424e6f0eab1dff9b5aea7c3c80b8885f8e7cb84b0ac70ef4786"
+}

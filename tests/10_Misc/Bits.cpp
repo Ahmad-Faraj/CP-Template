@@ -32,7 +32,7 @@ int main() {
         if (it % 7 == 0) x &= 0xFF;
         test_type<ll, 64>("ll:", x);
         test_type<ull, 64>("ull:", (ull)x);
-        test_type<int, 32>("int:", (int)x);
+        test_type<int, sizeof(int) * 8>("int:", (int)x);
     }
     chk("edge:bit 63", set_bit(0LL, 63) == LLONG_MIN && check_bit(LLONG_MIN, 63) &&
                            clear_bit(-1LL, 63) == LLONG_MAX && count_bits(-1LL) == 64);

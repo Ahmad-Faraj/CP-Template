@@ -1,0 +1,8 @@
+n=q=2e5: 0.098s (checksum 4570887778675865885)
+coverage build+query              checks=300325    mismatches=0
+coverage init+query               checks=99439     mismatches=0
+coverage query(all)               checks=20000     mismatches=0
+coverage query(empty l>r)         checks=20000     mismatches=0
+coverage samples                  checks=1         mismatches=0
+coverage update(points)           checks=20000     mismatches=0
+RESULT: PASS

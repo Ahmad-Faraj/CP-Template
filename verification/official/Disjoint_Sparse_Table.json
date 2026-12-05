@@ -1,0 +1,176 @@
+{
+  "template": "01_Data_Structures/Disjoint_Sparse_Table.cpp",
+  "adapter": "verification/adapters/Disjoint_Sparse_Table.cpp",
+  "problem": "data_structure/staticrmq",
+  "source_sha256": "8df2bb452018d6d82bf1c6b28986b743d8a536317b426cc04f0acf53b6b8b80f",
+  "adapter_sha256": "3339903d6cede00840f9c5b633d442e370393d199dc096836e0462b55b5a29bd",
+  "scope": "operations used by the adapter, under #define int long long",
+  "official_input_count": 27,
+  "cases": [
+    {
+      "input": "example_00.in",
+      "seconds": 0.002,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "max_random_00.in",
+      "seconds": 0.2093,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "max_random_01.in",
+      "seconds": 0.2072,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "max_random_02.in",
+      "seconds": 0.2094,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "max_random_03.in",
+      "seconds": 0.2328,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "max_random_04.in",
+      "seconds": 0.2283,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "random_00.in",
+      "seconds": 0.1757,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "random_01.in",
+      "seconds": 0.1994,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "random_02.in",
+      "seconds": 0.0725,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "random_03.in",
+      "seconds": 0.1047,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "random_04.in",
+      "seconds": 0.0731,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "small_00.in",
+      "seconds": 0.0026,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "small_01.in",
+      "seconds": 0.0017,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "small_02.in",
+      "seconds": 0.0016,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "small_03.in",
+      "seconds": 0.0014,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "small_04.in",
+      "seconds": 0.0016,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "small_05.in",
+      "seconds": 0.0016,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "small_06.in",
+      "seconds": 0.0017,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "small_07.in",
+      "seconds": 0.0016,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "small_08.in",
+      "seconds": 0.0016,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "small_09.in",
+      "seconds": 0.0015,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "small_values_00.in",
+      "seconds": 0.1894,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "small_width_query_00.in",
+      "seconds": 0.2278,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "small_width_query_01.in",
+      "seconds": 0.2194,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "small_width_query_02.in",
+      "seconds": 0.2672,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "small_width_query_03.in",
+      "seconds": 0.3024,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "small_width_query_04.in",
+      "seconds": 0.2252,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    }
+  ],
+  "official_time_limit_seconds": 5.0,
+  "build_exit_code": 0,
+  "status": "pass"
+}

@@ -1,0 +1,19 @@
+collisions seen: 0
+n=1e6 build + 5e5 ops (assign/equal): 3.369s (39596)
+coverage int/Base1:all ranges             checks=6000      mismatches=0
+coverage int/Base1:equal                  checks=23132     mismatches=0
+coverage int/Base1:equal(diff len)        checks=23132     mismatches=0
+coverage int/Base1:query                  checks=23182     mismatches=0
+coverage int/Base1:rebuilt                checks=6000      mismatches=0
+coverage int:all ranges                   checks=6000      mismatches=0
+coverage int:equal                        checks=23576     mismatches=0
+coverage int:equal(diff len)              checks=23576     mismatches=0
+coverage int:query                        checks=23432     mismatches=0
+coverage int:rebuilt                      checks=6000      mismatches=0
+coverage ll:all ranges                    checks=6000      mismatches=0
+coverage ll:equal                         checks=22697     mismatches=0
+coverage ll:equal(diff len)               checks=22697     mismatches=0
+coverage ll:query                         checks=23310     mismatches=0
+coverage ll:rebuilt                       checks=6000      mismatches=0
+coverage n=0                              checks=1         mismatches=0
+RESULT: PASS

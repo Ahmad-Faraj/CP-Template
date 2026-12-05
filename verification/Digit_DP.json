@@ -1,0 +1,108 @@
+{
+  "template": "05_DP/Digit_DP.cpp",
+  "sha256": "46908a8ff528abb06d1e367be12311a643e340f59e591d8a539a31353f401f27",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.735,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Digit_DP_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.088,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/05_DP/Digit_DP.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Digit_DP_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.345,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Digit_DP_optimized"
+      ],
+      "log": "verification/logs/Digit_DP_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.467,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/05_DP/Digit_DP.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Digit_DP_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.147,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Digit_DP_sanitized"
+      ],
+      "log": "verification/logs/Digit_DP_sanitized.log"
+    },
+    "intll_harness_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.337,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-I/home/faraj/code/cp/CP-Template",
+        "/tmp/cp-intll-22wnoviz/Digit_DP.cpp",
+        "-o",
+        "/tmp/cp-intll-22wnoviz/Digit_DP"
+      ],
+      "log": null
+    },
+    "intll_runtime": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.353,
+      "command": [
+        "/tmp/cp-intll-22wnoviz/Digit_DP"
+      ],
+      "log": "verification/logs/Digit_DP_intll_test.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.762,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Digit_DP.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/05_DP/Digit_DP.cpp",
+  "test_sha256": "1ac0ca417ff4d189a03031856036f03b4fae5388b4502becb8cbe1dee5a63012"
+}

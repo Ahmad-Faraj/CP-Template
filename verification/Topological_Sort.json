@@ -1,0 +1,84 @@
+{
+  "template": "04_Graphs/Topological_Sort.cpp",
+  "sha256": "3b70ea7eb37259207f7928b04e51e7273a8339e2c6dd0349eef9ef932ba58293",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.858,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Topological_Sort_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.129,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g3/Topological_Sort_test.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Topological_Sort_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.13,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Topological_Sort_optimized"
+      ],
+      "log": "verification/logs/Topological_Sort_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 3.288,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g3/Topological_Sort_test.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Topological_Sort_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.875,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Topological_Sort_sanitized"
+      ],
+      "log": "verification/logs/Topological_Sort_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.8,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Topological_Sort.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g3/Topological_Sort_test.cpp",
+  "test_sha256": "0a8a100041c971c6032d7ff2376f75cc28200ca712ccebd57e108b3af6eb4216"
+}

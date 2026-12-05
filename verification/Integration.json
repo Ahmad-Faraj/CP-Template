@@ -1,0 +1,108 @@
+{
+  "template": "07_Math/Integration.cpp",
+  "sha256": "b4215b0eadf1797e0ed25ec52c7d742c409f57cc77d696fdd4356c587acb2847",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.763,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-abl6gg_9/Integration_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.277,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/07_Math/Integration.cpp",
+        "-o",
+        "/tmp/cp-verify-abl6gg_9/Integration_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 4.824,
+      "command": [
+        "/tmp/cp-verify-abl6gg_9/Integration_optimized"
+      ],
+      "log": "verification/logs/Integration_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.844,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/07_Math/Integration.cpp",
+        "-o",
+        "/tmp/cp-verify-abl6gg_9/Integration_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 5.762,
+      "command": [
+        "/tmp/cp-verify-abl6gg_9/Integration_sanitized"
+      ],
+      "log": "verification/logs/Integration_sanitized.log"
+    },
+    "intll_harness_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.346,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-I/home/faraj/code/cp/CP-Template",
+        "/tmp/cp-intll-22wnoviz/Integration.cpp",
+        "-o",
+        "/tmp/cp-intll-22wnoviz/Integration"
+      ],
+      "log": null
+    },
+    "intll_runtime": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 4.91,
+      "command": [
+        "/tmp/cp-intll-22wnoviz/Integration"
+      ],
+      "log": "verification/logs/Integration_intll_test.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.815,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Integration.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/07_Math/Integration.cpp",
+  "test_sha256": "acb1e4d5046c001d668540d0586c924ff75d1d5d9edef51be21c10e0f3e9d0b7"
+}

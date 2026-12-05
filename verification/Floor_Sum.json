@@ -1,0 +1,84 @@
+{
+  "template": "07_Math/Floor_Sum.cpp",
+  "sha256": "ce57202062265f62ae11117d5b5b2bc9498711737cd71fa922a41d2e7891d14f",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.981,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-abl6gg_9/Floor_Sum_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.677,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g6/Floor_Sum.cpp",
+        "-o",
+        "/tmp/cp-verify-abl6gg_9/Floor_Sum_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.192,
+      "command": [
+        "/tmp/cp-verify-abl6gg_9/Floor_Sum_optimized"
+      ],
+      "log": "verification/logs/Floor_Sum_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.836,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g6/Floor_Sum.cpp",
+        "-o",
+        "/tmp/cp-verify-abl6gg_9/Floor_Sum_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 3.505,
+      "command": [
+        "/tmp/cp-verify-abl6gg_9/Floor_Sum_sanitized"
+      ],
+      "log": "verification/logs/Floor_Sum_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.815,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Floor_Sum.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g6/Floor_Sum.cpp",
+  "test_sha256": "e684bfc94bc744ed0023eee98ff3e963b86e08accb6bfb2228e93bb8268393d4"
+}

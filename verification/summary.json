@@ -1,0 +1,52 @@
+{
+  "active_templates": 282,
+  "fresh_local_harnesses": 170,
+  "all_fresh_checks_pass": true,
+  "problems": [],
+  "extra_long_long_harness_runs": 22,
+  "fresh_official_datasets": 9,
+  "fresh_official_cases": 205,
+  "fresh_online_accepted": [
+    {
+      "template": "04_Graphs/DFS.cpp",
+      "source_sha256": "9fd4de071b6952d0d54d2c0b7daaf2387637dd7800b918591884177c10fc88c0",
+      "url": "https://cses.fi/problemset/result/19528855/",
+      "status": "AC",
+      "adapter": "examples/04_Graphs/DFS.cpp",
+      "adapter_sha256": "e643aea2460110e992ec988fbf86bf3d3e8e28f5fc2deb7f6f2fb5c111659997",
+      "scope": "undirected bipartiteness; DFS metadata and deep paths checked locally"
+    },
+    {
+      "template": "10_Misc/Fast_IO.cpp",
+      "source_sha256": "e3c0152bfe4e04910123ecb3049a8bd54f84f6bcac460772c76a355e124e1e03",
+      "url": "https://cses.fi/problemset/result/19528912/",
+      "status": "AC",
+      "adapter": "verification/adapters/Fast_IO_CSES.cpp",
+      "adapter_sha256": "16ebab5bbcd3b7dfc25513085b4b6e3fa601866d78d823d98d2828a95c4acd57",
+      "scope": "integer reads/writes; signed extrema, raw token bytes, double, int128 and EOF checked locally"
+    },
+    {
+      "template": "02_Range_Query/Segment_Tree_Lazy.cpp",
+      "source_sha256": "07aa436da88bd64a9541f34de40cb1ff5054fadd9196f2af51a25453ec28d2ac",
+      "url": "https://cses.fi/problemset/result/19528830/",
+      "status": "AC",
+      "scope": "CSES1651 range-add/point-query adapter",
+      "adapter": "verification/adapters/Segment_Tree_Lazy_CSES.cpp"
+    },
+    {
+      "template": "06_Strings/Trie.cpp",
+      "source_sha256": "f7e970dd86705a552ec42e505db7c4c56599715b35e9d1507602e6255fb24406",
+      "url": "https://cses.fi/problemset/result/19528838/",
+      "status": "AC",
+      "scope": "CSES1731 insertion/traversal adapter; erase and prefix counts checked locally",
+      "adapter": "verification/adapters/Trie_CSES.cpp"
+    }
+  ],
+  "notebook_evidence_counts": {
+    "local tests": 157,
+    "online AC": 67,
+    "official data": 58
+  },
+  "scope": "Local harnesses check the assertions they contain; official adapters and online ACs cover their stated uses. No universal correctness guarantee.",
+  "timing_policy": "Known time-limit failures retained separately; no performance-only optimizations."
+}

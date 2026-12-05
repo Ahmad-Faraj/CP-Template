@@ -1,0 +1,7 @@
+/home/faraj/code/cp/CP-Template/tests/sweep/g6/Inclusion_Exclusion.cpp: In function ‘int main()’:
+/home/faraj/code/cp/CP-Template/tests/sweep/g6/Inclusion_Exclusion.cpp:19:172: warning: format ‘%d’ expects argument of type ‘int’, but argument 2 has type ‘long long int’ [-Wformat=]
+   19 |         vector<ll> w(V+1,0); for(int i=0;i<n;i++) for(int j=i+1;j<n;j++) if(a[i]>0&&a[j]>0) w[__gcd(a[i],a[j])]++; cases++; if(e!=w){ fails++; if(fails<10) printf("egp n=%d V=%lld\n",n,V);} }
+      |                                                                                                                                                                           ~^           ~
+      |                                                                                                                                                                            |           |
+      |                                                                                                                                                                            int         long long int
+      |                                                                                                                                                                           %lld

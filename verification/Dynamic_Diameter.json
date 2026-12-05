@@ -1,0 +1,84 @@
+{
+  "template": "01_Data_Structures/Dynamic_Diameter.cpp",
+  "sha256": "8f682225f88f66f6ddf4f4e71f6aceeeedbefd23bfa9e3967e6a68d89daccdfd",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.755,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Dynamic_Diameter_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.854,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g1/dyndiam.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Dynamic_Diameter_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.015,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Dynamic_Diameter_optimized"
+      ],
+      "log": "verification/logs/Dynamic_Diameter_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.687,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g1/dyndiam.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Dynamic_Diameter_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.264,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Dynamic_Diameter_sanitized"
+      ],
+      "log": "verification/logs/Dynamic_Diameter_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.8,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Dynamic_Diameter.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g1/dyndiam.cpp",
+  "test_sha256": "1fb154cad9828adf65e0ba062db5b93ff6f3a37abbf08f3bc934ec34ce177523"
+}

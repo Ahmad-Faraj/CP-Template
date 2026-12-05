@@ -1,0 +1,84 @@
+{
+  "template": "07_Math/Primitive_Root.cpp",
+  "sha256": "ff02ea19fa889b3bfe6fc67ac0bda98e041da7672f665fce5ddb24a38e5dc4ed",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.826,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-wygja826/Primitive_Root_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.84,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g7/h_proot.cpp",
+        "-o",
+        "/tmp/cp-verify-wygja826/Primitive_Root_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 13.64,
+      "command": [
+        "/tmp/cp-verify-wygja826/Primitive_Root_optimized"
+      ],
+      "log": "verification/logs/Primitive_Root_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.601,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g7/h_proot.cpp",
+        "-o",
+        "/tmp/cp-verify-wygja826/Primitive_Root_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 25.884,
+      "command": [
+        "/tmp/cp-verify-wygja826/Primitive_Root_sanitized"
+      ],
+      "log": "verification/logs/Primitive_Root_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.795,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Primitive_Root.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g7/h_proot.cpp",
+  "test_sha256": "acad809b5f68a1eb3897a355e2d921ab67bd0831599efa30df31e82281368f60"
+}

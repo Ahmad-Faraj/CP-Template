@@ -1,0 +1,84 @@
+{
+  "template": "09_Geometry/Half_Plane_Intersection.cpp",
+  "sha256": "2638627912e32cec1cca6515491342687d72787c141e9a74033ed46201529ae4",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.8,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Half_Plane_Intersection_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.911,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g4/h_Half_Plane_Intersection.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Half_Plane_Intersection_optimized"
+      ],
+      "log": "verification/logs/Half_Plane_Intersection_optimized_build.log"
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.039,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Half_Plane_Intersection_optimized"
+      ],
+      "log": "verification/logs/Half_Plane_Intersection_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 3.007,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g4/h_Half_Plane_Intersection.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Half_Plane_Intersection_sanitized"
+      ],
+      "log": "verification/logs/Half_Plane_Intersection_sanitized_build.log"
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.318,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Half_Plane_Intersection_sanitized"
+      ],
+      "log": "verification/logs/Half_Plane_Intersection_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.785,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Half_Plane_Intersection.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g4/h_Half_Plane_Intersection.cpp",
+  "test_sha256": "1a5c26f54c674f2b41e5007d816d17b61de0ee58c46d5c841686f78bf73e324e"
+}

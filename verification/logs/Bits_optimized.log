@@ -1,0 +1,24 @@
+1e7 toggles + popcounts: 0.027s (325000000)
+coverage edge:bit 40                      checks=1         mismatches=0
+coverage edge:bit 63                      checks=1         mismatches=0
+coverage edge:int -1                      checks=1         mismatches=0
+coverage int:check_bit                    checks=400000    mismatches=0
+coverage int:clear_bit                    checks=400000    mismatches=0
+coverage int:count_bits                   checks=400000    mismatches=0
+coverage int:count_zero_bits              checks=400000    mismatches=0
+coverage int:set_bit                      checks=400000    mismatches=0
+coverage int:toggle_bit                   checks=400000    mismatches=0
+coverage ll:check_bit                     checks=400000    mismatches=0
+coverage ll:clear_bit                     checks=400000    mismatches=0
+coverage ll:count_bits                    checks=400000    mismatches=0
+coverage ll:count_zero_bits               checks=400000    mismatches=0
+coverage ll:set_bit                       checks=400000    mismatches=0
+coverage ll:toggle_bit                    checks=400000    mismatches=0
+coverage samples(CF 579A)                 checks=1         mismatches=0
+coverage ull:check_bit                    checks=400000    mismatches=0
+coverage ull:clear_bit                    checks=400000    mismatches=0
+coverage ull:count_bits                   checks=400000    mismatches=0
+coverage ull:count_zero_bits              checks=400000    mismatches=0
+coverage ull:set_bit                      checks=400000    mismatches=0
+coverage ull:toggle_bit                   checks=400000    mismatches=0
+RESULT: PASS

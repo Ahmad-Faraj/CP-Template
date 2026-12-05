@@ -1,0 +1,9 @@
+{
+  "template": "04_Graphs/DFS.cpp",
+  "source_sha256": "9fd4de071b6952d0d54d2c0b7daaf2387637dd7800b918591884177c10fc88c0",
+  "url": "https://cses.fi/problemset/result/19528855/",
+  "status": "AC",
+  "adapter": "examples/04_Graphs/DFS.cpp",
+  "adapter_sha256": "e643aea2460110e992ec988fbf86bf3d3e8e28f5fc2deb7f6f2fb5c111659997",
+  "scope": "undirected bipartiteness; DFS metadata and deep paths checked locally"
+}

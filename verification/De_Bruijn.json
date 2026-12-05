@@ -1,0 +1,84 @@
+{
+  "template": "06_Strings/De_Bruijn.cpp",
+  "sha256": "7bb850dcebef22c96f948d94a6f2e9fb7e51ad9ad1defcae3755db47d23e2174",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.768,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/De_Bruijn_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.752,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g5/h_debruijn.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/De_Bruijn_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.023,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/De_Bruijn_optimized"
+      ],
+      "log": "verification/logs/De_Bruijn_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.523,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g5/h_debruijn.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/De_Bruijn_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.298,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/De_Bruijn_sanitized"
+      ],
+      "log": "verification/logs/De_Bruijn_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.782,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/De_Bruijn.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g5/h_debruijn.cpp",
+  "test_sha256": "88027f4acba77a8f07a6f1a9417a7d11e4563a607465998bd228567617843d86"
+}

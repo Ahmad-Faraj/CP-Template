@@ -1,0 +1,108 @@
+{
+  "template": "07_Math/Differentiation.cpp",
+  "sha256": "1fb5e51fbd0067eab36038d8875aa706e3dc8a92f5b513b5341a2507375a7246",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.751,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-abl6gg_9/Differentiation_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.234,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/07_Math/Differentiation.cpp",
+        "-o",
+        "/tmp/cp-verify-abl6gg_9/Differentiation_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.174,
+      "command": [
+        "/tmp/cp-verify-abl6gg_9/Differentiation_optimized"
+      ],
+      "log": "verification/logs/Differentiation_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.845,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/07_Math/Differentiation.cpp",
+        "-o",
+        "/tmp/cp-verify-abl6gg_9/Differentiation_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.481,
+      "command": [
+        "/tmp/cp-verify-abl6gg_9/Differentiation_sanitized"
+      ],
+      "log": "verification/logs/Differentiation_sanitized.log"
+    },
+    "intll_harness_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.426,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-I/home/faraj/code/cp/CP-Template",
+        "/tmp/cp-intll-22wnoviz/Differentiation.cpp",
+        "-o",
+        "/tmp/cp-intll-22wnoviz/Differentiation"
+      ],
+      "log": null
+    },
+    "intll_runtime": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.178,
+      "command": [
+        "/tmp/cp-intll-22wnoviz/Differentiation"
+      ],
+      "log": "verification/logs/Differentiation_intll_test.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.76,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Differentiation.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/07_Math/Differentiation.cpp",
+  "test_sha256": "c703828ae5cb8836d6513750d4dd1341bfea765b7236f6f68d7f68ac24b1751c"
+}

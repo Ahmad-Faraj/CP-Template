@@ -1,7 +1,7 @@
 // Example: DFS - CSES 1668 "Building Teams" (https://cses.fi/problemset/task/1668)
 // Task: split pupils into two teams so no two friends share a team; print teams or IMPOSSIBLE.
 // Uses: DFS D(n), add_edge(u, v, true), dfs() (bipartite?), color[]
-// Verified: PENDING cses 1668
+// Verified: CSES AC https://cses.fi/problemset/result/19528855/
 #include <bits/stdc++.h>
 using namespace std;
 

@@ -1,0 +1,84 @@
+{
+  "template": "07_Math/Subset_Sum_Count.cpp",
+  "sha256": "9dbdbe328e444c9a324e4e1722ab9907b58910714d3402a3f25ac34dc2137992",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.751,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-abl6gg_9/Subset_Sum_Count_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.779,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g7/h_ssc.cpp",
+        "-o",
+        "/tmp/cp-verify-abl6gg_9/Subset_Sum_Count_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.463,
+      "command": [
+        "/tmp/cp-verify-abl6gg_9/Subset_Sum_Count_optimized"
+      ],
+      "log": "verification/logs/Subset_Sum_Count_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.413,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g7/h_ssc.cpp",
+        "-o",
+        "/tmp/cp-verify-abl6gg_9/Subset_Sum_Count_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.094,
+      "command": [
+        "/tmp/cp-verify-abl6gg_9/Subset_Sum_Count_sanitized"
+      ],
+      "log": "verification/logs/Subset_Sum_Count_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.783,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Subset_Sum_Count.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g7/h_ssc.cpp",
+  "test_sha256": "fc8f9e770ecdac4fd46ca00fe1d73ac612e2a8e40206f10124dd30ce2dd31f8a"
+}

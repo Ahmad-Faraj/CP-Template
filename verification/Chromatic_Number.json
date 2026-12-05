@@ -1,0 +1,84 @@
+{
+  "template": "04_Graphs/Chromatic_Number.cpp",
+  "sha256": "23038cfef312d01f0a20fec1cb75f5bc77b697728188ee23917220711ed62478",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.774,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Chromatic_Number_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.667,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g3/Chromatic_Number_test.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Chromatic_Number_optimized"
+      ],
+      "log": "verification/logs/Chromatic_Number_optimized_build.log"
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.225,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Chromatic_Number_optimized"
+      ],
+      "log": "verification/logs/Chromatic_Number_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.442,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g3/Chromatic_Number_test.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Chromatic_Number_sanitized"
+      ],
+      "log": "verification/logs/Chromatic_Number_sanitized_build.log"
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.54,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Chromatic_Number_sanitized"
+      ],
+      "log": "verification/logs/Chromatic_Number_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.773,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Chromatic_Number.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g3/Chromatic_Number_test.cpp",
+  "test_sha256": "76cbfb9d0e1b8a2329fd6d7d7dfae0d2f045b8a738950ba012fec890fe53c736"
+}

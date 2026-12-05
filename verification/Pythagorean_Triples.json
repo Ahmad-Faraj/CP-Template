@@ -1,0 +1,84 @@
+{
+  "template": "07_Math/Pythagorean_Triples.cpp",
+  "sha256": "0ae0041ea74bd70259119099b6adb10da45f5be97c051fdd16b9bd918ff14e0b",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.906,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-abl6gg_9/Pythagorean_Triples_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.698,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g7/h_pyth.cpp",
+        "-o",
+        "/tmp/cp-verify-abl6gg_9/Pythagorean_Triples_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.933,
+      "command": [
+        "/tmp/cp-verify-abl6gg_9/Pythagorean_Triples_optimized"
+      ],
+      "log": "verification/logs/Pythagorean_Triples_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 3.162,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g7/h_pyth.cpp",
+        "-o",
+        "/tmp/cp-verify-abl6gg_9/Pythagorean_Triples_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.249,
+      "command": [
+        "/tmp/cp-verify-abl6gg_9/Pythagorean_Triples_sanitized"
+      ],
+      "log": "verification/logs/Pythagorean_Triples_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.764,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Pythagorean_Triples.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g7/h_pyth.cpp",
+  "test_sha256": "76c0996f7756d7792a7f33c7fe11e870b88841fde02e18a20e933a8752019c15"
+}

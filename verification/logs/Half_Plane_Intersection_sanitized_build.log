@@ -1,0 +1,7 @@
+/home/faraj/code/cp/CP-Template/tests/sweep/g4/h_Half_Plane_Intersection.cpp: In function ‘int main()’:
+/home/faraj/code/cp/CP-Template/tests/sweep/g4/h_Half_Plane_Intersection.cpp:22:93: warning: format ‘%lld’ expects argument of type ‘long long int’, but argument 4 has type ‘int’ [-Wformat=]
+   22 |         if(fabsl(ea-ga)>1e-6L*max((T)1,ea)+1e-16L*mc*mc){printf("FAIL it=%lld n=%lld abc=%lld got %.6Lf exp %.6Lf\n",it,n,abc,ga,ea); for(auto&[a,b]:L)printf("(%Lg,%Lg)->(%Lg,%Lg) ",a.x,a.y,b.x,b.y); puts(""); return 1;}
+      |                                                                                          ~~~^                             ~~~
+      |                                                                                             |                             |
+      |                                                                                             long long int                 int
+      |                                                                                          %d

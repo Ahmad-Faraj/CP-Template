@@ -1,0 +1,84 @@
+{
+  "template": "01_Data_Structures/Persistent_Array.cpp",
+  "sha256": "d12b95a7f844a947b99908fb829e6d0adc3508ab8beb4ee93e9ab4ab601a3b14",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.739,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Persistent_Array_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.906,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g1/parr.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Persistent_Array_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.024,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Persistent_Array_optimized"
+      ],
+      "log": "verification/logs/Persistent_Array_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.983,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g1/parr.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Persistent_Array_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.22,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Persistent_Array_sanitized"
+      ],
+      "log": "verification/logs/Persistent_Array_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.769,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Persistent_Array.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g1/parr.cpp",
+  "test_sha256": "7546ac5c316e12e81583500f1acf9fbc4ba8b2a98ea835624d93255c9e53c922"
+}

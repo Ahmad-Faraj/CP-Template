@@ -1,0 +1,8 @@
+In file included from /tmp/cp-intll-22wnoviz/Dynamic_Connectivity.cpp:4:
+/home/faraj/code/cp/CP-Template/tests/04_Graphs/Dynamic_Connectivity.cpp: In function ‘long long int cp_verify_test_main()’:
+/home/faraj/code/cp/CP-Template/tests/04_Graphs/Dynamic_Connectivity.cpp:77:46: warning: format ‘%d’ expects argument of type ‘int’, but argument 4 has type ‘__gnu_cxx::__alloc_traits<std::allocator<long long int>, long long int>::value_type’ {aka ‘long long int’} [-Wformat=]
+   77 |         printf("n=T=3e5 %s: %.3fs (comps[T]=%d)\n", k ? "star" : "random", sec, D.comps[T]);
+      |                                             ~^
+      |                                              |
+      |                                              int
+      |                                             %lld

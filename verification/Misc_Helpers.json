@@ -1,0 +1,108 @@
+{
+  "template": "10_Misc/Misc_Helpers.cpp",
+  "sha256": "a919ef731645471c975ae6dbbd33c8777715781a2b7866223b1cff5095058adf",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.76,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Misc_Helpers_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.109,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/10_Misc/Misc_Helpers.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Misc_Helpers_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.144,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Misc_Helpers_optimized"
+      ],
+      "log": "verification/logs/Misc_Helpers_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.531,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/10_Misc/Misc_Helpers.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Misc_Helpers_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.745,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Misc_Helpers_sanitized"
+      ],
+      "log": "verification/logs/Misc_Helpers_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.874,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Misc_Helpers.cpp"
+      ],
+      "log": null
+    },
+    "intll_harness_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.074,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-I/home/faraj/code/cp/CP-Template",
+        "/tmp/cp-intll-dd400wwu/Misc_Helpers.cpp",
+        "-o",
+        "/tmp/cp-intll-dd400wwu/Misc_Helpers"
+      ],
+      "log": null
+    },
+    "intll_runtime": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.137,
+      "command": [
+        "/tmp/cp-intll-dd400wwu/Misc_Helpers"
+      ],
+      "log": "verification/logs/Misc_Helpers_intll_test.log"
+    }
+  },
+  "test": "tests/10_Misc/Misc_Helpers.cpp",
+  "test_sha256": "a49dee72c3d0e9feec827aa2f9a19e9525e72616fbf673cb62f56cfedd8f5bd4"
+}

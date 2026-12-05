@@ -1,0 +1,108 @@
+{
+  "template": "07_Math/Fibonacci.cpp",
+  "sha256": "4b3e010e6f02a390798aa70fd58bb89041eaa88f4f9a6a5a87015718ae1519ca",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.762,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-abl6gg_9/Fibonacci_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.181,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/07_Math/Fibonacci.cpp",
+        "-o",
+        "/tmp/cp-verify-abl6gg_9/Fibonacci_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.731,
+      "command": [
+        "/tmp/cp-verify-abl6gg_9/Fibonacci_optimized"
+      ],
+      "log": "verification/logs/Fibonacci_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.664,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/07_Math/Fibonacci.cpp",
+        "-o",
+        "/tmp/cp-verify-abl6gg_9/Fibonacci_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 5.286,
+      "command": [
+        "/tmp/cp-verify-abl6gg_9/Fibonacci_sanitized"
+      ],
+      "log": "verification/logs/Fibonacci_sanitized.log"
+    },
+    "intll_harness_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.234,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-I/home/faraj/code/cp/CP-Template",
+        "/tmp/cp-intll-22wnoviz/Fibonacci.cpp",
+        "-o",
+        "/tmp/cp-intll-22wnoviz/Fibonacci"
+      ],
+      "log": null
+    },
+    "intll_runtime": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.729,
+      "command": [
+        "/tmp/cp-intll-22wnoviz/Fibonacci"
+      ],
+      "log": "verification/logs/Fibonacci_intll_test.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.787,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Fibonacci.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/07_Math/Fibonacci.cpp",
+  "test_sha256": "29a361f2ab1b04e6bbcb42efd00c3ca4a4e06b8e339be524712253190cfd9983"
+}

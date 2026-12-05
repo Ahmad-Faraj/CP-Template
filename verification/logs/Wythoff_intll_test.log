@@ -1,0 +1,13 @@
+1e6 x (is_wythoff_losing + get_kth_wythoff_pair) up to 1e18, wythoff_pairs(1e6): 0.265s (cnt=1000000, last=1618032)
+coverage floor_k_phi(large)               checks=600228    mismatches=0
+coverage floor_k_phi(small)               checks=76        mismatches=0
+coverage generate_wythoff_moves           checks=3000      mismatches=0
+coverage get_kth_wythoff_pair(large)      checks=600228    mismatches=0
+coverage get_kth_wythoff_pair(small)      checks=76        mismatches=0
+coverage is_valid_wythoff_move            checks=6627000   mismatches=0
+coverage is_wythoff_losing(F40 case)      checks=1         mismatches=0
+coverage is_wythoff_losing(large)         checks=600228    mismatches=0
+coverage is_wythoff_losing(large,not)     checks=600228    mismatches=0
+coverage is_wythoff_losing(small)         checks=40401     mismatches=0
+coverage wythoff_pairs                    checks=5         mismatches=0
+RESULT: PASS

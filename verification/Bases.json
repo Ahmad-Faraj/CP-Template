@@ -1,0 +1,108 @@
+{
+  "template": "10_Misc/Bases.cpp",
+  "sha256": "74e724e03fd7c39256699224b2ed8d531040de0bc20822ba53e80b82f000d93c",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.834,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-x4st9v_p/Bases_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.212,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/10_Misc/Bases.cpp",
+        "-o",
+        "/tmp/cp-verify-x4st9v_p/Bases_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.416,
+      "command": [
+        "/tmp/cp-verify-x4st9v_p/Bases_optimized"
+      ],
+      "log": "verification/logs/Bases_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.146,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/10_Misc/Bases.cpp",
+        "-o",
+        "/tmp/cp-verify-x4st9v_p/Bases_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 4.575,
+      "command": [
+        "/tmp/cp-verify-x4st9v_p/Bases_sanitized"
+      ],
+      "log": "verification/logs/Bases_sanitized.log"
+    },
+    "intll_harness_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.257,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-I/home/faraj/code/cp/CP-Template",
+        "/tmp/cp-intll-22wnoviz/Bases.cpp",
+        "-o",
+        "/tmp/cp-intll-22wnoviz/Bases"
+      ],
+      "log": null
+    },
+    "intll_runtime": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.412,
+      "command": [
+        "/tmp/cp-intll-22wnoviz/Bases"
+      ],
+      "log": "verification/logs/Bases_intll_test.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.785,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Bases.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/10_Misc/Bases.cpp",
+  "test_sha256": "0b1280a531087f0b8cb0228316e89fae32a31f697f726aa9461704fcc6f17934"
+}

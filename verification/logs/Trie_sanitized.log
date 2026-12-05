@@ -1,0 +1,11 @@
+2e5 inserts of length 20: 1.382s (checksum 1335562)
+coverage mode0:count_prefix       checks=170161    mismatches=0
+coverage mode0:is_prefix          checks=240000    mismatches=0
+coverage mode0:search             checks=240000    mismatches=0
+coverage mode1:count_prefix       checks=170389    mismatches=0
+coverage mode1:is_prefix          checks=240000    mismatches=0
+coverage mode1:search             checks=240000    mismatches=0
+coverage mode2:count_prefix       checks=169455    mismatches=0
+coverage mode2:is_prefix          checks=240000    mismatches=0
+coverage mode2:search             checks=240000    mismatches=0
+RESULT: PASS

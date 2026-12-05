@@ -1,0 +1,9 @@
+n=T=3e5 random: 0.052s (comps[T]=299353)
+n=T=3e5 star: 0.051s (comps[T]=299605)
+coverage comps every time                       checks=13318     mismatches=0
+coverage comps every time (shared times)        checks=6682      mismatches=0
+coverage comps, query u=0                       checks=47886     mismatches=0
+coverage comps, query u=0 (shared times)        checks=30800     mismatches=0
+coverage same                                   checks=47361     mismatches=0
+coverage same (shared times)                    checks=30697     mismatches=0
+RESULT: PASS

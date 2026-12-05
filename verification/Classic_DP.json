@@ -1,0 +1,84 @@
+{
+  "template": "05_DP/Classic_DP.cpp",
+  "sha256": "1150f2364bbbd65e1d77e158c8227f855a01661a229c94d46232f21db564f1c1",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.783,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Classic_DP_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.127,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g4/h_Classic_DP.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Classic_DP_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.013,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Classic_DP_optimized"
+      ],
+      "log": "verification/logs/Classic_DP_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 3.008,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g4/h_Classic_DP.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Classic_DP_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.145,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Classic_DP_sanitized"
+      ],
+      "log": "verification/logs/Classic_DP_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.766,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Classic_DP.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g4/h_Classic_DP.cpp",
+  "test_sha256": "3d23a7f40cbacf0dd657560bc536be92e72475e4c4426d03f481d05faa80d848"
+}

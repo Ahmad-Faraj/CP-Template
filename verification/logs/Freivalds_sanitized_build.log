@@ -1,0 +1,55 @@
+/home/faraj/code/cp/CP-Template/tests/sweep/g6/Freivalds.cpp: In function ‘int main()’:
+/home/faraj/code/cp/CP-Template/tests/sweep/g6/Freivalds.cpp:14:100: warning: format ‘%d’ expects argument of type ‘int’, but argument 2 has type ‘long long int’ [-Wformat=]
+   14 |         cases++; if(n>0 && !Freivalds::check(A,B,C,p)) { fails++; if(fails<5) printf("false neg n=%d k=%d m=%d\n",n,k,m);}
+      |                                                                                                   ~^              ~
+      |                                                                                                    |              |
+      |                                                                                                    int            long long int
+      |                                                                                                   %lld
+/home/faraj/code/cp/CP-Template/tests/sweep/g6/Freivalds.cpp:14:105: warning: format ‘%d’ expects argument of type ‘int’, but argument 3 has type ‘long long int’ [-Wformat=]
+   14 |         cases++; if(n>0 && !Freivalds::check(A,B,C,p)) { fails++; if(fails<5) printf("false neg n=%d k=%d m=%d\n",n,k,m);}
+      |                                                                                                        ~^           ~
+      |                                                                                                         |           |
+      |                                                                                                         int         long long int
+      |                                                                                                        %lld
+/home/faraj/code/cp/CP-Template/tests/sweep/g6/Freivalds.cpp:14:110: warning: format ‘%d’ expects argument of type ‘int’, but argument 4 has type ‘long long int’ [-Wformat=]
+   14 |         cases++; if(n>0 && !Freivalds::check(A,B,C,p)) { fails++; if(fails<5) printf("false neg n=%d k=%d m=%d\n",n,k,m);}
+      |                                                                                                             ~^        ~
+      |                                                                                                              |        |
+      |                                                                                                              int      long long int
+      |                                                                                                             %lld
+/home/faraj/code/cp/CP-Template/tests/sweep/g6/Freivalds.cpp:18:136: warning: format ‘%d’ expects argument of type ‘int’, but argument 2 has type ‘long long int’ [-Wformat=]
+   18 |         if(n){ M E=C; E.pop_back(); cases++; if(Freivalds::check(A,B,E,p) && !(n==1 && m==0)) {fails++; if(fails<10) printf("shape2 n=%d k=%d m=%d\n",n,k,m);} }
+      |                                                                                                                                       ~^              ~
+      |                                                                                                                                        |              |
+      |                                                                                                                                        int            long long int
+      |                                                                                                                                       %lld
+/home/faraj/code/cp/CP-Template/tests/sweep/g6/Freivalds.cpp:18:141: warning: format ‘%d’ expects argument of type ‘int’, but argument 3 has type ‘long long int’ [-Wformat=]
+   18 |         if(n){ M E=C; E.pop_back(); cases++; if(Freivalds::check(A,B,E,p) && !(n==1 && m==0)) {fails++; if(fails<10) printf("shape2 n=%d k=%d m=%d\n",n,k,m);} }
+      |                                                                                                                                            ~^           ~
+      |                                                                                                                                             |           |
+      |                                                                                                                                             int         long long int
+      |                                                                                                                                            %lld
+/home/faraj/code/cp/CP-Template/tests/sweep/g6/Freivalds.cpp:18:146: warning: format ‘%d’ expects argument of type ‘int’, but argument 4 has type ‘long long int’ [-Wformat=]
+   18 |         if(n){ M E=C; E.pop_back(); cases++; if(Freivalds::check(A,B,E,p) && !(n==1 && m==0)) {fails++; if(fails<10) printf("shape2 n=%d k=%d m=%d\n",n,k,m);} }
+      |                                                                                                                                                 ~^        ~
+      |                                                                                                                                                  |        |
+      |                                                                                                                                                  int      long long int
+      |                                                                                                                                                 %lld
+/home/faraj/code/cp/CP-Template/tests/sweep/g6/Freivalds.cpp:20:118: warning: format ‘%d’ expects argument of type ‘int’, but argument 2 has type ‘long long int’ [-Wformat=]
+   20 |         if(n&&m){ M D=C; D[0][0]+=7; cases++; if(!Freivalds::check(A,B,D,7)) { fails++; if(fails<10) printf("mod7 n=%d k=%d m=%d\n",n,k,m);}  }
+      |                                                                                                                     ~^              ~
+      |                                                                                                                      |              |
+      |                                                                                                                      int            long long int
+      |                                                                                                                     %lld
+/home/faraj/code/cp/CP-Template/tests/sweep/g6/Freivalds.cpp:20:123: warning: format ‘%d’ expects argument of type ‘int’, but argument 3 has type ‘long long int’ [-Wformat=]
+   20 |         if(n&&m){ M D=C; D[0][0]+=7; cases++; if(!Freivalds::check(A,B,D,7)) { fails++; if(fails<10) printf("mod7 n=%d k=%d m=%d\n",n,k,m);}  }
+      |                                                                                                                          ~^           ~
+      |                                                                                                                           |           |
+      |                                                                                                                           int         long long int
+      |                                                                                                                          %lld
+/home/faraj/code/cp/CP-Template/tests/sweep/g6/Freivalds.cpp:20:128: warning: format ‘%d’ expects argument of type ‘int’, but argument 4 has type ‘long long int’ [-Wformat=]
+   20 |         if(n&&m){ M D=C; D[0][0]+=7; cases++; if(!Freivalds::check(A,B,D,7)) { fails++; if(fails<10) printf("mod7 n=%d k=%d m=%d\n",n,k,m);}  }
+      |                                                                                                                               ~^        ~
+      |                                                                                                                                |        |
+      |                                                                                                                                int      long long int
+      |                                                                                                                               %lld

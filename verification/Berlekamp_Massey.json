@@ -1,0 +1,84 @@
+{
+  "template": "07_Math/Berlekamp_Massey.cpp",
+  "sha256": "83f35c1d72ad8d1d982ed2cc14d715a3118175d0ba51e62afa42c1407aca0b17",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.79,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-abl6gg_9/Berlekamp_Massey_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.943,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g6/Berlekamp_Massey.cpp",
+        "-o",
+        "/tmp/cp-verify-abl6gg_9/Berlekamp_Massey_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.428,
+      "command": [
+        "/tmp/cp-verify-abl6gg_9/Berlekamp_Massey_optimized"
+      ],
+      "log": "verification/logs/Berlekamp_Massey_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.52,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g6/Berlekamp_Massey.cpp",
+        "-o",
+        "/tmp/cp-verify-abl6gg_9/Berlekamp_Massey_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.917,
+      "command": [
+        "/tmp/cp-verify-abl6gg_9/Berlekamp_Massey_sanitized"
+      ],
+      "log": "verification/logs/Berlekamp_Massey_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.779,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Berlekamp_Massey.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g6/Berlekamp_Massey.cpp",
+  "test_sha256": "274ab335fb5b6122241abc3404672ed87da2fd512ab74a2435a64e3a4d127f2a"
+}

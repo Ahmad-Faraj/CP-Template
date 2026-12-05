@@ -1,0 +1,8 @@
+In file included from /tmp/cp-intll-22wnoviz/Bitmask_DP_Elevator_Rides.cpp:4:
+/home/faraj/code/cp/CP-Template/tests/05_DP/Bitmask_DP_Elevator_Rides.cpp: In function ‘long long int cp_verify_test_main()’:
+/home/faraj/code/cp/CP-Template/tests/05_DP/Bitmask_DP_Elevator_Rides.cpp:57:48: warning: format ‘%d’ expects argument of type ‘int’, but argument 3 has type ‘long long int’ [-Wformat=]
+   57 |         printf("n=20 (CSES max): %.3fs (rides=%d)\n", double(clock() - t0) / CLOCKS_PER_SEC, r);
+      |                                               ~^                                             ~
+      |                                                |                                             |
+      |                                                int                                           long long int
+      |                                               %lld

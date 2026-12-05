@@ -1,0 +1,84 @@
+{
+  "template": "10_Misc/Fraction.cpp",
+  "sha256": "1013fa3ed76bcb3e16978117123481c1c699bf5b75de4bdcaca120f2938a4c17",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.773,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Fraction_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.683,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g2/t_fraction.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Fraction_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.048,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Fraction_optimized"
+      ],
+      "log": "verification/logs/Fraction_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.129,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g2/t_fraction.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Fraction_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.141,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Fraction_sanitized"
+      ],
+      "log": "verification/logs/Fraction_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.774,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Fraction.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g2/t_fraction.cpp",
+  "test_sha256": "df7bea5914914d8a97ed44d5d4cbd96c2ba7f51ae2b9bae242c30a5aacba3f3a"
+}

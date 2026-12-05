@@ -1,0 +1,84 @@
+{
+  "template": "01_Data_Structures/Indexed_Heap.cpp",
+  "sha256": "cdcf772bb8515b01cb007c722a45838fac9e0413e3518afe7f8bff9ffe37c8db",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.804,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Indexed_Heap_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.078,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g1/iheap.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Indexed_Heap_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.026,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Indexed_Heap_optimized"
+      ],
+      "log": "verification/logs/Indexed_Heap_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 3.177,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g1/iheap.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Indexed_Heap_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.336,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Indexed_Heap_sanitized"
+      ],
+      "log": "verification/logs/Indexed_Heap_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.808,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Indexed_Heap.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g1/iheap.cpp",
+  "test_sha256": "d2945e56b2cdfcd76e0c97c866c132bf5d9f954276adf7e36df6afb38844656b"
+}

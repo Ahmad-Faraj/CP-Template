@@ -1,0 +1,12 @@
+1e6 fib_pair + 3e5 fib (n~4e18): 1.438s (0)
+coverage default m                        checks=2000      mismatches=0
+coverage fib                              checks=27000     mismatches=0
+coverage fib vs fib_pair(huge)            checks=20000     mismatches=0
+coverage fib(exact)                       checks=92        mismatches=0
+coverage fib(huge n)                      checks=9000      mismatches=0
+coverage fib_pair                         checks=27000     mismatches=0
+coverage fib_pair(huge n)                 checks=9000      mismatches=0
+coverage fibonacci                        checks=27000     mismatches=0
+coverage matpow                           checks=20000     mismatches=0
+coverage mul                              checks=20000     mismatches=0
+RESULT: PASS

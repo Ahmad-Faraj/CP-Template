@@ -1,0 +1,11 @@
+worst error / tolerance: first 0.151, second 0.743
+1e7 first_derivative calls: 0.151s (8414710.078)
+coverage first_derivative                 checks=120000    mismatches=0
+coverage first_derivative(fnptr)          checks=1         mismatches=0
+coverage first_derivative(h)              checks=120000    mismatches=0
+coverage first_derivative(lambda)         checks=1         mismatches=0
+coverage second_derivative                checks=120000    mismatches=0
+coverage second_derivative(fnptr)         checks=1         mismatches=0
+coverage second_derivative(h)             checks=120000    mismatches=0
+coverage second_derivative(lambda)        checks=1         mismatches=0
+RESULT: PASS

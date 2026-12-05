@@ -1,0 +1,84 @@
+{
+  "template": "04_Graphs/Manhattan_MST.cpp",
+  "sha256": "ae514b2ad4c7ed91754df9d55f3c99e227e2a3e8a2956f69f3027999b2668217",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.799,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Manhattan_MST_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.856,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g3/Manhattan_MST_test.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Manhattan_MST_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.029,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Manhattan_MST_optimized"
+      ],
+      "log": "verification/logs/Manhattan_MST_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.959,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g3/Manhattan_MST_test.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Manhattan_MST_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.356,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Manhattan_MST_sanitized"
+      ],
+      "log": "verification/logs/Manhattan_MST_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.809,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Manhattan_MST.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g3/Manhattan_MST_test.cpp",
+  "test_sha256": "65c1528c65098a72c6c4432ca2a7b606c576cfa42f5b71979fb238c622130ebc"
+}

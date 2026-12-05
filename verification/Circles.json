@@ -1,0 +1,84 @@
+{
+  "template": "09_Geometry/Circles.cpp",
+  "sha256": "c76086e6dda2d12c6393317c24809c7038afb2ce6a02b5573852278240e4937e",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.823,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Circles_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.914,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g4/h_Circles.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Circles_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.079,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Circles_optimized"
+      ],
+      "log": "verification/logs/Circles_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.768,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g4/h_Circles.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Circles_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.289,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Circles_sanitized"
+      ],
+      "log": "verification/logs/Circles_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.791,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Circles.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g4/h_Circles.cpp",
+  "test_sha256": "6a04178a1dcc605f8e9545138a8617874154adcd08507ee0d2d973f14fdc8218"
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "template": "01_Data_Structures/Disjoint_Sparse_Table.cpp",
+    "adapter": "verification/adapters/Disjoint_Sparse_Table.cpp",
+    "problem": "data_structure/staticrmq"
+  },
+  {
+    "template": "01_Data_Structures/Persistent_Trie.cpp",
+    "adapter": "verification/adapters/Persistent_Trie.cpp",
+    "problem": "data_structure/range_kth_smallest"
+  },
+  {
+    "template": "02_Range_Query/Fenwick_Tree_Range.cpp",
+    "adapter": "verification/adapters/Fenwick_Tree_Range.cpp",
+    "problem": "data_structure/point_add_range_sum"
+  },
+  {
+    "template": "05_DP/Line_Container.cpp",
+    "adapter": "verification/adapters/Line_Container.cpp",
+    "problem": "data_structure/line_add_get_min"
+  },
+  {
+    "template": "06_Strings/Suffix_Automaton.cpp",
+    "adapter": "verification/adapters/Suffix_Automaton.cpp",
+    "problem": "string/number_of_substrings"
+  },
+  {
+    "template": "03_Trees/LCA_O1.cpp",
+    "adapter": "verification/adapters/LCA_O1.cpp",
+    "problem": "tree/lca"
+  },
+  {
+    "template": "03_Trees/Paths_Of_Each_Length.cpp",
+    "adapter": "verification/adapters/Paths_Of_Each_Length.cpp",
+    "problem": "tree/frequency_table_of_tree_distance"
+  },
+  {
+    "template": "07_Math/Poly_Ops.cpp",
+    "adapter": "verification/adapters/Poly_Ops.cpp",
+    "problem": "polynomial/inv_of_formal_power_series"
+  },
+  {
+    "template": "06_Strings/Suffix_Array_Queries.cpp",
+    "adapter": "verification/adapters/Suffix_Array_Queries.cpp",
+    "problem": "string/number_of_substrings"
+  }
+]

@@ -1,0 +1,84 @@
+{
+  "template": "04_Graphs/Flow_Lower_Bounds.cpp",
+  "sha256": "699a1d7d3f3fb2b632d52cae819cfb574a8aa09f9af9561341751d91b503a18d",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.813,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Flow_Lower_Bounds_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.992,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g3/Flow_Lower_Bounds_test.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Flow_Lower_Bounds_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.013,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Flow_Lower_Bounds_optimized"
+      ],
+      "log": "verification/logs/Flow_Lower_Bounds_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.948,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g3/Flow_Lower_Bounds_test.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Flow_Lower_Bounds_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.226,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Flow_Lower_Bounds_sanitized"
+      ],
+      "log": "verification/logs/Flow_Lower_Bounds_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.821,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Flow_Lower_Bounds.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g3/Flow_Lower_Bounds_test.cpp",
+  "test_sha256": "c83a2a3486e9f4715f9491d6ba1fbb2a7014be961521f8b13200a8299e0be233"
+}

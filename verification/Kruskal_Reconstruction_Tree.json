@@ -1,0 +1,84 @@
+{
+  "template": "01_Data_Structures/Kruskal_Reconstruction_Tree.cpp",
+  "sha256": "79a624a9393b5a70a1b5279f5778f949b0440ef4fbafce53341e20a075185160",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.774,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Kruskal_Reconstruction_Tree_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.1,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g1/krt.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Kruskal_Reconstruction_Tree_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.031,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Kruskal_Reconstruction_Tree_optimized"
+      ],
+      "log": "verification/logs/Kruskal_Reconstruction_Tree_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 3.579,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g1/krt.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Kruskal_Reconstruction_Tree_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.39,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Kruskal_Reconstruction_Tree_sanitized"
+      ],
+      "log": "verification/logs/Kruskal_Reconstruction_Tree_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.81,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Kruskal_Reconstruction_Tree.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g1/krt.cpp",
+  "test_sha256": "7277cc478bdd37d4f7418be923c46861a1e22ee0fb8d56a1f8aab03bc44cea59"
+}

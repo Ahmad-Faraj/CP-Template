@@ -1,0 +1,84 @@
+{
+  "template": "02_Range_Query/Range_Distinct_Online.cpp",
+  "sha256": "86543aaec666c6de8f6d1ea63f268bbdf671c60771a40da4c9a2b6466b36412c",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.784,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Range_Distinct_Online_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.705,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g1/rdo.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Range_Distinct_Online_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.011,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Range_Distinct_Online_optimized"
+      ],
+      "log": "verification/logs/Range_Distinct_Online_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.764,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g1/rdo.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Range_Distinct_Online_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.113,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Range_Distinct_Online_sanitized"
+      ],
+      "log": "verification/logs/Range_Distinct_Online_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.817,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Range_Distinct_Online.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g1/rdo.cpp",
+  "test_sha256": "4f6cb151fe73f7ff4ec939988ca66c6c98b2e5f22046c6cef681d8e16012db43"
+}

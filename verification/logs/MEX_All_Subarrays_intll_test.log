@@ -1,0 +1,8 @@
+n=2e5 case 0: answer 2 in 0.059s
+n=2e5 case 1: answer 100002 in 0.032s
+n=2e5 case 2: answer 51 in 0.021s
+coverage cf1436e_samples          checks=1         mismatches=0
+coverage empty                    checks=1         mismatches=0
+coverage mex_of_subarray_mexes    checks=150000    mismatches=0
+coverage subarray_mexes           checks=150000    mismatches=0
+RESULT: PASS

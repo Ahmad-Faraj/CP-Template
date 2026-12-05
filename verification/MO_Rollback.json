@@ -1,0 +1,84 @@
+{
+  "template": "02_Range_Query/MO_Rollback.cpp",
+  "sha256": "7a436d643daa789ce6fd06b8d3f2dac1aeff5043ee69c84f0d1d50049c0ac4c8",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.764,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/MO_Rollback_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.73,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g1/morb.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/MO_Rollback_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.005,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/MO_Rollback_optimized"
+      ],
+      "log": "verification/logs/MO_Rollback_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.458,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g1/morb.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/MO_Rollback_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.041,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/MO_Rollback_sanitized"
+      ],
+      "log": "verification/logs/MO_Rollback_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.77,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/MO_Rollback.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g1/morb.cpp",
+  "test_sha256": "e6314d4f66adc608ec8b8d16226378a02bee0a162f50e3a07e6cc053aeeb4c9e"
+}

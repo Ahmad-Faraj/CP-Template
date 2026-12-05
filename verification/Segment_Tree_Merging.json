@@ -1,0 +1,84 @@
+{
+  "template": "02_Range_Query/Segment_Tree_Merging.cpp",
+  "sha256": "612786bb375c08a588451c170b8848f015e99b433d52de3471e7ab98406fac98",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.765,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Segment_Tree_Merging_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.779,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g1/stm.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Segment_Tree_Merging_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.024,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Segment_Tree_Merging_optimized"
+      ],
+      "log": "verification/logs/Segment_Tree_Merging_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.796,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g1/stm.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Segment_Tree_Merging_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.199,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Segment_Tree_Merging_sanitized"
+      ],
+      "log": "verification/logs/Segment_Tree_Merging_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.8,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Segment_Tree_Merging.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g1/stm.cpp",
+  "test_sha256": "71bfe7f7317c1303597fdef7fdc2ab92c2696c295e8b965377ad0fb35dd3594e"
+}

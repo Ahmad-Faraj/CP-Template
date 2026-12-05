@@ -1,0 +1,8 @@
+{
+  "template": "02_Range_Query/Segment_Tree_Lazy.cpp",
+  "source_sha256": "07aa436da88bd64a9541f34de40cb1ff5054fadd9196f2af51a25453ec28d2ac",
+  "url": "https://cses.fi/problemset/result/19528830/",
+  "status": "AC",
+  "scope": "CSES1651 range-add/point-query adapter",
+  "adapter": "verification/adapters/Segment_Tree_Lazy_CSES.cpp"
+}

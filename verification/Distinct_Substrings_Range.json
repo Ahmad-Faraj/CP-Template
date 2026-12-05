@@ -1,0 +1,84 @@
+{
+  "template": "06_Strings/Distinct_Substrings_Range.cpp",
+  "sha256": "0bbd75036c6a6debd120b9f8c3c2a536f5526993f5d85a2b69858e95d69ff939",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.786,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Distinct_Substrings_Range_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.919,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g5/h_dsr.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Distinct_Substrings_Range_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.31,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Distinct_Substrings_Range_optimized"
+      ],
+      "log": "verification/logs/Distinct_Substrings_Range_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 3.124,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g5/h_dsr.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Distinct_Substrings_Range_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.009,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Distinct_Substrings_Range_sanitized"
+      ],
+      "log": "verification/logs/Distinct_Substrings_Range_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.844,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Distinct_Substrings_Range.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g5/h_dsr.cpp",
+  "test_sha256": "6796f873ee3e9126c2aa349c7d908f46c818838322a8fc8082df5493d55aa055"
+}

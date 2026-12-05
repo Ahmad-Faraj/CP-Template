@@ -8,13 +8,27 @@
 using namespace std;
 
 string canonical_rooted(const vector<vector<int>> &adj, int node, int par = -1) {
-    vector<string> children;
-    for (int child : adj[node])
-        if (child != par) children.push_back(canonical_rooted(adj, child, node));
-    sort(children.begin(), children.end());
-    string ret = "(";
-    for (auto &c : children) ret += c;
-    return ret + ")";
+    struct Frame {
+        int node, parent, next;
+        vector<string> children;
+    };
+    vector<Frame> stack{{node, par, 0, {}}};
+    while (!stack.empty()) {
+        auto &f = stack.back();
+        if (f.next < (int)adj[f.node].size()) {
+            int child = adj[f.node][f.next++];
+            if (child != f.parent) stack.push_back({child, f.node, 0, {}});
+            continue;
+        }
+        sort(f.children.begin(), f.children.end());
+        string ret = "(";
+        for (auto &c : f.children) ret += c;
+        ret += ')';
+        stack.pop_back();
+        if (stack.empty()) return ret;
+        stack.back().children.push_back(move(ret));
+    }
+    return "";
 }
 
 string node_rep(vector<vector<string>> &rep, int node) { // internal

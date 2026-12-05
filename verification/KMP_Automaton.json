@@ -1,0 +1,84 @@
+{
+  "template": "06_Strings/KMP_Automaton.cpp",
+  "sha256": "0295b7ad6b8d8e269244b6de5c4573d50b49fde4af17d268fce2b55bf4acbceb",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.766,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/KMP_Automaton_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.721,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g5/h_kmp.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/KMP_Automaton_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.108,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/KMP_Automaton_optimized"
+      ],
+      "log": "verification/logs/KMP_Automaton_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.854,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g5/h_kmp.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/KMP_Automaton_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.432,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/KMP_Automaton_sanitized"
+      ],
+      "log": "verification/logs/KMP_Automaton_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.748,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/KMP_Automaton.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g5/h_kmp.cpp",
+  "test_sha256": "20f2a3007bd60f74014db5b9e928a0c3808c5e15b98bef5f6c343baf62096489"
+}

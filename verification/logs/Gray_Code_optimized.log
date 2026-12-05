@@ -1,0 +1,8 @@
+2^22 gray + rev_gray on 64-bit values: 0.060s (2097152)
+coverage gray(64-bit per-bit)             checks=1000000   mismatches=0
+coverage gray(one-bit step)               checks=959914    mismatches=0
+coverage gray(reflected list)             checks=16        mismatches=0
+coverage rev_gray(64-bit)                 checks=1000000   mismatches=0
+coverage rev_gray(reflected list)         checks=16        mismatches=0
+coverage samples(CSES 2205)               checks=1         mismatches=0
+RESULT: PASS

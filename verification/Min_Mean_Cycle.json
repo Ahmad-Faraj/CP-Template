@@ -1,0 +1,84 @@
+{
+  "template": "04_Graphs/Min_Mean_Cycle.cpp",
+  "sha256": "ff0aa0cc6185451e95ec5d2d47a13738b5a53cc7d5d25a83ea4bf3f4dae5113a",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.765,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Min_Mean_Cycle_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.679,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g3/Min_Mean_Cycle_test.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Min_Mean_Cycle_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.013,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Min_Mean_Cycle_optimized"
+      ],
+      "log": "verification/logs/Min_Mean_Cycle_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.39,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g3/Min_Mean_Cycle_test.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Min_Mean_Cycle_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.158,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Min_Mean_Cycle_sanitized"
+      ],
+      "log": "verification/logs/Min_Mean_Cycle_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.844,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Min_Mean_Cycle.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g3/Min_Mean_Cycle_test.cpp",
+  "test_sha256": "af9c91845493fe4d9ce67216afc1a96dbb858e4f0f17d1cd35cc1b7b8fc8a4f0"
+}

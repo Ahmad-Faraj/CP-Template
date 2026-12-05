@@ -1,0 +1,158 @@
+{
+  "template": "06_Strings/Suffix_Automaton.cpp",
+  "adapter": "verification/adapters/Suffix_Automaton.cpp",
+  "problem": "string/number_of_substrings",
+  "source_sha256": "91f93466891a595b56d2670264c7f143005dbd95d5a9b314000a80207c93dd53",
+  "adapter_sha256": "d7d0ab8dfea9ddcebcbf114eab9d483d1e38f61d56eb04fa61e28499c9e70592",
+  "scope": "operations used by the adapter, under #define int long long",
+  "official_input_count": 24,
+  "cases": [
+    {
+      "input": "all_same_00.in",
+      "seconds": 0.0656,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "all_same_01.in",
+      "seconds": 0.0663,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "all_same_02.in",
+      "seconds": 0.0676,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "all_same_03.in",
+      "seconds": 0.0682,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "all_same_04.in",
+      "seconds": 0.0652,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "example_00.in",
+      "seconds": 0.002,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "example_01.in",
+      "seconds": 0.0015,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "example_02.in",
+      "seconds": 0.0016,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "example_03.in",
+      "seconds": 0.0016,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "fib_str_00.in",
+      "seconds": 0.1237,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "fib_str_01.in",
+      "seconds": 0.1079,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "fib_str_02.in",
+      "seconds": 0.0921,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "fib_str_03.in",
+      "seconds": 0.0765,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "fib_str_04.in",
+      "seconds": 0.1255,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "max_random_00.in",
+      "seconds": 0.1501,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "max_random_01.in",
+      "seconds": 0.1602,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "max_random_02.in",
+      "seconds": 0.1504,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "max_random_03.in",
+      "seconds": 0.1442,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "max_random_04.in",
+      "seconds": 0.1429,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "random_00.in",
+      "seconds": 0.1112,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "random_01.in",
+      "seconds": 0.1355,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "random_02.in",
+      "seconds": 0.0133,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "random_03.in",
+      "seconds": 0.1246,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "random_04.in",
+      "seconds": 0.072,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    }
+  ],
+  "official_time_limit_seconds": 5.0,
+  "build_exit_code": 0,
+  "status": "pass"
+}

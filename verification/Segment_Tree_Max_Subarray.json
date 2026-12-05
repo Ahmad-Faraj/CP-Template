@@ -1,0 +1,84 @@
+{
+  "template": "02_Range_Query/Segment_Tree_Max_Subarray.cpp",
+  "sha256": "d8ff11542690a30d06ccf1adbe5c782b684420455484ab5a6cbe27a7932269dc",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.804,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Segment_Tree_Max_Subarray_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.583,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g1/stms.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Segment_Tree_Max_Subarray_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.01,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Segment_Tree_Max_Subarray_optimized"
+      ],
+      "log": "verification/logs/Segment_Tree_Max_Subarray_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.93,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g1/stms.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Segment_Tree_Max_Subarray_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.087,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Segment_Tree_Max_Subarray_sanitized"
+      ],
+      "log": "verification/logs/Segment_Tree_Max_Subarray_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.786,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Segment_Tree_Max_Subarray.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g1/stms.cpp",
+  "test_sha256": "d65c0aac97a83260af7a3c10de77e0e2a6f28727623eb47fb28ef00edf82afef"
+}

@@ -1,7 +1,7 @@
 // Example: Trie - AtCoder ABC287 E "Karuta" (https://atcoder.jp/contests/abc287/tasks/abc287_e)
 // Task: for each word, the longest common prefix it shares with any other word.
 // Uses: Trie<> t; t.insert(s); t.count_prefix(p) >= 2 (s and some other word start with p).
-// Verified: PENDING atcoder abc287_e
+// Verified: CSES AC https://cses.fi/problemset/result/19528838/ (CSES1731 insertion/traversal adapter; erase and prefix counts checked locally)
 #include <bits/stdc++.h>
 using namespace std;
 

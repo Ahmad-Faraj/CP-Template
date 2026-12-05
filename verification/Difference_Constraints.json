@@ -1,0 +1,84 @@
+{
+  "template": "04_Graphs/Difference_Constraints.cpp",
+  "sha256": "167b665d2c816245de2b0c576fa78f624e05aad724fffe05664f6d3a3784b746",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.886,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Difference_Constraints_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.82,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g3/Difference_Constraints_test.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Difference_Constraints_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.267,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Difference_Constraints_optimized"
+      ],
+      "log": "verification/logs/Difference_Constraints_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.515,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g3/Difference_Constraints_test.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Difference_Constraints_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.413,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Difference_Constraints_sanitized"
+      ],
+      "log": "verification/logs/Difference_Constraints_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.779,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Difference_Constraints.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g3/Difference_Constraints_test.cpp",
+  "test_sha256": "03bcb1e2238be4916d80cd029334edeb43a1fc7ab46f30f913c795cbd6451056"
+}

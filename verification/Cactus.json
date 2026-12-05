@@ -1,0 +1,84 @@
+{
+  "template": "04_Graphs/Cactus.cpp",
+  "sha256": "43b52296d039ddb655bcbb2214187e71de8d970ee5bcf9a31cb018dac8123284",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.849,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Cactus_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.28,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g3/Cactus_test.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Cactus_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.085,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Cactus_optimized"
+      ],
+      "log": "verification/logs/Cactus_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 3.679,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g3/Cactus_test.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Cactus_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.974,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Cactus_sanitized"
+      ],
+      "log": "verification/logs/Cactus_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.895,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Cactus.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g3/Cactus_test.cpp",
+  "test_sha256": "2c635a7ad1f89bf1e69e6a6862edd03c7ab1b65d9bd4c1be5d475951563d6e7a"
+}

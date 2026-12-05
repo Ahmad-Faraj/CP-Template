@@ -1,0 +1,31 @@
+/home/faraj/code/cp/CP-Template/tests/sweep/g6/Binomial_Prefix_Queries.cpp: In function ‘int main()’:
+/home/faraj/code/cp/CP-Template/tests/sweep/g6/Binomial_Prefix_Queries.cpp:22:98: warning: format ‘%d’ expects argument of type ‘int’, but argument 2 has type ‘long long int’ [-Wformat=]
+   22 |         for(int j=0;j<q;j++){ cases++; if(ans[j]!=want[j]){ fails++; if(fails<5) printf("FAIL N=%d mod=%lld q#%d got %lld want %lld\n",N,mod,j,ans[j],want[j]); } }
+      |                                                                                                 ~^                                     ~
+      |                                                                                                  |                                     |
+      |                                                                                                  int                                   long long int
+      |                                                                                                 %lld
+/home/faraj/code/cp/CP-Template/tests/sweep/g6/Binomial_Prefix_Queries.cpp:22:112: warning: format ‘%d’ expects argument of type ‘int’, but argument 4 has type ‘long long int’ [-Wformat=]
+   22 |         for(int j=0;j<q;j++){ cases++; if(ans[j]!=want[j]){ fails++; if(fails<5) printf("FAIL N=%d mod=%lld q#%d got %lld want %lld\n",N,mod,j,ans[j],want[j]); } }
+      |                                                                                                               ~^                             ~
+      |                                                                                                                |                             |
+      |                                                                                                                int                           long long int
+      |                                                                                                               %lld
+/home/faraj/code/cp/CP-Template/tests/sweep/g6/Binomial_Prefix_Queries.cpp:23:146: warning: format ‘%d’ expects argument of type ‘int’, but argument 2 has type ‘long long int’ [-Wformat=]
+   23 |         for(int n=0;n<=N;n++) for(int r=-1;r<=n+1;r++){ ll w=(r<0||r>n)?0:C[n][r]; if(bq.ncr(n,r)!=w){ fails++; if(fails<10) printf("NCR FAIL N=%d mod=%lld n=%d r=%d\n",N,mod,n,r);} }
+      |                                                                                                                                                 ~^                       ~
+      |                                                                                                                                                  |                       |
+      |                                                                                                                                                  int                     long long int
+      |                                                                                                                                                 %lld
+/home/faraj/code/cp/CP-Template/tests/sweep/g6/Binomial_Prefix_Queries.cpp:23:160: warning: format ‘%d’ expects argument of type ‘int’, but argument 4 has type ‘long long int’ [-Wformat=]
+   23 |         for(int n=0;n<=N;n++) for(int r=-1;r<=n+1;r++){ ll w=(r<0||r>n)?0:C[n][r]; if(bq.ncr(n,r)!=w){ fails++; if(fails<10) printf("NCR FAIL N=%d mod=%lld n=%d r=%d\n",N,mod,n,r);} }
+      |                                                                                                                                                               ~^               ~
+      |                                                                                                                                                                |               |
+      |                                                                                                                                                                int             long long int
+      |                                                                                                                                                               %lld
+/home/faraj/code/cp/CP-Template/tests/sweep/g6/Binomial_Prefix_Queries.cpp:23:165: warning: format ‘%d’ expects argument of type ‘int’, but argument 5 has type ‘long long int’ [-Wformat=]
+   23 |         for(int n=0;n<=N;n++) for(int r=-1;r<=n+1;r++){ ll w=(r<0||r>n)?0:C[n][r]; if(bq.ncr(n,r)!=w){ fails++; if(fails<10) printf("NCR FAIL N=%d mod=%lld n=%d r=%d\n",N,mod,n,r);} }
+      |                                                                                                                                                                    ~^            ~
+      |                                                                                                                                                                     |            |
+      |                                                                                                                                                                     int          long long int
+      |                                                                                                                                                                    %lld

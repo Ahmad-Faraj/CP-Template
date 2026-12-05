@@ -1,0 +1,12 @@
+collisions seen: 0
+2000x2000 build + 1e6 queries: 0.200s (0)
+coverage int:equal<->content equal        checks=600000    mismatches=0
+coverage int:get_hash()                   checks=3000      mismatches=0
+coverage int:get_hash(rect)               checks=261128    mismatches=0
+coverage int:rebuilt                      checks=261128    mismatches=0
+coverage pattern count                    checks=300       mismatches=0
+coverage string:equal<->content equal     checks=600000    mismatches=0
+coverage string:get_hash()                checks=3000      mismatches=0
+coverage string:get_hash(rect)            checks=261128    mismatches=0
+coverage string:rebuilt                   checks=261128    mismatches=0
+RESULT: PASS

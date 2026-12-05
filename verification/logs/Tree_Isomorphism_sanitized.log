@@ -1,0 +1,11 @@
+random-shape n=2e5 (2x unrooted + 2x rooted): 0.600s
+path n=5000 (rooted at an end + unrooted): 0.173s (len 20000)
+path n=20000 (rooted at an end + unrooted): 1.828s (len 80000)
+coverage canonical_rooted(iso)          checks=17302     mismatches=0
+coverage canonical_rooted(non-iso)      checks=12698     mismatches=0
+coverage canonical_unrooted(iso)        checks=22078     mismatches=0
+coverage canonical_unrooted(non-iso)    checks=7922      mismatches=0
+coverage large relabeled                checks=1         mismatches=0
+coverage n=1 / n=2                      checks=1         mismatches=0
+coverage node_rep                       checks=1         mismatches=0
+RESULT: PASS

@@ -1,0 +1,84 @@
+{
+  "template": "07_Math/Freivalds.cpp",
+  "sha256": "498bde4ab22fd5fd53288656d00ae46b2cb883b4284ea37100823979afe9b596",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.859,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-abl6gg_9/Freivalds_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.836,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g6/Freivalds.cpp",
+        "-o",
+        "/tmp/cp-verify-abl6gg_9/Freivalds_optimized"
+      ],
+      "log": "verification/logs/Freivalds_optimized_build.log"
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.025,
+      "command": [
+        "/tmp/cp-verify-abl6gg_9/Freivalds_optimized"
+      ],
+      "log": "verification/logs/Freivalds_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.316,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g6/Freivalds.cpp",
+        "-o",
+        "/tmp/cp-verify-abl6gg_9/Freivalds_sanitized"
+      ],
+      "log": "verification/logs/Freivalds_sanitized_build.log"
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.263,
+      "command": [
+        "/tmp/cp-verify-abl6gg_9/Freivalds_sanitized"
+      ],
+      "log": "verification/logs/Freivalds_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.786,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Freivalds.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g6/Freivalds.cpp",
+  "test_sha256": "9cc635a1d627fb4938e51dd3d016a6aec5a906fb1595f43277026cd36d0cae91"
+}

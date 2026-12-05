@@ -1,0 +1,84 @@
+{
+  "template": "04_Graphs/K_Shortest_Paths.cpp",
+  "sha256": "02acc412045ac66ccab1078ae383e0c70752812bb834a6c3b66608a6ef83612b",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.754,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/K_Shortest_Paths_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.764,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g3/K_Shortest_Paths_test.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/K_Shortest_Paths_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.098,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/K_Shortest_Paths_optimized"
+      ],
+      "log": "verification/logs/K_Shortest_Paths_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.482,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g3/K_Shortest_Paths_test.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/K_Shortest_Paths_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.787,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/K_Shortest_Paths_sanitized"
+      ],
+      "log": "verification/logs/K_Shortest_Paths_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.764,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/K_Shortest_Paths.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g3/K_Shortest_Paths_test.cpp",
+  "test_sha256": "099aab9d2537bdd63dc79047c3e4c8a5fdff02f04287aeeca8f9a332ba720c5f"
+}

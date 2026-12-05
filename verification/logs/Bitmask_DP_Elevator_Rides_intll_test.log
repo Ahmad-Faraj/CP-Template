@@ -1,0 +1,10 @@
+n=20 (CSES max): 0.064s (rides=8)
+coverage elevator_rides(1e9 pair)         checks=1         mismatches=0
+coverage elevator_rides(all alone)        checks=1         mismatches=0
+coverage elevator_rides(all fit)          checks=1         mismatches=0
+coverage elevator_rides(n=0)              checks=1         mismatches=0
+coverage elevator_rides(n=1)              checks=55        mismatches=0
+coverage elevator_rides(n=15)             checks=1         mismatches=0
+coverage elevator_rides(near 1e9)         checks=2000      mismatches=0
+coverage elevator_rides(random)           checks=30000     mismatches=0
+RESULT: PASS

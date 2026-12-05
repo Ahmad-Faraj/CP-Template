@@ -1,0 +1,84 @@
+{
+  "template": "07_Math/Du_Sieve.cpp",
+  "sha256": "9b85573a8783e49a638777597759f71a88dcf6749deff997a4548d81f00bdebd",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.899,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-abl6gg_9/Du_Sieve_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.778,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g6/Du_Sieve.cpp",
+        "-o",
+        "/tmp/cp-verify-abl6gg_9/Du_Sieve_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 5.358,
+      "command": [
+        "/tmp/cp-verify-abl6gg_9/Du_Sieve_optimized"
+      ],
+      "log": "verification/logs/Du_Sieve_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.518,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g6/Du_Sieve.cpp",
+        "-o",
+        "/tmp/cp-verify-abl6gg_9/Du_Sieve_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 9.547,
+      "command": [
+        "/tmp/cp-verify-abl6gg_9/Du_Sieve_sanitized"
+      ],
+      "log": "verification/logs/Du_Sieve_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.79,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Du_Sieve.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g6/Du_Sieve.cpp",
+  "test_sha256": "a7c032c0bdc0e9cc04844e92363d37306f622d4ca8853e6a75f48a08356c503a"
+}

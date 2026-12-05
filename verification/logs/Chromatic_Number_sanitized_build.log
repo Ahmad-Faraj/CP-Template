@@ -1,0 +1,7 @@
+/home/faraj/code/cp/CP-Template/tests/sweep/g3/Chromatic_Number_test.cpp: In function ‘int main()’:
+/home/faraj/code/cp/CP-Template/tests/sweep/g3/Chromatic_Number_test.cpp:28:130: warning: format ‘%d’ expects argument of type ‘int’, but argument 5 has type ‘long long int’ [-Wformat=]
+   28 |         for (int k = 0; k <= n + 1; k++) if (g.colorable(k) != (exp >= 0 && k >= exp)) { printf("col n %lld k %lld exp %lld got %d\n", n, k, exp, (int)g.colorable(k)); return 1; }
+      |                                                                                                                                 ~^                ~~~~~~~~~~~~~~~~~~~
+      |                                                                                                                                  |                |
+      |                                                                                                                                  int              long long int
+      |                                                                                                                                 %lld

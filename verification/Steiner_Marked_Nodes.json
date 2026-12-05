@@ -1,0 +1,84 @@
+{
+  "template": "03_Trees/Steiner_Marked_Nodes.cpp",
+  "sha256": "e444a3d65a5dfc4e7242e4883fcec24e485a0c9959dc47d38e7645f2383bfc89",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.794,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Steiner_Marked_Nodes_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.837,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g8/Steiner_Marked_Nodes_test.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Steiner_Marked_Nodes_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.026,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Steiner_Marked_Nodes_optimized"
+      ],
+      "log": "verification/logs/Steiner_Marked_Nodes_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.702,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g8/Steiner_Marked_Nodes_test.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Steiner_Marked_Nodes_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.372,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Steiner_Marked_Nodes_sanitized"
+      ],
+      "log": "verification/logs/Steiner_Marked_Nodes_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.821,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Steiner_Marked_Nodes.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g8/Steiner_Marked_Nodes_test.cpp",
+  "test_sha256": "f93a216c17277772b7751c329ada866d7388d151182f91f7d08a1d8061bd0a45"
+}

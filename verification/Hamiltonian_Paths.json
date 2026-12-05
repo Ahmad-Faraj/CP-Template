@@ -1,0 +1,84 @@
+{
+  "template": "05_DP/Hamiltonian_Paths.cpp",
+  "sha256": "bd5b48bbd99554ed268f06994049ea8aa1f5394d8dd1f178d33e3ae71146ad31",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.794,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Hamiltonian_Paths_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.718,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g4/h_Hamiltonian_Paths.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Hamiltonian_Paths_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.083,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Hamiltonian_Paths_optimized"
+      ],
+      "log": "verification/logs/Hamiltonian_Paths_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.466,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g4/h_Hamiltonian_Paths.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Hamiltonian_Paths_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.614,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Hamiltonian_Paths_sanitized"
+      ],
+      "log": "verification/logs/Hamiltonian_Paths_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.805,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Hamiltonian_Paths.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g4/h_Hamiltonian_Paths.cpp",
+  "test_sha256": "bb0ac89d830537c475be24f5227f5c54cd1d9a908933909aae446eaf1abd0dcf"
+}

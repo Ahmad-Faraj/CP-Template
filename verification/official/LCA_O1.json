@@ -1,0 +1,164 @@
+{
+  "template": "03_Trees/LCA_O1.cpp",
+  "adapter": "verification/adapters/LCA_O1.cpp",
+  "problem": "tree/lca",
+  "source_sha256": "42d2b4d47335b91783ce28a1c128f30d270ed0a31104ee5222c2ba46b21ca9c3",
+  "adapter_sha256": "753defe2f6294390f7df8e7da169edfb245410097cfed7cfff90ccabcbc299e0",
+  "scope": "operations used by the adapter, under #define int long long",
+  "official_input_count": 25,
+  "cases": [
+    {
+      "input": "almost_line_00.in",
+      "seconds": 0.431,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "almost_line_01.in",
+      "seconds": 0.4549,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "binary_00.in",
+      "seconds": 0.4867,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "binary_01.in",
+      "seconds": 0.4604,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "binary_02.in",
+      "seconds": 0.4585,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "example_00.in",
+      "seconds": 0.0022,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "line_00.in",
+      "seconds": 0.3204,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "line_01.in",
+      "seconds": 0.3538,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "line_02.in",
+      "seconds": 0.094,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "line_03.in",
+      "seconds": 0.1497,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "line_04.in",
+      "seconds": 0.1374,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "max_line_00.in",
+      "seconds": 0.4276,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "max_line_01.in",
+      "seconds": 0.3985,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "max_line_02.in",
+      "seconds": 0.4006,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "max_random_00.in",
+      "seconds": 0.4855,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "max_random_01.in",
+      "seconds": 0.4754,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "max_random_02.in",
+      "seconds": 0.4732,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "path_graph_root_centroid_00.in",
+      "seconds": 0.3008,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "path_graph_root_centroid_01.in",
+      "seconds": 0.3055,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "path_graph_root_centroid_02.in",
+      "seconds": 0.3569,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "random_00.in",
+      "seconds": 0.4541,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "random_01.in",
+      "seconds": 0.4183,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "random_02.in",
+      "seconds": 0.0825,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "random_03.in",
+      "seconds": 0.2852,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    },
+    {
+      "input": "random_04.in",
+      "seconds": 0.1753,
+      "exceeds_official_time_limit": false,
+      "status": "pass"
+    }
+  ],
+  "official_time_limit_seconds": 5.0,
+  "build_exit_code": 0,
+  "status": "pass"
+}

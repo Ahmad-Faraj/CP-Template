@@ -1,0 +1,84 @@
+{
+  "template": "03_Trees/Tree_Path_Hash.cpp",
+  "sha256": "4bd6330e6c72cabe1f7599c13ba32d8dfca0e326a9dd248400d40c39ee2d7b2d",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.787,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Tree_Path_Hash_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.124,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g2/t_tree_hash.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Tree_Path_Hash_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.082,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Tree_Path_Hash_optimized"
+      ],
+      "log": "verification/logs/Tree_Path_Hash_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 3.185,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g2/t_tree_hash.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Tree_Path_Hash_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.527,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Tree_Path_Hash_sanitized"
+      ],
+      "log": "verification/logs/Tree_Path_Hash_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.799,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Tree_Path_Hash.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g2/t_tree_hash.cpp",
+  "test_sha256": "9e439e0cd2aa542bd658f94c4727cc796dbcb309b4403a3f6cb58680fc115cf0"
+}

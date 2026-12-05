@@ -1,0 +1,84 @@
+{
+  "template": "09_Geometry/Segment_Intersections.cpp",
+  "sha256": "7de937beecc04758478ba8985cb67929963193f6de077176b4b044e71102be96",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.803,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Segment_Intersections_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.874,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g4/h_Segment_Intersections.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Segment_Intersections_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.078,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Segment_Intersections_optimized"
+      ],
+      "log": "verification/logs/Segment_Intersections_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.901,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g4/h_Segment_Intersections.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Segment_Intersections_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.289,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Segment_Intersections_sanitized"
+      ],
+      "log": "verification/logs/Segment_Intersections_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.814,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Segment_Intersections.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g4/h_Segment_Intersections.cpp",
+  "test_sha256": "82541e05b727981ecb647d4da40ab186334f5d79f978a49faf83298f9951d787"
+}

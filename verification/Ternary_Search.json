@@ -1,0 +1,84 @@
+{
+  "template": "10_Misc/Ternary_Search.cpp",
+  "sha256": "321ace3d4301569575dad89653aba62edd2fb5d069969fa4b43c6f73bc3b254a",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.759,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Ternary_Search_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.533,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g2/t_ternary.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Ternary_Search_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.014,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Ternary_Search_optimized"
+      ],
+      "log": "verification/logs/Ternary_Search_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.846,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g2/t_ternary.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Ternary_Search_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.019,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Ternary_Search_sanitized"
+      ],
+      "log": "verification/logs/Ternary_Search_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.737,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Ternary_Search.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g2/t_ternary.cpp",
+  "test_sha256": "b339c83d9b99f2f6a01db3d5012d79fb3b0193701b070ae394617c316d038692"
+}

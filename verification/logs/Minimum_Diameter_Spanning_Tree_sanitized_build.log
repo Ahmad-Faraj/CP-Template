@@ -1,0 +1,19 @@
+/home/faraj/code/cp/CP-Template/tests/sweep/g3/Minimum_Diameter_Spanning_Tree_test.cpp: In function ‘int main()’:
+/home/faraj/code/cp/CP-Template/tests/sweep/g3/Minimum_Diameter_Spanning_Tree_test.cpp:41:60: warning: format ‘%d’ expects argument of type ‘int’, but argument 2 has type ‘long long int’ [-Wformat=]
+   41 |             for(size_t i=0;i<g.tree.size();i++)printf(" t %d %d id %d\n",g.tree[i].first,g.tree[i].second,g.tree_id[i]);return 1;}
+      |                                                           ~^
+      |                                                            |
+      |                                                            int
+      |                                                           %lld
+/home/faraj/code/cp/CP-Template/tests/sweep/g3/Minimum_Diameter_Spanning_Tree_test.cpp:41:63: warning: format ‘%d’ expects argument of type ‘int’, but argument 3 has type ‘long long int’ [-Wformat=]
+   41 |             for(size_t i=0;i<g.tree.size();i++)printf(" t %d %d id %d\n",g.tree[i].first,g.tree[i].second,g.tree_id[i]);return 1;}
+      |                                                              ~^
+      |                                                               |
+      |                                                               int
+      |                                                              %lld
+/home/faraj/code/cp/CP-Template/tests/sweep/g3/Minimum_Diameter_Spanning_Tree_test.cpp:41:69: warning: format ‘%d’ expects argument of type ‘int’, but argument 4 has type ‘__gnu_cxx::__alloc_traits<std::allocator<long long int>, long long int>::value_type’ {aka ‘long long int’} [-Wformat=]
+   41 |             for(size_t i=0;i<g.tree.size();i++)printf(" t %d %d id %d\n",g.tree[i].first,g.tree[i].second,g.tree_id[i]);return 1;}
+      |                                                                    ~^
+      |                                                                     |
+      |                                                                     int
+      |                                                                    %lld

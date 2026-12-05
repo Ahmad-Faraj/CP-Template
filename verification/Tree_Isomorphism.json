@@ -1,0 +1,108 @@
+{
+  "template": "03_Trees/Tree_Isomorphism.cpp",
+  "sha256": "b1743f67f7f810ebf0b66780c66869f032c7afaf0bbd54147c59e9b30db14946",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.893,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-6l3r6ebj/Tree_Isomorphism_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.357,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/03_Trees/Tree_Isomorphism.cpp",
+        "-o",
+        "/tmp/cp-verify-6l3r6ebj/Tree_Isomorphism_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.498,
+      "command": [
+        "/tmp/cp-verify-6l3r6ebj/Tree_Isomorphism_optimized"
+      ],
+      "log": "verification/logs/Tree_Isomorphism_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 3.602,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/03_Trees/Tree_Isomorphism.cpp",
+        "-o",
+        "/tmp/cp-verify-6l3r6ebj/Tree_Isomorphism_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 15.464,
+      "command": [
+        "/tmp/cp-verify-6l3r6ebj/Tree_Isomorphism_sanitized"
+      ],
+      "log": "verification/logs/Tree_Isomorphism_sanitized.log"
+    },
+    "intll_harness_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.991,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-I/home/faraj/code/cp/CP-Template",
+        "/tmp/cp-intll-22wnoviz/Tree_Isomorphism.cpp",
+        "-o",
+        "/tmp/cp-intll-22wnoviz/Tree_Isomorphism"
+      ],
+      "log": "verification/logs/Tree_Isomorphism_intll_test_build.log"
+    },
+    "intll_runtime": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.535,
+      "command": [
+        "/tmp/cp-intll-22wnoviz/Tree_Isomorphism"
+      ],
+      "log": "verification/logs/Tree_Isomorphism_intll_test.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.819,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Tree_Isomorphism.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/03_Trees/Tree_Isomorphism.cpp",
+  "test_sha256": "728d9ae564b05bdc410137a7309b2b2ab19d2813c23b6cdfcdc2b76bff239227"
+}

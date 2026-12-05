@@ -1,0 +1,14 @@
+In file included from /tmp/cp-intll-dd400wwu/MEX_All_Subarrays.cpp:4:
+/home/faraj/code/cp/CP-Template/tests/01_Data_Structures/MEX_All_Subarrays.cpp: In function ‘long long int cp_verify_test_main()’:
+/home/faraj/code/cp/CP-Template/tests/01_Data_Structures/MEX_All_Subarrays.cpp:65:29: warning: format ‘%d’ expects argument of type ‘int’, but argument 2 has type ‘long long int’ [-Wformat=]
+   65 |         printf("n=2e5 case %d: answer %d in %.3fs\n", test, m, secs);
+      |                            ~^                         ~~~~
+      |                             |                         |
+      |                             int                       long long int
+      |                            %lld
+/home/faraj/code/cp/CP-Template/tests/01_Data_Structures/MEX_All_Subarrays.cpp:65:40: warning: format ‘%d’ expects argument of type ‘int’, but argument 3 has type ‘long long int’ [-Wformat=]
+   65 |         printf("n=2e5 case %d: answer %d in %.3fs\n", test, m, secs);
+      |                                       ~^                    ~
+      |                                        |                    |
+      |                                        int                  long long int
+      |                                       %lld

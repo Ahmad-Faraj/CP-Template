@@ -1,0 +1,84 @@
+{
+  "template": "07_Math/Binomial_Prefix_Queries.cpp",
+  "sha256": "afe682f8c30c2f345ddbcdf8a98e8cbf4a4142551233aef366473a14edbb584a",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.777,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-abl6gg_9/Binomial_Prefix_Queries_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.783,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g6/Binomial_Prefix_Queries.cpp",
+        "-o",
+        "/tmp/cp-verify-abl6gg_9/Binomial_Prefix_Queries_optimized"
+      ],
+      "log": "verification/logs/Binomial_Prefix_Queries_optimized_build.log"
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.027,
+      "command": [
+        "/tmp/cp-verify-abl6gg_9/Binomial_Prefix_Queries_optimized"
+      ],
+      "log": "verification/logs/Binomial_Prefix_Queries_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.567,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g6/Binomial_Prefix_Queries.cpp",
+        "-o",
+        "/tmp/cp-verify-abl6gg_9/Binomial_Prefix_Queries_sanitized"
+      ],
+      "log": "verification/logs/Binomial_Prefix_Queries_sanitized_build.log"
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.109,
+      "command": [
+        "/tmp/cp-verify-abl6gg_9/Binomial_Prefix_Queries_sanitized"
+      ],
+      "log": "verification/logs/Binomial_Prefix_Queries_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.784,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Binomial_Prefix_Queries.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g6/Binomial_Prefix_Queries.cpp",
+  "test_sha256": "ba823724acb74baa0240fa04fb236ae7f128f6199d97e9919c3c3f580ee29646"
+}

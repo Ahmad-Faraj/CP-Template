@@ -5,7 +5,7 @@
 // Note: 1-based. add_edge is DIRECTED unless the 3rd arg is true; dfs() returns "bipartite",
 //       meaningful only with two-way edges.
 // Note: the timer ticks on entry AND exit (times go up to 2n); root par = 0.
-// Note: recursive (depth = tree height): a 2e5 path needs a big stack.
+// Note: iterative traversal; a deep path does not require a larger call stack.
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -47,6 +47,7 @@ struct DFS {
         bool ok = true;
         for (int i = 1; i <= n; ++i) {
             if (!vis[i]) {
+                par[i] = depth[i] = color[i] = 0;
                 ok &= dfs_visit(i);
             }
         }
@@ -54,24 +55,29 @@ struct DFS {
     }
 
     bool dfs_visit(int u) { // DFS from u only (call dfs() normally)
-        timer += 1;
-        in[u] = timer;
-        vis[u] = 1;
-        subtree[u] = 1;
+        vector<pair<int, int>> stack{{u, 0}};
+        in[u] = ++timer, vis[u] = 1, subtree[u] = 1;
         bool res = true;
-        for (auto v : adj[u]) {
+        while (!stack.empty()) {
+            int x = stack.back().first;
+            int &next = stack.back().second;
+            if (next == (int)adj[x].size()) {
+                out[x] = ++timer;
+                stack.pop_back();
+                if (!stack.empty()) subtree[stack.back().first] += subtree[x];
+                continue;
+            }
+            int v = adj[x][next++];
             if (!vis[v]) {
-                par[v] = u;
-                depth[v] = depth[u] + 1;
-                color[v] = 1 - color[u];
-                res &= dfs_visit(v);
-                subtree[u] += subtree[v];
-            } else if (color[v] == color[u]) {
+                par[v] = x;
+                depth[v] = depth[x] + 1;
+                color[v] = 1 - color[x];
+                in[v] = ++timer, vis[v] = 1, subtree[v] = 1;
+                stack.push_back({v, 0});
+            } else if (color[v] == color[x]) {
                 res = false;
             }
         }
-        timer += 1;
-        out[u] = timer;
         return res;
     }
 };

@@ -1,0 +1,84 @@
+{
+  "template": "07_Math/FWHT.cpp",
+  "sha256": "d7a26ec15efb0972e60b71236ae46e1042fb2a0b6b81e2c65f6698775755ac97",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.766,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-abl6gg_9/FWHT_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.626,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g6/FWHT.cpp",
+        "-o",
+        "/tmp/cp-verify-abl6gg_9/FWHT_optimized"
+      ],
+      "log": "verification/logs/FWHT_optimized_build.log"
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.014,
+      "command": [
+        "/tmp/cp-verify-abl6gg_9/FWHT_optimized"
+      ],
+      "log": "verification/logs/FWHT_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.138,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g6/FWHT.cpp",
+        "-o",
+        "/tmp/cp-verify-abl6gg_9/FWHT_sanitized"
+      ],
+      "log": "verification/logs/FWHT_sanitized_build.log"
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.081,
+      "command": [
+        "/tmp/cp-verify-abl6gg_9/FWHT_sanitized"
+      ],
+      "log": "verification/logs/FWHT_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.774,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/FWHT.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g6/FWHT.cpp",
+  "test_sha256": "d97e4230bb3ca86cd01b83289b62a6567e944413f3246b11902970cc19c5ef35"
+}

@@ -1,0 +1,84 @@
+{
+  "template": "06_Strings/String_Period_Tools.cpp",
+  "sha256": "3b5f076dfc37987fc37e6599ebd9fb4ae31a002524b671641c8a824bfdc47e6f",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.744,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/String_Period_Tools_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.829,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g5/h_spt.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/String_Period_Tools_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.006,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/String_Period_Tools_optimized"
+      ],
+      "log": "verification/logs/String_Period_Tools_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.645,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g5/h_spt.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/String_Period_Tools_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.075,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/String_Period_Tools_sanitized"
+      ],
+      "log": "verification/logs/String_Period_Tools_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.767,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/String_Period_Tools.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g5/h_spt.cpp",
+  "test_sha256": "9ae0cead74b579bc10835b1ec538d3093f58d8527d431d1db11afc77f1aa6bac"
+}

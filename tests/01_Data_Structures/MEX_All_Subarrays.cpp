@@ -28,10 +28,10 @@ int main() {
         int mode = rng() % 4;
         vector<int> a(n);
         for (auto &x : a) {
-            if (mode == 0) x = rng() % max(n, 1);               // the CF range, 0-based
+            if (mode == 0) x = rng() % max<int>(n, 1);          // the CF range, 0-based
             else if (mode == 1) x = rng() % 3;                  // tiny alphabet
             else if (mode == 2) x = (int)(rng() % (n + 4)) - 2; // negatives and >= n
-            else x = rng() % 2 ? rng() % max(n, 1) : (int)rng(); // huge values
+            else x = rng() % 2 ? rng() % max<int>(n, 1) : (int)rng(); // huge values
         }
         if (mode == 0 && n && rng() % 3 == 0) { // permutations, which reach mex n
             iota(a.begin(), a.end(), 0);

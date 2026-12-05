@@ -1,0 +1,84 @@
+{
+  "template": "06_Strings/Bitset_Matching.cpp",
+  "sha256": "a563ea667f0ebbd4c2c44afde67297911cc82c98f352d247ec643ce30efa0fe7",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.796,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Bitset_Matching_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.579,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g5/h_bmatch.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Bitset_Matching_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.034,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Bitset_Matching_optimized"
+      ],
+      "log": "verification/logs/Bitset_Matching_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.098,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g5/h_bmatch.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Bitset_Matching_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.324,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Bitset_Matching_sanitized"
+      ],
+      "log": "verification/logs/Bitset_Matching_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.746,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Bitset_Matching.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g5/h_bmatch.cpp",
+  "test_sha256": "7f56648ffcbf5a757076ee914236756b3bfaecf0271c9becb69563a055e0f60a"
+}

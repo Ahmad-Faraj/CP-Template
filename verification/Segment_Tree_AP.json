@@ -1,0 +1,84 @@
+{
+  "template": "02_Range_Query/Segment_Tree_AP.cpp",
+  "sha256": "224bb50e1f6ff175393ba05bf525fb47d50779eb39fdd211f97dce4d77d27406",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.77,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Segment_Tree_AP_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.658,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g1/stap.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Segment_Tree_AP_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.01,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Segment_Tree_AP_optimized"
+      ],
+      "log": "verification/logs/Segment_Tree_AP_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.399,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g1/stap.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Segment_Tree_AP_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.051,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Segment_Tree_AP_sanitized"
+      ],
+      "log": "verification/logs/Segment_Tree_AP_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.756,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Segment_Tree_AP.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g1/stap.cpp",
+  "test_sha256": "0a98fa106841a91c41aa3c232103f2f18fa3f02652e31e6bd9f638eb4ca2e3ae"
+}

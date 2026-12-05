@@ -1,0 +1,108 @@
+{
+  "template": "02_Range_Query/Segment_Tree_Lazy.cpp",
+  "sha256": "07aa436da88bd64a9541f34de40cb1ff5054fadd9196f2af51a25453ec28d2ac",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.777,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Segment_Tree_Lazy_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.079,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/02_Range_Query/Segment_Tree_Lazy.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Segment_Tree_Lazy_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.172,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Segment_Tree_Lazy_optimized"
+      ],
+      "log": "verification/logs/Segment_Tree_Lazy_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.07,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/02_Range_Query/Segment_Tree_Lazy.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Segment_Tree_Lazy_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.02,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Segment_Tree_Lazy_sanitized"
+      ],
+      "log": "verification/logs/Segment_Tree_Lazy_sanitized.log"
+    },
+    "intll_harness_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.515,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-I/home/faraj/code/cp/CP-Template",
+        "/tmp/cp-intll-22wnoviz/Segment_Tree_Lazy.cpp",
+        "-o",
+        "/tmp/cp-intll-22wnoviz/Segment_Tree_Lazy"
+      ],
+      "log": null
+    },
+    "intll_runtime": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.176,
+      "command": [
+        "/tmp/cp-intll-22wnoviz/Segment_Tree_Lazy"
+      ],
+      "log": "verification/logs/Segment_Tree_Lazy_intll_test.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.801,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Segment_Tree_Lazy.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/02_Range_Query/Segment_Tree_Lazy.cpp",
+  "test_sha256": "54f88c45f9070a164ab5e98c4cb95e6270429ec05a8b21b89f2b2c16c7d61d1c"
+}

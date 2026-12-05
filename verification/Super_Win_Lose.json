@@ -1,0 +1,108 @@
+{
+  "template": "08_Game_Theory/Super_Win_Lose.cpp",
+  "sha256": "087fd77b7abbf52b6a0ff1bbd801581f59d063139fdae6070821484f16262687",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.815,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-is4vm3sr/Super_Win_Lose_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.944,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/08_Game_Theory/Super_Win_Lose.cpp",
+        "-o",
+        "/tmp/cp-verify-is4vm3sr/Super_Win_Lose_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.653,
+      "command": [
+        "/tmp/cp-verify-is4vm3sr/Super_Win_Lose_optimized"
+      ],
+      "log": "verification/logs/Super_Win_Lose_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 3.609,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/08_Game_Theory/Super_Win_Lose.cpp",
+        "-o",
+        "/tmp/cp-verify-is4vm3sr/Super_Win_Lose_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.403,
+      "command": [
+        "/tmp/cp-verify-is4vm3sr/Super_Win_Lose_sanitized"
+      ],
+      "log": "verification/logs/Super_Win_Lose_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.827,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Super_Win_Lose.cpp"
+      ],
+      "log": null
+    },
+    "intll_harness_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.916,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-I/home/faraj/code/cp/CP-Template",
+        "/tmp/cp-intll-dd400wwu/Super_Win_Lose.cpp",
+        "-o",
+        "/tmp/cp-intll-dd400wwu/Super_Win_Lose"
+      ],
+      "log": "verification/logs/Super_Win_Lose_intll_test_build.log"
+    },
+    "intll_runtime": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.712,
+      "command": [
+        "/tmp/cp-intll-dd400wwu/Super_Win_Lose"
+      ],
+      "log": "verification/logs/Super_Win_Lose_intll_test.log"
+    }
+  },
+  "test": "tests/08_Game_Theory/Super_Win_Lose.cpp",
+  "test_sha256": "ea3f2c72613df903c17f45a25c240d6c526fc000c391974d37003781fd36dc9a"
+}

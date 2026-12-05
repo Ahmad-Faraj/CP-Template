@@ -1,0 +1,108 @@
+{
+  "template": "07_Math/LDE_N_Vars.cpp",
+  "sha256": "c0e51de1386da7ef84c079b1e3b5f054e70e0513a1b437f90552d52d9fa0df7b",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.779,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-abl6gg_9/LDE_N_Vars_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.347,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/07_Math/LDE_N_Vars.cpp",
+        "-o",
+        "/tmp/cp-verify-abl6gg_9/LDE_N_Vars_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.528,
+      "command": [
+        "/tmp/cp-verify-abl6gg_9/LDE_N_Vars_optimized"
+      ],
+      "log": "verification/logs/LDE_N_Vars_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.926,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/07_Math/LDE_N_Vars.cpp",
+        "-o",
+        "/tmp/cp-verify-abl6gg_9/LDE_N_Vars_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.667,
+      "command": [
+        "/tmp/cp-verify-abl6gg_9/LDE_N_Vars_sanitized"
+      ],
+      "log": "verification/logs/LDE_N_Vars_sanitized.log"
+    },
+    "intll_harness_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.382,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-I/home/faraj/code/cp/CP-Template",
+        "/tmp/cp-intll-22wnoviz/LDE_N_Vars.cpp",
+        "-o",
+        "/tmp/cp-intll-22wnoviz/LDE_N_Vars"
+      ],
+      "log": null
+    },
+    "intll_runtime": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.535,
+      "command": [
+        "/tmp/cp-intll-22wnoviz/LDE_N_Vars"
+      ],
+      "log": "verification/logs/LDE_N_Vars_intll_test.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.807,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/LDE_N_Vars.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/07_Math/LDE_N_Vars.cpp",
+  "test_sha256": "c50bce5e2d5134e11a3985171f92261af1459f0a0a10f43652dff7213a3d64f2"
+}

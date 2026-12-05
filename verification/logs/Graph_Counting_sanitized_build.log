@@ -1,0 +1,7 @@
+/home/faraj/code/cp/CP-Template/tests/sweep/g6/Graph_Counting.cpp: In lambda function:
+/home/faraj/code/cp/CP-Template/tests/sweep/g6/Graph_Counting.cpp:26:202: warning: format ‘%d’ expects argument of type ‘int’, but argument 4 has type ‘long long int’ [-Wformat=]
+   26 |     for(ll mod:mods){ int N= mod==7?6: mod==11?10: 12; Graph_Counting gc(N,mod); auto chk=[&](ll g,ll w,const char*s,int n,ll k){ cases++; w%=mod; if(g!=w){fails++; if(fails<20) printf("%s mod=%lld n=%d k=%lld got %lld want %lld\n",s,mod,n,k,g,w);} };
+      |                                                                                                                                                                                                         ~^                                    ~
+      |                                                                                                                                                                                                          |                                    |
+      |                                                                                                                                                                                                          int                                  long long int
+      |                                                                                                                                                                                                         %lld

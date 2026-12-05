@@ -1,0 +1,10 @@
+random m=4e5 n=2e5: 0.074s
+path n=2e5: 0.010s
+coverage dfs_visit(subtree[1] = reached)    checks=30000     mismatches=0
+coverage dir:dfs(forest properties)         checks=15098     mismatches=0
+coverage dir:dfs(rerun)                     checks=15098     mismatches=0
+coverage large path(bipartite, subtree)     checks=1         mismatches=0
+coverage undir:dfs(bipartite)               checks=14902     mismatches=0
+coverage undir:dfs(forest properties)       checks=14902     mismatches=0
+coverage undir:dfs(rerun)                   checks=14902     mismatches=0
+RESULT: PASS

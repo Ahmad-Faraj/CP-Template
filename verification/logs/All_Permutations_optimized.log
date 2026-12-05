@@ -1,0 +1,11 @@
+permute n=2e5 k=1e18 + all 10! permutations: 0.029s (19958400 121561)
+coverage all_permutations(string)         checks=3000      mismatches=0
+coverage all_permutations(vector)         checks=3000      mismatches=0
+coverage applyPermutation                 checks=20000     mismatches=0
+coverage edge:empty                       checks=1         mismatches=0
+coverage edge:empty all_permutations      checks=1         mismatches=0
+coverage edge:k=0                         checks=1         mismatches=0
+coverage permute(huge k)                  checks=20000     mismatches=0
+coverage permute(small k)                 checks=20000     mismatches=0
+coverage samples(CSES 1622)               checks=1         mismatches=0
+RESULT: PASS

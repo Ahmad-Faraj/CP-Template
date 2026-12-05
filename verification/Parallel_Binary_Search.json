@@ -1,0 +1,84 @@
+{
+  "template": "02_Range_Query/Parallel_Binary_Search.cpp",
+  "sha256": "7083a0b4e553a0d6c0a5d7e7af4a3acd05a89f2e3008a75155b9d57e43eed769",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.774,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Parallel_Binary_Search_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.608,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g1/pbs.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Parallel_Binary_Search_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.006,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Parallel_Binary_Search_optimized"
+      ],
+      "log": "verification/logs/Parallel_Binary_Search_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.102,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g1/pbs.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Parallel_Binary_Search_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.04,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Parallel_Binary_Search_sanitized"
+      ],
+      "log": "verification/logs/Parallel_Binary_Search_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.797,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Parallel_Binary_Search.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g1/pbs.cpp",
+  "test_sha256": "526b51311c21e44e7d38bba150883eec0ebdda2cdb232c748f91826896090bcd"
+}

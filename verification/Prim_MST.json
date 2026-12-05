@@ -1,0 +1,84 @@
+{
+  "template": "04_Graphs/Prim_MST.cpp",
+  "sha256": "82fed988b73118969dc790ef39be3fc655d41ba09dd688986e28a49fee21161e",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.771,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Prim_MST_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.881,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g3/Prim_MST_test.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Prim_MST_optimized"
+      ],
+      "log": "verification/logs/Prim_MST_optimized_build.log"
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.028,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Prim_MST_optimized"
+      ],
+      "log": "verification/logs/Prim_MST_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.928,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g3/Prim_MST_test.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Prim_MST_sanitized"
+      ],
+      "log": "verification/logs/Prim_MST_sanitized_build.log"
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.303,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Prim_MST_sanitized"
+      ],
+      "log": "verification/logs/Prim_MST_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.836,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Prim_MST.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g3/Prim_MST_test.cpp",
+  "test_sha256": "4f23e4cb61db696339806aa6e8b25b0448ade7445a32c50c4b794f18f98fac76"
+}

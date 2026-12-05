@@ -1,0 +1,108 @@
+{
+  "template": "10_Misc/All_Permutations.cpp",
+  "sha256": "f970143cc302ebf3879c6eaec9001ec33085d9c55f0af5cc4c4b2ce45b20d411",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.804,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-x4st9v_p/All_Permutations_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.819,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/10_Misc/All_Permutations.cpp",
+        "-o",
+        "/tmp/cp-verify-x4st9v_p/All_Permutations_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.152,
+      "command": [
+        "/tmp/cp-verify-x4st9v_p/All_Permutations_optimized"
+      ],
+      "log": "verification/logs/All_Permutations_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 3.91,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/10_Misc/All_Permutations.cpp",
+        "-o",
+        "/tmp/cp-verify-x4st9v_p/All_Permutations_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.821,
+      "command": [
+        "/tmp/cp-verify-x4st9v_p/All_Permutations_sanitized"
+      ],
+      "log": "verification/logs/All_Permutations_sanitized.log"
+    },
+    "intll_harness_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.942,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-I/home/faraj/code/cp/CP-Template",
+        "/tmp/cp-intll-22wnoviz/All_Permutations.cpp",
+        "-o",
+        "/tmp/cp-intll-22wnoviz/All_Permutations"
+      ],
+      "log": "verification/logs/All_Permutations_intll_test_build.log"
+    },
+    "intll_runtime": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.154,
+      "command": [
+        "/tmp/cp-intll-22wnoviz/All_Permutations"
+      ],
+      "log": "verification/logs/All_Permutations_intll_test.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.765,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/All_Permutations.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/10_Misc/All_Permutations.cpp",
+  "test_sha256": "0f135e901b26045a6b110552abc74d93e7378c3f5b1bfe717a4271317a91c1f6"
+}

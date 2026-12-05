@@ -1,0 +1,84 @@
+{
+  "template": "07_Math/Lagrange_Interpolation.cpp",
+  "sha256": "86860b5b2f094f7d190c2321b36fa967da8440022fae64bb56a4574c82993641",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.798,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-abl6gg_9/Lagrange_Interpolation_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.752,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g6/Lagrange_Interpolation.cpp",
+        "-o",
+        "/tmp/cp-verify-abl6gg_9/Lagrange_Interpolation_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.042,
+      "command": [
+        "/tmp/cp-verify-abl6gg_9/Lagrange_Interpolation_optimized"
+      ],
+      "log": "verification/logs/Lagrange_Interpolation_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.398,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g6/Lagrange_Interpolation.cpp",
+        "-o",
+        "/tmp/cp-verify-abl6gg_9/Lagrange_Interpolation_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.173,
+      "command": [
+        "/tmp/cp-verify-abl6gg_9/Lagrange_Interpolation_sanitized"
+      ],
+      "log": "verification/logs/Lagrange_Interpolation_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.799,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Lagrange_Interpolation.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g6/Lagrange_Interpolation.cpp",
+  "test_sha256": "f62da65ae75d3d8ce9e4c11d46a72d157eb10239104ce89d9ccf7b3c6b93185a"
+}

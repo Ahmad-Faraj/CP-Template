@@ -1,0 +1,84 @@
+{
+  "template": "01_Data_Structures/Hash_Map.cpp",
+  "sha256": "455173bc3652bec23038643c89768d9fbb1a64d706ac20b8c5078081ee9769a0",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.865,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Hash_Map_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.474,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g1/hashmap.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Hash_Map_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.014,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Hash_Map_optimized"
+      ],
+      "log": "verification/logs/Hash_Map_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 4.116,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g1/hashmap.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Hash_Map_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.144,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Hash_Map_sanitized"
+      ],
+      "log": "verification/logs/Hash_Map_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.883,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Hash_Map.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g1/hashmap.cpp",
+  "test_sha256": "e75a8da9362b0b750ddfe66eea1c689fe0c3590df4c2503ec12d2d624958b424"
+}

@@ -1,0 +1,7 @@
+/home/faraj/code/cp/CP-Template/tests/sweep/g6/Linear_Sieve.cpp: In function ‘int main()’:
+/home/faraj/code/cp/CP-Template/tests/sweep/g6/Linear_Sieve.cpp:12:160: warning: format ‘%d’ expects argument of type ‘int’, but argument 2 has type ‘long long int’ [-Wformat=]
+   12 |             cases++; if(s.spf[i]!=sp||s.phi[i]!=ph||s.mu[i]!=mu||dc[i]!=d||ds[i]!=sg||f[i]!=fw||s.is_prime(i)!=(sp==i&&i>1)){ fails++; if(fails<10) printf("N=%d i=%lld\n",N,i);}
+      |                                                                                                                                                               ~^           ~
+      |                                                                                                                                                                |           |
+      |                                                                                                                                                                int         long long int
+      |                                                                                                                                                               %lld

@@ -1,0 +1,84 @@
+{
+  "template": "05_DP/Bounded_Knapsack.cpp",
+  "sha256": "bdd0ba74d5d5272fbd067571636cbfda58c53a932c5a32510398c3b23386c42e",
+  "checks": {
+    "intll_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.801,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-verify-3vxtjm78/Bounded_Knapsack_intll.cpp"
+      ],
+      "log": null
+    },
+    "optimized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.673,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O2",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g4/h_Bounded_Knapsack.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Bounded_Knapsack_optimized"
+      ],
+      "log": null
+    },
+    "optimized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.007,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Bounded_Knapsack_optimized"
+      ],
+      "log": "verification/logs/Bounded_Knapsack_optimized.log"
+    },
+    "sanitized_build": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.233,
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-I/home/faraj/code/cp/CP-Template",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/faraj/code/cp/CP-Template/tests/sweep/g4/h_Bounded_Knapsack.cpp",
+        "-o",
+        "/tmp/cp-verify-3vxtjm78/Bounded_Knapsack_sanitized"
+      ],
+      "log": null
+    },
+    "sanitized": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.076,
+      "command": [
+        "/tmp/cp-verify-3vxtjm78/Bounded_Knapsack_sanitized"
+      ],
+      "log": "verification/logs/Bounded_Knapsack_sanitized.log"
+    },
+    "plain_compile": {
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.789,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "/tmp/cp-plain-uj7vw9t9/Bounded_Knapsack.cpp"
+      ],
+      "log": null
+    }
+  },
+  "test": "tests/sweep/g4/h_Bounded_Knapsack.cpp",
+  "test_sha256": "2164d20dc5614c7c245cd4a52bf1432d888b958453ea1038037e8db7328e269e"
+}
