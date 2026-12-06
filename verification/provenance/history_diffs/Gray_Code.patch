@@ -1,0 +1,28 @@
+--- 1d07bf4/Misc/Gray_Code.cpp
++++ 10_Misc/Gray_Code.cpp
+@@ -1,13 +1,18 @@
++// Use when:
++//   - visit all subsets adding or removing one item per step
++//   - "print all k-bit strings so that consecutive ones differ in exactly one bit"
++// Note: k >= 31: write the loop bound as 1LL << k.
++
+ #include <bits/stdc++.h>
+ using namespace std;
++using ll = long long;
+ 
+-// two successive values differ in only one bit.
+-// property: g(i) = g(i - 1) ^ (1 << lsb(i))
+-int g(int n) { return n ^ (n >> 1); }
++// returns the n-th code
++ll gray(ll n) { return n ^ (ll)((unsigned long long)n >> 1); }
+ 
+ // Given g, restore n
+-int rev_g(int g) {
+-    int n = 0;
+-    for (; g; g >>= 1) n ^= g;
+-    return n;
++ll rev_gray(ll g) {
++    unsigned long long n = 0;
++    for (unsigned long long x = g; x; x >>= 1) n ^= x;
++    return (ll)n;
+ }

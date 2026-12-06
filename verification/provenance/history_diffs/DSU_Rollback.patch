@@ -1,0 +1,83 @@
+--- 1d07bf4/Data_Strucutre/DSU_Rollback.cpp
++++ 01_Data_Structures/DSU_Rollback.cpp
+@@ -1,20 +1,29 @@
++// Use when:
++//   - edges are added and removed, "components after each change", solved offline with divide
++//     and conquer over time (CSES 2133)
++//   - DFS over a tree of states: join on the way down, undo on the way back
++// Usage: int cp = d.stk.size(); ...joins...; d.rollback(d.stk.size() - cp);  // back to cp
++// Note: 1-based. No path compression: do not add it.
++
+ #include <bits/stdc++.h>
+ using namespace std;
+ 
+-// 1-based indexing / O(log n)
+ struct DSU {
+     vector<int> parent, gsize;
+     stack<pair<int, int>> stk;
+     int sets;
++
+     DSU(int n) : sets(n) {
+         parent = gsize = vector<int>(n + 1, 1);
+         for (int i = 1; i <= n; i++) parent[i] = i;
+     }
+-    int find(int u) {
++
++    int find(int u) { // returns the root of u
+         while (u != parent[u]) u = parent[u];
+         return u;
+     }
+-    void join(int u, int v) {
++
++    void join(int u, int v) { // merges the groups of u and v (always pushes one undo entry)
+         u = find(u), v = find(v);
+         if (u == v) {
+             stk.push({-1, -1});
+@@ -26,8 +35,8 @@
+         stk.push({u, v});
+         sets--;
+     }
+-    void rollback(int k) {
+ 
++    void rollback(int k) { // undo the last k calls to join()
+         while (k-- && !stk.empty()) {
+             auto [u, v] = stk.top();
+             stk.pop();
+@@ -37,33 +46,8 @@
+             sets++;
+         }
+     }
+-    int get_sets() { return sets; }
+-    int get_size(int u) { return gsize[find(u)]; }
+-    bool same(int u, int v) { return find(u) == find(v); }
++
++    int get_sets() { return sets; }                        // number of components
++    int get_size(int u) { return gsize[find(u)]; }         // size of u's component
++    bool same(int u, int v) { return find(u) == find(v); } // are u and v connected
+ };
+-
+-void solve() {
+-    int n, m;
+-    cin >> n >> m;
+-
+-    DSU dsu(n);
+-    vector<int> checkpoints;
+-
+-    while (m--) {
+-        string cmd;
+-        cin >> cmd;
+-        if (cmd == "union") {
+-            int u, v;
+-            cin >> u >> v;
+-            dsu.join(u, v);
+-            cout << dsu.get_sets() << '\n';
+-        } else if (cmd == "persist") {
+-            checkpoints.push_back(dsu.stk.size());
+-        } else if (cmd == "rollback") {
+-            int last = checkpoints.back();
+-            checkpoints.pop_back();
+-            dsu.rollback(dsu.stk.size() - last);
+-            cout << dsu.get_sets() << '\n';
+-        }
+-    }
+-}

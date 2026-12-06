@@ -1,0 +1,105 @@
+--- 1d07bf4/Range_Query/Segment_Tree.cpp
++++ 02_Range_Query/Segment_Tree.cpp
+@@ -1,8 +1,14 @@
++// Use when:
++//   - "set a[i] = v" mixed with "sum / min / max / gcd of a[l..r]"
++//   - xor / product mod p / any other way to join two neighbouring pieces: edit merge()
++// Usage: st.init(n) before st.build(a)
++// Note: 1-based, a[0] goes to position 1. To change the operation, edit Node, merge() and
++//       Default together, with merge(Default, x) = x (0 for sum, +INF for min).
++
+ #include <bits/stdc++.h>
+ using namespace std;
+-#define ll long long
++using ll = long long;
+ 
+-// 1-based indexing
+ struct SegTree {
+     struct Node {
+         ll val;
+@@ -17,7 +23,7 @@
+     vector<Node> tree;
+     Node Default;
+ 
+-    void init(int n) {
++    void init(int n) { // n positions, all Default
+         size = 1;
+         while (size < n) size *= 2;
+         Default = 0;
+@@ -29,11 +35,9 @@
+         return res;
+     }
+ 
+-    void build(vector<int> &nums, int idx, int lx, int rx) {
++    void build(const vector<ll> &nums, int idx, int lx, int rx) {
+         if (lx == rx) {
+-            if (lx <= nums.size()) {
+-                tree[idx] = nums[lx - 1];
+-            }
++            if (lx <= (int)nums.size()) tree[idx] = nums[lx - 1];
+             return;
+         }
+         int mx = (lx + rx) / 2;
+@@ -42,9 +46,9 @@
+         tree[idx] = merge(tree[2 * idx], tree[2 * idx + 1]);
+     }
+ 
+-    void build(vector<int> &nums) { build(nums, 1, 1, size); }
++    void build(const vector<ll> &nums) { build(nums, 1, 1, size); } // nums[0] -> position 1
+ 
+-    void update(int i, int v, int idx, int lx, int rx) {
++    void update(int i, ll v, int idx, int lx, int rx) {
+         if (lx == rx) {
+             tree[idx] = v;
+             return;
+@@ -56,7 +60,8 @@
+             update(i, v, 2 * idx + 1, mx + 1, rx);
+         tree[idx] = merge(tree[2 * idx], tree[2 * idx + 1]);
+     }
+-    void update(int i, int v) { update(i, v, 1, 1, size); }
++
++    void update(int i, ll v) { update(i, v, 1, 1, size); } // a[i] = v
+ 
+     Node query(int l, int r, int idx, int lx, int rx) {
+         if (lx > r || rx < l) return Default;
+@@ -67,39 +72,5 @@
+         return merge(left, right);
+     }
+ 
+-    ll query(int l, int r) { return query(l, r, 1, 1, size).val; }
++    ll query(int l, int r) { return query(l, r, 1, 1, size).val; } // merge of a[l .. r]
+ };
+-/*
+-    // find k‑th c in [L,R], or –1
+-    int kth(int L, int R, char c, int k)
+-    {
+-        return kth_rec(L, R, c, k, 1, 1, size);
+-    }
+-
+-    int kth_rec(int L, int R, char c, int k,
+-                int idx, int lx, int rx)
+-    {
+-        // no overlap
+-        if (lx > R || rx < L)
+-            return -1;
+-
+-        // fully inside [L,R], maybe finish here
+-        if (lx >= L && rx <= R)
+-        {
+-            if (tree[idx].val < k)
+-                return -1;
+-            if (lx == rx)
+-                return lx;
+-        }
+-
+-        int mid = (lx + rx) / 2;
+-        // count in left child ∩ [L,R]
+-        Node leftNode = query(L, R, 2 * idx, lx, mid);
+-        int leftCount = leftNode.val;
+-
+-        if (leftCount >= k)
+-            return kth_rec(L, R, c, k, 2 * idx, lx, mid);
+-        else
+-            return kth_rec(L, R, c, k - leftCount, 2 * idx + 1, mid + 1, rx);
+-    }
+-*/

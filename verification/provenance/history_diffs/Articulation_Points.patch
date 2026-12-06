@@ -1,0 +1,39 @@
+--- 1d07bf4/Graph/Graph_Connectivity/Art_Points.cpp
++++ 04_Graphs/Articulation_Points.cpp
+@@ -1,4 +1,12 @@
+-// Articulation points is a vertex in a graph, that if removed, will make the graph disconnected.
++// Use when:
++//   - "which cities, if destroyed, disconnect the network"
++//   - "is there a single point of failure" in an undirected graph
++// Usage: ap.solve() before ap.get_articulation_points() · 1-based
++// Note: recursive (depth up to n): can overflow an 8 MB stack near 2e5 nodes.
++
++#include <bits/stdc++.h>
++using namespace std;
++
+ template <typename T = int> struct Articulation_points {
+ 
+     T dfs_timer;
+@@ -41,17 +49,18 @@
+         }
+     }
+ 
+-    void solve() {
+-        for (T i = 1; i < sz(adj); ++i)
++    void solve() { // run once after all edges
++        for (T i = 1; i < (int)adj.size(); ++i)
+             if (!dfs_num[i]) tarjan(i, -1);
+     }
+ 
+-    void print() {
+-        cout << sz(articulation_points) << "\n";
++    void print() { // prints the count, then one vertex per line
++        cout << (int)articulation_points.size() << "\n";
+         for (auto &x : articulation_points) {
+             cout << x << "\n";
+         }
+     }
+ 
++    // returns the cut vertices, sorted
+     set<T> get_articulation_points() { return articulation_points; }
+ };

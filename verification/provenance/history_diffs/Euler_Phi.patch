@@ -1,0 +1,43 @@
+--- 1d07bf4/Math/Phi.cpp
++++ 07_Math/Euler_Phi.cpp
+@@ -1,20 +1,21 @@
++// Use when:
++//   - count i <= n with gcd(i, n) = 1, or fractions i / n already in lowest terms
++//   - sum of gcd(i, n) over i = 1..n: $\sum_{d | n} d\, \varphi(n / d)$
++//   - huge exponent: a^k = a^(k mod phi(m)) (mod m), only when gcd(a, m) = 1
++
+ #include <bits/stdc++.h>
+ using namespace std;
+-#define ll long long
++using ll = long long;
+ 
+ ll phi(ll n) {
+     ll result = n;
+-    for (ll i = 2; i * i <= n; i++) {
++    for (ll i = 2; i <= n / i; i++) {
+         if (n % i == 0) {
+-            while (n % i == 0) {
+-                n /= i;
+-            }
++            while (n % i == 0) n /= i;
+             result -= result / i;
+         }
+     }
+-    if (n > 1) {
+-        result -= result / n;
+-    }
++    if (n > 1) result -= result / n;
+     return result;
+ }
+ 
+@@ -23,9 +24,7 @@
+     iota(phi.begin(), phi.end(), 0);
+     for (int i = 2; i <= MAX; i++) {
+         if (phi[i] == i) {
+-            for (int j = i; j <= MAX; j += i) {
+-                phi[j] -= phi[j] / i;
+-            }
++            for (int j = i; j <= MAX; j += i) phi[j] -= phi[j] / i;
+         }
+     }
+     return phi;

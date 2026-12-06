@@ -1,0 +1,208 @@
+--- 1d07bf4/Game_Theory/impartial_games.cpp
++++ 08_Game_Theory/Impartial_Games.cpp
+@@ -1,123 +1,100 @@
++// Use when:
++//   - one pile, remove any amount from a fixed list of allowed amounts (subtraction game)
++//   - several independent games, a move is made in one of them: XOR the Grundy values
++//   - Nim: who wins and which move wins
++//   - a game given as an explicit acyclic graph of positions (Grundy_Graph, 0-based)
++// Usage: compute_grundy(h, moves, dp): dp size > h, filled with -1
++// Note: "last move loses" (misere): flipping the normal answer is WRONG in general; only plain
++//       Nim has a simple rule: misere_disjunctive_long(piles).
++// Note: normal_selective_variant is for Nim piles only. Grundy_Graph recurses.
++
+ #include <bits/stdc++.h>
+ using namespace std;
++using ll = long long;
+ 
+-// ------------ Global ------------
++int mex(const vector<int> &values) { // smallest non-negative integer not in values
++    vector<char> seen(values.size() + 1, 0);
++    for (int v : values)
++        if (v >= 0 && v <= (int)values.size()) seen[v] = 1;
++    int m = 0;
++    while (seen[m]) m++;
++    return m;
++}
+ 
+-int nim_value(const vector<int>& piles) {
+-    int x = 0;
+-    for (int p : piles) x ^= p;
++// subtraction game: from h you may remove any mv in moves (mv >= 1, h >= mv). dp sized > h, all -1.
++int compute_grundy(int h, const vector<int> &moves, vector<int> &dp) {
++    if (dp[h] != -1) return dp[h];
++    int lo = h;
++    while (lo > 0 && dp[lo - 1] == -1) lo--;
++    vector<char> seen(moves.size() + 2);
++    for (int x = lo; x <= h; x++) { // bottom-up: no deep recursion, no allocation per state
++        fill(seen.begin(), seen.end(), 0);
++        for (int mv : moves)
++            if (x >= mv && dp[x - mv] >= 0 && dp[x - mv] <= (int)moves.size()) seen[dp[x - mv]] = 1;
++        int g = 0;
++        while (seen[g]) g++;
++        dp[x] = g;
++    }
++    return dp[h];
++}
++
++// Grundy values on an explicit acyclic move graph, memoised
++struct Grundy_Graph {
++    vector<vector<int>> moves;
++    vector<int> value;
++
++    Grundy_Graph(int n) : moves(n), value(n, -1) {}
++
++    void add_move(int from, int to) { moves[from].push_back(to); } // the mover at from may go to to
++
++    int grundy(int s) { // returns the Grundy value of position s
++        if (value[s] != -1) return value[s];
++        vector<int> reach;
++        for (int t : moves[s]) reach.push_back(grundy(t));
++        return value[s] = mex(reach);
++    }
++};
++
++ll nim_value(const vector<ll> &piles) { // XOR of the Grundy values = Grundy value of the sum
++    ll x = 0;
++    for (ll p : piles) x ^= p;
+     return x;
+ }
+ 
+-int mex(const unordered_set<int>& S) {
+-    int m = 0;
+-    while (S.count(m)) ++m;
+-    return m;
++// Disjunctive, normal play: move in exactly one game. Pass pile sizes or Grundy values.
++bool normal_disjunctive_long(const vector<ll> &piles) { return nim_value(piles) != 0; }
++
++// Misere Nim (taking the last object loses): XOR rule unless every pile is <= 1.
++bool misere_disjunctive_long(const vector<ll> &piles) {
++    bool all_small = true;
++    ll ones = 0;
++    for (ll p : piles) {
++        if (p > 1) all_small = false;
++        ones += p == 1;
++    }
++    if (all_small) return ones % 2 == 0;
++    return nim_value(piles) != 0;
+ }
+ 
+-int compute_grundy(int h, const vector<int>& moves, vector<int>& dp) {
+-    if (dp[h] != -1) return dp[h];
+-    unordered_set<int> S;
+-    for (int mv : moves) {
+-        if (h >= mv) S.insert(compute_grundy(h - mv, moves, dp));
+-    }
+-    return dp[h] = mex(S);
++// a winning Nim move as (pile index, how many to take); {-1, 0} when the position is lost
++pair<int, ll> nim_winning_move(const vector<ll> &piles) {
++    ll x = nim_value(piles);
++    if (x == 0) return {-1, 0};
++    for (int i = 0; i < (int)piles.size(); i++)
++        if ((piles[i] ^ x) < piles[i]) return {i, piles[i] - (piles[i] ^ x)};
++    return {-1, 0};
+ }
+ 
+-int compute_remoteness(int /*state*/) {
+-    // minimal moves to win from this state
+-    return 1;
+-}
+-int compute_suspense(int /*state*/) {
+-    // maximal moves until opponent wins from this state
+-    return 1;
+-}
+-
+-// ------------ 1. DISJUNCTIVE COMPOUND ------------
+-
+-// 1.1 Long rule, Normal play
+-bool normal_disjunctive_long(const vector<int>& piles) { return nim_value(piles) != 0; }
+-
+-// 1.2 Short rule (diminished), Normal play
+-bool normal_disjunctive_short(const vector<int>& grundies, int SW, int SL) {
+-    int x = 0;
+-    for (int g : grundies) {
+-        int w = (g == SW || g == SL ? 0 : g);
+-        x ^= w;
+-    }
+-    return x != 0;
+-}
+-
+-// 1.3 Short rule (diminished), Misère play
+-bool misere_disjunctive_short(const vector<int>& grundies, int SW, int SL) {
+-    // same as normal diminished
+-    return normal_disjunctive_short(grundies, SW, SL);
+-}
+-
+-// 1.4 Long rule, Misère play (misère Nim)
+-bool misere_disjunctive_long(const vector<int>& piles) {
+-    bool all_small = true;
+-    int total = 0, x = 0;
+-    for (int p : piles) {
+-        if (p > 1) all_small = false;
+-        total += p;
+-        x ^= p;
+-    }
+-    if (all_small) return (total % 2 == 0);
+-    return x != 0;
+-}
+-
+-// ------------ 2. SELECTIVE COMPOUND ------------
+-
+-// 2.1 Long rule, Normal play
+-bool normal_selective_long(const vector<int>& grundies) {
++// Selective, normal play: move in any non-empty set of games. Lost iff every Grundy value is 0.
++bool normal_selective_long(const vector<int> &grundies) {
+     for (int g : grundies)
+         if (g != 0) return true;
+     return false;
+ }
+ 
+-// specail: Selective variant: move in ≥1 but not all; losing iff all Grundies equal
+-bool normal_selective_variant(const vector<int>& grundies) {
+-    if (grundies.empty()) return false;
+-    int first = grundies[0];
+-    for (int g : grundies)
+-        if (g != first) return true;
++// Nim where you take from at least one but not all piles: lost iff all piles are equal.
++bool normal_selective_variant(const vector<ll> &piles) {
++    for (ll p : piles)
++        if (p != piles[0]) return true;
+     return false;
+ }
+-
+-// 2.2 Short rule, Normal play (same as long)
+-bool normal_selective_short(const vector<int>& grundies) { return normal_selective_long(grundies); }
+-
+-// 2.3 Short rule, Misère play
+-bool misere_selective_short(const vector<int>& grundies) {
+-    int zeros = count(grundies.begin(), grundies.end(), 0);
+-    if (zeros == (int)grundies.size()) return false;
+-    if (zeros == 1) return true;
+-    return true;
+-}
+-
+-// 2.4 Long rule, Misère play (same as short)
+-bool misere_selective_long(const vector<int>& grundies) { return misere_selective_short(grundies); }
+-
+-// ------------ 3. CONJUNCTIVE COMPOUND ------------
+-
+-// 3.1 Long rule, Normal play (maximin)
+-bool normal_conjunctive_long(const vector<int>& states) {
+-    int best = 0;
+-    for (int s : states) best = max(best, compute_suspense(s));
+-    return best > 0;
+-}
+-
+-// 3.2 Short rule, Normal play (minimax)
+-bool normal_conjunctive_short(const vector<int>& states) {
+-    if (states.empty()) return false;
+-    int worst = INT_MAX;
+-    for (int s : states) worst = min(worst, compute_remoteness(s));
+-    return worst > 0;
+-}
+-
+-// 3.3 Short rule, Misère play (same as normal)
+-bool misere_conjunctive_short(const vector<int>& states) { return normal_conjunctive_short(states); }
+-
+-// 3.4 Long rule, Misère play (same as normal)
+-bool misere_conjunctive_long(const vector<int>& states) { return normal_conjunctive_long(states); }

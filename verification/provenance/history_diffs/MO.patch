@@ -1,0 +1,108 @@
+--- 1d07bf4/Range_Query/MO.cpp
++++ 02_Range_Query/MO.cpp
+@@ -1,54 +1,57 @@
++// Use when:
++//   - offline queries on subarrays, no updates, and the answer is easy to fix when one element
++//     enters or leaves: distinct count, pairs of equal values, sum of cnt^2 * v (CF 86D)
++//   - n, q up to ~2e5 and nothing faster is obvious
++// Usage: edit add() / remove(); the default answer is sum over v of cnt[v]^2 * v · 0-based
++// Note: values index cnt directly, so they must be in [0, max_val] - compress first.
++
+ #include <bits/stdc++.h>
+-#define ll long long
+ using namespace std;
++using ll = long long;
+ 
+-const int N = 200000 + 5;
+-const int SQ = 450;
+-struct Query {
+-    int l, r, q_idx, blk_idx;
+-    Query() {}
+-    Query(int l, int r, int q_idx) {
+-        this->l = l;
+-        this->r = r;
+-        this->q_idx = q_idx;
+-        blk_idx = l / SQ;
++struct MO {
++    struct Query {
++        int l, r, idx;
++    };
++
++    int n;
++    vector<ll> a, cnt;
++    vector<Query> qs;
++    ll cur = 0;
++
++    MO(const vector<ll> &v, int max_val) : n((int)v.size()), a(v), cnt(max_val + 1, 0) {}
++
++    void add(int i) { // bring a[i] into the window
++        cur -= cnt[a[i]] * cnt[a[i]] * a[i];
++        cnt[a[i]]++;
++        cur += cnt[a[i]] * cnt[a[i]] * a[i];
+     }
+-    bool operator<(const Query &other) const {
+-        if (blk_idx != other.blk_idx) return blk_idx < other.blk_idx;
+-        return r < other.r;
++
++    void remove(int i) { // drop a[i] from the window
++        cur -= cnt[a[i]] * cnt[a[i]] * a[i];
++        cnt[a[i]]--;
++        cur += cnt[a[i]] * cnt[a[i]] * a[i];
++    }
++
++    void add_query(int l, int r) { qs.push_back({l, r, (int)qs.size()}); } // ask about a[l..r]
++
++    vector<ll> run() { // returns answers in the order add_query() was called
++        fill(cnt.begin(), cnt.end(), 0);
++        cur = 0;
++        vector<ll> ans(qs.size());
++        int block = max<int>(1, (int)(n / sqrt((double)qs.size() + 1)));
++        sort(qs.begin(), qs.end(), [&](const Query &x, const Query &y) {
++            if (x.l / block != y.l / block) return x.l / block < y.l / block;
++            return (x.l / block) & 1 ? x.r > y.r : x.r < y.r;
++        });
++        int l = 0, r = -1;
++        for (auto &q : qs) {
++            while (r < q.r) add(++r);
++            while (l > q.l) add(--l);
++            while (r > q.r) remove(r--);
++            while (l < q.l) remove(l++);
++            ans[q.idx] = cur;
++        }
++        return ans;
+     }
+ };
+-ll n, q, arr[N], vis[1000006], ans[200005], res = 0;
+-Query query[200005];
+-void add(int idx) {
+-    res -= (vis[arr[idx]] * vis[arr[idx]] * arr[idx]);
+-    vis[arr[idx]]++;
+-    res += (vis[arr[idx]] * vis[arr[idx]] * arr[idx]);
+-}
+-void remove(int idx) {
+-    res -= (vis[arr[idx]] * vis[arr[idx]] * arr[idx]);
+-    vis[arr[idx]]--;
+-    res += (vis[arr[idx]] * vis[arr[idx]] * arr[idx]);
+-}
+-void procces() {
+-    sort(query, query + q);
+-    int l = 1, r = 0;
+-    for (int i = 0; i < q; i++) {
+-        while (l < query[i].l) remove(l++);
+-        while (l > query[i].l) add(--l);
+-        while (r < query[i].r) add(++r);
+-        while (r > query[i].r) remove(r--);
+-        ans[query[i].q_idx] = res;
+-    }
+-}
+-void solve(int tc) {
+-    cin >> n >> q;
+-    for (int i = 0; i < n; i++) cin >> arr[i];
+-    for (int i = 0; i < q; i++) {
+-        int l, r;
+-        cin >> l >> r;
+-        query[i] = Query(--l, --r, i); // 0 based indexing
+-    }
+-    procces();
+-    for (int i = 0; i < q; i++) cout << ans[i] << "\n";
+-}

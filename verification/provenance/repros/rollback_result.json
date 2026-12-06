@@ -1,0 +1,23 @@
+{
+  "expected_stdout": "1 0\n",
+  "reproducer": "verification/provenance/repros/rollback_reference.cpp",
+  "reproducer_sha256": "f4158a4d8a31f17cc8e645d87f8a5f49066b55c485f2550a59de2afbf22cc624",
+  "runs": [
+    {
+      "name": "current",
+      "source": "/home/faraj/code/cp/CP-Template/01_Data_Structures/DSU_Rollback.cpp",
+      "source_sha256": "9f8f6704ad305b85b83941686d25d75c4b13497e4b7e60b56e53ba50b367ca35",
+      "stdout": "1 0\n",
+      "exit_code": 0,
+      "matches_expected": true
+    },
+    {
+      "name": "pinned_abowahbaz",
+      "source": "/home/faraj/code/cp/acpc-2026-research/refs/abowahbaz_CP-Templates/Graphs/DSU_Rollback.cpp",
+      "source_sha256": "1661e65fdcd1be2791e0dce8f8733d65327ba808705cd4fb31454cdf96aa24d0",
+      "stdout": "0 1\n",
+      "exit_code": 1,
+      "matches_expected": false
+    }
+  ]
+}

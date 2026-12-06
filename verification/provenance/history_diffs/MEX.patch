@@ -1,0 +1,38 @@
+--- 1d07bf4/Data_Strucutre/MEX.cpp
++++ 01_Data_Structures/MEX.cpp
+@@ -1,23 +1,16 @@
++// Use when:
++//   - "smallest number >= 0 not present"
++//   - Grundy value of a game state = mex of the Grundy values of its moves
++
+ #include <bits/stdc++.h>
+ using namespace std;
+ 
+-int mex(vector<int> const &A) {
+-    set<int> b(A.begin(), A.end());
+-    int result = 0;
+-    while (b.count(result)) ++result;
+-    return result;
++int mex(const vector<int> &a) {
++    int n = (int)a.size();
++    vector<bool> seen(n + 2, false);
++    for (int x : a)
++        if (0 <= x && x <= n) seen[x] = true;
++    int r = 0;
++    while (seen[r]) r++;
++    return r;
+ }
+-
+-const int MAX_N = 1e5 + 5;
+-int mex(vector<int> const &A) {
+-    static bool used[MAX_N + 1] = {0};
+-    for (int x : A) {
+-        if (x <= MAX_N) used[x] = true;
+-    }
+-    int result = 0;
+-    while (used[result]) ++result;
+-    for (int x : A) {
+-        if (x <= MAX_N) used[x] = false;
+-    }
+-    return result;
+-}

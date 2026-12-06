@@ -1,0 +1,34 @@
+--- 1d07bf4/Math/Calculus/Differentiation.cpp
++++ 07_Math/Differentiation.cpp
+@@ -1,21 +1,15 @@
++// Use when:
++//   - Newton's method needs f'(x) and the formula is too messy to differentiate by hand
++//   - find where a curve is flat (f'(x) = 0), or check if it bends up or down (sign of f'')
++// Note: error ~1e-7 |f'| (1st), ~1e-5 |f''| (2nd): too rough for answers needing 1e-9.
++
+ #include <bits/stdc++.h>
+ using namespace std;
+ 
+-const double h = 1e-6;
++template <class F> double first_derivative(F f, double x, double h = 1e-6) {
++    return (f(x + h) - f(x - h)) / (2.0 * h);
++}
+ 
+-// Example function: f(x) = x^2 + 3x + 2
+-double f(double x) { return x * x + 3 * x + 2; }
+-
+-// First derivative: f'(x) ≈ (f(x + h) - f(x - h)) / (2h)
+-double first_derivative(double x) { return (f(x + h) - f(x - h)) / (2.0 * h); }
+-
+-// Second derivative: f''(x) ≈ (f(x + h) - 2f(x) + f(x - h)) / (h^2)
+-double second_derivative(double x) { return (f(x + h) - 2.0 * f(x) + f(x - h)) / (h * h); }
+-
+-int main() {
+-    double x;
+-    cin >> x;
+-    cout << fixed << setprecision(10);
+-    cout << first_derivative(x) << '\n';
+-    return 0;
++template <class F> double second_derivative(F f, double x, double h = 1e-4) {
++    return (f(x + h) - 2.0 * f(x) + f(x - h)) / (h * h);
+ }

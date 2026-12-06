@@ -1,0 +1,78 @@
+--- 1d07bf4/Graph/Graph_Connectivity/Online_Bridges.cpp
++++ 04_Graphs/Online_Bridges.cpp
+@@ -1,7 +1,11 @@
++// Use when:
++//   - edges arrive one at a time, print the number of bridges after each (no deletions)
++//   - "is this road still critical, given the roads built so far"
++// Note: 0-based; 1-based input: OnlineBridges(n + 1). Recursive, depth up to n.
++
+ #include <bits/stdc++.h>
+ using namespace std;
+ 
+-// 0-based indexing if you want 1-based, use OnlineBridges(n + 1)
+ struct OnlineBridges {
+     int n;
+     vector<int> par, dsu_2ecc, dsu_cc, dsu_cc_size;
+@@ -22,20 +26,20 @@
+         }
+     }
+ 
+-    int find_2ecc(int v) {
++    int find_2ecc(int v) { // internal
+         if (v == -1) return -1;
+         return dsu_2ecc[v] == v ? v : dsu_2ecc[v] = find_2ecc(dsu_2ecc[v]);
+     }
+ 
+-    int find_cc(int v) {
++    int find_cc(int v) { // internal
+         v = find_2ecc(v);
+         return dsu_cc[v] == v ? v : dsu_cc[v] = find_cc(dsu_cc[v]);
+     }
+ 
+-    void make_root(int v) {
++    void make_root(int v) { // internal
+         v = find_2ecc(v);
+         int root = v, child = -1;
+-        int comp_size = dsu_cc_size[v];
++        int comp_size = dsu_cc_size[find_cc(v)];
+         while (v != -1) {
+             int p = find_2ecc(par[v]);
+             par[v] = child;
+@@ -46,7 +50,7 @@
+         dsu_cc_size[root] = comp_size;
+     }
+ 
+-    void merge_path(int a, int b) {
++    void merge_path(int a, int b) { // internal
+         lca_iter++;
+         vector<int> path_a, path_b;
+         int lca = -1;
+@@ -107,27 +111,9 @@
+ 
+     int count_bridges() const { return bridges; }
+ 
+-    bool is_bridge(int u, int v) {
++    bool is_bridge(int u, int v) { // u-v must be an added edge
+         u = find_2ecc(u);
+         v = find_2ecc(v);
+         return u != v;
+     }
+ };
+-
+-void solve() {
+-    int n, m, q;
+-    cin >> n >> m;
+-    OnlineBridges ob(n + 1);
+-    for (int i = 0; i < m; i++) {
+-        int u, v;
+-        cin >> u >> v;
+-        ob.add_edge(u, v);
+-    }
+-    cin >> q;
+-    while (q--) {
+-        int u, v;
+-        cin >> u >> v;
+-        ob.add_edge(u, v);
+-        cout << ob.count_bridges() << '\n';
+-    }
+-}

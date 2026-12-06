@@ -7,6 +7,21 @@ external source for every file. Reviewed source/reference hashes are pinned in
 `provenance/reviews.json`; regenerate the inventory with `python3 -B tools/audit_provenance.py`.
 The named reference checkouts must exist at their recorded revisions.
 
+The [older-resource follow-up](provenance/LEGACY.md) extends that audit with the four exact
+teammate/coach repository revisions named in the November research. It recovers 40 historical
+source attributions, records 42 source-file comparisons and links differences against 107
+pre-restructure files. These are lineage records, not new correctness verdicts. Rebuild them
+with `python3 -B tools/recover_legacy_sources.py` before regenerating the main source audit.
+The [rollback DSU reproducer](provenance/repros/rollback_reference.cpp) documents a concrete
+difference: the pinned upstream reference compresses paths without logging those changes;
+the current template already avoids that problem. No template replacement was made.
+
+Correction to the initial audit: `briefs/coverage_notes_*.md` outside this repository already
+recorded the sources used for 142 active expansion templates. Those notes are now imported with
+their qualifications intact: named implementation, idea/rewrite, or standard algorithm/formulas.
+The follow-up resolves and compares 97 named reference files from those notes; that is mechanical
+source comparison, not 97 new manual correctness reviews or judge verdicts.
+
 The December 2026 sweep selected all 170 active templates that lacked a strong badge at its start.
 Each has a source-hashed record here, a selected independent harness, optimized and ASan/UBSan runs,
 and C++17 compile checks with and without `#define int long long`. Sweep harnesses already use that

@@ -1,0 +1,47 @@
+--- 1d07bf4/Data_Strucutre/Mono_Queue.cpp
++++ 01_Data_Structures/Monotonic_Queue.cpp
+@@ -1,25 +1,32 @@
++// Use when:
++//   - sliding-window maximum: the max of every k consecutive elements
++//   - DP $dp_i = c_i + \max_{i-k \le j < i} dp_j$ (best of the last k states)
++// Note: max only: for a minimum, push -x and negate top().
++
+ #include <bits/stdc++.h>
+ using namespace std;
+ 
+-const int N = 3e5 + 9;
++template <typename T = int> struct Monotonic_Queue {
++    vector<T> a;
++    vector<int> b;
++    int l = 0;
+ 
+-struct monotonous_queue { // max, stores strictly decreasing sequence of the current queue
+-    int a[N + 10], b[N + 10], l = 0, r = -1;
+-    void push(int val) {
++    void push(T val) { // adds val at the back
+         int cnt = 0;
+-        while (l <= r && a[r] <= val) {
+-            cnt += b[r] + 1;
+-            r--;
++        while ((int)a.size() > l && a.back() <= val) {
++            cnt += b.back() + 1;
++            a.pop_back(), b.pop_back();
+         }
+-        a[++r] = val, b[r] = cnt;
+-    };
+-    int top() { return a[l]; }
+-    void pop() {
+-        if (l > r) return;
++        a.push_back(val), b.push_back(cnt);
++    }
++    T top() { return a[l]; } // max of everything in the queue
++    void pop() {             // drop the oldest element
++        if (l >= (int)a.size()) return;
+         if (b[l] > 0) {
+             b[l]--;
+             return;
+         }
+         l++;
+     }
++    bool empty() { return l >= (int)a.size(); } // returns whether the queue is empty
+ };

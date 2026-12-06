@@ -213,7 +213,7 @@
     "source_sha256": "88734911ac10457683e11c0cf1c2e702a2cec599147adfa53c279b49b0295012"
   },
   "Floor_Sum": {
-    "relationship": "Direct code comparison matches ACL's floor-sum recurrence and signed-input correction. This relationship is not a recovered historical attribution.",
+    "relationship": "The recovered coverage_notes_math.md source ledger explicitly identifies AtCoder Library math.hpp floor_sum. Direct code comparison matches the recurrence and signed-input correction.",
     "references": [
       {
         "library": "acl",
@@ -255,7 +255,7 @@
     "source_sha256": "7f6de68079e064bb487ccb748fa3b6693d0d50a05f66001afba8f9b429dbc7b7"
   },
   "Berlekamp_Massey": {
-    "relationship": "Code comparison identifies the KACTL BerlekampMassey and LinearRecurrence algorithms combined behind a runtime-modulus interface; not a recovered citation in the initial local file.",
+    "relationship": "The recovered coverage_notes_math.md source ledger explicitly identifies KACTL BerlekampMassey.h plus LinearRecurrence.h. Code comparison confirms those algorithms combined behind a runtime-modulus interface.",
     "references": [
       {
         "library": "kactl",
@@ -288,7 +288,7 @@
     "source_sha256": "83f35c1d72ad8d1d982ed2cc14d715a3118175d0ba51e62afa42c1407aca0b17"
   },
   "Lyndon": {
-    "relationship": "Code comparison matches cp-algorithms' Duval factorization and smallest-cyclic-shift implementation; original authorship is not independently recovered.",
+    "relationship": "The recovered coverage_notes_dp_strings.md source ledger explicitly names cp-algorithms Duval plus minimum cyclic shift. Code comparison matches those algorithms; current return-value wrappers are adaptations.",
     "references": [
       {
         "library": "cp-algorithms",

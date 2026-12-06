@@ -1,0 +1,42 @@
+--- 1d07bf4/Math/Calculus/Integration.cpp
++++ 07_Math/Integration.cpp
+@@ -1,29 +1,16 @@
++// Use when:
++//   - area of a region bounded by curves: integrate top(x) - bottom(x)
++//   - volume of a solid of revolution: integrate pi * f(x)^2
++//   - probability / expected value with a continuous density
++// Note: f must be finite on all of [a, b] (both ends are used). n ~ 1e4 is enough for smooth f.
++
+ #include <bits/stdc++.h>
+ using namespace std;
+ 
+-// o(N) - N can be smaller with smooth functions
+-// 1e4 (smooth) : Polys, sin, cos, exp, Const, linear, Short interval,
+-// 1e6 (curvature) : log, tan, 1/x, Long interval
+-
+-const int N = 1'000'000;
+-
+-double f(double x) { return x * x + x + 1; }
+-
+-double f_rad(double x) { return sin(x); }
+-
+-double f_deg(double x) { return sin(x * M_PI / 180.0); }
+-
+-double simpson_integration(double a, double b) {
+-    double h = (b - a) / N;
++template <class F> double simpson_integration(F f, double a, double b, int n = 1'000'000) {
++    if (n % 2) n++;
++    double h = (b - a) / n;
+     double s = f(a) + f(b);
+-    for (int i = 1; i < N; ++i) {
+-        double x = a + h * i;
+-        s += f(x) * ((i & 1) ? 4.0 : 2.0);
+-    }
++    for (int i = 1; i < n; ++i) s += f(a + h * i) * ((i & 1) ? 4.0 : 2.0);
+     return s * (h / 3.0);
+ }
+-
+-int main() {
+-    double result = simpson_integration(1.0, 3.0);
+-    cout << fixed << setprecision(9) << result << "\n";
+-}

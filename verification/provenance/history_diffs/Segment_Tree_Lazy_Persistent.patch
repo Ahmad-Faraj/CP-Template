@@ -1,0 +1,106 @@
+--- 1d07bf4/Range_Query/Lazy_Propagation_Persistent_.cpp
++++ 02_Range_Query/Segment_Tree_Lazy_Persistent.cpp
+@@ -1,8 +1,14 @@
++// Use when:
++//   - "what was the sum of a[l..r] after the k-th update" (SPOJ TTM)
++//   - "go back in time to version k" then continue updating from there
++// Note: 1-based. Version 0 = a; each update adds a version at the end. Go back to k:
++//       t.roots.resize(k + 1). Memory O(log n) nodes per update and per query (query copies).
++
+ #include <bits/stdc++.h>
+ using namespace std;
++using ll = long long;
+ 
+-// 1-based indexing
+-template <typename T = int> struct PersistentSegTree {
++template <typename T = ll> struct PersistentSegTree {
+     struct Node {
+         T val, lazy;
+         Node *l, *r;
+@@ -16,7 +22,7 @@
+     int N;
+     vector<Node *> roots;
+ 
+-    PersistentSegTree(int n, vector<int> nums) : N(n) {
++    PersistentSegTree(int n, const vector<T> &nums) : N(n) {
+         if (EMPTY == nullptr) {
+             EMPTY = new Node();
+             EMPTY->l = EMPTY->r = EMPTY;
+@@ -24,7 +30,7 @@
+         roots.push_back(build(1, N, nums));
+     }
+ 
+-    Node *build(int L, int R, vector<int> &nums) {
++    Node *build(int L, int R, const vector<T> &nums) {
+         if (L == R) return new Node(nums[L - 1]);
+         int M = (L + R) >> 1;
+         Node *node = new Node();
+@@ -40,9 +46,9 @@
+             node->l = new Node(*node->l);
+             node->r = new Node(*node->r);
+             node->l->lazy += node->lazy;
+-            node->l->val += node->lazy * (M - L + 1);
++            node->l->val += node->lazy * (T)(M - L + 1);
+             node->r->lazy += node->lazy;
+-            node->r->val += node->lazy * (R - M);
++            node->r->val += node->lazy * (T)(R - M);
+             node->lazy = 0;
+         }
+     }
+@@ -52,7 +58,7 @@
+         Node *node = new Node(*cur);
+         if (i <= L && R <= j) {
+             node->lazy += v;
+-            node->val += v * (R - L + 1);
++            node->val += v * (T)(R - L + 1);
+             return node;
+         }
+         push(node, L, R);
+@@ -63,6 +69,7 @@
+         return node;
+     }
+ 
++    // new version = version ver with a[l..r] += v
+     void update(int ver, int l, int r, T v) { roots.push_back(update(roots[ver], 1, N, l, r, v)); }
+ 
+     T query(Node *node, int L, int R, int i, int j) {
+@@ -73,38 +80,8 @@
+         return query(node->l, L, M, i, j) + query(node->r, M + 1, R, i, j);
+     }
+ 
++    // returns sum of a[l..r] in version ver
+     T query(int ver, int l, int r) { return query(roots[ver], 1, N, l, r); }
+ };
+ 
+ template <typename T> typename PersistentSegTree<T>::Node *PersistentSegTree<T>::EMPTY = nullptr;
+-
+-void solve() {
+-    int n, q;
+-    cin >> n >> q;
+-    vector<int> arr(n);
+-    for (auto &x : arr) cin >> x;
+-
+-    PersistentSegTree<> pst(n, arr);
+-
+-    while (q--) {
+-        char op;
+-        cin >> op;
+-        if (op == 'C') { // add and create and new version
+-            int l, r, v;
+-            cin >> l >> r >> v;
+-            pst.update((int)pst.roots.size() - 1, l, r, v);
+-        } else if (op == 'Q') { // Query [l,r] of current version
+-            int l, r;
+-            cin >> l >> r;
+-            cout << pst.query((int)pst.roots.size() - 1, l, r) << endl;
+-        } else if (op == 'H') { // Query [l,r] of ver version
+-            int l, r, ver;
+-            cin >> l >> r >> ver;
+-            cout << pst.query(ver, l, r) << endl;
+-        } else if (op == 'B') { // Back to ver version
+-            int ver;
+-            cin >> ver;
+-            pst.roots.resize(ver + 1);
+-        }
+-    }
+-}

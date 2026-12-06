@@ -1,0 +1,55 @@
+--- 1d07bf4/Math/Mod_Arith.cpp
++++ 07_Math/Mod_Arithmetic.cpp
+@@ -1,31 +1,40 @@
++// Use when:
++//   - "print the answer modulo 1e9+7" and the formula has a division or a^b
++//   - n is given as a string of 1e5 digits and you need n mod m
++// Note: mod_inv needs a PRIME m and a % m != 0. Big_Mod takes digits only (no sign, no spaces).
++
+ #include <bits/stdc++.h>
+ using namespace std;
+-#define ll long long
++using ll = long long;
+ 
+-// get mod for arthimitic operations
+-#define add_mod(a, b, m) (((a % m) + (b % m)) % m)
+-#define sub_mod(a, b, m) (((a % m) - (b % m) + m) % m)
+-#define mul_mod(a, b, m) (((a % m) * (b % m)) % m)
++const ll MOD = 1e9 + 7;
+ 
+-const int MOD = 1e9 + 7;
++// add_mod / sub_mod / mul_mod: (a + b), (a - b), (a * b) mod m, always in [0, m)
++ll add_mod(ll a, ll b, ll m = MOD) { return ((__int128)(a % m) + b % m + 2 * (__int128)m) % m; }
++ll sub_mod(ll a, ll b, ll m = MOD) { return ((__int128)(a % m) - b % m + 2 * (__int128)m) % m; }
++ll mul_mod(ll a, ll b, ll m = MOD) {
++    __int128 r = (__int128)(a % m) * (b % m) % m;
++    return r < 0 ? r + m : r;
++}
+ 
+-// get a mod for big int
+ ll Big_Mod(string s, ll mod) {
+     ll res = 0;
+-    for (auto &c : s) res = (res * 10 + (c - '0')) % mod;
++    for (auto &c : s) res = ((__int128)res * 10 + (c - '0')) % mod;
+     return res;
+ }
+ 
+ ll mod_pow(ll a, ll b, ll m = MOD) {
+-    ll res = 1;
++    ll res = 1 % m;
++    a %= m;
++    if (a < 0) a += m;
+     while (b) {
+-        if (b & 1) res = res * a % m;
+-        a = a * a % m;
++        if (b & 1) res = (__int128)res * a % m;
++        a = (__int128)a * a % m;
+         b >>= 1;
+     }
+     return res;
+ }
+ 
+ ll mod_inv(ll a, ll m = MOD) {
+-    return mod_pow(a, m - 2, m); // Fermat
++    return mod_pow(a, m - 2, m);
+ }

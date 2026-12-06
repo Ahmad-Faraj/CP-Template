@@ -64,6 +64,13 @@ def archive_rows():
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     reviews = json.loads((OUT / "reviews.json").read_text())
+    legacy_path = OUT / "legacy.json"
+    legacy = json.loads(legacy_path.read_text()) if legacy_path.exists() else None
+    legacy_by_path = {r["template"]: r for r in legacy["records"]} if legacy else {}
+    if legacy:
+        for doc in legacy["documents"].values():
+            if sha(Path(doc["path"]).read_bytes()) != doc["sha256"]:
+                raise RuntimeError("Older research changed; rerun recover_legacy_sources.py first")
     status = evidence_status(ROOT)
     archive = archive_rows()
     libs, exact = {}, {}
@@ -103,6 +110,9 @@ def main():
         original_path = paths[-1]
         original = subprocess.check_output(["git", "show", f"{commit}:{original_path}"], cwd=ROOT)
         current = p.read_bytes()
+        recovered = legacy_by_path.get(rel)
+        if legacy and (not recovered or recovered["source_sha256"] != sha(current)):
+            raise RuntimeError(f"Stale legacy record; rerun recover_legacy_sources.py: {rel}")
         normalized = tokens(current.decode())
         matches = exact.get(normalized, [])
         documented = archive.get(p.stem)
@@ -136,9 +146,17 @@ def main():
             "documented_lineage": documented,
             "full_file_exact_reference_matches": matches,
             "review": review,
+            "recovered_historical_attributions": recovered["historical_attributions"] if recovered else [],
+            "expansion_source_notes": recovered.get("coverage_source_notes", []) if recovered else [],
+            "supplemental_local_source_note": recovered.get("supplemental_local_source_note") if recovered else None,
+            "older_research_mentions": len(recovered["research_mentions"]) if recovered else 0,
+            "history_diff": (recovered.get("pre_restructure_revision") or {}).get("diff") if recovered else None,
             "source_assurance": "exact reference match" if matches else (
                 "reviewed source comparison" if review else (
-                    "archived origin claim; comparison pending" if documented else "external origin not recorded")),
+                    "historical source recovered; current code adapted" if recovered and recovered["historical_attributions"] else (
+                    "expansion source ledger recovered" if recovered and recovered.get("coverage_source_notes") else (
+                    "local lineage recovered; not independent upstream" if recovered and recovered.get("supplemental_local_source_note") else (
+                    "archived origin claim; comparison pending" if documented else "external origin not recorded"))))),
         })
     if len(records) != len({r["template"] for r in records}):
         raise RuntimeError("Duplicate records")
@@ -148,6 +166,7 @@ def main():
     summary = {"templates": len(records), "source_assurance": dict(counts),
         "documented_lineage_records": sum(bool(r["documented_lineage"]) for r in records),
         "reviewed_comparisons": sum(bool(r["review"]) for r in records),
+        "legacy_recovery": legacy["counts"] if legacy else None,
         "policy": "Reference comparison is not proof of historical authorship. No test badge upgrades.",
         "libraries": libs, "records": records}
     (OUT / "audit.json").write_text(json.dumps(summary, indent=2) + "\n")
@@ -156,6 +175,12 @@ def main():
         "An archived origin claim is preserved as a claim; it does not establish an unchanged implementation.",
         "A reviewed comparison records what matches and what changed. Existing tests remain necessary.",
         "No template badges or algorithms were changed by this audit.", "",
+        "The [older-resource follow-up](LEGACY.md) recovers the previously omitted teammate/coach attributions,",
+        "pins the repository revisions used by that research and links diffs against pre-restructure code.",
+        "Historical attribution and mechanical code comparison are separate from the manual comparisons below.", "",
+        "Correction to the first audit: briefs/coverage_notes_*.md contains source-used records for 142 active",
+        "expansion templates. Missing citations in template headers did not mean those source notes were absent.",
+        "The follow-up preserves the distinctions between named code, idea-based rewrites and standard theory.", "",
         f"Templates: **{len(records)}**. Archived lineage notes: **{summary['documented_lineage_records']}**.",
         "Whole-file token comparisons are a diagnostic only: includes, aliases and identifiers are retained.",
         "Different wrappers can prevent whole-file matches without changing the underlying algorithm.",
@@ -183,6 +208,13 @@ def main():
     for r in records:
         p = Path(r["template"])
         origin = r["documented_lineage"]["origin"] if r["documented_lineage"] else "Not recorded"
+        if r["recovered_historical_attributions"]:
+            origin += "; historical: " + ", ".join(sorted({x["author"] for x in r["recovered_historical_attributions"]}))
+        if r["expansion_source_notes"]:
+            origin = "; ".join(x["source_used"].replace("|", "&#124;") for x in r["expansion_source_notes"])
+        if r["supplemental_local_source_note"]:
+            n = r["supplemental_local_source_note"]
+            origin = f'Local source note: {n["document"]}:{n["line"]}'
         first = r["earliest_recoverable_revision"]
         lines.append(f'| [{p.stem}](../../{r["template"]}) | {r["test_evidence"]} | {origin.replace("|", "/")} | {r["source_assurance"]} | [{first["commit"][:7]}]({first["url"]}) |')
     (OUT / "README.md").write_text("\n".join(lines) + "\n")

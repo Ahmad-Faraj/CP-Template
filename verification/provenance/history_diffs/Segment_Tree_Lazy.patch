@@ -1,0 +1,69 @@
+--- 1d07bf4/Range_Query/Lazy_Propagation.cpp
++++ 02_Range_Query/Segment_Tree_Lazy.cpp
+@@ -1,8 +1,13 @@
++// Use when:
++//   - "add v to a[l..r]" mixed with "sum of a[l..r]"
++//   - "add x to all salaries in [l, r]", "total salary in [l, r]" style statements
++// Usage: st.init(n) before st.build(a)
++// Note: 1-based [l, r], a[0] goes to position 1.
++
+ #include <bits/stdc++.h>
+ using namespace std;
+-#define ll long long
++using ll = long long;
+ 
+-// 1-based indexing
+ struct Lazy_Segment_Tree {
+     struct Node {
+         ll val, lazy;
+@@ -26,9 +31,9 @@
+     }
+     Node merge(Node &a, Node &b) { return a.val + b.val; }
+ 
+-    void build(vector<int> &nums, int idx, int lx, int rx) {
++    void build(const vector<ll> &nums, int idx, int lx, int rx) {
+         if (lx == rx) {
+-            if (lx <= nums.size()) tree[idx] = nums[lx - 1];
++            if (lx <= (int)nums.size()) tree[idx] = nums[lx - 1];
+             return;
+         }
+         int mx = (lx + rx) / 2;
+@@ -36,11 +41,11 @@
+         build(nums, 2 * idx + 1, mx + 1, rx);
+         tree[idx] = merge(tree[2 * idx], tree[2 * idx + 1]);
+     }
+-    void build(vector<int> &nums) { build(nums, 1, 1, size); }
++    void build(const vector<ll> &nums) { build(nums, 1, 1, size); } // a[0] -> position 1
+ 
+     void push(int idx, int lx, int rx) {
+         if (tree[idx].lazy == 0) return;
+-        tree[idx].val += (rx - lx + 1) * tree[idx].lazy;
++        tree[idx].val += (ll)(rx - lx + 1) * tree[idx].lazy;
+         if (lx != rx) {
+             tree[2 * idx].lazy += tree[idx].lazy;
+             tree[2 * idx + 1].lazy += tree[idx].lazy;
+@@ -48,7 +53,7 @@
+         tree[idx].lazy = 0;
+     }
+ 
+-    void update(int l, int r, int v, int idx, int lx, int rx) {
++    void update(int l, int r, ll v, int idx, int lx, int rx) {
+         push(idx, lx, rx);
+         if (rx < l || lx > r) return;
+         if (lx >= l && rx <= r) {
+@@ -62,7 +67,7 @@
+         tree[idx] = merge(tree[2 * idx], tree[2 * idx + 1]);
+     }
+ 
+-    void update(int l, int r, int v) { update(l, r, v, 1, 1, size); }
++    void update(int l, int r, ll v) { update(l, r, v, 1, 1, size); } // a[l..r] += v
+ 
+     Node query(int l, int r, int idx, int lx, int rx) {
+         push(idx, lx, rx);
+@@ -74,5 +79,5 @@
+         return merge(left, right);
+     }
+ 
+-    ll query(int l, int r) { return query(l, r, 1, 1, size).val; }
++    ll query(int l, int r) { return query(l, r, 1, 1, size).val; } // returns sum a[l..r]
+ };
