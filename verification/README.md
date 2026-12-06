@@ -1,5 +1,12 @@
 # Verification records
 
+The [source audit](provenance/README.md) lists all 282 templates, recoverable Git origins,
+archived lineage claims and 18 manual upstream comparisons. It separates actual recorded origins
+from independent reference comparisons. It does not upgrade test badges or establish a verified
+external source for every file. Reviewed source/reference hashes are pinned in
+`provenance/reviews.json`; regenerate the inventory with `python3 -B tools/audit_provenance.py`.
+The named reference checkouts must exist at their recorded revisions.
+
 The December 2026 sweep selected all 170 active templates that lacked a strong badge at its start.
 Each has a source-hashed record here, a selected independent harness, optimized and ASan/UBSan runs,
 and C++17 compile checks with and without `#define int long long`. Sweep harnesses already use that
